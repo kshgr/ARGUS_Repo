@@ -1,0 +1,1474 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S03_medication_inventory_tracker",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:27:41.684147+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S03_medication_inventory_tracker",
+    "problem": {
+      "title": "Multi-Site Medication Inventory Tracker",
+      "problem_statement": "A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.",
+      "constraints": [
+        "controlled drugs have stricter handling rules",
+        "expiration dates must be tracked accurately",
+        "inter-site transfers require approval",
+        "emergency stock must be protected"
+      ],
+      "stakeholder_notes": [
+        "pharmacy managers",
+        "procurement staff",
+        "clinical teams",
+        "site administrators"
+      ],
+      "extra": {
+        "industry": "Healthcare",
+        "difficulty": "medium",
+        "problem_type": [
+          "inventory management",
+          "alerting",
+          "forecasting"
+        ],
+        "system_context": "The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls.",
+        "success_metrics": [
+          "reduce wastage from expiry",
+          "reduce stockouts",
+          "accelerate replenishment decisions",
+          "improve inter-site stock visibility"
+        ],
+        "ambiguity_triggers": [
+          "what threshold should trigger action",
+          "whether recommendations should be automatic or advisory",
+          "how emergency reserve stock is defined"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P03",
+      "name": "Marcus Doyle",
+      "description": "Pharmacy operations manager responsible for medication supply reliability across a regional care network.",
+      "goals": [
+        "protect availability of critical drugs",
+        "improve inventory accuracy",
+        "reduce waste",
+        "make replenishment more proactive"
+      ],
+      "constraints": [
+        "budget pressure",
+        "regulatory requirements",
+        "uneven demand patterns"
+      ],
+      "domain_context": {
+        "role": "Pharmacy Operations Manager",
+        "decision_style": "data-driven and compliance-conscious",
+        "technical_level": "high",
+        "biases": [
+          "prefers conservative reorder rules",
+          "dislikes black-box forecasting"
+        ],
+        "pain_points": [
+          "fragmented stock visibility",
+          "manual expiry tracking",
+          "late shortage discovery"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.",
+      "acceptance_criteria": [
+        "Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.",
+        "Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.",
+        "Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.",
+        "Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed."
+      ],
+      "nfrs": [
+        "The inventory view must present site-level stock information clearly enough to support cross-site comparison."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.",
+      "acceptance_criteria": [
+        "Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.",
+        "Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.",
+        "Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.",
+        "Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date."
+      ],
+      "nfrs": [
+        "Expiration dates must be stored and displayed accurately."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.",
+      "acceptance_criteria": [
+        "Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.",
+        "Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.",
+        "Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.",
+        "Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk."
+      ],
+      "nfrs": [
+        "Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.",
+      "acceptance_criteria": [
+        "Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.",
+        "Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.",
+        "Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.",
+        "Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated."
+      ],
+      "nfrs": [
+        "Recommendations must respect emergency stock protection and controlled-drug handling constraints."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.",
+      "acceptance_criteria": [
+        "Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.",
+        "Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.",
+        "Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.",
+        "Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels."
+      ],
+      "nfrs": [
+        "Reorder suggestions must be conservative and aligned to visible stock conditions."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.",
+      "acceptance_criteria": [
+        "Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.",
+        "Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.",
+        "Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.",
+        "Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly."
+      ],
+      "nfrs": [
+        "Emergency stock must remain protected from routine inventory optimization actions."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.",
+      "acceptance_criteria": [
+        "Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.",
+        "Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.",
+        "Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.",
+        "Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification."
+      ],
+      "nfrs": [
+        "Controlled-drug labeling must be visible wherever inventory actions are assessed."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.",
+      "acceptance_criteria": [
+        "Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.",
+        "Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.",
+        "Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.",
+        "Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer."
+      ],
+      "nfrs": [
+        "Transfer workflows must preserve approval status until authorization is completed."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.",
+      "acceptance_criteria": [
+        "Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.",
+        "Given a site filter is applied, when I change to another site, then the list updates to that site's medications.",
+        "Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.",
+        "Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site."
+      ],
+      "nfrs": [
+        "Site filtering must support quick review of location-specific stock."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.",
+      "acceptance_criteria": [
+        "Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.",
+        "Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.",
+        "Given a medication has no recorded changes, when I open its history, then the history view shows no events.",
+        "Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication."
+      ],
+      "nfrs": [
+        "Inventory history must preserve an auditable sequence of stock changes."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S03_medication_inventory_tracker",
+        "problem": {
+          "title": "Multi-Site Medication Inventory Tracker",
+          "problem_statement": "A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.",
+          "constraints": [
+            "controlled drugs have stricter handling rules",
+            "expiration dates must be tracked accurately",
+            "inter-site transfers require approval",
+            "emergency stock must be protected"
+          ],
+          "stakeholder_notes": [
+            "pharmacy managers",
+            "procurement staff",
+            "clinical teams",
+            "site administrators"
+          ],
+          "success_metrics": [
+            "reduce wastage from expiry",
+            "reduce stockouts",
+            "accelerate replenishment decisions",
+            "improve inter-site stock visibility"
+          ],
+          "ambiguity_triggers": [
+            "what threshold should trigger action",
+            "whether recommendations should be automatic or advisory",
+            "how emergency reserve stock is defined"
+          ],
+          "industry": "Healthcare",
+          "difficulty": "medium",
+          "problem_type": [
+            "inventory management",
+            "alerting",
+            "forecasting"
+          ],
+          "system_context": "The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls."
+        },
+        "persona": {
+          "name": "Marcus Doyle",
+          "description": "Pharmacy operations manager responsible for medication supply reliability across a regional care network.",
+          "role": "Pharmacy Operations Manager",
+          "goals": [
+            "protect availability of critical drugs",
+            "improve inventory accuracy",
+            "reduce waste",
+            "make replenishment more proactive"
+          ],
+          "constraints": [
+            "budget pressure",
+            "regulatory requirements",
+            "uneven demand patterns"
+          ],
+          "pain_points": [
+            "fragmented stock visibility",
+            "manual expiry tracking",
+            "late shortage discovery"
+          ],
+          "decision_style": "data-driven and compliance-conscious",
+          "biases": [
+            "prefers conservative reorder rules",
+            "dislikes black-box forecasting"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S03_medication_inventory_tracker\",\n  \"problem\": {\n    \"title\": \"Multi-Site Medication Inventory Tracker\",\n    \"problem_statement\": \"A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.\",\n    \"constraints\": [\n      \"controlled drugs have stricter handling rules\",\n      \"expiration dates must be tracked accurately\",\n      \"inter-site transfers require approval\",\n      \"emergency stock must be protected\"\n    ],\n    \"stakeholder_notes\": [\n      \"pharmacy managers\",\n      \"procurement staff\",\n      \"clinical teams\",\n      \"site administrators\"\n    ],\n    \"success_metrics\": [\n      \"reduce wastage from expiry\",\n      \"reduce stockouts\",\n      \"accelerate replenishment decisions\",\n      \"improve inter-site stock visibility\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what threshold should trigger action\",\n      \"whether recommendations should be automatic or advisory\",\n      \"how emergency reserve stock is defined\"\n    ],\n    \"industry\": \"Healthcare\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"inventory management\",\n      \"alerting\",\n      \"forecasting\"\n    ],\n    \"system_context\": \"The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls.\"\n  },\n  \"persona\": {\n    \"name\": \"Marcus Doyle\",\n    \"description\": \"Pharmacy operations manager responsible for medication supply reliability across a regional care network.\",\n    \"role\": \"Pharmacy Operations Manager\",\n    \"goals\": [\n      \"protect availability of critical drugs\",\n      \"improve inventory accuracy\",\n      \"reduce waste\",\n      \"make replenishment more proactive\"\n    ],\n    \"constraints\": [\n      \"budget pressure\",\n      \"regulatory requirements\",\n      \"uneven demand patterns\"\n    ],\n    \"pain_points\": [\n      \"fragmented stock visibility\",\n      \"manual expiry tracking\",\n      \"late shortage discovery\"\n    ],\n    \"decision_style\": \"data-driven and compliance-conscious\",\n    \"biases\": [\n      \"prefers conservative reorder rules\",\n      \"dislikes black-box forecasting\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\n      \"acceptance_criteria\": [\n        \"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\n        \"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\n        \"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\n        \"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"\n      ],\n      \"nfrs\": [\n        \"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\",\n      \"acceptance_criteria\": [\n        \"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\",\n        \"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\",\n        \"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\",\n        \"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\"\n      ],\n      \"nfrs\": [\n        \"Expiration dates must be stored and displayed accurately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\",\n        \"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\",\n        \"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\",\n        \"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\"\n      ],\n      \"nfrs\": [\n        \"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\",\n      \"acceptance_criteria\": [\n        \"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\",\n        \"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\",\n        \"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\",\n        \"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\"\n      ],\n      \"nfrs\": [\n        \"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\",\n        \"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\",\n        \"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\",\n        \"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\"\n      ],\n      \"nfrs\": [\n        \"Reorder suggestions must be conservative and aligned to visible stock conditions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\",\n      \"acceptance_criteria\": [\n        \"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\",\n        \"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\",\n        \"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\",\n        \"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\"\n      ],\n      \"nfrs\": [\n        \"Emergency stock must remain protected from routine inventory optimization actions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\",\n      \"acceptance_criteria\": [\n        \"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\",\n        \"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\",\n        \"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\",\n        \"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\"\n      ],\n      \"nfrs\": [\n        \"Controlled-drug labeling must be visible wherever inventory actions are assessed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\",\n      \"acceptance_criteria\": [\n        \"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\",\n        \"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\",\n        \"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\",\n        \"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\"\n      ],\n      \"nfrs\": [\n        \"Transfer workflows must preserve approval status until authorization is completed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\",\n      \"acceptance_criteria\": [\n        \"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\",\n        \"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\",\n        \"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\",\n        \"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\"\n      ],\n      \"nfrs\": [\n        \"Site filtering must support quick review of location-specific stock.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\",\n        \"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\",\n        \"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\",\n        \"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\"\n      ],\n      \"nfrs\": [\n        \"Inventory history must preserve an auditable sequence of stock changes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\",\n      \"acceptance_criteria\": [\n        \"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\",\n        \"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\",\n        \"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\",\n        \"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\"\n      ],\n      \"nfrs\": [\n        \"Cross-site medication views must support fast review for replenishment decisions.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\n      \"acceptance_criteria\": [\n        \"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\n        \"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\n        \"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\n        \"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"\n      ],\n      \"nfrs\": [\n        \"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\",\n      \"acceptance_criteria\": [\n        \"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\",\n        \"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\",\n        \"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\",\n        \"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\"\n      ],\n      \"nfrs\": [\n        \"Expiration dates must be stored and displayed accurately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\",\n        \"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\",\n        \"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\",\n        \"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\"\n      ],\n      \"nfrs\": [\n        \"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\",\n      \"acceptance_criteria\": [\n        \"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\",\n        \"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\",\n        \"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\",\n        \"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\"\n      ],\n      \"nfrs\": [\n        \"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\",\n        \"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\",\n        \"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\",\n        \"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\"\n      ],\n      \"nfrs\": [\n        \"Reorder suggestions must be conservative and aligned to visible stock conditions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\",\n      \"acceptance_criteria\": [\n        \"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\",\n        \"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\",\n        \"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\",\n        \"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\"\n      ],\n      \"nfrs\": [\n        \"Emergency stock must remain protected from routine inventory optimization actions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\",\n      \"acceptance_criteria\": [\n        \"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\",\n        \"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\",\n        \"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\",\n        \"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\"\n      ],\n      \"nfrs\": [\n        \"Controlled-drug labeling must be visible wherever inventory actions are assessed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\",\n      \"acceptance_criteria\": [\n        \"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\",\n        \"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\",\n        \"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\",\n        \"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\"\n      ],\n      \"nfrs\": [\n        \"Transfer workflows must preserve approval status until authorization is completed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\",\n      \"acceptance_criteria\": [\n        \"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\",\n        \"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\",\n        \"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\",\n        \"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\"\n      ],\n      \"nfrs\": [\n        \"Site filtering must support quick review of location-specific stock.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\",\n        \"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\",\n        \"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\",\n        \"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\"\n      ],\n      \"nfrs\": [\n        \"Inventory history must preserve an auditable sequence of stock changes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\",\n      \"acceptance_criteria\": [\n        \"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\",\n        \"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\",\n        \"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\",\n        \"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\"\n      ],\n      \"nfrs\": [\n        \"Cross-site medication views must support fast review for replenishment decisions.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\n      \"acceptance_criteria\": [\n        \"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\n        \"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\n        \"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\n        \"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"\n      ],\n      \"nfrs\": [\n        \"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy",
+      "usage": {
+        "prompt_tokens": 891,
+        "completion_tokens": 1983,
+        "total_tokens": 2874
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 8196,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S03_medication_inventory_tracker",
+        "problem": {
+          "title": "Multi-Site Medication Inventory Tracker",
+          "problem_statement": "A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.",
+          "constraints": [
+            "controlled drugs have stricter handling rules",
+            "expiration dates must be tracked accurately",
+            "inter-site transfers require approval",
+            "emergency stock must be protected"
+          ],
+          "stakeholder_notes": [
+            "pharmacy managers",
+            "procurement staff",
+            "clinical teams",
+            "site administrators"
+          ],
+          "success_metrics": [
+            "reduce wastage from expiry",
+            "reduce stockouts",
+            "accelerate replenishment decisions",
+            "improve inter-site stock visibility"
+          ],
+          "ambiguity_triggers": [
+            "what threshold should trigger action",
+            "whether recommendations should be automatic or advisory",
+            "how emergency reserve stock is defined"
+          ],
+          "industry": "Healthcare",
+          "difficulty": "medium",
+          "problem_type": [
+            "inventory management",
+            "alerting",
+            "forecasting"
+          ],
+          "system_context": "The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls."
+        },
+        "persona": {
+          "name": "Marcus Doyle",
+          "description": "Pharmacy operations manager responsible for medication supply reliability across a regional care network.",
+          "role": "Pharmacy Operations Manager",
+          "goals": [
+            "protect availability of critical drugs",
+            "improve inventory accuracy",
+            "reduce waste",
+            "make replenishment more proactive"
+          ],
+          "constraints": [
+            "budget pressure",
+            "regulatory requirements",
+            "uneven demand patterns"
+          ],
+          "pain_points": [
+            "fragmented stock visibility",
+            "manual expiry tracking",
+            "late shortage discovery"
+          ],
+          "decision_style": "data-driven and compliance-conscious",
+          "biases": [
+            "prefers conservative reorder rules",
+            "dislikes black-box forecasting"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\n      \"acceptance_criteria\": [\n        \"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\n        \"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\n        \"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\n        \"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"\n      ],\n      \"nfrs\": [\n        \"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\",\n      \"acceptance_criteria\": [\n        \"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\",\n        \"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\",\n        \"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\",\n        \"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\"\n      ],\n      \"nfrs\": [\n        \"Expiration dates must be stored and displayed accurately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\",\n        \"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\",\n        \"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\",\n        \"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\"\n      ],\n      \"nfrs\": [\n        \"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\",\n      \"acceptance_criteria\": [\n        \"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\",\n        \"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\",\n        \"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\",\n        \"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\"\n      ],\n      \"nfrs\": [\n        \"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\",\n        \"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\",\n        \"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\",\n        \"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\"\n      ],\n      \"nfrs\": [\n        \"Reorder suggestions must be conservative and aligned to visible stock conditions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\",\n      \"acceptance_criteria\": [\n        \"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\",\n        \"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\",\n        \"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\",\n        \"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\"\n      ],\n      \"nfrs\": [\n        \"Emergency stock must remain protected from routine inventory optimization actions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\",\n      \"acceptance_criteria\": [\n        \"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\",\n        \"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\",\n        \"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\",\n        \"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\"\n      ],\n      \"nfrs\": [\n        \"Controlled-drug labeling must be visible wherever inventory actions are assessed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\",\n      \"acceptance_criteria\": [\n        \"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\",\n        \"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\",\n        \"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\",\n        \"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\"\n      ],\n      \"nfrs\": [\n        \"Transfer workflows must preserve approval status until authorization is completed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\",\n      \"acceptance_criteria\": [\n        \"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\",\n        \"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\",\n        \"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\",\n        \"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\"\n      ],\n      \"nfrs\": [\n        \"Site filtering must support quick review of location-specific stock.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\",\n        \"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\",\n        \"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\",\n        \"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\"\n      ],\n      \"nfrs\": [\n        \"Inventory history must preserve an auditable sequence of stock changes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\",\n      \"acceptance_criteria\": [\n        \"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\",\n        \"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\",\n        \"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\",\n        \"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\"\n      ],\n      \"nfrs\": [\n        \"Cross-site medication views must support fast review for replenishment decisions.\"\n      ]\n    }\n  ]\n}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S03_medication_inventory_tracker\",\n  \"problem\": {\n    \"title\": \"Multi-Site Medication Inventory Tracker\",\n    \"problem_statement\": \"A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.\",\n    \"constraints\": [\n      \"controlled drugs have stricter handling rules\",\n      \"expiration dates must be tracked accurately\",\n      \"inter-site transfers require approval\",\n      \"emergency stock must be protected\"\n    ],\n    \"stakeholder_notes\": [\n      \"pharmacy managers\",\n      \"procurement staff\",\n      \"clinical teams\",\n      \"site administrators\"\n    ],\n    \"success_metrics\": [\n      \"reduce wastage from expiry\",\n      \"reduce stockouts\",\n      \"accelerate replenishment decisions\",\n      \"improve inter-site stock visibility\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what threshold should trigger action\",\n      \"whether recommendations should be automatic or advisory\",\n      \"how emergency reserve stock is defined\"\n    ],\n    \"industry\": \"Healthcare\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"inventory management\",\n      \"alerting\",\n      \"forecasting\"\n    ],\n    \"system_context\": \"The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls.\"\n  },\n  \"persona\": {\n    \"name\": \"Marcus Doyle\",\n    \"description\": \"Pharmacy operations manager responsible for medication supply reliability across a regional care network.\",\n    \"role\": \"Pharmacy Operations Manager\",\n    \"goals\": [\n      \"protect availability of critical drugs\",\n      \"improve inventory accuracy\",\n      \"reduce waste\",\n      \"make replenishment more proactive\"\n    ],\n    \"constraints\": [\n      \"budget pressure\",\n      \"regulatory requirements\",\n      \"uneven demand patterns\"\n    ],\n    \"pain_points\": [\n      \"fragmented stock visibility\",\n      \"manual expiry tracking\",\n      \"late shortage discovery\"\n    ],\n    \"decision_style\": \"data-driven and compliance-conscious\",\n    \"biases\": [\n      \"prefers conservative reorder rules\",\n      \"dislikes black-box forecasting\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\n  \\\"stories\\\": [\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\\\",\\n        \\\"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\\\",\\n        \\\"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\\\",\\n        \\\"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\\\",\\n        \\\"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\\\",\\n        \\\"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\\\",\\n        \\\"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Expiration dates must be stored and displayed accurately.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\\\",\\n        \\\"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\\\",\\n        \\\"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\\\",\\n        \\\"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\\\",\\n        \\\"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\\\",\\n        \\\"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\\\",\\n        \\\"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\\\",\\n        \\\"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\\\",\\n        \\\"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\\\",\\n        \\\"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Reorder suggestions must be conservative and aligned to visible stock conditions.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\\\",\\n        \\\"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\\\",\\n        \\\"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\\\",\\n        \\\"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Emergency stock must remain protected from routine inventory optimization actions.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\\\",\\n        \\\"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\\\",\\n        \\\"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\\\",\\n        \\\"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Controlled-drug labeling must be visible wherever inventory actions are assessed.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\\\",\\n        \\\"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\\\",\\n        \\\"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\\\",\\n        \\\"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Transfer workflows must preserve approval status until authorization is completed.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\\\",\\n        \\\"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\\\",\\n        \\\"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\\\",\\n        \\\"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Site filtering must support quick review of location-specific stock.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\\\",\\n        \\\"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\\\",\\n        \\\"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\\\",\\n        \\\"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Inventory history must preserve an auditable sequence of stock changes.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\\\",\\n        \\\"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\\\",\\n        \\\"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\\\",\\n        \\\"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Cross-site medication views must support fast review for replenishment decisions.\\\"\\n      ]\\n    }\\n  ]\\n}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\"acceptance_criteria\":[\"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"],\"nfrs\":[\"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\",\"acceptance_criteria\":[\"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\",\"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\",\"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\",\"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\"],\"nfrs\":[\"Expiration dates must be stored and displayed accurately.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\",\"acceptance_criteria\":[\"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\",\"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\",\"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\",\"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\"],\"nfrs\":[\"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\",\"acceptance_criteria\":[\"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\",\"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\",\"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\",\"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\"],\"nfrs\":[\"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\",\"acceptance_criteria\":[\"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\",\"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\",\"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\",\"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\"],\"nfrs\":[\"Reorder suggestions must be conservative and aligned to visible stock conditions.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\",\"acceptance_criteria\":[\"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\",\"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\",\"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\",\"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\"],\"nfrs\":[\"Emergency stock must remain protected from routine inventory optimization actions.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\",\"acceptance_criteria\":[\"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\",\"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\",\"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\",\"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\"],\"nfrs\":[\"Controlled-drug labeling must be visible wherever inventory actions are assessed.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\",\"acceptance_criteria\":[\"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\",\"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\",\"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\",\"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\"],\"nfrs\":[\"Transfer workflows must preserve approval status until authorization is completed.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\",\"acceptance_criteria\":[\"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\",\"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\",\"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\",\"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\"],\"nfrs\":[\"Site filtering must support quick review of location-specific stock.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\",\"acceptance_criteria\":[\"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\",\"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\",\"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\",\"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\"],\"nfrs\":[\"Inventory history must preserve an auditable sequence of stock changes.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\",\"acceptance_criteria\":[\"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\",\"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\",\"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\",\"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\"],\"nfrs\":[\"Cross-site medication views must support fast review for replenishment decisions.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\"acceptance_criteria\":[\"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"],\"nfrs\":[\"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\",\"acceptance_criteria\":[\"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\",\"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\",\"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\",\"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\"],\"nfrs\":[\"Expiration dates must be stored and displayed accurately.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\",\"acceptance_criteria\":[\"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\",\"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\",\"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\",\"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\"],\"nfrs\":[\"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\",\"acceptance_criteria\":[\"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\",\"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\",\"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\",\"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\"],\"nfrs\":[\"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\",\"acceptance_criteria\":[\"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\",\"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\",\"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\",\"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\"],\"nfrs\":[\"Reorder suggestions must be conservative and aligned to visible stock conditions.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\",\"acceptance_criteria\":[\"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\",\"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\",\"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\",\"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\"],\"nfrs\":[\"Emergency stock must remain protected from routine inventory optimization actions.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\",\"acceptance_criteria\":[\"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\",\"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\",\"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\",\"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\"],\"nfrs\":[\"Controlled-drug labeling must be visible wherever inventory actions are assessed.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\",\"acceptance_criteria\":[\"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\",\"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\",\"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\",\"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\"],\"nfrs\":[\"Transfer workflows must preserve approval status until authorization is completed.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\",\"acceptance_criteria\":[\"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\",\"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\",\"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\",\"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\"],\"nfrs\":[\"Site filtering must support quick review of location-specific stock.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\",\"acceptance_criteria\":[\"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\",\"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\",\"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\",\"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\"],\"nfrs\":[\"Inventory history must preserve an auditable sequence of stock changes.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\",\"acceptance_criteria\":[\"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\",\"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\",\"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\",\"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\"],\"nfrs\":[\"Cross-site medication views must support fast review for replenishment decisions.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\"acceptance_criteria\":[\"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"],\"nfrs\":[\"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste fro",
+      "usage": {
+        "prompt_tokens": 3159,
+        "completion_tokens": 1713,
+        "total_tokens": 4872
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5391,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S03_medication_inventory_tracker",
+        "problem": {
+          "title": "Multi-Site Medication Inventory Tracker",
+          "problem_statement": "A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.",
+          "constraints": [
+            "controlled drugs have stricter handling rules",
+            "expiration dates must be tracked accurately",
+            "inter-site transfers require approval",
+            "emergency stock must be protected"
+          ],
+          "stakeholder_notes": [
+            "pharmacy managers",
+            "procurement staff",
+            "clinical teams",
+            "site administrators"
+          ],
+          "success_metrics": [
+            "reduce wastage from expiry",
+            "reduce stockouts",
+            "accelerate replenishment decisions",
+            "improve inter-site stock visibility"
+          ],
+          "ambiguity_triggers": [
+            "what threshold should trigger action",
+            "whether recommendations should be automatic or advisory",
+            "how emergency reserve stock is defined"
+          ],
+          "industry": "Healthcare",
+          "difficulty": "medium",
+          "problem_type": [
+            "inventory management",
+            "alerting",
+            "forecasting"
+          ],
+          "system_context": "The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls."
+        },
+        "persona": {
+          "name": "Marcus Doyle",
+          "description": "Pharmacy operations manager responsible for medication supply reliability across a regional care network.",
+          "role": "Pharmacy Operations Manager",
+          "goals": [
+            "protect availability of critical drugs",
+            "improve inventory accuracy",
+            "reduce waste",
+            "make replenishment more proactive"
+          ],
+          "constraints": [
+            "budget pressure",
+            "regulatory requirements",
+            "uneven demand patterns"
+          ],
+          "pain_points": [
+            "fragmented stock visibility",
+            "manual expiry tracking",
+            "late shortage discovery"
+          ],
+          "decision_style": "data-driven and compliance-conscious",
+          "biases": [
+            "prefers conservative reorder rules",
+            "dislikes black-box forecasting"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\n      \"acceptance_criteria\": [\n        \"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\n        \"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\n        \"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\n        \"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"\n      ],\n      \"nfrs\": [\n        \"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\",\n      \"acceptance_criteria\": [\n        \"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\",\n        \"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\",\n        \"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\",\n        \"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\"\n      ],\n      \"nfrs\": [\n        \"Expiration dates must be stored and displayed accurately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\",\n        \"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\",\n        \"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\",\n        \"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\"\n      ],\n      \"nfrs\": [\n        \"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\",\n      \"acceptance_criteria\": [\n        \"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\",\n        \"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\",\n        \"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\",\n        \"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\"\n      ],\n      \"nfrs\": [\n        \"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\",\n        \"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\",\n        \"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\",\n        \"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\"\n      ],\n      \"nfrs\": [\n        \"Reorder suggestions must be conservative and aligned to visible stock conditions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\",\n      \"acceptance_criteria\": [\n        \"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\",\n        \"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\",\n        \"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\",\n        \"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\"\n      ],\n      \"nfrs\": [\n        \"Emergency stock must remain protected from routine inventory optimization actions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\",\n      \"acceptance_criteria\": [\n        \"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\",\n        \"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\",\n        \"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\",\n        \"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\"\n      ],\n      \"nfrs\": [\n        \"Controlled-drug labeling must be visible wherever inventory actions are assessed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\",\n      \"acceptance_criteria\": [\n        \"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\",\n        \"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\",\n        \"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\",\n        \"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\"\n      ],\n      \"nfrs\": [\n        \"Transfer workflows must preserve approval status until authorization is completed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\",\n      \"acceptance_criteria\": [\n        \"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\",\n        \"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\",\n        \"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\",\n        \"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\"\n      ],\n      \"nfrs\": [\n        \"Site filtering must support quick review of location-specific stock.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\",\n        \"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\",\n        \"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\",\n        \"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\"\n      ],\n      \"nfrs\": [\n        \"Inventory history must preserve an auditable sequence of stock changes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\",\n      \"acceptance_criteria\": [\n        \"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\",\n        \"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\",\n        \"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\",\n        \"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\"\n      ],\n      \"nfrs\": [\n        \"Cross-site medication views must support fast review for replenishment decisions.\"\n      ]\n    }\n  ]\n}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\"acceptance_criteria\":[\"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"],\"nfrs\":[\"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\",\"acceptance_criteria\":[\"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\",\"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\",\"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\",\"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\"],\"nfrs\":[\"Expiration dates must be stored and displayed accurately.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\",\"acceptance_criteria\":[\"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\",\"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\",\"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\",\"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\"],\"nfrs\":[\"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\",\"acceptance_criteria\":[\"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\",\"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\",\"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\",\"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\"],\"nfrs\":[\"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\",\"acceptance_criteria\":[\"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\",\"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\",\"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\",\"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\"],\"nfrs\":[\"Reorder suggestions must be conservative and aligned to visible stock conditions.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\",\"acceptance_criteria\":[\"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\",\"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\",\"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\",\"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\"],\"nfrs\":[\"Emergency stock must remain protected from routine inventory optimization actions.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\",\"acceptance_criteria\":[\"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\",\"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\",\"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\",\"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\"],\"nfrs\":[\"Controlled-drug labeling must be visible wherever inventory actions are assessed.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\",\"acceptance_criteria\":[\"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\",\"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\",\"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\",\"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\"],\"nfrs\":[\"Transfer workflows must preserve approval status until authorization is completed.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\",\"acceptance_criteria\":[\"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\",\"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\",\"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\",\"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\"],\"nfrs\":[\"Site filtering must support quick review of location-specific stock.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\",\"acceptance_criteria\":[\"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\",\"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\",\"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\",\"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\"],\"nfrs\":[\"Inventory history must preserve an auditable sequence of stock changes.\"]},{\"user_story\":\"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\",\"acceptance_criteria\":[\"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\",\"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\",\"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\",\"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\"],\"nfrs\":[\"Cross-site medication views must support fast review for replenishment decisions.\"]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S03_medication_inventory_tracker\",\n  \"problem\": {\n    \"title\": \"Multi-Site Medication Inventory Tracker\",\n    \"problem_statement\": \"A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.\",\n    \"constraints\": [\n      \"controlled drugs have stricter handling rules\",\n      \"expiration dates must be tracked accurately\",\n      \"inter-site transfers require approval\",\n      \"emergency stock must be protected\"\n    ],\n    \"stakeholder_notes\": [\n      \"pharmacy managers\",\n      \"procurement staff\",\n      \"clinical teams\",\n      \"site administrators\"\n    ],\n    \"success_metrics\": [\n      \"reduce wastage from expiry\",\n      \"reduce stockouts\",\n      \"accelerate replenishment decisions\",\n      \"improve inter-site stock visibility\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what threshold should trigger action\",\n      \"whether recommendations should be automatic or advisory\",\n      \"how emergency reserve stock is defined\"\n    ],\n    \"industry\": \"Healthcare\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"inventory management\",\n      \"alerting\",\n      \"forecasting\"\n    ],\n    \"system_context\": \"The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls.\"\n  },\n  \"persona\": {\n    \"name\": \"Marcus Doyle\",\n    \"description\": \"Pharmacy operations manager responsible for medication supply reliability across a regional care network.\",\n    \"role\": \"Pharmacy Operations Manager\",\n    \"goals\": [\n      \"protect availability of critical drugs\",\n      \"improve inventory accuracy\",\n      \"reduce waste\",\n      \"make replenishment more proactive\"\n    ],\n    \"constraints\": [\n      \"budget pressure\",\n      \"regulatory requirements\",\n      \"uneven demand patterns\"\n    ],\n    \"pain_points\": [\n      \"fragmented stock visibility\",\n      \"manual expiry tracking\",\n      \"late shortage discovery\"\n    ],\n    \"decision_style\": \"data-driven and compliance-conscious\",\n    \"biases\": [\n      \"prefers conservative reorder rules\",\n      \"dislikes black-box forecasting\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\n  \\\"stories\\\": [\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\\\",\\n        \\\"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\\\",\\n        \\\"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\\\",\\n        \\\"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\\\",\\n        \\\"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\\\",\\n        \\\"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\\\",\\n        \\\"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Expiration dates must be stored and displayed accurately.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\\\",\\n        \\\"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\\\",\\n        \\\"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\\\",\\n        \\\"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\\\",\\n        \\\"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\\\",\\n        \\\"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\\\",\\n        \\\"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\\\",\\n        \\\"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\\\",\\n        \\\"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\\\",\\n        \\\"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Reorder suggestions must be conservative and aligned to visible stock conditions.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\\\",\\n        \\\"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\\\",\\n        \\\"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\\\",\\n        \\\"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Emergency stock must remain protected from routine inventory optimization actions.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\\\",\\n        \\\"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\\\",\\n        \\\"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\\\",\\n        \\\"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Controlled-drug labeling must be visible wherever inventory actions are assessed.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\\\",\\n        \\\"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\\\",\\n        \\\"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\\\",\\n        \\\"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Transfer workflows must preserve approval status until authorization is completed.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\\\",\\n        \\\"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\\\",\\n        \\\"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\\\",\\n        \\\"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Site filtering must support quick review of location-specific stock.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\\\",\\n        \\\"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\\\",\\n        \\\"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\\\",\\n        \\\"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Inventory history must preserve an auditable sequence of stock changes.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\\\",\\n        \\\"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\\\",\\n        \\\"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\\\",\\n        \\\"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"Cross-site medication views must support fast review for replenishment decisions.\\\"\\n      ]\\n    }\\n  ]\\n}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\\\",\\\"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\\\",\\\"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\\\",\\\"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\\\"],\\\"nfrs\\\":[\\\"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\\\",\\\"acceptance_criteria\\\":[\\\"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\\\",\\\"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\\\",\\\"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\\\",\\\"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\\\"],\\\"nfrs\\\":[\\\"Expiration dates must be stored and displayed accurately.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\\\",\\\"acceptance_criteria\\\":[\\\"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\\\",\\\"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\\\",\\\"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\\\",\\\"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\\\"],\\\"nfrs\\\":[\\\"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\\\",\\\"acceptance_criteria\\\":[\\\"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\\\",\\\"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\\\",\\\"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\\\",\\\"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\\\"],\\\"nfrs\\\":[\\\"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\\\",\\\"acceptance_criteria\\\":[\\\"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\\\",\\\"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\\\",\\\"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\\\",\\\"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\\\"],\\\"nfrs\\\":[\\\"Reorder suggestions must be conservative and aligned to visible stock conditions.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\\\",\\\"acceptance_criteria\\\":[\\\"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\\\",\\\"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\\\",\\\"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\\\",\\\"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\\\"],\\\"nfrs\\\":[\\\"Emergency stock must remain protected from routine inventory optimization actions.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\\\",\\\"acceptance_criteria\\\":[\\\"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\\\",\\\"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\\\",\\\"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\\\",\\\"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\\\"],\\\"nfrs\\\":[\\\"Controlled-drug labeling must be visible wherever inventory actions are assessed.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\\\",\\\"acceptance_criteria\\\":[\\\"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\\\",\\\"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\\\",\\\"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\\\",\\\"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\\\"],\\\"nfrs\\\":[\\\"Transfer workflows must preserve approval status until authorization is completed.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\\\",\\\"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\\\",\\\"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\\\",\\\"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\\\"],\\\"nfrs\\\":[\\\"Site filtering must support quick review of location-specific stock.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\\\",\\\"acceptance_criteria\\\":[\\\"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\\\",\\\"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\\\",\\\"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\\\",\\\"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\\\"],\\\"nfrs\\\":[\\\"Inventory history must preserve an auditable sequence of stock changes.\\\"]},{\\\"user_story\\\":\\\"As a Pharmacy Operations Manager, I want to review medication-level stock visibility across sites so that I can improve replenishment decisions with fewer manual checks.\\\",\\\"acceptance_criteria\\\":[\\\"Given I search for a medication, when I open its record, then I can see stock visibility for that medication across sites.\\\",\\\"Given a medication is stocked at multiple sites, when I view its record, then each site's stock level is shown together.\\\",\\\"Given a medication is not stocked at any site, when I open its record, then the inventory display indicates no site stock is available.\\\",\\\"Given stock levels change at one site, when I reopen the medication record, then the cross-site stock display reflects the new level.\\\"],\\\"nfrs\\\":[\\\"Cross-site medication views must support fast review for replenishment decisions.\\\"]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\n      \"acceptance_criteria\": [\n        \"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\n        \"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\n        \"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\n        \"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"\n      ],\n      \"nfrs\": [\n        \"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\",\n      \"acceptance_criteria\": [\n        \"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\",\n        \"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\",\n        \"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\",\n        \"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\"\n      ],\n      \"nfrs\": [\n        \"Expiration dates must be stored and displayed accurately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\",\n        \"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\",\n        \"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\",\n        \"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\"\n      ],\n      \"nfrs\": [\n        \"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\",\n      \"acceptance_criteria\": [\n        \"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\",\n        \"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\",\n        \"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\",\n        \"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\"\n      ],\n      \"nfrs\": [\n        \"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\",\n        \"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\",\n        \"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\",\n        \"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\"\n      ],\n      \"nfrs\": [\n        \"Reorder suggestions must be conservative and aligned to visible stock conditions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\",\n      \"acceptance_criteria\": [\n        \"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\",\n        \"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\",\n        \"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\",\n        \"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\"\n      ],\n      \"nfrs\": [\n        \"Emergency stock must remain protected from routine inventory optimization actions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\",\n      \"acceptance_criteria\": [\n        \"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\",\n        \"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\",\n        \"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\",\n        \"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\"\n      ],\n      \"nfrs\": [\n        \"Controlled-drug labeling must be visible wherever inventory actions are assessed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\",\n      \"acceptance_criteria\": [\n        \"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\",\n        \"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\",\n        \"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\",\n        \"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\"\n      ],\n      \"nfrs\": [\n        \"Transfer workflows must preserve approval status until authorization is completed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\",\n      \"acceptance_criteria\": [\n        \"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\",\n        \"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\",\n        \"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\",\n        \"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\"\n      ],\n      \"nfrs\": [\n        \"Site filtering must support quick review of location-specific stock.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\",\n        \"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\",\n        \"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\",\n        \"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\"\n      ],\n      \"nfrs\": [\n        \"Inventory history must preserve an auditable sequence of stock changes.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\n        \"candidate_A_story_1\",\n        \"candidate_B_story_1\"\n      ],\n      \"why\": \"Both sources describe the same cross-site stock visibility need, so one consolidated story avoids duplication while preserving the clearest acceptance criteria.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\n        \"candidate_A_story_2\",\n        \"candidate_B_story_2\"\n      ],\n      \"why\": \"This is a direct overlap about expiry tracking and soon-to-expire flagging; the selected version is the most atomic and testable.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\n        \"candidate_A_story_3\",\n        \"candidate_B_story_3\"\n      ],\n      \"why\": \"Both versions cover shortage-risk detection, and the chosen one provides the most explicit independent verification of risk flags.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\n        \"candidate_A_story_4\",\n        \"candidate_B_story_6\"\n      ],\n      \"why\": \"Transfer recommendations and emergency-stock protection overlap heavily, so the consolidated story keeps the transfer use case while preserving the protected-stock and controlled-drug constraints.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\n        \"candidate_A_story_5\",\n        \"candidate_B_story_7\"\n      ],\n      \"why\": \"Reorder guidance is a distinct replenishment need, and this version is the clearest standalone statement of low-stock reorder recommendations.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\n        \"candidate_B_story_6\"\n      ],\n      \"why\": \"Emergency stock protection is retained as its own story because it adds a separate operational rule that is not fully covered by transfer recommendations alone.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\n        \"candidate_A_story_7\"\n      ],\n      \"why\": \"Controlled-drug identification is kept separately because it applies across inventory views and actions, making it independently testable.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\n        \"candidate_A_story_8\"\n      ],\n      \"why\": \"Approval workflow for inter-site transfers is a distinct governance requirement and is best tested on its own.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\n        \"candidate_A_story_9\"\n      ],\n      \"why\": \"Site filtering is a separate usability capability with clear acceptance criteria and minimal overlap with the core inventory functions.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\n        \"candidate_A_story_10\"\n      ],\n      \"why\": \"Inventory history is a unique auditing capability and remains useful as a standalone story for change tracking.\"\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\n      \"acceptance_criteria\": [\n        \"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\n        \"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\n        \"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\n        \"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"\n      ],\n      \"nfrs\": [\n        \"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want medications with soon-to-expire stock to be flagged so that I can reduce waste from expiry.\",\n      \"acceptance_criteria\": [\n        \"Given a medication batch has an expiration date recorded, when the batch is listed in inventory, then its expiration date is visible.\",\n        \"Given a medication batch is considered soon to expire, when I view inventory, then the batch is flagged as soon to expire.\",\n        \"Given a medication batch is not soon to expire, when I view inventory, then it is not shown with a soon-to-expire flag.\",\n        \"Given the expiration date of a batch is updated, when I reopen the inventory view, then the flag status reflects the updated expiration date.\"\n      ],\n      \"nfrs\": [\n        \"Expiration dates must be stored and displayed accurately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want shortage risks to be identified for medications so that I can act before stockouts occur.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level and demand pattern indicate a shortage risk, when I view the inventory dashboard, then the medication is flagged as at risk.\",\n        \"Given a medication does not meet the shortage-risk condition, when I view the inventory dashboard, then it is not flagged as at risk.\",\n        \"Given stock levels change at a site, when the inventory view is refreshed, then the shortage-risk status is recalculated.\",\n        \"Given a medication is flagged as at risk, when I open its details, then I can see the sites contributing to the risk.\"\n      ],\n      \"nfrs\": [\n        \"Shortage-risk indicators must be based on visible inventory conditions rather than hidden rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommended inter-site transfers to be shown so that I can rebalance stock across locations.\",\n      \"acceptance_criteria\": [\n        \"Given one site has excess stock and another site has a shortage risk for the same medication, when I review recommendations, then a transfer recommendation is shown.\",\n        \"Given a medication is protected as emergency stock, when I review recommendations, then that stock is not included in the transfer recommendation.\",\n        \"Given a medication is controlled, when I review recommendations, then any transfer recommendation reflects that the medication is subject to stricter handling rules.\",\n        \"Given inventory levels change, when I reopen the recommendations view, then the recommended transfer list is updated.\"\n      ],\n      \"nfrs\": [\n        \"Recommendations must respect emergency stock protection and controlled-drug handling constraints.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want reorder actions to be recommended for low stock medications so that I can replenish inventory proactively.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has low stock at a site, when I review replenishment suggestions, then a reorder action is shown for that site.\",\n        \"Given a medication does not have low stock, when I review replenishment suggestions, then no reorder action is shown for that medication at that site.\",\n        \"Given multiple sites stock the same medication, when I review replenishment suggestions, then the recommended action is shown for the site with the low stock condition.\",\n        \"Given stock levels are updated, when I reopen the replenishment suggestions view, then reorder recommendations reflect the current stock levels.\"\n      ],\n      \"nfrs\": [\n        \"Reorder suggestions must be conservative and aligned to visible stock conditions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to see a site's emergency stock protected from routine stock actions so that critical reserves remain available.\",\n      \"acceptance_criteria\": [\n        \"Given a medication quantity is marked as emergency stock, when I view transfer or reorder recommendations, then that quantity is not treated as available for routine action.\",\n        \"Given a medication has both emergency stock and regular stock, when I view inventory, then both quantities are distinguishable.\",\n        \"Given a medication is listed in the inventory view, when its emergency stock status is present, then the status is visible to me.\",\n        \"Given emergency stock status changes, when I refresh the medication view, then the protected quantity changes accordingly.\"\n      ],\n      \"nfrs\": [\n        \"Emergency stock must remain protected from routine inventory optimization actions.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want controlled drugs to be identified in inventory so that I can apply stricter handling rules.\",\n      \"acceptance_criteria\": [\n        \"Given a medication is classified as a controlled drug, when I view its inventory record, then it is clearly labeled as controlled.\",\n        \"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not labeled as controlled.\",\n        \"Given a controlled drug appears in a transfer recommendation, when I open the recommendation, then the controlled-drug status is visible.\",\n        \"Given a medication classification is updated, when I reopen the inventory record, then the controlled-drug label reflects the updated classification.\"\n      ],\n      \"nfrs\": [\n        \"Controlled-drug labeling must be visible wherever inventory actions are assessed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want inter-site transfer recommendations to require approval so that stock movements follow site governance.\",\n      \"acceptance_criteria\": [\n        \"Given a transfer recommendation has been created, when it is submitted, then it remains pending approval.\",\n        \"Given a transfer recommendation is pending approval, when I view it, then its approval status is visible.\",\n        \"Given a transfer recommendation has not been approved, when I view the site stock levels, then the transfer has not been applied.\",\n        \"Given a transfer recommendation is approved, when I reopen inventory at both sites, then the stock levels reflect the approved transfer.\"\n      ],\n      \"nfrs\": [\n        \"Transfer workflows must preserve approval status until authorization is completed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to filter inventory by site so that I can focus on one location at a time.\",\n      \"acceptance_criteria\": [\n        \"Given I am viewing the network inventory list, when I select a site filter, then only medications for that site are shown.\",\n        \"Given a site filter is applied, when I change to another site, then the list updates to that site's medications.\",\n        \"Given no site filter is applied, when I open the inventory list, then medications from all sites are shown.\",\n        \"Given stock at the selected site changes, when I refresh the filtered view, then the displayed stock values update for that site.\"\n      ],\n      \"nfrs\": [\n        \"Site filtering must support quick review of location-specific stock.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view inventory changes over time so that I can understand stock movement patterns across sites.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has recorded inventory changes, when I open its history, then I can see the changes over time.\",\n        \"Given an inventory event occurs at a site, when the history is viewed later, then the event appears in the medication's change record.\",\n        \"Given a medication has no recorded changes, when I open its history, then the history view shows no events.\",\n        \"Given I switch between medications, when I view history, then the change record shown corresponds to the selected medication.\"\n      ],\n      \"nfrs\": [\n        \"Inventory history must preserve an auditable sequence of stock changes.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\n        \"candidate_A_story_1\",\n        \"candidate_B_story_1\"\n      ],\n      \"why\": \"Both sources describe the same cross-site stock visibility need, so one consolidated story avoids duplication while preserving the clearest acceptance criteria.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\n        \"candidate_A_story_2\",\n        \"candidate_B_story_2\"\n      ],\n      \"why\": \"This is a direct overlap about expiry tracking and soon-to-expire flagging; the selected version is the most atomic and testable.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\n        \"candidate_A_story_3\",\n        \"candidate_B_story_3\"\n      ],\n      \"why\": \"Both versions cover shortage-risk detection, and the chosen one provides the most explicit independent verification of risk flags.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\n        \"candidate_A_story_4\",\n        \"candidate_B_story_6\"\n      ],\n      \"why\": \"Transfer recommendations and emergency-stock protection overlap heavily, so the consolidated story keeps the transfer use case while preserving the protected-stock and controlled-drug constraints.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\n        \"candidate_A_story_5\",\n        \"candidate_B_story_7\"\n      ],\n      \"why\": \"Reorder guidance is a distinct replenishment need, and this version is the clearest standalone statement of low-stock reorder recommendations.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\n        \"candidate_B_story_6\"\n      ],\n      \"why\": \"Emergency stock protection is retained as its own story because it adds a separate operational rule that is not fully covered by transfer recommendations alone.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\n        \"candidate_A_story_7\"\n      ],\n      \"why\": \"Controlled-drug identification is kept separately because it applies across inventory views and actions, making it independently testable.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\n        \"candidate_A_story_8\"\n      ],\n      \"why\": \"Approval workflow for inter-site transfers is a distinct governance requirement and is best tested on its own.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\n        \"candidate_A_story_9\"\n      ],\n      \"why\": \"Site filtering is a separate usability capability with clear acceptance criteria and minimal overlap with the core inventory functions.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\n        \"candidate_A_story_10\"\n      ],\n      \"why\": \"Inventory history is a unique auditing capability and remains useful as a standalone story for change tracking.\"\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can identify where inventory is available in the network.\",\n      \"acceptance_criteria\": [\n        \"Given I am signed in as a pharmacy operations manager, when I open the inventory view, then I can see stock levels for medications across all sites.\",\n        \"Given a medication is stocked at more than one site, when I view its details, then I can see the stock level at each site.\",\n        \"Given a site has no stock of a medication, when I view that medication, then the site is shown as having zero stock.\",\n        \"Given stock levels change at a site, when I refresh or reopen the inventory view, then the updated site stock level is displayed.\"\n      ],\n      \"nfrs\": [\n        \"The inventory view must present site-level stock information clearly enough to support cross-site comparison.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy",
+      "usage": {
+        "prompt_tokens": 4947,
+        "completion_tokens": 2409,
+        "total_tokens": 7356
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 7916,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 8997,
+    "completion_tokens": 6105,
+    "total_tokens": 15102,
+    "latency_ms": 21503
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement is clear and leaves no room for divergent implementations.",
+        "overall": 5
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative"
+        ],
+        "rationale": "The term 'soon-to-expire' is a quantitative ambiguity. Without a defined threshold (e.g., 30 days, 60 days), developers cannot implement the logic.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "The conditions triggering a 'shortage risk' based on a 'demand pattern' are highly ambiguous and require specific mathematical or logical definitions to be implemented.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 3,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 2,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "action"
+        ],
+        "rationale": "Quantitative ambiguity in 'excess stock' (what is the threshold?). Action ambiguity in 'reflects stricter handling rules' (what exactly does the system do?).",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative"
+        ],
+        "rationale": "The term 'low stock' is a quantitative ambiguity. It requires a specific threshold or calculation to trigger the reorder action.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "Scope ambiguity exists around 'routine stock actions'. While ACs mention transfers and reorders, it is unclear if this applies to other system actions like dispensing.",
+        "overall": 4
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "Minor action ambiguity in the rationale regarding what 'stricter handling rules' entails, but the core feature (labeling) is clear.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 3,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "role",
+          "action"
+        ],
+        "rationale": "Role ambiguity: it is unclear which user role has the permission to approve transfers. Action ambiguity: the exact mechanism of approval is undefined.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement for site-based filtering is unambiguous and standard.",
+        "overall": 5
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "Scope ambiguity exists because it is unclear what constitutes an 'inventory event' (e.g., manual adjustments, dispensing, transfers, expiry).",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 3.0,
+      "mean_conflict_free": 5.0,
+      "mean_unique": 3.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: viewing stock levels."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for network-wide visibility."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the need without dictating the UI design."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Terms are clear and well-understood in context."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Scope is clear and easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement is clear and leaves no room for divergent implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC4 describes a standard refresh behavior rather than a distinct business rule."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "All conditions can be objectively verified."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Expected UI states are clearly defined."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the necessary scenarios for viewing stock."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor fragmentation with the refresh behavior in AC4."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on flagging expiring stock."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the goal of reducing waste."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of expiry tracking."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The threshold for 'soon-to-expire' is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the specific time threshold for the flag."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The term 'soon-to-expire' is a quantitative ambiguity. Without a defined threshold (e.g., 30 days, 60 days), developers cannot implement the logic."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 and AC3 are just inverse statements of the exact same business rule."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test whether a batch is 'soon to expire' without a defined threshold."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The presence or absence of the flag is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the core business logic (the expiry threshold)."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially splits the flagging rule into positive (AC2) and negative (AC3) cases."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on identifying shortage risks."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides high value for proactive replenishment."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the need without dictating the forecasting algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'shortage risk' and 'demand pattern' lack defined parameters or algorithms."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "The complexity of the forecasting algorithm is hidden and unestimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The conditions triggering a 'shortage risk' based on a 'demand pattern' are highly ambiguous and require specific mathematical or logical definitions to be implemented."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 are inverse statements of the same condition."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Testers cannot verify the risk flag without knowing the underlying algorithm."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The flag and contributing sites are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely misses the definition of the risk calculation."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially splits the risk condition into positive and negative criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Bundles multiple complex rules (excess stock, shortage risk, emergency stock, controlled drugs) into one recommendation engine."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Avoids UI or technical specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the goal of rebalancing stock."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Excess stock' is undefined. 'Reflects stricter handling rules' is vague regarding system behavior."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate a recommendation engine without defined thresholds and handling rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "action"
+            ],
+            "ambiguity_explanation": "Quantitative ambiguity in 'excess stock' (what is the threshold?). Action ambiguity in 'reflects stricter handling rules' (what exactly does the system do?)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different aspects of the recommendation logic."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "AC3 is untestable because 'reflects' does not specify an observable system output."
+            },
+            "ac_observability": {
+              "score": 2,
+              "issue": "AC3 lacks a specific, observable UI state or system action."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual logic for generating recommendations and defining stricter rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct rules rather than fragmented steps."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on reorder recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports proactive replenishment."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The threshold for 'low stock' is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing how low stock is calculated."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The term 'low stock' is a quantitative ambiguity. It requires a specific threshold or calculation to trigger the reorder action."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 are inverses of the same rule."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test the reorder action without knowing the low stock threshold."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The presence of the reorder action is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the definition of the low stock condition."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially splits the reorder rule into positive and negative cases."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on protecting emergency stock."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of protecting emergency stock."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business rule."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Routine stock actions' is slightly vague, though ACs help clarify it means transfers and reorders."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Mostly clear, but requires integration with the recommendation engines."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "Scope ambiguity exists around 'routine stock actions'. While ACs mention transfers and reorders, it is unclear if this applies to other system actions like dispensing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover distinct aspects of emergency stock handling."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, provided the recommendation engines are built."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Distinguishability and exclusion from recommendations are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the primary protections needed for emergency stock."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on identifying controlled drugs."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports compliance and stricter handling."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the identification need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though 'stricter handling rules' in the rationale is broad."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Simple labeling feature, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "Minor action ambiguity in the rationale regarding what 'stricter handling rules' entails, but the core feature (labeling) is clear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 are inverses of the same labeling rule."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by checking for the label."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The label is clearly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Adequately covers the identification requirement."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially splits the labeling rule into positive and negative cases."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Combines submission, pending state, approval action, and inventory transaction execution."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Enforces necessary governance constraints."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the workflow need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Fails to specify who has the authority to approve the transfers."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Missing workflow details regarding roles and permissions make estimation difficult."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "role",
+              "action"
+            ],
+            "ambiguity_explanation": "Role ambiguity: it is unclear which user role has the permission to approve transfers. Action ambiguity: the exact mechanism of approval is undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different states of the transfer lifecycle."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot fully test the approval workflow without knowing who can perform the approval."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status changes and inventory updates are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the definition of the approver role and the approval action itself."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct lifecycle states."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single filtering capability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear usability value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to isolate data."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and well-understood functionality."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Standard filtering feature, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement for site-based filtering is unambiguous and standard."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent, though AC4 is a standard refresh behavior."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by applying filters."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "List updates are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers all necessary filtering states."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct user interactions."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Focuses on viewing history, though it spans multiple event types."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value for auditing and understanding patterns."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for historical data."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The terms 'inventory changes' and 'inventory event' are not defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Scope is broad because the specific events to be logged are undefined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "Scope ambiguity exists because it is unclear what constitutes an 'inventory event' (e.g., manual adjustments, dispensing, transfers, expiry)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 overlap heavily in describing the appearance of events in the history."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Vague definition of 'inventory event' makes comprehensive testing difficult."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The history log is observable, but the specific data points are undefined."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to specify which types of events must be tracked."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC1 and AC2 fragment the basic concept of viewing a logged event."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 5,
+          "issue": "No explicit contradictions exist between the stories."
+        },
+        "unique": {
+          "score": 3,
+          "issue": "Stories 4 and 5 both deal with generating recommendations based on stock levels, leading to potential overlap in the underlying logic engine."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: Story 4 depends on concepts from Stories 3, 6, and 7. Story 8 depends entirely on Story 4."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist: missing definitions for thresholds, demand patterns, approval roles, and how stock is actually decremented outside of transfers."
+        },
+        "set_overall_score": 3
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

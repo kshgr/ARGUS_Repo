@@ -1,0 +1,1472 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S20_renewable_credit_tracking",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:21:39.808105+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S20_renewable_credit_tracking",
+    "problem": {
+      "title": "Renewable Energy Credit Tracking System",
+      "problem_statement": "A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.",
+      "constraints": [
+        "data comes from multiple suppliers",
+        "reporting periods vary",
+        "double-counting must be avoided",
+        "auditability matters for claims"
+      ],
+      "stakeholder_notes": [
+        "sustainability analysts",
+        "finance teams",
+        "facility managers",
+        "executive reporting stakeholders"
+      ],
+      "extra": {
+        "industry": "Energy and Utilities",
+        "difficulty": "medium",
+        "problem_type": [
+          "tracking",
+          "reporting",
+          "sustainability accounting"
+        ],
+        "system_context": "The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting.",
+        "success_metrics": [
+          "faster sustainability reporting",
+          "better traceability",
+          "lower reconciliation effort",
+          "reduced reporting errors"
+        ],
+        "ambiguity_triggers": [
+          "how credits should be allocated",
+          "what evidence is enough for claims",
+          "how partial-period matching should work"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P20",
+      "name": "Nora Fitzgerald",
+      "description": "Sustainability analyst managing data and reporting for enterprise energy claims and commitments.",
+      "goals": [
+        "improve accuracy",
+        "strengthen auditability",
+        "speed up reporting",
+        "reduce spreadsheet reconciliation"
+      ],
+      "constraints": [
+        "messy supplier data",
+        "tight reporting deadlines",
+        "cross-functional dependencies"
+      ],
+      "domain_context": {
+        "role": "Sustainability Analyst",
+        "decision_style": "methodical and traceability-focused",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers clear lineage of every figure",
+          "dislikes manual spreadsheet consolidation"
+        ],
+        "pain_points": [
+          "manual reconciliation",
+          "uncertain provenance",
+          "difficulty defending numbers"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.",
+      "acceptance_criteria": [
+        "Given a renewable energy credit is entered with a supplier reference and facility reference, When I save it, Then the system stores it as a distinct credit record linked to that supplier and facility.",
+        "Given a credit record exists, When I view the record, Then the supplier reference and facility reference are displayed.",
+        "Given a required supplier reference or facility reference is missing, When I attempt to save the credit, Then the system does not store the record."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.",
+      "acceptance_criteria": [
+        "Given a credit record exists, When I assign a reporting period to it and save, Then the reporting period is stored with the credit record.",
+        "Given a credit has a reporting period assigned, When I view the credit record, Then the reporting period is displayed.",
+        "Given a credit record without a reporting period, When I review the record, Then it is shown as unassigned to a reporting period."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.",
+      "acceptance_criteria": [
+        "Given a facility consumption record and a renewable energy credit exist, When I link the credit to the consumption record, Then the association is saved.",
+        "Given a credit is linked to a consumption record, When I view either record, Then the linked record is displayed.",
+        "Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.",
+      "acceptance_criteria": [
+        "Given a credit has already been counted in a claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.",
+        "Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.",
+        "Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.",
+      "acceptance_criteria": [
+        "Given a credit record exists, When I open its details, Then the supplier reference, facility linkage, and reporting period are displayed if they are assigned.",
+        "Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then the linked records are displayed.",
+        "Given a credit record is updated, When I view its history, Then the previous and current values for the updated fields are shown.",
+        "Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.",
+      "acceptance_criteria": [
+        "Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.",
+        "Given evidence is attached to a claim, When I open the claim, Then the attached evidence reference is displayed.",
+        "Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.",
+        "Given an attached evidence item is removed from a claim, When I save the change, Then the claim no longer shows that evidence item."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.",
+      "acceptance_criteria": [
+        "Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.",
+        "Given I view the unmatched credits list, When I inspect a record, Then the supplier and facility references are displayed.",
+        "Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.",
+        "Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.",
+      "acceptance_criteria": [
+        "Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows the credits and consumption for that period.",
+        "Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.",
+        "Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.",
+        "Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.",
+      "acceptance_criteria": [
+        "Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.",
+        "Given a reporting period summary is generated, When I review it, Then the facilities included in the report are displayed.",
+        "Given a reporting period summary is generated, When I review it, Then the source credits used in the summary are displayed.",
+        "Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.",
+      "acceptance_criteria": [
+        "Given a credit record has been edited, When I open its history, Then each change event is shown in chronological order.",
+        "Given a change event exists, When I view the history entry, Then the user who made the change and the field changed are shown.",
+        "Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.",
+        "Given a history entry exists, When I select it, Then the previous value and current value for that change are shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S20_renewable_credit_tracking",
+        "problem": {
+          "title": "Renewable Energy Credit Tracking System",
+          "problem_statement": "A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.",
+          "constraints": [
+            "data comes from multiple suppliers",
+            "reporting periods vary",
+            "double-counting must be avoided",
+            "auditability matters for claims"
+          ],
+          "stakeholder_notes": [
+            "sustainability analysts",
+            "finance teams",
+            "facility managers",
+            "executive reporting stakeholders"
+          ],
+          "success_metrics": [
+            "faster sustainability reporting",
+            "better traceability",
+            "lower reconciliation effort",
+            "reduced reporting errors"
+          ],
+          "ambiguity_triggers": [
+            "how credits should be allocated",
+            "what evidence is enough for claims",
+            "how partial-period matching should work"
+          ],
+          "industry": "Energy and Utilities",
+          "difficulty": "medium",
+          "problem_type": [
+            "tracking",
+            "reporting",
+            "sustainability accounting"
+          ],
+          "system_context": "The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting."
+        },
+        "persona": {
+          "name": "Nora Fitzgerald",
+          "description": "Sustainability analyst managing data and reporting for enterprise energy claims and commitments.",
+          "role": "Sustainability Analyst",
+          "goals": [
+            "improve accuracy",
+            "strengthen auditability",
+            "speed up reporting",
+            "reduce spreadsheet reconciliation"
+          ],
+          "constraints": [
+            "messy supplier data",
+            "tight reporting deadlines",
+            "cross-functional dependencies"
+          ],
+          "pain_points": [
+            "manual reconciliation",
+            "uncertain provenance",
+            "difficulty defending numbers"
+          ],
+          "decision_style": "methodical and traceability-focused",
+          "biases": [
+            "prefers clear lineage of every figure",
+            "dislikes manual spreadsheet consolidation"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S20_renewable_credit_tracking\",\n  \"problem\": {\n    \"title\": \"Renewable Energy Credit Tracking System\",\n    \"problem_statement\": \"A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.\",\n    \"constraints\": [\n      \"data comes from multiple suppliers\",\n      \"reporting periods vary\",\n      \"double-counting must be avoided\",\n      \"auditability matters for claims\"\n    ],\n    \"stakeholder_notes\": [\n      \"sustainability analysts\",\n      \"finance teams\",\n      \"facility managers\",\n      \"executive reporting stakeholders\"\n    ],\n    \"success_metrics\": [\n      \"faster sustainability reporting\",\n      \"better traceability\",\n      \"lower reconciliation effort\",\n      \"reduced reporting errors\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how credits should be allocated\",\n      \"what evidence is enough for claims\",\n      \"how partial-period matching should work\"\n    ],\n    \"industry\": \"Energy and Utilities\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"tracking\",\n      \"reporting\",\n      \"sustainability accounting\"\n    ],\n    \"system_context\": \"The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting.\"\n  },\n  \"persona\": {\n    \"name\": \"Nora Fitzgerald\",\n    \"description\": \"Sustainability analyst managing data and reporting for enterprise energy claims and commitments.\",\n    \"role\": \"Sustainability Analyst\",\n    \"goals\": [\n      \"improve accuracy\",\n      \"strengthen auditability\",\n      \"speed up reporting\",\n      \"reduce spreadsheet reconciliation\"\n    ],\n    \"constraints\": [\n      \"messy supplier data\",\n      \"tight reporting deadlines\",\n      \"cross-functional dependencies\"\n    ],\n    \"pain_points\": [\n      \"manual reconciliation\",\n      \"uncertain provenance\",\n      \"difficulty defending numbers\"\n    ],\n    \"decision_style\": \"methodical and traceability-focused\",\n    \"biases\": [\n      \"prefers clear lineage of every figure\",\n      \"dislikes manual spreadsheet consolidation\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\"acceptance_criteria\":[\"Given a renewable energy credit from a supplier is entered, When I save it with a facility and supplier reference, Then the credit is stored as a distinct record linked to that facility.\",\"Given a credit record exists, When I view the record, Then I can see the supplier reference and facility it is linked to.\",\"Given a credit record exists, When I enter a new credit from another supplier, Then the system stores it separately from existing credits.\",\"Given a credit record is missing required facility or supplier linkage, When I attempt to save it, Then the system does not store the record.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\"acceptance_criteria\":[\"Given a credit record exists, When I assign a reporting period to it, Then the period is stored with the credit record.\",\"Given a credit is already assigned to a reporting period, When I view the record, Then the reporting period is displayed.\",\"Given a credit is not assigned to any reporting period, When I generate a list of credits for reporting, Then the unassigned credit is shown as not matched to a reporting period.\",\"Given I change the reporting period on a credit record, When I save the change, Then the record reflects the updated period.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\",\"acceptance_criteria\":[\"Given a facility consumption record exists, When I link a renewable energy credit to it, Then the association is saved.\",\"Given a credit is linked to a consumption record, When I view either record, Then I can see the linked counterpart.\",\"Given a consumption record already has linked credits, When I add another link, Then the system retains all linked records without overwriting existing links.\",\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\"]},{\"user_story\":\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\",\"acceptance_criteria\":[\"Given a credit has already been counted in one claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\",\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\",\"Given a credit is linked to multiple records, When it is counted, Then the system records one counted instance for that credit.\",\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\",\"acceptance_criteria\":[\"Given a credit record exists, When I open its details, Then I can see its supplier reference, facility linkage, and reporting period if assigned.\",\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then I can trace the linked records from the credit to each association.\",\"Given a credit record is updated, When I view its history, Then I can see the previous and current values for the updated fields.\",\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\",\"acceptance_criteria\":[\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\",\"Given evidence is attached to a claim, When I open the claim, Then I can view the attached evidence reference.\",\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\",\"Given I remove an attached evidence item from a claim, When I save the change, Then the claim no longer shows that evidence item.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\",\"acceptance_criteria\":[\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\",\"Given I view the unmatched credits list, When I inspect a record, Then I can see enough information to identify the supplier and facility.\",\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\",\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\",\"acceptance_criteria\":[\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows credits and consumption for that period.\",\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\",\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\",\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\",\"acceptance_criteria\":[\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\",\"Given a reporting period summary is generated, When I review it, Then I can see the facilities included in the report.\",\"Given a reporting period summary is generated, When I review it, Then I can see the source credits used in the summary.\",\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\",\"acceptance_criteria\":[\"Given a credit record has been edited, When I open its history, Then I can see each change event in chronological order.\",\"Given a change event exists, When I view the history entry, Then I can see who made the change and what field changed.\",\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\",\"Given a history entry exists, When I select it, Then I can view the previous value and the current value for that change.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\"acceptance_criteria\":[\"Given a renewable energy credit from a supplier is entered, When I save it with a facility and supplier reference, Then the credit is stored as a distinct record linked to that facility.\",\"Given a credit record exists, When I view the record, Then I can see the supplier reference and facility it is linked to.\",\"Given a credit record exists, When I enter a new credit from another supplier, Then the system stores it separately from existing credits.\",\"Given a credit record is missing required facility or supplier linkage, When I attempt to save it, Then the system does not store the record.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\"acceptance_criteria\":[\"Given a credit record exists, When I assign a reporting period to it, Then the period is stored with the credit record.\",\"Given a credit is already assigned to a reporting period, When I view the record, Then the reporting period is displayed.\",\"Given a credit is not assigned to any reporting period, When I generate a list of credits for reporting, Then the unassigned credit is shown as not matched to a reporting period.\",\"Given I change the reporting period on a credit record, When I save the change, Then the record reflects the updated period.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\",\"acceptance_criteria\":[\"Given a facility consumption record exists, When I link a renewable energy credit to it, Then the association is saved.\",\"Given a credit is linked to a consumption record, When I view either record, Then I can see the linked counterpart.\",\"Given a consumption record already has linked credits, When I add another link, Then the system retains all linked records without overwriting existing links.\",\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\"]},{\"user_story\":\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\",\"acceptance_criteria\":[\"Given a credit has already been counted in one claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\",\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\",\"Given a credit is linked to multiple records, When it is counted, Then the system records one counted instance for that credit.\",\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\",\"acceptance_criteria\":[\"Given a credit record exists, When I open its details, Then I can see its supplier reference, facility linkage, and reporting period if assigned.\",\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then I can trace the linked records from the credit to each association.\",\"Given a credit record is updated, When I view its history, Then I can see the previous and current values for the updated fields.\",\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\",\"acceptance_criteria\":[\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\",\"Given evidence is attached to a claim, When I open the claim, Then I can view the attached evidence reference.\",\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\",\"Given I remove an attached evidence item from a claim, When I save the change, Then the claim no longer shows that evidence item.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\",\"acceptance_criteria\":[\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\",\"Given I view the unmatched credits list, When I inspect a record, Then I can see enough information to identify the supplier and facility.\",\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\",\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\",\"acceptance_criteria\":[\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows credits and consumption for that period.\",\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\",\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\",\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\",\"acceptance_criteria\":[\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\",\"Given a reporting period summary is generated, When I review it, Then I can see the facilities included in the report.\",\"Given a reporting period summary is generated, When I review it, Then I can see the source credits used in the summary.\",\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\",\"acceptance_criteria\":[\"Given a credit record has been edited, When I open its history, Then I can see each change event in chronological order.\",\"Given a change event exists, When I view the history entry, Then I can see who made the change and what field changed.\",\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\",\"Given a history entry exists, When I select it, Then I can view the previous value and the current value for that change.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\"acceptance_criteria\":[\"Given a renewable energy credit from a supplier is entered, When I save it with a facility and supplier reference, Then the credit is stored as a distinct record linked to that facility.\",\"Given a credit record exists, When I view the record, Then I can see the supplier reference and facility it is linked to.\",\"Given a credit record exists, When I enter a new credit from another supplier, Then the system stores it separately from existing credits.\",\"Given a credit record is missing required facility or supplier linkage, When I attempt to save it, Then the system does not store the record.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\"acce",
+      "usage": {
+        "prompt_tokens": 884,
+        "completion_tokens": 1473,
+        "total_tokens": 2357
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6135,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S20_renewable_credit_tracking",
+        "problem": {
+          "title": "Renewable Energy Credit Tracking System",
+          "problem_statement": "A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.",
+          "constraints": [
+            "data comes from multiple suppliers",
+            "reporting periods vary",
+            "double-counting must be avoided",
+            "auditability matters for claims"
+          ],
+          "stakeholder_notes": [
+            "sustainability analysts",
+            "finance teams",
+            "facility managers",
+            "executive reporting stakeholders"
+          ],
+          "success_metrics": [
+            "faster sustainability reporting",
+            "better traceability",
+            "lower reconciliation effort",
+            "reduced reporting errors"
+          ],
+          "ambiguity_triggers": [
+            "how credits should be allocated",
+            "what evidence is enough for claims",
+            "how partial-period matching should work"
+          ],
+          "industry": "Energy and Utilities",
+          "difficulty": "medium",
+          "problem_type": [
+            "tracking",
+            "reporting",
+            "sustainability accounting"
+          ],
+          "system_context": "The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting."
+        },
+        "persona": {
+          "name": "Nora Fitzgerald",
+          "description": "Sustainability analyst managing data and reporting for enterprise energy claims and commitments.",
+          "role": "Sustainability Analyst",
+          "goals": [
+            "improve accuracy",
+            "strengthen auditability",
+            "speed up reporting",
+            "reduce spreadsheet reconciliation"
+          ],
+          "constraints": [
+            "messy supplier data",
+            "tight reporting deadlines",
+            "cross-functional dependencies"
+          ],
+          "pain_points": [
+            "manual reconciliation",
+            "uncertain provenance",
+            "difficulty defending numbers"
+          ],
+          "decision_style": "methodical and traceability-focused",
+          "biases": [
+            "prefers clear lineage of every figure",
+            "dislikes manual spreadsheet consolidation"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\"stories\":[{\"user_story\":\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\"acceptance_criteria\":[\"Given a renewable energy credit from a supplier is entered, When I save it with a facility and supplier reference, Then the credit is stored as a distinct record linked to that facility.\",\"Given a credit record exists, When I view the record, Then I can see the supplier reference and facility it is linked to.\",\"Given a credit record exists, When I enter a new credit from another supplier, Then the system stores it separately from existing credits.\",\"Given a credit record is missing required facility or supplier linkage, When I attempt to save it, Then the system does not store the record.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\"acceptance_criteria\":[\"Given a credit record exists, When I assign a reporting period to it, Then the period is stored with the credit record.\",\"Given a credit is already assigned to a reporting period, When I view the record, Then the reporting period is displayed.\",\"Given a credit is not assigned to any reporting period, When I generate a list of credits for reporting, Then the unassigned credit is shown as not matched to a reporting period.\",\"Given I change the reporting period on a credit record, When I save the change, Then the record reflects the updated period.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\",\"acceptance_criteria\":[\"Given a facility consumption record exists, When I link a renewable energy credit to it, Then the association is saved.\",\"Given a credit is linked to a consumption record, When I view either record, Then I can see the linked counterpart.\",\"Given a consumption record already has linked credits, When I add another link, Then the system retains all linked records without overwriting existing links.\",\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\"]},{\"user_story\":\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\",\"acceptance_criteria\":[\"Given a credit has already been counted in one claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\",\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\",\"Given a credit is linked to multiple records, When it is counted, Then the system records one counted instance for that credit.\",\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\",\"acceptance_criteria\":[\"Given a credit record exists, When I open its details, Then I can see its supplier reference, facility linkage, and reporting period if assigned.\",\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then I can trace the linked records from the credit to each association.\",\"Given a credit record is updated, When I view its history, Then I can see the previous and current values for the updated fields.\",\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\",\"acceptance_criteria\":[\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\",\"Given evidence is attached to a claim, When I open the claim, Then I can view the attached evidence reference.\",\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\",\"Given I remove an attached evidence item from a claim, When I save the change, Then the claim no longer shows that evidence item.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\",\"acceptance_criteria\":[\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\",\"Given I view the unmatched credits list, When I inspect a record, Then I can see enough information to identify the supplier and facility.\",\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\",\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\",\"acceptance_criteria\":[\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows credits and consumption for that period.\",\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\",\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\",\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\",\"acceptance_criteria\":[\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\",\"Given a reporting period summary is generated, When I review it, Then I can see the facilities included in the report.\",\"Given a reporting period summary is generated, When I review it, Then I can see the source credits used in the summary.\",\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\",\"acceptance_criteria\":[\"Given a credit record has been edited, When I open its history, Then I can see each change event in chronological order.\",\"Given a change event exists, When I view the history entry, Then I can see who made the change and what field changed.\",\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\",\"Given a history entry exists, When I select it, Then I can view the previous value and the current value for that change.\"]}]}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S20_renewable_credit_tracking\",\n  \"problem\": {\n    \"title\": \"Renewable Energy Credit Tracking System\",\n    \"problem_statement\": \"A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.\",\n    \"constraints\": [\n      \"data comes from multiple suppliers\",\n      \"reporting periods vary\",\n      \"double-counting must be avoided\",\n      \"auditability matters for claims\"\n    ],\n    \"stakeholder_notes\": [\n      \"sustainability analysts\",\n      \"finance teams\",\n      \"facility managers\",\n      \"executive reporting stakeholders\"\n    ],\n    \"success_metrics\": [\n      \"faster sustainability reporting\",\n      \"better traceability\",\n      \"lower reconciliation effort\",\n      \"reduced reporting errors\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how credits should be allocated\",\n      \"what evidence is enough for claims\",\n      \"how partial-period matching should work\"\n    ],\n    \"industry\": \"Energy and Utilities\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"tracking\",\n      \"reporting\",\n      \"sustainability accounting\"\n    ],\n    \"system_context\": \"The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting.\"\n  },\n  \"persona\": {\n    \"name\": \"Nora Fitzgerald\",\n    \"description\": \"Sustainability analyst managing data and reporting for enterprise energy claims and commitments.\",\n    \"role\": \"Sustainability Analyst\",\n    \"goals\": [\n      \"improve accuracy\",\n      \"strengthen auditability\",\n      \"speed up reporting\",\n      \"reduce spreadsheet reconciliation\"\n    ],\n    \"constraints\": [\n      \"messy supplier data\",\n      \"tight reporting deadlines\",\n      \"cross-functional dependencies\"\n    ],\n    \"pain_points\": [\n      \"manual reconciliation\",\n      \"uncertain provenance\",\n      \"difficulty defending numbers\"\n    ],\n    \"decision_style\": \"methodical and traceability-focused\",\n    \"biases\": [\n      \"prefers clear lineage of every figure\",\n      \"dislikes manual spreadsheet consolidation\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\\\",\\\"acceptance_criteria\\\":[\\\"Given a renewable energy credit from a supplier is entered, When I save it with a facility and supplier reference, Then the credit is stored as a distinct record linked to that facility.\\\",\\\"Given a credit record exists, When I view the record, Then I can see the supplier reference and facility it is linked to.\\\",\\\"Given a credit record exists, When I enter a new credit from another supplier, Then the system stores it separately from existing credits.\\\",\\\"Given a credit record is missing required facility or supplier linkage, When I attempt to save it, Then the system does not store the record.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit record exists, When I assign a reporting period to it, Then the period is stored with the credit record.\\\",\\\"Given a credit is already assigned to a reporting period, When I view the record, Then the reporting period is displayed.\\\",\\\"Given a credit is not assigned to any reporting period, When I generate a list of credits for reporting, Then the unassigned credit is shown as not matched to a reporting period.\\\",\\\"Given I change the reporting period on a credit record, When I save the change, Then the record reflects the updated period.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\\\",\\\"acceptance_criteria\\\":[\\\"Given a facility consumption record exists, When I link a renewable energy credit to it, Then the association is saved.\\\",\\\"Given a credit is linked to a consumption record, When I view either record, Then I can see the linked counterpart.\\\",\\\"Given a consumption record already has linked credits, When I add another link, Then the system retains all linked records without overwriting existing links.\\\",\\\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit has already been counted in one claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\\\",\\\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\\\",\\\"Given a credit is linked to multiple records, When it is counted, Then the system records one counted instance for that credit.\\\",\\\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit record exists, When I open its details, Then I can see its supplier reference, facility linkage, and reporting period if assigned.\\\",\\\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then I can trace the linked records from the credit to each association.\\\",\\\"Given a credit record is updated, When I view its history, Then I can see the previous and current values for the updated fields.\\\",\\\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\\\",\\\"Given evidence is attached to a claim, When I open the claim, Then I can view the attached evidence reference.\\\",\\\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\\\",\\\"Given I remove an attached evidence item from a claim, When I save the change, Then the claim no longer shows that evidence item.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\\\",\\\"acceptance_criteria\\\":[\\\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\\\",\\\"Given I view the unmatched credits list, When I inspect a record, Then I can see enough information to identify the supplier and facility.\\\",\\\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\\\",\\\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\\\",\\\"acceptance_criteria\\\":[\\\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows credits and consumption for that period.\\\",\\\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\\\",\\\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\\\",\\\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\\\",\\\"acceptance_criteria\\\":[\\\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\\\",\\\"Given a reporting period summary is generated, When I review it, Then I can see the facilities included in the report.\\\",\\\"Given a reporting period summary is generated, When I review it, Then I can see the source credits used in the summary.\\\",\\\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit record has been edited, When I open its history, Then I can see each change event in chronological order.\\\",\\\"Given a change event exists, When I view the history entry, Then I can see who made the change and what field changed.\\\",\\\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\\\",\\\"Given a history entry exists, When I select it, Then I can view the previous value and the current value for that change.\\\"]}]}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\"acceptance_criteria\":[\"Given a renewable energy credit is entered with a supplier reference and facility reference, When I save it, Then the system stores it as a distinct credit record linked to that supplier and facility.\",\"Given a credit record exists, When I view the record, Then the supplier reference and facility reference are displayed.\",\"Given a required supplier reference or facility reference is missing, When I attempt to save the credit, Then the system does not store the record.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\"acceptance_criteria\":[\"Given a credit record exists, When I assign a reporting period to it and save, Then the reporting period is stored with the credit record.\",\"Given a credit has a reporting period assigned, When I view the credit record, Then the reporting period is displayed.\",\"Given a credit record without a reporting period, When I review the record, Then it is shown as unassigned to a reporting period.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\",\"acceptance_criteria\":[\"Given a facility consumption record and a renewable energy credit exist, When I link the credit to the consumption record, Then the association is saved.\",\"Given a credit is linked to a consumption record, When I view either record, Then the linked record is displayed.\",\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\",\"acceptance_criteria\":[\"Given a credit has already been counted in a claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\",\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\",\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\",\"acceptance_criteria\":[\"Given a credit record exists, When I open its details, Then the supplier reference, facility linkage, and reporting period are displayed if they are assigned.\",\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then the linked records are displayed.\",\"Given a credit record is updated, When I view its history, Then the previous and current values for the updated fields are shown.\",\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\",\"acceptance_criteria\":[\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\",\"Given evidence is attached to a claim, When I open the claim, Then the attached evidence reference is displayed.\",\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\",\"Given an attached evidence item is removed from a claim, When I save the change, Then the claim no longer shows that evidence item.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\",\"acceptance_criteria\":[\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\",\"Given I view the unmatched credits list, When I inspect a record, Then the supplier and facility references are displayed.\",\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\",\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\",\"acceptance_criteria\":[\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows the credits and consumption for that period.\",\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\",\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\",\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\",\"acceptance_criteria\":[\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\",\"Given a reporting period summary is generated, When I review it, Then the facilities included in the report are displayed.\",\"Given a reporting period summary is generated, When I review it, Then the source credits used in the summary are displayed.\",\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\",\"acceptance_criteria\":[\"Given a credit record has been edited, When I open its history, Then each change event is shown in chronological order.\",\"Given a change event exists, When I view the history entry, Then the user who made the change and the field changed are shown.\",\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\",\"Given a history entry exists, When I select it, Then the previous value and current value for that change are shown.\"],\"nfrs\":[]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\"acceptance_criteria\":[\"Given a renewable energy credit is entered with a supplier reference and facility reference, When I save it, Then the system stores it as a distinct credit record linked to that supplier and facility.\",\"Given a credit record exists, When I view the record, Then the supplier reference and facility reference are displayed.\",\"Given a required supplier reference or facility reference is missing, When I attempt to save the credit, Then the system does not store the record.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\"acceptance_criteria\":[\"Given a credit record exists, When I assign a reporting period to it and save, Then the reporting period is stored with the credit record.\",\"Given a credit has a reporting period assigned, When I view the credit record, Then the reporting period is displayed.\",\"Given a credit record without a reporting period, When I review the record, Then it is shown as unassigned to a reporting period.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\",\"acceptance_criteria\":[\"Given a facility consumption record and a renewable energy credit exist, When I link the credit to the consumption record, Then the association is saved.\",\"Given a credit is linked to a consumption record, When I view either record, Then the linked record is displayed.\",\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\",\"acceptance_criteria\":[\"Given a credit has already been counted in a claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\",\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\",\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\",\"acceptance_criteria\":[\"Given a credit record exists, When I open its details, Then the supplier reference, facility linkage, and reporting period are displayed if they are assigned.\",\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then the linked records are displayed.\",\"Given a credit record is updated, When I view its history, Then the previous and current values for the updated fields are shown.\",\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\",\"acceptance_criteria\":[\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\",\"Given evidence is attached to a claim, When I open the claim, Then the attached evidence reference is displayed.\",\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\",\"Given an attached evidence item is removed from a claim, When I save the change, Then the claim no longer shows that evidence item.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\",\"acceptance_criteria\":[\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\",\"Given I view the unmatched credits list, When I inspect a record, Then the supplier and facility references are displayed.\",\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\",\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\",\"acceptance_criteria\":[\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows the credits and consumption for that period.\",\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\",\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\",\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\",\"acceptance_criteria\":[\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\",\"Given a reporting period summary is generated, When I review it, Then the facilities included in the report are displayed.\",\"Given a reporting period summary is generated, When I review it, Then the source credits used in the summary are displayed.\",\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\",\"acceptance_criteria\":[\"Given a credit record has been edited, When I open its history, Then each change event is shown in chronological order.\",\"Given a change event exists, When I view the history entry, Then the user who made the change and the field changed are shown.\",\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\",\"Given a history entry exists, When I select it, Then the previous value and current value for that change are shown.\"],\"nfrs\":[]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\"acceptance_criteria\":[\"Given a renewable energy credit is entered with a supplier reference and facility reference, When I save it, Then the system stores it as a distinct credit record linked to that supplier and facility.\",\"Given a credit record exists, When I view the record, Then the supplier reference and facility reference are displayed.\",\"Given a required supplier reference or facility reference is missing, When I attempt to save the credit, Then the system does not store the record.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\"acceptance_criteria\":[\"Given a credit record exists, When I assign a reporting period to it and save, Then the report",
+      "usage": {
+        "prompt_tokens": 2453,
+        "completion_tokens": 1388,
+        "total_tokens": 3841
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5004,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S20_renewable_credit_tracking",
+        "problem": {
+          "title": "Renewable Energy Credit Tracking System",
+          "problem_statement": "A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.",
+          "constraints": [
+            "data comes from multiple suppliers",
+            "reporting periods vary",
+            "double-counting must be avoided",
+            "auditability matters for claims"
+          ],
+          "stakeholder_notes": [
+            "sustainability analysts",
+            "finance teams",
+            "facility managers",
+            "executive reporting stakeholders"
+          ],
+          "success_metrics": [
+            "faster sustainability reporting",
+            "better traceability",
+            "lower reconciliation effort",
+            "reduced reporting errors"
+          ],
+          "ambiguity_triggers": [
+            "how credits should be allocated",
+            "what evidence is enough for claims",
+            "how partial-period matching should work"
+          ],
+          "industry": "Energy and Utilities",
+          "difficulty": "medium",
+          "problem_type": [
+            "tracking",
+            "reporting",
+            "sustainability accounting"
+          ],
+          "system_context": "The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting."
+        },
+        "persona": {
+          "name": "Nora Fitzgerald",
+          "description": "Sustainability analyst managing data and reporting for enterprise energy claims and commitments.",
+          "role": "Sustainability Analyst",
+          "goals": [
+            "improve accuracy",
+            "strengthen auditability",
+            "speed up reporting",
+            "reduce spreadsheet reconciliation"
+          ],
+          "constraints": [
+            "messy supplier data",
+            "tight reporting deadlines",
+            "cross-functional dependencies"
+          ],
+          "pain_points": [
+            "manual reconciliation",
+            "uncertain provenance",
+            "difficulty defending numbers"
+          ],
+          "decision_style": "methodical and traceability-focused",
+          "biases": [
+            "prefers clear lineage of every figure",
+            "dislikes manual spreadsheet consolidation"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\"stories\":[{\"user_story\":\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\"acceptance_criteria\":[\"Given a renewable energy credit from a supplier is entered, When I save it with a facility and supplier reference, Then the credit is stored as a distinct record linked to that facility.\",\"Given a credit record exists, When I view the record, Then I can see the supplier reference and facility it is linked to.\",\"Given a credit record exists, When I enter a new credit from another supplier, Then the system stores it separately from existing credits.\",\"Given a credit record is missing required facility or supplier linkage, When I attempt to save it, Then the system does not store the record.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\"acceptance_criteria\":[\"Given a credit record exists, When I assign a reporting period to it, Then the period is stored with the credit record.\",\"Given a credit is already assigned to a reporting period, When I view the record, Then the reporting period is displayed.\",\"Given a credit is not assigned to any reporting period, When I generate a list of credits for reporting, Then the unassigned credit is shown as not matched to a reporting period.\",\"Given I change the reporting period on a credit record, When I save the change, Then the record reflects the updated period.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\",\"acceptance_criteria\":[\"Given a facility consumption record exists, When I link a renewable energy credit to it, Then the association is saved.\",\"Given a credit is linked to a consumption record, When I view either record, Then I can see the linked counterpart.\",\"Given a consumption record already has linked credits, When I add another link, Then the system retains all linked records without overwriting existing links.\",\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\"]},{\"user_story\":\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\",\"acceptance_criteria\":[\"Given a credit has already been counted in one claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\",\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\",\"Given a credit is linked to multiple records, When it is counted, Then the system records one counted instance for that credit.\",\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\",\"acceptance_criteria\":[\"Given a credit record exists, When I open its details, Then I can see its supplier reference, facility linkage, and reporting period if assigned.\",\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then I can trace the linked records from the credit to each association.\",\"Given a credit record is updated, When I view its history, Then I can see the previous and current values for the updated fields.\",\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\",\"acceptance_criteria\":[\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\",\"Given evidence is attached to a claim, When I open the claim, Then I can view the attached evidence reference.\",\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\",\"Given I remove an attached evidence item from a claim, When I save the change, Then the claim no longer shows that evidence item.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\",\"acceptance_criteria\":[\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\",\"Given I view the unmatched credits list, When I inspect a record, Then I can see enough information to identify the supplier and facility.\",\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\",\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\",\"acceptance_criteria\":[\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows credits and consumption for that period.\",\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\",\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\",\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\",\"acceptance_criteria\":[\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\",\"Given a reporting period summary is generated, When I review it, Then I can see the facilities included in the report.\",\"Given a reporting period summary is generated, When I review it, Then I can see the source credits used in the summary.\",\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\"]},{\"user_story\":\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\",\"acceptance_criteria\":[\"Given a credit record has been edited, When I open its history, Then I can see each change event in chronological order.\",\"Given a change event exists, When I view the history entry, Then I can see who made the change and what field changed.\",\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\",\"Given a history entry exists, When I select it, Then I can view the previous value and the current value for that change.\"]}]}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\"acceptance_criteria\":[\"Given a renewable energy credit is entered with a supplier reference and facility reference, When I save it, Then the system stores it as a distinct credit record linked to that supplier and facility.\",\"Given a credit record exists, When I view the record, Then the supplier reference and facility reference are displayed.\",\"Given a required supplier reference or facility reference is missing, When I attempt to save the credit, Then the system does not store the record.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\"acceptance_criteria\":[\"Given a credit record exists, When I assign a reporting period to it and save, Then the reporting period is stored with the credit record.\",\"Given a credit has a reporting period assigned, When I view the credit record, Then the reporting period is displayed.\",\"Given a credit record without a reporting period, When I review the record, Then it is shown as unassigned to a reporting period.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\",\"acceptance_criteria\":[\"Given a facility consumption record and a renewable energy credit exist, When I link the credit to the consumption record, Then the association is saved.\",\"Given a credit is linked to a consumption record, When I view either record, Then the linked record is displayed.\",\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\",\"acceptance_criteria\":[\"Given a credit has already been counted in a claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\",\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\",\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\",\"acceptance_criteria\":[\"Given a credit record exists, When I open its details, Then the supplier reference, facility linkage, and reporting period are displayed if they are assigned.\",\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then the linked records are displayed.\",\"Given a credit record is updated, When I view its history, Then the previous and current values for the updated fields are shown.\",\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\",\"acceptance_criteria\":[\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\",\"Given evidence is attached to a claim, When I open the claim, Then the attached evidence reference is displayed.\",\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\",\"Given an attached evidence item is removed from a claim, When I save the change, Then the claim no longer shows that evidence item.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\",\"acceptance_criteria\":[\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\",\"Given I view the unmatched credits list, When I inspect a record, Then the supplier and facility references are displayed.\",\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\",\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\",\"acceptance_criteria\":[\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows the credits and consumption for that period.\",\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\",\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\",\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\",\"acceptance_criteria\":[\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\",\"Given a reporting period summary is generated, When I review it, Then the facilities included in the report are displayed.\",\"Given a reporting period summary is generated, When I review it, Then the source credits used in the summary are displayed.\",\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\"],\"nfrs\":[]},{\"user_story\":\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\",\"acceptance_criteria\":[\"Given a credit record has been edited, When I open its history, Then each change event is shown in chronological order.\",\"Given a change event exists, When I view the history entry, Then the user who made the change and the field changed are shown.\",\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\",\"Given a history entry exists, When I select it, Then the previous value and current value for that change are shown.\"],\"nfrs\":[]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S20_renewable_credit_tracking\",\n  \"problem\": {\n    \"title\": \"Renewable Energy Credit Tracking System\",\n    \"problem_statement\": \"A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.\",\n    \"constraints\": [\n      \"data comes from multiple suppliers\",\n      \"reporting periods vary\",\n      \"double-counting must be avoided\",\n      \"auditability matters for claims\"\n    ],\n    \"stakeholder_notes\": [\n      \"sustainability analysts\",\n      \"finance teams\",\n      \"facility managers\",\n      \"executive reporting stakeholders\"\n    ],\n    \"success_metrics\": [\n      \"faster sustainability reporting\",\n      \"better traceability\",\n      \"lower reconciliation effort\",\n      \"reduced reporting errors\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how credits should be allocated\",\n      \"what evidence is enough for claims\",\n      \"how partial-period matching should work\"\n    ],\n    \"industry\": \"Energy and Utilities\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"tracking\",\n      \"reporting\",\n      \"sustainability accounting\"\n    ],\n    \"system_context\": \"The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting.\"\n  },\n  \"persona\": {\n    \"name\": \"Nora Fitzgerald\",\n    \"description\": \"Sustainability analyst managing data and reporting for enterprise energy claims and commitments.\",\n    \"role\": \"Sustainability Analyst\",\n    \"goals\": [\n      \"improve accuracy\",\n      \"strengthen auditability\",\n      \"speed up reporting\",\n      \"reduce spreadsheet reconciliation\"\n    ],\n    \"constraints\": [\n      \"messy supplier data\",\n      \"tight reporting deadlines\",\n      \"cross-functional dependencies\"\n    ],\n    \"pain_points\": [\n      \"manual reconciliation\",\n      \"uncertain provenance\",\n      \"difficulty defending numbers\"\n    ],\n    \"decision_style\": \"methodical and traceability-focused\",\n    \"biases\": [\n      \"prefers clear lineage of every figure\",\n      \"dislikes manual spreadsheet consolidation\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\\\",\\\"acceptance_criteria\\\":[\\\"Given a renewable energy credit from a supplier is entered, When I save it with a facility and supplier reference, Then the credit is stored as a distinct record linked to that facility.\\\",\\\"Given a credit record exists, When I view the record, Then I can see the supplier reference and facility it is linked to.\\\",\\\"Given a credit record exists, When I enter a new credit from another supplier, Then the system stores it separately from existing credits.\\\",\\\"Given a credit record is missing required facility or supplier linkage, When I attempt to save it, Then the system does not store the record.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit record exists, When I assign a reporting period to it, Then the period is stored with the credit record.\\\",\\\"Given a credit is already assigned to a reporting period, When I view the record, Then the reporting period is displayed.\\\",\\\"Given a credit is not assigned to any reporting period, When I generate a list of credits for reporting, Then the unassigned credit is shown as not matched to a reporting period.\\\",\\\"Given I change the reporting period on a credit record, When I save the change, Then the record reflects the updated period.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\\\",\\\"acceptance_criteria\\\":[\\\"Given a facility consumption record exists, When I link a renewable energy credit to it, Then the association is saved.\\\",\\\"Given a credit is linked to a consumption record, When I view either record, Then I can see the linked counterpart.\\\",\\\"Given a consumption record already has linked credits, When I add another link, Then the system retains all linked records without overwriting existing links.\\\",\\\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit has already been counted in one claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\\\",\\\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\\\",\\\"Given a credit is linked to multiple records, When it is counted, Then the system records one counted instance for that credit.\\\",\\\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit record exists, When I open its details, Then I can see its supplier reference, facility linkage, and reporting period if assigned.\\\",\\\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then I can trace the linked records from the credit to each association.\\\",\\\"Given a credit record is updated, When I view its history, Then I can see the previous and current values for the updated fields.\\\",\\\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\\\",\\\"Given evidence is attached to a claim, When I open the claim, Then I can view the attached evidence reference.\\\",\\\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\\\",\\\"Given I remove an attached evidence item from a claim, When I save the change, Then the claim no longer shows that evidence item.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\\\",\\\"acceptance_criteria\\\":[\\\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\\\",\\\"Given I view the unmatched credits list, When I inspect a record, Then I can see enough information to identify the supplier and facility.\\\",\\\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\\\",\\\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\\\",\\\"acceptance_criteria\\\":[\\\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows credits and consumption for that period.\\\",\\\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\\\",\\\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\\\",\\\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\\\",\\\"acceptance_criteria\\\":[\\\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\\\",\\\"Given a reporting period summary is generated, When I review it, Then I can see the facilities included in the report.\\\",\\\"Given a reporting period summary is generated, When I review it, Then I can see the source credits used in the summary.\\\",\\\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\\\"]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit record has been edited, When I open its history, Then I can see each change event in chronological order.\\\",\\\"Given a change event exists, When I view the history entry, Then I can see who made the change and what field changed.\\\",\\\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\\\",\\\"Given a history entry exists, When I select it, Then I can view the previous value and the current value for that change.\\\"]}]}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\\\",\\\"acceptance_criteria\\\":[\\\"Given a renewable energy credit is entered with a supplier reference and facility reference, When I save it, Then the system stores it as a distinct credit record linked to that supplier and facility.\\\",\\\"Given a credit record exists, When I view the record, Then the supplier reference and facility reference are displayed.\\\",\\\"Given a required supplier reference or facility reference is missing, When I attempt to save the credit, Then the system does not store the record.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit record exists, When I assign a reporting period to it and save, Then the reporting period is stored with the credit record.\\\",\\\"Given a credit has a reporting period assigned, When I view the credit record, Then the reporting period is displayed.\\\",\\\"Given a credit record without a reporting period, When I review the record, Then it is shown as unassigned to a reporting period.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\\\",\\\"acceptance_criteria\\\":[\\\"Given a facility consumption record and a renewable energy credit exist, When I link the credit to the consumption record, Then the association is saved.\\\",\\\"Given a credit is linked to a consumption record, When I view either record, Then the linked record is displayed.\\\",\\\"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit has already been counted in a claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\\\",\\\"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\\\",\\\"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit record exists, When I open its details, Then the supplier reference, facility linkage, and reporting period are displayed if they are assigned.\\\",\\\"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then the linked records are displayed.\\\",\\\"Given a credit record is updated, When I view its history, Then the previous and current values for the updated fields are shown.\\\",\\\"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\\\",\\\"Given evidence is attached to a claim, When I open the claim, Then the attached evidence reference is displayed.\\\",\\\"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\\\",\\\"Given an attached evidence item is removed from a claim, When I save the change, Then the claim no longer shows that evidence item.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\\\",\\\"acceptance_criteria\\\":[\\\"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\\\",\\\"Given I view the unmatched credits list, When I inspect a record, Then the supplier and facility references are displayed.\\\",\\\"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\\\",\\\"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\\\",\\\"acceptance_criteria\\\":[\\\"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows the credits and consumption for that period.\\\",\\\"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\\\",\\\"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\\\",\\\"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\\\",\\\"acceptance_criteria\\\":[\\\"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\\\",\\\"Given a reporting period summary is generated, When I review it, Then the facilities included in the report are displayed.\\\",\\\"Given a reporting period summary is generated, When I review it, Then the source credits used in the summary are displayed.\\\",\\\"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\\\",\\\"acceptance_criteria\\\":[\\\"Given a credit record has been edited, When I open its history, Then each change event is shown in chronological order.\\\",\\\"Given a change event exists, When I view the history entry, Then the user who made the change and the field changed are shown.\\\",\\\"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\\\",\\\"Given a history entry exists, When I select it, Then the previous value and current value for that change are shown.\\\"],\\\"nfrs\\\":[]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\n      \"acceptance_criteria\": [\n        \"Given a renewable energy credit is entered with a supplier reference and facility reference, When I save it, Then the system stores it as a distinct credit record linked to that supplier and facility.\",\n        \"Given a credit record exists, When I view the record, Then the supplier reference and facility reference are displayed.\",\n        \"Given a required supplier reference or facility reference is missing, When I attempt to save the credit, Then the system does not store the record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record exists, When I assign a reporting period to it and save, Then the reporting period is stored with the credit record.\",\n        \"Given a credit has a reporting period assigned, When I view the credit record, Then the reporting period is displayed.\",\n        \"Given a credit record without a reporting period, When I review the record, Then it is shown as unassigned to a reporting period.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\",\n      \"acceptance_criteria\": [\n        \"Given a facility consumption record and a renewable energy credit exist, When I link the credit to the consumption record, Then the association is saved.\",\n        \"Given a credit is linked to a consumption record, When I view either record, Then the linked record is displayed.\",\n        \"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\",\n      \"acceptance_criteria\": [\n        \"Given a credit has already been counted in a claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\",\n        \"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\",\n        \"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record exists, When I open its details, Then the supplier reference, facility linkage, and reporting period are displayed if they are assigned.\",\n        \"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then the linked records are displayed.\",\n        \"Given a credit record is updated, When I view its history, Then the previous and current values for the updated fields are shown.\",\n        \"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\",\n      \"acceptance_criteria\": [\n        \"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\",\n        \"Given evidence is attached to a claim, When I open the claim, Then the attached evidence reference is displayed.\",\n        \"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\",\n        \"Given an attached evidence item is removed from a claim, When I save the change, Then the claim no longer shows that evidence item.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\",\n      \"acceptance_criteria\": [\n        \"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\",\n        \"Given I view the unmatched credits list, When I inspect a record, Then the supplier and facility references are displayed.\",\n        \"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\",\n        \"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\",\n      \"acceptance_criteria\": [\n        \"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows the credits and consumption for that period.\",\n        \"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\",\n        \"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\",\n        \"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\",\n      \"acceptance_criteria\": [\n        \"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\",\n        \"Given a reporting period summary is generated, When I review it, Then the facilities included in the report are displayed.\",\n        \"Given a reporting period summary is generated, When I review it, Then the source credits used in the summary are displayed.\",\n        \"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record has been edited, When I open its history, Then each change event is shown in chronological order.\",\n        \"Given a change event exists, When I view the history entry, Then the user who made the change and the field changed are shown.\",\n        \"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\",\n        \"Given a history entry exists, When I select it, Then the previous value and current value for that change are shown.\"\n      ],\n      \"nfrs\": []\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\n        \"refiner_story_1\"\n      ],\n      \"why\": \"Clear and atomic; it establishes the foundational record needed for all other tracking and reporting stories.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\n        \"refiner_story_2\"\n      ],\n      \"why\": \"Directly supports period-based reporting with concise, independently testable acceptance criteria.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\n        \"refiner_story_3\"\n      ],\n      \"why\": \"Keeps the consumption linkage separate from reporting-period assignment, avoiding overlap with other stories.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\n        \"refiner_story_4\"\n      ],\n      \"why\": \"Essential control for avoiding double-counting, with unambiguous blocking behavior and traceable feedback.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\n        \"refiner_story_5\"\n      ],\n      \"why\": \"Strong auditability story that consolidates lineage and change-history needs without duplicating the dedicated history story.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\n        \"refiner_story_6\"\n      ],\n      \"why\": \"Provides claim evidence support as a distinct, testable capability aligned to audit requirements.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\n        \"refiner_story_7\"\n      ],\n      \"why\": \"Useful reconciliation aid for analysts; the criteria are specific and do not materially overlap with the reporting summary.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\n        \"refiner_story_8\"\n      ],\n      \"why\": \"Adds comparative analysis for gaps and overlaps, which is distinct from simply listing unmatched credits.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\n        \"refiner_story_9\"\n      ],\n      \"why\": \"Captures the executive-facing reporting need as a separate deliverable with clear input and output conditions.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\n        \"refiner_story_10\"\n      ],\n      \"why\": \"Preserves a dedicated audit trail capability for change review and derivation of reported figures.\"\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\n      \"acceptance_criteria\": [\n        \"Given a renewable energy credit is entered with a supplier reference and facility reference, When I save it, Then the system stores it as a distinct credit record linked to that supplier and facility.\",\n        \"Given a credit record exists, When I view the record, Then the supplier reference and facility reference are displayed.\",\n        \"Given a required supplier reference or facility reference is missing, When I attempt to save the credit, Then the system does not store the record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record exists, When I assign a reporting period to it and save, Then the reporting period is stored with the credit record.\",\n        \"Given a credit has a reporting period assigned, When I view the credit record, Then the reporting period is displayed.\",\n        \"Given a credit record without a reporting period, When I review the record, Then it is shown as unassigned to a reporting period.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to link renewable energy credits to consumption records so that I can support consumption-based sustainability reporting.\",\n      \"acceptance_criteria\": [\n        \"Given a facility consumption record and a renewable energy credit exist, When I link the credit to the consumption record, Then the association is saved.\",\n        \"Given a credit is linked to a consumption record, When I view either record, Then the linked record is displayed.\",\n        \"Given a credit or consumption record is not selected, When I attempt to create a link, Then the system does not save the association.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want the system to prevent the same renewable energy credit from being counted more than once so that I can avoid double-counting in claims.\",\n      \"acceptance_criteria\": [\n        \"Given a credit has already been counted in a claim or reporting context, When I try to count it again in another claim or reporting context, Then the system blocks the duplicate counting action.\",\n        \"Given a duplicate counting attempt is blocked, When I review the result, Then I can see which credit was already counted and where it was used.\",\n        \"Given a counted credit is removed from a claim or reporting context, When I review its status, Then the credit is no longer marked as counted in that context.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to see traceable lineage for each renewable energy credit so that I can defend reported numbers during audit review.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record exists, When I open its details, Then the supplier reference, facility linkage, and reporting period are displayed if they are assigned.\",\n        \"Given a credit is linked to consumption and reporting records, When I view the credit lineage, Then the linked records are displayed.\",\n        \"Given a credit record is updated, When I view its history, Then the previous and current values for the updated fields are shown.\",\n        \"Given a credit has no linked records, When I view its details, Then the system shows that no lineage links are present.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support the claim with auditable documentation.\",\n      \"acceptance_criteria\": [\n        \"Given a credit claim exists, When I attach an evidence item to it, Then the evidence is stored with the claim.\",\n        \"Given evidence is attached to a claim, When I open the claim, Then the attached evidence reference is displayed.\",\n        \"Given a claim has no evidence attached, When I view the claim, Then the system shows that no evidence is attached.\",\n        \"Given an attached evidence item is removed from a claim, When I save the change, Then the claim no longer shows that evidence item.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to review credits that are not matched to a reporting period so that I can resolve reconciliation gaps before reporting.\",\n      \"acceptance_criteria\": [\n        \"Given credits exist with and without reporting periods, When I filter for unmatched credits, Then only credits without a reporting period are shown.\",\n        \"Given I view the unmatched credits list, When I inspect a record, Then the supplier and facility references are displayed.\",\n        \"Given all credits are matched to reporting periods, When I filter for unmatched credits, Then the list is empty.\",\n        \"Given a credit is assigned a reporting period, When I refresh the unmatched credits list, Then that credit no longer appears in the list.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to compare renewable energy credits against consumption by reporting period so that I can identify gaps and overlaps in reporting.\",\n      \"acceptance_criteria\": [\n        \"Given credits and consumption records exist for a reporting period, When I open the comparison view, Then the system shows the credits and consumption for that period.\",\n        \"Given a reporting period has more consumption than linked credits, When I view the comparison, Then the shortfall is visible.\",\n        \"Given a reporting period has credits linked to no consumption record, When I view the comparison, Then those credits are visible as unallocated.\",\n        \"Given I change the reporting period in the comparison view, When I apply the change, Then the displayed credits and consumption update to the selected period.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to generate a sustainability reporting summary for a selected reporting period so that I can share results with executive reporting stakeholders.\",\n      \"acceptance_criteria\": [\n        \"Given a reporting period is selected, When I generate a summary, Then the report includes the credits and consumption linked to that period.\",\n        \"Given a reporting period summary is generated, When I review it, Then the facilities included in the report are displayed.\",\n        \"Given a reporting period summary is generated, When I review it, Then the source credits used in the summary are displayed.\",\n        \"Given no reporting period is selected, When I attempt to generate a summary, Then the system does not create the report.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to view the full history of changes to a renewable energy credit record so that I can understand how a reported figure was derived.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record has been edited, When I open its history, Then each change event is shown in chronological order.\",\n        \"Given a change event exists, When I view the history entry, Then the user who made the change and the field changed are shown.\",\n        \"Given no changes have been made to a credit record, When I open its history, Then the system shows that no history entries exist.\",\n        \"Given a history entry exists, When I select it, Then the previous value and current value for that change are shown.\"\n      ],\n      \"nfrs\": []\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\n        \"refiner_story_1\"\n      ],\n      \"why\": \"Clear and atomic; it establishes the foundational record needed for all other tracking and reporting stories.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\n        \"refiner_story_2\"\n      ],\n      \"why\": \"Directly supports period-based reporting with concise, independently testable acceptance criteria.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\n        \"refiner_story_3\"\n      ],\n      \"why\": \"Keeps the consumption linkage separate from reporting-period assignment, avoiding overlap with other stories.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\n        \"refiner_story_4\"\n      ],\n      \"why\": \"Essential control for avoiding double-counting, with unambiguous blocking behavior and traceable feedback.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\n        \"refiner_story_5\"\n      ],\n      \"why\": \"Strong auditability story that consolidates lineage and change-history needs without duplicating the dedicated history story.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\n        \"refiner_story_6\"\n      ],\n      \"why\": \"Provides claim evidence support as a distinct, testable capability aligned to audit requirements.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\n        \"refiner_story_7\"\n      ],\n      \"why\": \"Useful reconciliation aid for analysts; the criteria are specific and do not materially overlap with the reporting summary.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\n        \"refiner_story_8\"\n      ],\n      \"why\": \"Adds comparative analysis for gaps and overlaps, which is distinct from simply listing unmatched credits.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\n        \"refiner_story_9\"\n      ],\n      \"why\": \"Captures the executive-facing reporting need as a separate deliverable with clear input and output conditions.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\n        \"refiner_story_10\"\n      ],\n      \"why\": \"Preserves a dedicated audit trail capability for change review and derivation of reported figures.\"\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers against facilities so that I can track credited renewable energy in one place.\",\n      \"acceptance_criteria\": [\n        \"Given a renewable energy credit is entered with a supplier reference and facility reference, When I save it, Then the system stores it as a distinct credit record linked to that supplier and facility.\",\n        \"Given a credit record exists, When I view the record, Then the supplier reference and facility reference are displayed.\",\n        \"Given a required supplier reference or facility reference is missing, When I attempt to save the credit, Then the system does not store the record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can produce claims for the correct time frame.\",\n      \"acceptance_criteria\": [\n ",
+      "usage": {
+        "prompt_tokens": 3883,
+        "completion_tokens": 2111,
+        "total_tokens": 5994
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6677,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 7220,
+    "completion_tokens": 4972,
+    "total_tokens": 12192,
+    "latency_ms": 17816
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "The term 'renewable energy credits' is referentially ambiguous as its data structure and boundaries are entirely undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "temporal"
+        ],
+        "rationale": "The term 'reporting period' introduces temporal and referential ambiguity, as its exact format and constraints are unspecified.",
+        "overall": 3
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "scope",
+          "quantitative"
+        ],
+        "rationale": "The action 'link' is highly ambiguous. It does not specify if partial credits can be linked, how units of measure are handled, or the cardinality of the relationship.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "action",
+          "quantitative"
+        ],
+        "rationale": "The terms 'counted' and 'claim' are undefined. It is unclear how the system handles partial credit counting or what data entity represents a claim.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 3,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "referential"
+        ],
+        "rationale": "The term 'traceable lineage' is a vague umbrella term that bundles multiple concepts (links, history) without clear boundaries.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "The terms 'claim' and 'evidence' are undefined. It is unclear if evidence requires file upload capabilities, storage limits, or specific formats.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor ambiguity inherited from the undefined nature of 'reporting periods'.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "quantitative"
+        ],
+        "rationale": "The terms 'compare' and 'shortfall' lack mathematical definition. It is unclear how the system handles differing units of measure between credits and consumption.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "referential"
+        ],
+        "rationale": "The term 'sustainability reporting summary' is highly ambiguous. The required metrics, layout, and export formats are not specified.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "Minor scope ambiguity regarding whether absolutely every field is tracked or only specific auditable fields.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 4.0,
+      "mean_unique": 3.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 2.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on the single action of recording credits."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details and unnecessary narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides real user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than system design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The core data entity 'renewable energy credit' is undefined regarding required fields, identifiers, and units of measure."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be accurately estimated without knowing the data model and validation rules for a credit."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "The term 'renewable energy credits' is referentially ambiguous as its data structure and boundaries are entirely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct testable condition."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot objectively test saving a credit without knowing all required data fields and formats."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "System state changes (stored, displayed, rejected) are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the data entity boundaries, units, and validation rules for a credit."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on associating credits with reporting periods."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for time-based reporting."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a business need without dictating UI/DB design."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The definition of 'reporting period' is vague—it is unclear if this is a strict date range, a financial quarter, or a custom label."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation depends on how reporting periods are defined, validated, and managed in the system."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "temporal"
+            ],
+            "ambiguity_explanation": "The term 'reporting period' introduces temporal and referential ambiguity, as its exact format and constraints are unspecified."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions for assignment, viewing, and unassigned states."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, but lacks definition of what constitutes a valid reporting period input."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Outcomes are clearly observable in the UI."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not specify how reporting periods are validated or formatted."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct behaviors."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single linking action."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Logically connects credits to consumption for reporting."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the sustainability reporting problem."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Undefined linking logic: does it support partial allocations? What if units of measure differ between credit and consumption?"
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without defining cardinality, unit matching, and partial allocation rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "scope",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The action 'link' is highly ambiguous. It does not specify if partial credits can be linked, how units of measure are handled, or the cardinality of the relationship."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct testable conditions."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test linking without knowing if partial allocations or unit conversions are required."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Linked state is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely misses the complexity of partial allocations, unit matching, and cardinality."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on preventing duplicate counting."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a critical business constraint (double-counting)."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the business rule clearly."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The terms 'counted' and 'claim' are undefined. Does this apply to partial credits? What constitutes a claim?"
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without defining what a 'claim' is and how partial counting is handled."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "action",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The terms 'counted' and 'claim' are undefined. It is unclear how the system handles partial credit counting or what data entity represents a claim."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions for blocking, reviewing, and un-counting."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test 'counted' logic without a clear definition of a claim and partial allocations."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Blocked actions and statuses are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to address partial credit usage, which is critical for avoiding double-counting."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are well-structured."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Bundles viewing linked records and viewing change history into one vague 'lineage' feature."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes UI design details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Auditability is a valid user need."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on defending numbers during audits."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The scope of 'traceable lineage' is vague and overlaps significantly with the history feature in Story 10."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate due to vague scope of 'lineage' and overlap with other stories."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'traceable lineage' is a vague umbrella term that bundles multiple concepts (links, history) without clear boundaries."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions for different parts of lineage."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing 'lineage' is subjective without a strict definition of its components."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Displayed data is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "ACs attempt to define lineage but overlap heavily with history and linking stories."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on attaching evidence."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports auditability requirements."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for documentation."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The data entities 'claim' and 'evidence' are undefined. Are these file uploads, URLs, or text notes?"
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the technical requirements for 'evidence' such as file storage, types, and sizes."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "The terms 'claim' and 'evidence' are undefined. It is unclear if evidence requires file upload capabilities, storage limits, or specific formats."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions for attaching, viewing, and removing."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test attaching evidence without knowing the supported formats or constraints."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Attached evidence is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing critical details regarding file types, sizes, and storage mechanisms for evidence."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are well-structured."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on filtering unmatched credits."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for reconciliation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on resolving gaps before reporting."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though relies on the slightly ambiguous 'reporting period' concept."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Straightforward filtering feature, easily estimable once reporting periods are defined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor ambiguity inherited from the undefined nature of 'reporting periods'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct filtering scenarios."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable binary state (matched vs unmatched)."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Filtered lists are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the filtering logic well, though assumes a simple binary state."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Not artificially fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on comparing credits to consumption."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Identifies gaps and overlaps effectively."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the reporting problem."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The action 'compare' and metric 'shortfall' are undefined. How are different units of measure handled?"
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without defining the mathematical logic for comparison, unit conversions, and partial matching."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The terms 'compare' and 'shortfall' lack mathematical definition. It is unclear how the system handles differing units of measure between credits and consumption."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct comparison scenarios."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test 'shortfall' calculations without defined formulas and unit handling."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Shortfalls and unallocated credits are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the calculation logic, unit conversions, or handling of partial allocations."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are well-structured."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on generating a summary."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value for executive stakeholders."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on sharing results."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The scope and format of the 'sustainability reporting summary' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate report generation without knowing the required data points, layout, and export formats."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'sustainability reporting summary' is highly ambiguous. The required metrics, layout, and export formats are not specified."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions for report generation."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test the summary output without a defined template or metric list."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Generated report is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing all details regarding the actual content, calculations, and format of the summary."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing change history."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports auditability and traceability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on understanding derived figures."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though 'full history' might need technical boundaries regarding which fields are tracked."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard audit log feature, though performance implications of 'full history' might need scoping."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "Minor scope ambiguity regarding whether absolutely every field is tracked or only specific auditable fields."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions for viewing history."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by making changes and verifying the log."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "History entries are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Good coverage, though lacks details on data retention or pagination for long histories."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are well-structured."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 4,
+          "issue": "Minor overlap between Story 5's lineage feature and Story 10's history feature."
+        },
+        "unique": {
+          "score": 3,
+          "issue": "Story 5 and Story 10 overlap significantly in providing change history for auditability."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: Stories 4 and 6 rely on a 'claim' entity that is never created. Story 3 relies on 'consumption records' that are never created."
+        },
+        "complete": {
+          "score": 2,
+          "issue": "Major functional areas missing: there are no stories to create 'claims' or 'consumption records', which are heavily referenced. Core data models are undefined."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

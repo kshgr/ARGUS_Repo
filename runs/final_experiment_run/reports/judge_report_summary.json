@@ -1,0 +1,11 @@
+{
+  "experiment_id": "final_experiment_run",
+  "run_files_seen": 271,
+  "scored_story_rows": 2700,
+  "reports_dir": "runs\\final_experiment_run\\reports",
+  "files": [
+    "runs\\final_experiment_run\\reports\\judge_scores_per_story.csv",
+    "runs\\final_experiment_run\\reports\\judge_scores_by_topology.csv",
+    "runs\\final_experiment_run\\reports\\judge_mean_overall_by_topology.png"
+  ]
+}

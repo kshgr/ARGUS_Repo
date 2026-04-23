@@ -1,0 +1,1306 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S10_adaptive_learning_engine",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:45:41.952212+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S10_adaptive_learning_engine",
+    "problem": {
+      "title": "Adaptive Learning Recommendation Engine",
+      "problem_statement": "An online learning platform wants to personalize content difficulty and revision suggestions based on student performance without making recommendations feel arbitrary or discouraging.",
+      "constraints": [
+        "curriculum coverage must remain aligned",
+        "students progress at uneven rates",
+        "teacher trust is important",
+        "recommendations must avoid demotivating weaker learners"
+      ],
+      "stakeholder_notes": [
+        "students",
+        "teachers",
+        "curriculum designers",
+        "product managers"
+      ],
+      "extra": {
+        "industry": "EdTech",
+        "difficulty": "medium",
+        "problem_type": [
+          "personalization",
+          "analytics",
+          "progression"
+        ],
+        "system_context": "The platform serves secondary school students with practice exercises, quizzes, and lesson content across multiple subjects.",
+        "success_metrics": [
+          "improved completion rates",
+          "better mastery progression",
+          "higher student engagement",
+          "greater teacher adoption"
+        ],
+        "ambiguity_triggers": [
+          "how mastery should be defined",
+          "when to increase difficulty",
+          "how much control teachers should have"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P10",
+      "name": "Amina Rahman",
+      "description": "Curriculum designer who cares deeply about pedagogy, confidence, and explainable learning progression.",
+      "goals": [
+        "support healthy progression",
+        "preserve student confidence",
+        "maintain curriculum integrity",
+        "give teachers insight into adaptation"
+      ],
+      "constraints": [
+        "mixed ability levels",
+        "teacher expectations",
+        "subject-specific sequencing rules"
+      ],
+      "domain_context": {
+        "role": "Curriculum Designer",
+        "decision_style": "pedagogy-led and structured",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers explainable recommendation logic",
+          "wary of gamification overshadowing learning goals"
+        ],
+        "pain_points": [
+          "students getting stuck",
+          "recommendations that feel random",
+          "weak teacher visibility"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Curriculum Designer, I want the engine to recommend practice exercises that match a student's current performance so that learners receive appropriate challenge without being overwhelmed.",
+      "acceptance_criteria": [
+        "Given a student has completed recent practice exercises, When the engine generates a new practice recommendation, Then it uses the student's recent performance to select the next exercise.",
+        "Given a student is performing below expected level on a topic, When the engine generates a recommendation, Then it selects an exercise at a suitable lower difficulty within the curriculum sequence.",
+        "Given a student is performing at or above expected level on a topic, When the engine generates a recommendation, Then it selects an exercise that provides an appropriate increase in challenge.",
+        "Given a recommendation is generated, When the student views it, Then the recommended exercise is tied to the same subject and curriculum area as the student's current learning path."
+      ],
+      "nfrs": [
+        "Recommendations should remain aligned to the curriculum sequence."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Curriculum Designer, I want the engine to suggest revision content when a student shows signs of forgetting so that learners can revisit material before moving on.",
+      "acceptance_criteria": [
+        "Given a student has recently struggled with content they previously studied, When the engine generates suggestions, Then it recommends revision content related to that content.",
+        "Given a student has demonstrated repeated errors on a concept, When the engine generates suggestions, Then it prioritizes revision over advancement to new material.",
+        "Given a student opens the recommendation, When the content is displayed, Then the revision suggestion is clearly identified as revision content.",
+        "Given a student has not shown difficulty with prior content, When the engine generates suggestions, Then it does not replace the current path with revision content by default."
+      ],
+      "nfrs": [
+        "Revision suggestions should support healthy progression rather than interrupting curriculum flow."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Curriculum Designer, I want the engine to provide an explanation for each recommendation so that teachers can understand why a suggestion was made.",
+      "acceptance_criteria": [
+        "Given a recommendation is generated, When a teacher views it, Then the engine displays the performance signals used to make the recommendation.",
+        "Given a recommendation is generated, When a teacher views it, Then the engine states whether the suggestion is for more challenge or for revision.",
+        "Given a recommendation is generated, When a student views it, Then the recommendation includes a simple explanation in learning-friendly language.",
+        "Given the recommendation is based on recent assessment results, When the explanation is shown, Then the explanation references those results rather than using generic wording."
+      ],
+      "nfrs": [
+        "Recommendation logic should be explainable to teachers and students."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Curriculum Designer, I want the engine to keep recommendations within subject-specific sequencing rules so that curriculum integrity is preserved.",
+      "acceptance_criteria": [
+        "Given a subject has a defined learning sequence, When the engine generates a recommendation, Then it does not suggest content that violates that sequence.",
+        "Given a student has not completed a prerequisite topic, When the engine generates a recommendation, Then it does not move the student to a dependent topic.",
+        "Given multiple recommendation options are possible, When the engine selects one, Then it prefers content that fits the subject's sequencing rules.",
+        "Given a recommendation would conflict with the curriculum sequence, When the engine evaluates it, Then it rejects that recommendation."
+      ],
+      "nfrs": [
+        "The recommendation engine must respect subject-specific sequencing rules."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Curriculum Designer, I want teachers to see the reason a student was moved to a different difficulty level so that they can trust the adaptation.",
+      "acceptance_criteria": [
+        "Given a student's difficulty level changes, When a teacher opens the student's recommendation details, Then the reason for the change is shown.",
+        "Given the engine increases difficulty, When the teacher reviews the change, Then the displayed reason references the student's recent success.",
+        "Given the engine decreases difficulty, When the teacher reviews the change, Then the displayed reason references the student's recent struggle.",
+        "Given a teacher has not opened the recommendation details, When the student receives an adapted recommendation, Then the change is not presented as hidden or unexplained to the teacher dashboard."
+      ],
+      "nfrs": [
+        "Teacher-facing adaptation details should support trust in the engine."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Curriculum Designer, I want the engine to avoid pushing weaker learners into harder content too quickly so that students do not become discouraged.",
+      "acceptance_criteria": [
+        "Given a student has shown weak performance on recent tasks, When the engine generates the next recommendation, Then it does not increase difficulty immediately.",
+        "Given a student is struggling with a concept, When the engine recommends content, Then it favors practice or revision over harder material.",
+        "Given a student continues to struggle, When the engine updates recommendations, Then it keeps the student within a manageable difficulty range in the curriculum path.",
+        "Given a recommendation is generated for a weaker learner, When the student views it, Then the recommendation is framed as supportive rather than punitive."
+      ],
+      "nfrs": [
+        "Recommendations should avoid demotivating weaker learners."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Curriculum Designer, I want the engine to adapt recommendations across multiple subjects so that students receive personalized support in each subject they study.",
+      "acceptance_criteria": [
+        "Given a student has performance history in more than one subject, When the engine generates recommendations, Then it uses the relevant subject's performance history for each subject.",
+        "Given a student performs well in one subject and poorly in another, When the engine generates recommendations, Then it can recommend different difficulty levels by subject.",
+        "Given a recommendation is shown, When the student switches subjects, Then the recommendation updates to reflect the selected subject.",
+        "Given a subject has a different sequencing rule, When the engine recommends content for that subject, Then it follows that subject's rule."
+      ],
+      "nfrs": [
+        "Subject-level personalization should remain consistent with curriculum integrity."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Curriculum Designer, I want the engine to recommend the next best exercise after a quiz result so that students can continue learning from the assessment outcome.",
+      "acceptance_criteria": [
+        "Given a student completes a quiz, When the engine generates a recommendation, Then it uses the quiz result as an input.",
+        "Given a quiz shows a gap in understanding, When the engine recommends the next exercise, Then it targets the topic linked to that gap.",
+        "Given a quiz shows strong performance, When the engine recommends the next exercise, Then it can suggest a more challenging exercise.",
+        "Given a quiz result has been processed, When the recommendation is displayed, Then the next exercise is shown in the student's learning flow."
+      ],
+      "nfrs": [
+        "Recommendations should respond to assessment outcomes in a timely learning flow."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Curriculum Designer, I want teachers to be able to inspect recent recommendation history so that they can understand how the engine is adapting over time.",
+      "acceptance_criteria": [
+        "Given a teacher opens a student's recommendation history, When the page loads, Then recent recommendations are displayed in chronological order.",
+        "Given a recommendation history entry is shown, When the teacher views it, Then the entry includes the recommended content and the reason it was selected.",
+        "Given a teacher compares multiple entries, When the history is reviewed, Then changes in difficulty or revision focus are visible.",
+        "Given the student has multiple subjects, When the teacher views history, Then recommendations are separated by subject."
+      ],
+      "nfrs": [
+        "Teacher visibility into recommendation history should be clear and consistent."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Curriculum Designer, I want the engine to preserve student confidence in the wording of recommendations so that adaptation feels supportive rather than arbitrary.",
+      "acceptance_criteria": [
+        "Given a recommendation is shown to a student, When the message is displayed, Then the wording is supportive and non-punitive.",
+        "Given the engine recommends revision, When the student sees it, Then the message explains that revision is part of progress.",
+        "Given the engine lowers difficulty, When the student sees the recommendation, Then the message does not imply failure as the sole reason.",
+        "Given a recommendation is generated, When it is shown to the student, Then it avoids language that suggests the recommendation was random."
+      ],
+      "nfrs": [
+        "Recommendation messaging should protect student confidence."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S10_adaptive_learning_engine",
+        "problem": {
+          "title": "Adaptive Learning Recommendation Engine",
+          "problem_statement": "An online learning platform wants to personalize content difficulty and revision suggestions based on student performance without making recommendations feel arbitrary or discouraging.",
+          "constraints": [
+            "curriculum coverage must remain aligned",
+            "students progress at uneven rates",
+            "teacher trust is important",
+            "recommendations must avoid demotivating weaker learners"
+          ],
+          "stakeholder_notes": [
+            "students",
+            "teachers",
+            "curriculum designers",
+            "product managers"
+          ],
+          "success_metrics": [
+            "improved completion rates",
+            "better mastery progression",
+            "higher student engagement",
+            "greater teacher adoption"
+          ],
+          "ambiguity_triggers": [
+            "how mastery should be defined",
+            "when to increase difficulty",
+            "how much control teachers should have"
+          ],
+          "industry": "EdTech",
+          "difficulty": "medium",
+          "problem_type": [
+            "personalization",
+            "analytics",
+            "progression"
+          ],
+          "system_context": "The platform serves secondary school students with practice exercises, quizzes, and lesson content across multiple subjects."
+        },
+        "persona": {
+          "name": "Amina Rahman",
+          "description": "Curriculum designer who cares deeply about pedagogy, confidence, and explainable learning progression.",
+          "role": "Curriculum Designer",
+          "goals": [
+            "support healthy progression",
+            "preserve student confidence",
+            "maintain curriculum integrity",
+            "give teachers insight into adaptation"
+          ],
+          "constraints": [
+            "mixed ability levels",
+            "teacher expectations",
+            "subject-specific sequencing rules"
+          ],
+          "pain_points": [
+            "students getting stuck",
+            "recommendations that feel random",
+            "weak teacher visibility"
+          ],
+          "decision_style": "pedagogy-led and structured",
+          "biases": [
+            "prefers explainable recommendation logic",
+            "wary of gamification overshadowing learning goals"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S10_adaptive_learning_engine\",\n  \"problem\": {\n    \"title\": \"Adaptive Learning Recommendation Engine\",\n    \"problem_statement\": \"An online learning platform wants to personalize content difficulty and revision suggestions based on student performance without making recommendations feel arbitrary or discouraging.\",\n    \"constraints\": [\n      \"curriculum coverage must remain aligned\",\n      \"students progress at uneven rates\",\n      \"teacher trust is important\",\n      \"recommendations must avoid demotivating weaker learners\"\n    ],\n    \"stakeholder_notes\": [\n      \"students\",\n      \"teachers\",\n      \"curriculum designers\",\n      \"product managers\"\n    ],\n    \"success_metrics\": [\n      \"improved completion rates\",\n      \"better mastery progression\",\n      \"higher student engagement\",\n      \"greater teacher adoption\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how mastery should be defined\",\n      \"when to increase difficulty\",\n      \"how much control teachers should have\"\n    ],\n    \"industry\": \"EdTech\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"personalization\",\n      \"analytics\",\n      \"progression\"\n    ],\n    \"system_context\": \"The platform serves secondary school students with practice exercises, quizzes, and lesson content across multiple subjects.\"\n  },\n  \"persona\": {\n    \"name\": \"Amina Rahman\",\n    \"description\": \"Curriculum designer who cares deeply about pedagogy, confidence, and explainable learning progression.\",\n    \"role\": \"Curriculum Designer\",\n    \"goals\": [\n      \"support healthy progression\",\n      \"preserve student confidence\",\n      \"maintain curriculum integrity\",\n      \"give teachers insight into adaptation\"\n    ],\n    \"constraints\": [\n      \"mixed ability levels\",\n      \"teacher expectations\",\n      \"subject-specific sequencing rules\"\n    ],\n    \"pain_points\": [\n      \"students getting stuck\",\n      \"recommendations that feel random\",\n      \"weak teacher visibility\"\n    ],\n    \"decision_style\": \"pedagogy-led and structured\",\n    \"biases\": [\n      \"prefers explainable recommendation logic\",\n      \"wary of gamification overshadowing learning goals\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Curriculum Designer, I want the engine to recommend practice exercises that match a student's current performance so that learners receive appropriate challenge without being overwhelmed.\",\"acceptance_criteria\":[\"Given a student has completed recent practice exercises, When the engine generates a new practice recommendation, Then it uses the student's recent performance to select the next exercise.\",\"Given a student is performing below expected level on a topic, When the engine generates a recommendation, Then it selects an exercise at a suitable lower difficulty within the curriculum sequence.\",\"Given a student is performing at or above expected level on a topic, When the engine generates a recommendation, Then it selects an exercise that provides an appropriate increase in challenge.\",\"Given a recommendation is generated, When the student views it, Then the recommended exercise is tied to the same subject and curriculum area as the student's current learning path.\"],\"nfrs\":[\"Recommendations should remain aligned to the curriculum sequence.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to suggest revision content when a student shows signs of forgetting so that learners can revisit material before moving on.\",\"acceptance_criteria\":[\"Given a student has recently struggled with content they previously studied, When the engine generates suggestions, Then it recommends revision content related to that content.\",\"Given a student has demonstrated repeated errors on a concept, When the engine generates suggestions, Then it prioritizes revision over advancement to new material.\",\"Given a student opens the recommendation, When the content is displayed, Then the revision suggestion is clearly identified as revision content.\",\"Given a student has not shown difficulty with prior content, When the engine generates suggestions, Then it does not replace the current path with revision content by default.\"],\"nfrs\":[\"Revision suggestions should support healthy progression rather than interrupting curriculum flow.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to provide an explanation for each recommendation so that teachers can understand why a suggestion was made.\",\"acceptance_criteria\":[\"Given a recommendation is generated, When a teacher views it, Then the engine displays the performance signals used to make the recommendation.\",\"Given a recommendation is generated, When a teacher views it, Then the engine states whether the suggestion is for more challenge or for revision.\",\"Given a recommendation is generated, When a student views it, Then the recommendation includes a simple explanation in learning-friendly language.\",\"Given the recommendation is based on recent assessment results, When the explanation is shown, Then the explanation references those results rather than using generic wording.\"],\"nfrs\":[\"Recommendation logic should be explainable to teachers and students.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to keep recommendations within subject-specific sequencing rules so that curriculum integrity is preserved.\",\"acceptance_criteria\":[\"Given a subject has a defined learning sequence, When the engine generates a recommendation, Then it does not suggest content that violates that sequence.\",\"Given a student has not completed a prerequisite topic, When the engine generates a recommendation, Then it does not move the student to a dependent topic.\",\"Given multiple recommendation options are possible, When the engine selects one, Then it prefers content that fits the subject's sequencing rules.\",\"Given a recommendation would conflict with the curriculum sequence, When the engine evaluates it, Then it rejects that recommendation.\"],\"nfrs\":[\"The recommendation engine must respect subject-specific sequencing rules.\"]},{\"user_story\":\"As a Curriculum Designer, I want teachers to see the reason a student was moved to a different difficulty level so that they can trust the adaptation.\",\"acceptance_criteria\":[\"Given a student's difficulty level changes, When a teacher opens the student's recommendation details, Then the reason for the change is shown.\",\"Given the engine increases difficulty, When the teacher reviews the change, Then the displayed reason references the student's recent success.\",\"Given the engine decreases difficulty, When the teacher reviews the change, Then the displayed reason references the student's recent struggle.\",\"Given a teacher has not opened the recommendation details, When the student receives an adapted recommendation, Then the change is not presented as hidden or unexplained to the teacher dashboard.\"],\"nfrs\":[\"Teacher-facing adaptation details should support trust in the engine.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to avoid pushing weaker learners into harder content too quickly so that students do not become discouraged.\",\"acceptance_criteria\":[\"Given a student has shown weak performance on recent tasks, When the engine generates the next recommendation, Then it does not increase difficulty immediately.\",\"Given a student is struggling with a concept, When the engine recommends content, Then it favors practice or revision over harder material.\",\"Given a student continues to struggle, When the engine updates recommendations, Then it keeps the student within a manageable difficulty range in the curriculum path.\",\"Given a recommendation is generated for a weaker learner, When the student views it, Then the recommendation is framed as supportive rather than punitive.\"],\"nfrs\":[\"Recommendations should avoid demotivating weaker learners.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to adapt recommendations across multiple subjects so that students receive personalized support in each subject they study.\",\"acceptance_criteria\":[\"Given a student has performance history in more than one subject, When the engine generates recommendations, Then it uses the relevant subject's performance history for each subject.\",\"Given a student performs well in one subject and poorly in another, When the engine generates recommendations, Then it can recommend different difficulty levels by subject.\",\"Given a recommendation is shown, When the student switches subjects, Then the recommendation updates to reflect the selected subject.\",\"Given a subject has a different sequencing rule, When the engine recommends content for that subject, Then it follows that subject's rule.\"],\"nfrs\":[\"Subject-level personalization should remain consistent with curriculum integrity.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to recommend the next best exercise after a quiz result so that students can continue learning from the assessment outcome.\",\"acceptance_criteria\":[\"Given a student completes a quiz, When the engine generates a recommendation, Then it uses the quiz result as an input.\",\"Given a quiz shows a gap in understanding, When the engine recommends the next exercise, Then it targets the topic linked to that gap.\",\"Given a quiz shows strong performance, When the engine recommends the next exercise, Then it can suggest a more challenging exercise.\",\"Given a quiz result has been processed, When the recommendation is displayed, Then the next exercise is shown in the student's learning flow.\"],\"nfrs\":[\"Recommendations should respond to assessment outcomes in a timely learning flow.\"]},{\"user_story\":\"As a Curriculum Designer, I want teachers to be able to inspect recent recommendation history so that they can understand how the engine is adapting over time.\",\"acceptance_criteria\":[\"Given a teacher opens a student's recommendation history, When the page loads, Then recent recommendations are displayed in chronological order.\",\"Given a recommendation history entry is shown, When the teacher views it, Then the entry includes the recommended content and the reason it was selected.\",\"Given a teacher compares multiple entries, When the history is reviewed, Then changes in difficulty or revision focus are visible.\",\"Given the student has multiple subjects, When the teacher views history, Then recommendations are separated by subject.\"],\"nfrs\":[\"Teacher visibility into recommendation history should be clear and consistent.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to preserve student confidence in the wording of recommendations so that adaptation feels supportive rather than arbitrary.\",\"acceptance_criteria\":[\"Given a recommendation is shown to a student, When the message is displayed, Then the wording is supportive and non-punitive.\",\"Given the engine recommends revision, When the student sees it, Then the message explains that revision is part of progress.\",\"Given the engine lowers difficulty, When the student sees the recommendation, Then the message does not imply failure as the sole reason.\",\"Given a recommendation is generated, When it is shown to the student, Then it avoids language that suggests the recommendation was random.\"],\"nfrs\":[\"Recommendation messaging should protect student confidence.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Curriculum Designer, I want the engine to recommend practice exercises that match a student's current performance so that learners receive appropriate challenge without being overwhelmed.\",\"acceptance_criteria\":[\"Given a student has completed recent practice exercises, When the engine generates a new practice recommendation, Then it uses the student's recent performance to select the next exercise.\",\"Given a student is performing below expected level on a topic, When the engine generates a recommendation, Then it selects an exercise at a suitable lower difficulty within the curriculum sequence.\",\"Given a student is performing at or above expected level on a topic, When the engine generates a recommendation, Then it selects an exercise that provides an appropriate increase in challenge.\",\"Given a recommendation is generated, When the student views it, Then the recommended exercise is tied to the same subject and curriculum area as the student's current learning path.\"],\"nfrs\":[\"Recommendations should remain aligned to the curriculum sequence.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to suggest revision content when a student shows signs of forgetting so that learners can revisit material before moving on.\",\"acceptance_criteria\":[\"Given a student has recently struggled with content they previously studied, When the engine generates suggestions, Then it recommends revision content related to that content.\",\"Given a student has demonstrated repeated errors on a concept, When the engine generates suggestions, Then it prioritizes revision over advancement to new material.\",\"Given a student opens the recommendation, When the content is displayed, Then the revision suggestion is clearly identified as revision content.\",\"Given a student has not shown difficulty with prior content, When the engine generates suggestions, Then it does not replace the current path with revision content by default.\"],\"nfrs\":[\"Revision suggestions should support healthy progression rather than interrupting curriculum flow.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to provide an explanation for each recommendation so that teachers can understand why a suggestion was made.\",\"acceptance_criteria\":[\"Given a recommendation is generated, When a teacher views it, Then the engine displays the performance signals used to make the recommendation.\",\"Given a recommendation is generated, When a teacher views it, Then the engine states whether the suggestion is for more challenge or for revision.\",\"Given a recommendation is generated, When a student views it, Then the recommendation includes a simple explanation in learning-friendly language.\",\"Given the recommendation is based on recent assessment results, When the explanation is shown, Then the explanation references those results rather than using generic wording.\"],\"nfrs\":[\"Recommendation logic should be explainable to teachers and students.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to keep recommendations within subject-specific sequencing rules so that curriculum integrity is preserved.\",\"acceptance_criteria\":[\"Given a subject has a defined learning sequence, When the engine generates a recommendation, Then it does not suggest content that violates that sequence.\",\"Given a student has not completed a prerequisite topic, When the engine generates a recommendation, Then it does not move the student to a dependent topic.\",\"Given multiple recommendation options are possible, When the engine selects one, Then it prefers content that fits the subject's sequencing rules.\",\"Given a recommendation would conflict with the curriculum sequence, When the engine evaluates it, Then it rejects that recommendation.\"],\"nfrs\":[\"The recommendation engine must respect subject-specific sequencing rules.\"]},{\"user_story\":\"As a Curriculum Designer, I want teachers to see the reason a student was moved to a different difficulty level so that they can trust the adaptation.\",\"acceptance_criteria\":[\"Given a student's difficulty level changes, When a teacher opens the student's recommendation details, Then the reason for the change is shown.\",\"Given the engine increases difficulty, When the teacher reviews the change, Then the displayed reason references the student's recent success.\",\"Given the engine decreases difficulty, When the teacher reviews the change, Then the displayed reason references the student's recent struggle.\",\"Given a teacher has not opened the recommendation details, When the student receives an adapted recommendation, Then the change is not presented as hidden or unexplained to the teacher dashboard.\"],\"nfrs\":[\"Teacher-facing adaptation details should support trust in the engine.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to avoid pushing weaker learners into harder content too quickly so that students do not become discouraged.\",\"acceptance_criteria\":[\"Given a student has shown weak performance on recent tasks, When the engine generates the next recommendation, Then it does not increase difficulty immediately.\",\"Given a student is struggling with a concept, When the engine recommends content, Then it favors practice or revision over harder material.\",\"Given a student continues to struggle, When the engine updates recommendations, Then it keeps the student within a manageable difficulty range in the curriculum path.\",\"Given a recommendation is generated for a weaker learner, When the student views it, Then the recommendation is framed as supportive rather than punitive.\"],\"nfrs\":[\"Recommendations should avoid demotivating weaker learners.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to adapt recommendations across multiple subjects so that students receive personalized support in each subject they study.\",\"acceptance_criteria\":[\"Given a student has performance history in more than one subject, When the engine generates recommendations, Then it uses the relevant subject's performance history for each subject.\",\"Given a student performs well in one subject and poorly in another, When the engine generates recommendations, Then it can recommend different difficulty levels by subject.\",\"Given a recommendation is shown, When the student switches subjects, Then the recommendation updates to reflect the selected subject.\",\"Given a subject has a different sequencing rule, When the engine recommends content for that subject, Then it follows that subject's rule.\"],\"nfrs\":[\"Subject-level personalization should remain consistent with curriculum integrity.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to recommend the next best exercise after a quiz result so that students can continue learning from the assessment outcome.\",\"acceptance_criteria\":[\"Given a student completes a quiz, When the engine generates a recommendation, Then it uses the quiz result as an input.\",\"Given a quiz shows a gap in understanding, When the engine recommends the next exercise, Then it targets the topic linked to that gap.\",\"Given a quiz shows strong performance, When the engine recommends the next exercise, Then it can suggest a more challenging exercise.\",\"Given a quiz result has been processed, When the recommendation is displayed, Then the next exercise is shown in the student's learning flow.\"],\"nfrs\":[\"Recommendations should respond to assessment outcomes in a timely learning flow.\"]},{\"user_story\":\"As a Curriculum Designer, I want teachers to be able to inspect recent recommendation history so that they can understand how the engine is adapting over time.\",\"acceptance_criteria\":[\"Given a teacher opens a student's recommendation history, When the page loads, Then recent recommendations are displayed in chronological order.\",\"Given a recommendation history entry is shown, When the teacher views it, Then the entry includes the recommended content and the reason it was selected.\",\"Given a teacher compares multiple entries, When the history is reviewed, Then changes in difficulty or revision focus are visible.\",\"Given the student has multiple subjects, When the teacher views history, Then recommendations are separated by subject.\"],\"nfrs\":[\"Teacher visibility into recommendation history should be clear and consistent.\"]},{\"user_story\":\"As a Curriculum Designer, I want the engine to preserve student confidence in the wording of recommendations so that adaptation feels supportive rather than arbitrary.\",\"acceptance_criteria\":[\"Given a recommendation is shown to a student, When the message is displayed, Then the wording is supportive and non-punitive.\",\"Given the engine recommends revision, When the student sees it, Then the message explains that revision is part of progress.\",\"Given the engine lowers difficulty, When the student sees the recommendation, Then the message does not imply failure as the sole reason.\",\"Given a recommendation is generated, When it is shown to the student, Then it avoids language that suggests the recommendation was random.\"],\"nfrs\":[\"Recommendation messaging should protect student confidence.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Curriculum Designer, I want the engine to recommend practice exercises that match a student's current performance so that learners receive appropriate challenge without being overwhelmed.\",\"acceptance_criteria\":[\"Given a student has completed recent practice exercises, When the engine generates a new practice recommendation, Then it uses the student's recent performance to select the next exercise.\",\"Given a student is performing below expected level on a topic, When the engine generates a recommendation, Then it selects an exercise at a suitable lower difficulty within the curriculum sequence.\",\"Given a student is performing at or above expected level on a topic, When the engine generates a recommendation, Then it selects an exercise that provides an appropriate increase in challenge.\",\"Given a recommendation is generated, When the student views it, Then the recommended exercise is tied to the same subject and curriculum area as the student's current le",
+      "usage": {
+        "prompt_tokens": 883,
+        "completion_tokens": 1606,
+        "total_tokens": 2489
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6496,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 883,
+    "completion_tokens": 1606,
+    "total_tokens": 2489,
+    "latency_ms": 6496
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition"
+        ],
+        "rationale": "'Current performance', 'appropriate challenge', and 'suitable lower difficulty' lack specific measurable thresholds or conditions.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition",
+          "Temporal"
+        ],
+        "rationale": "'Signs of forgetting', 'recently struggled', and 'repeated errors' lack specific measurable thresholds and timeframes.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Referential",
+          "Scope"
+        ],
+        "rationale": "'Performance signals' and 'learning-friendly language' are subjective and do not specify exact data points or copy guidelines.",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "'Subject-specific sequencing rules' assumes these rules are already strictly defined and accessible by the engine.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Condition",
+          "Temporal"
+        ],
+        "rationale": "'Recent success' and 'recent struggle' lack specific definitions, thresholds, or timeframes.",
+        "overall": 3
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Temporal",
+          "Condition"
+        ],
+        "rationale": "'Weaker learners', 'too quickly', and 'manageable difficulty range' lack measurable thresholds and timeframes.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "'Adapt recommendations across multiple subjects' is mostly clear but leaves minor ambiguity about potential cross-subject dependencies.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Condition",
+          "Quantitative"
+        ],
+        "rationale": "'Gap in understanding' and 'strong performance' need specific score thresholds to be actionable by the engine.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Temporal"
+        ],
+        "rationale": "'Recent recommendation history' does not specify the exact timeframe or number of records to display.",
+        "overall": 4
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 1,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Scope"
+        ],
+        "rationale": "'Supportive and non-punitive', 'does not imply failure', and 'avoids language that suggests... random' are highly subjective and untestable as written.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 3.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on recommending practice exercises based on performance."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by matching difficulty to performance."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the core problem of appropriate challenge."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'current performance' and 'appropriate challenge' lack measurable definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined performance thresholds and difficulty metrics."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition"
+            ],
+            "ambiguity_explanation": "'Current performance', 'appropriate challenge', and 'suitable lower difficulty' lack specific measurable thresholds or conditions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Conditions are mostly independent."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'suitable lower difficulty' or 'appropriate increase' without defined metrics."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "System output is observable but the exact nature of the output is vague."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definitions of performance thresholds required to trigger the recommendations."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct scenarios rather than fragmented steps."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on suggesting revision content."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the need for timely revision."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than system design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Phrases like 'signs of forgetting' and 'recently struggled' are highly subjective."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Lack of measurable thresholds for 'forgetting' makes estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition",
+              "Temporal"
+            ],
+            "ambiguity_explanation": "'Signs of forgetting', 'recently struggled', and 'repeated errors' lack specific measurable thresholds and timeframes."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'recently struggled' or 'repeated errors' without strict numerical definitions."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Revision content is observable, but the trigger conditions are not."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to define the parameters that constitute a need for revision."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria cover different logical branches."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Slightly mixes teacher and student explanations, but relates to one core feature."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Free of implementation specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Improves trust and explainability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for transparency."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Performance signals' and 'learning-friendly language' are open to interpretation."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on what specific signals are exposed and how copy is managed."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Scope"
+            ],
+            "ambiguity_explanation": "'Performance signals' and 'learning-friendly language' are subjective and do not specify exact data points or copy guidelines."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different aspects of the explanation feature."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Learning-friendly language' and 'generic wording' are subjective and untestable by a machine."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The display of explanations is clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of the actual copy or the specific signals to be displayed."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses entirely on enforcing sequencing rules."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensures curriculum integrity."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses a clear pedagogical constraint."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Relies on 'sequencing rules' which are assumed to be defined elsewhere."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Estimable assuming the sequencing rules data structure is known."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "'Subject-specific sequencing rules' assumes these rules are already strictly defined and accessible by the engine."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1, AC2, and AC4 overlap significantly in defining the same constraint."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Violations of sequence can be objectively tested."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The rejection or selection of content is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the enforcement of the rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1, AC2, and AC4 are essentially the same rule fragmented into multiple lines."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on displaying reasons for difficulty changes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical jargon."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Builds teacher trust in the system."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need for visibility."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Recent success' and 'recent struggle' lack specific timeframes or metrics."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs definition of what constitutes a success or struggle."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Temporal"
+            ],
+            "ambiguity_explanation": "'Recent success' and 'recent struggle' lack specific definitions, thresholds, or timeframes."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 and AC3 are just specific directional cases of AC1."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Subjective terms like 'recent success/struggle' hinder strict testability."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The display of the reason is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not define the exact data points used to justify the change."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1, AC2, and AC3 fragment the same display logic based on the direction of the difficulty change."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on pacing for weaker learners."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Prevents student demotivation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses a specific pedagogical risk."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Weaker learners', 'too quickly', and 'manageable difficulty' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without strict definitions of learner segments and pacing rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Temporal",
+              "Condition"
+            ],
+            "ambiguity_explanation": "'Weaker learners', 'too quickly', and 'manageable difficulty range' lack measurable thresholds and timeframes."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct pacing rules."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'supportive rather than punitive' or 'manageable difficulty range' objectively."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "The resulting recommendation is observable, but the boundaries are vague."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definitions for what constitutes a 'weaker learner' or 'weak performance'."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on cross-subject adaptation."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensures personalization is context-aware."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Solves the problem of generic cross-subject assumptions."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Mostly clear, though 'relevant subject's performance history' could be slightly more specific."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear enough to estimate the data partitioning effort."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "'Adapt recommendations across multiple subjects' is mostly clear but leaves minor ambiguity about potential cross-subject dependencies."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover distinct aspects of multi-subject handling."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Subject-specific routing can be objectively tested."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Subject-specific recommendations are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the separation of subject data."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are distinct and not fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on post-quiz recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Creates a continuous learning loop."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the transition from assessment to practice."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Gap in understanding' and 'strong performance' need quantifiable thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires defined mapping between quiz scores and recommendation logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "'Gap in understanding' and 'strong performance' need specific score thresholds to be actionable by the engine."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different quiz outcomes."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Requires predefined thresholds for 'gap' and 'strong performance' to be testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The next recommended exercise is clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of how quiz scores map to specific difficulty adjustments."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct logical branches."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on recommendation history visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides necessary auditability for teachers."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need for longitudinal visibility."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Recent' is slightly ambiguous regarding the exact timeframe."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard history log feature, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Temporal"
+            ],
+            "ambiguity_explanation": "'Recent recommendation history' does not specify the exact timeframe or number of records to display."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover distinct aspects of the history view."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Chronological order and data presence are easily testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The history log is highly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the requirements for a history log."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on the tone of recommendation messaging."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses student emotional response to adaptation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user experience and confidence."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Supportive rather than arbitrary' and 'does not imply failure' are highly subjective."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated or implemented without a predefined copy matrix."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Scope"
+            ],
+            "ambiguity_explanation": "'Supportive and non-punitive', 'does not imply failure', and 'avoids language that suggests... random' are highly subjective and untestable as written."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different aspects of the messaging tone."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "Completely subjective criteria; cannot be objectively tested by a machine or tester without a predefined copy matrix."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "The message is observable, but its 'supportiveness' is subjective."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Lacks actual copy or strict rules for generating the copy."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 3 and Story 5 overlap significantly regarding explaining recommendations to teachers."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Clear duplication between Story 3 and Story 5 (teacher explanations), and Story 3 and Story 10 (student explanations)."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard user story template."
+        },
+        "independent": {
+          "score": 3,
+          "issue": "Many stories depend on the core recommendation engine logic and thresholds being defined first."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "The set misses the ambiguity trigger 'how much control teachers should have' entirely; teachers only get read-only visibility."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,1476 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S23_release_approval_gate",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:33:06.619174+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S23_release_approval_gate",
+    "problem": {
+      "title": "Software Release Approval Gate",
+      "problem_statement": "A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.",
+      "constraints": [
+        "evidence comes from multiple tools",
+        "release urgency pressures review discipline",
+        "some changes are low risk while others are sensitive",
+        "approvals must be traceable"
+      ],
+      "stakeholder_notes": [
+        "release managers",
+        "engineering leads",
+        "QA",
+        "security reviewers",
+        "change advisory stakeholders"
+      ],
+      "extra": {
+        "industry": "Enterprise SaaS and IT",
+        "difficulty": "high",
+        "problem_type": [
+          "release governance",
+          "compliance",
+          "workflow"
+        ],
+        "system_context": "The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning.",
+        "success_metrics": [
+          "faster release decisions",
+          "better auditability",
+          "fewer incomplete releases",
+          "lower coordination overhead"
+        ],
+        "ambiguity_triggers": [
+          "what constitutes release-ready",
+          "which checks are mandatory versus advisory",
+          "when emergency changes bypass standard flow"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P23",
+      "name": "Marta Silva",
+      "description": "DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.",
+      "goals": [
+        "enable safe delivery",
+        "clarify readiness evidence",
+        "speed up approvals",
+        "reduce surprises"
+      ],
+      "constraints": [
+        "many tool integrations",
+        "release pressure",
+        "mixed risk levels"
+      ],
+      "domain_context": {
+        "role": "DevOps Release Manager",
+        "decision_style": "control-oriented and evidence-based",
+        "technical_level": "high",
+        "biases": [
+          "prefers explicit gate criteria",
+          "is skeptical of manual sign-off chasing"
+        ],
+        "pain_points": [
+          "scattered evidence",
+          "unclear approval status",
+          "last-minute surprises"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.",
+      "acceptance_criteria": [
+        "Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.",
+        "Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.",
+        "Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.",
+        "Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence."
+      ],
+      "nfrs": [
+        "The release readiness view should support evidence coming from multiple tools."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.",
+      "acceptance_criteria": [
+        "Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.",
+        "Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.",
+        "Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.",
+        "Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.",
+      "acceptance_criteria": [
+        "Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.",
+        "Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.",
+        "Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.",
+        "Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved."
+      ],
+      "nfrs": [
+        "Approvals should be traceable to individual reviewers."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.",
+      "acceptance_criteria": [
+        "Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.",
+        "Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.",
+        "Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.",
+        "Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer."
+      ],
+      "nfrs": [
+        "The system should preserve an auditable approval history."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.",
+      "acceptance_criteria": [
+        "Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.",
+        "Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.",
+        "Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.",
+        "Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.",
+      "acceptance_criteria": [
+        "Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.",
+        "Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.",
+        "Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.",
+        "Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.",
+      "acceptance_criteria": [
+        "Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.",
+        "Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.",
+        "Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.",
+        "Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.",
+      "acceptance_criteria": [
+        "Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.",
+        "Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.",
+        "Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.",
+        "Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.",
+      "acceptance_criteria": [
+        "Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.",
+        "Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.",
+        "Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.",
+        "Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome."
+      ],
+      "nfrs": [
+        "The decision summary should present release readiness clearly for stakeholder review."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.",
+      "acceptance_criteria": [
+        "Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.",
+        "Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.",
+        "Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.",
+        "Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow."
+      ],
+      "nfrs": [
+        "Exception handling should be traceable in the release record."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S23_release_approval_gate",
+        "problem": {
+          "title": "Software Release Approval Gate",
+          "problem_statement": "A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.",
+          "constraints": [
+            "evidence comes from multiple tools",
+            "release urgency pressures review discipline",
+            "some changes are low risk while others are sensitive",
+            "approvals must be traceable"
+          ],
+          "stakeholder_notes": [
+            "release managers",
+            "engineering leads",
+            "QA",
+            "security reviewers",
+            "change advisory stakeholders"
+          ],
+          "success_metrics": [
+            "faster release decisions",
+            "better auditability",
+            "fewer incomplete releases",
+            "lower coordination overhead"
+          ],
+          "ambiguity_triggers": [
+            "what constitutes release-ready",
+            "which checks are mandatory versus advisory",
+            "when emergency changes bypass standard flow"
+          ],
+          "industry": "Enterprise SaaS and IT",
+          "difficulty": "high",
+          "problem_type": [
+            "release governance",
+            "compliance",
+            "workflow"
+          ],
+          "system_context": "The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning."
+        },
+        "persona": {
+          "name": "Marta Silva",
+          "description": "DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.",
+          "role": "DevOps Release Manager",
+          "goals": [
+            "enable safe delivery",
+            "clarify readiness evidence",
+            "speed up approvals",
+            "reduce surprises"
+          ],
+          "constraints": [
+            "many tool integrations",
+            "release pressure",
+            "mixed risk levels"
+          ],
+          "pain_points": [
+            "scattered evidence",
+            "unclear approval status",
+            "last-minute surprises"
+          ],
+          "decision_style": "control-oriented and evidence-based",
+          "biases": [
+            "prefers explicit gate criteria",
+            "is skeptical of manual sign-off chasing"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S23_release_approval_gate\",\n  \"problem\": {\n    \"title\": \"Software Release Approval Gate\",\n    \"problem_statement\": \"A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.\",\n    \"constraints\": [\n      \"evidence comes from multiple tools\",\n      \"release urgency pressures review discipline\",\n      \"some changes are low risk while others are sensitive\",\n      \"approvals must be traceable\"\n    ],\n    \"stakeholder_notes\": [\n      \"release managers\",\n      \"engineering leads\",\n      \"QA\",\n      \"security reviewers\",\n      \"change advisory stakeholders\"\n    ],\n    \"success_metrics\": [\n      \"faster release decisions\",\n      \"better auditability\",\n      \"fewer incomplete releases\",\n      \"lower coordination overhead\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what constitutes release-ready\",\n      \"which checks are mandatory versus advisory\",\n      \"when emergency changes bypass standard flow\"\n    ],\n    \"industry\": \"Enterprise SaaS and IT\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"release governance\",\n      \"compliance\",\n      \"workflow\"\n    ],\n    \"system_context\": \"The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning.\"\n  },\n  \"persona\": {\n    \"name\": \"Marta Silva\",\n    \"description\": \"DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.\",\n    \"role\": \"DevOps Release Manager\",\n    \"goals\": [\n      \"enable safe delivery\",\n      \"clarify readiness evidence\",\n      \"speed up approvals\",\n      \"reduce surprises\"\n    ],\n    \"constraints\": [\n      \"many tool integrations\",\n      \"release pressure\",\n      \"mixed risk levels\"\n    ],\n    \"pain_points\": [\n      \"scattered evidence\",\n      \"unclear approval status\",\n      \"last-minute surprises\"\n    ],\n    \"decision_style\": \"control-oriented and evidence-based\",\n    \"biases\": [\n      \"prefers explicit gate criteria\",\n      \"is skeptical of manual sign-off chasing\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\"acceptance_criteria\":[\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"],\"nfrs\":[\"The release readiness view should support evidence coming from multiple tools.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\",\"acceptance_criteria\":[\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\",\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\",\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\",\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\",\"acceptance_criteria\":[\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\",\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\",\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\",\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\"],\"nfrs\":[\"Approvals should be traceable to individual reviewers.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\",\"acceptance_criteria\":[\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\",\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\",\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\",\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\"],\"nfrs\":[\"The system should preserve an auditable approval history.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\",\"acceptance_criteria\":[\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\",\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\",\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\",\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\",\"acceptance_criteria\":[\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\",\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\",\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\",\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\",\"acceptance_criteria\":[\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\",\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\",\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\",\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\",\"acceptance_criteria\":[\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\",\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\",\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\",\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\",\"acceptance_criteria\":[\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\",\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\",\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\",\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\"],\"nfrs\":[\"The decision summary should present release readiness clearly for stakeholder review.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\",\"acceptance_criteria\":[\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\",\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\",\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\",\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\"],\"nfrs\":[\"Exception handling should be traceable in the release record.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\"acceptance_criteria\":[\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"],\"nfrs\":[\"The release readiness view should support evidence coming from multiple tools.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\",\"acceptance_criteria\":[\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\",\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\",\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\",\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\",\"acceptance_criteria\":[\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\",\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\",\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\",\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\"],\"nfrs\":[\"Approvals should be traceable to individual reviewers.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\",\"acceptance_criteria\":[\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\",\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\",\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\",\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\"],\"nfrs\":[\"The system should preserve an auditable approval history.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\",\"acceptance_criteria\":[\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\",\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\",\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\",\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\",\"acceptance_criteria\":[\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\",\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\",\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\",\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\",\"acceptance_criteria\":[\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\",\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\",\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\",\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\",\"acceptance_criteria\":[\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\",\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\",\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\",\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\",\"acceptance_criteria\":[\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\",\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\",\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\",\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\"],\"nfrs\":[\"The decision summary should present release readiness clearly for stakeholder review.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\",\"acceptance_criteria\":[\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\",\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\",\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\",\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\"],\"nfrs\":[\"Exception handling should be traceable in the release record.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\"acceptance_criteria\":[\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"],\"nfrs\":[\"The release readiness view should support evidence coming from multiple tools.\"]},{\"user_story\":\"As",
+      "usage": {
+        "prompt_tokens": 889,
+        "completion_tokens": 1487,
+        "total_tokens": 2376
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 7425,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S23_release_approval_gate",
+        "problem": {
+          "title": "Software Release Approval Gate",
+          "problem_statement": "A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.",
+          "constraints": [
+            "evidence comes from multiple tools",
+            "release urgency pressures review discipline",
+            "some changes are low risk while others are sensitive",
+            "approvals must be traceable"
+          ],
+          "stakeholder_notes": [
+            "release managers",
+            "engineering leads",
+            "QA",
+            "security reviewers",
+            "change advisory stakeholders"
+          ],
+          "success_metrics": [
+            "faster release decisions",
+            "better auditability",
+            "fewer incomplete releases",
+            "lower coordination overhead"
+          ],
+          "ambiguity_triggers": [
+            "what constitutes release-ready",
+            "which checks are mandatory versus advisory",
+            "when emergency changes bypass standard flow"
+          ],
+          "industry": "Enterprise SaaS and IT",
+          "difficulty": "high",
+          "problem_type": [
+            "release governance",
+            "compliance",
+            "workflow"
+          ],
+          "system_context": "The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning."
+        },
+        "persona": {
+          "name": "Marta Silva",
+          "description": "DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.",
+          "role": "DevOps Release Manager",
+          "goals": [
+            "enable safe delivery",
+            "clarify readiness evidence",
+            "speed up approvals",
+            "reduce surprises"
+          ],
+          "constraints": [
+            "many tool integrations",
+            "release pressure",
+            "mixed risk levels"
+          ],
+          "pain_points": [
+            "scattered evidence",
+            "unclear approval status",
+            "last-minute surprises"
+          ],
+          "decision_style": "control-oriented and evidence-based",
+          "biases": [
+            "prefers explicit gate criteria",
+            "is skeptical of manual sign-off chasing"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\"stories\":[{\"user_story\":\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\"acceptance_criteria\":[\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"],\"nfrs\":[\"The release readiness view should support evidence coming from multiple tools.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\",\"acceptance_criteria\":[\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\",\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\",\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\",\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\",\"acceptance_criteria\":[\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\",\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\",\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\",\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\"],\"nfrs\":[\"Approvals should be traceable to individual reviewers.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\",\"acceptance_criteria\":[\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\",\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\",\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\",\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\"],\"nfrs\":[\"The system should preserve an auditable approval history.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\",\"acceptance_criteria\":[\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\",\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\",\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\",\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\",\"acceptance_criteria\":[\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\",\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\",\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\",\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\",\"acceptance_criteria\":[\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\",\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\",\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\",\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\",\"acceptance_criteria\":[\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\",\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\",\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\",\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\",\"acceptance_criteria\":[\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\",\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\",\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\",\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\"],\"nfrs\":[\"The decision summary should present release readiness clearly for stakeholder review.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\",\"acceptance_criteria\":[\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\",\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\",\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\",\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\"],\"nfrs\":[\"Exception handling should be traceable in the release record.\"]}]}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S23_release_approval_gate\",\n  \"problem\": {\n    \"title\": \"Software Release Approval Gate\",\n    \"problem_statement\": \"A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.\",\n    \"constraints\": [\n      \"evidence comes from multiple tools\",\n      \"release urgency pressures review discipline\",\n      \"some changes are low risk while others are sensitive\",\n      \"approvals must be traceable\"\n    ],\n    \"stakeholder_notes\": [\n      \"release managers\",\n      \"engineering leads\",\n      \"QA\",\n      \"security reviewers\",\n      \"change advisory stakeholders\"\n    ],\n    \"success_metrics\": [\n      \"faster release decisions\",\n      \"better auditability\",\n      \"fewer incomplete releases\",\n      \"lower coordination overhead\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what constitutes release-ready\",\n      \"which checks are mandatory versus advisory\",\n      \"when emergency changes bypass standard flow\"\n    ],\n    \"industry\": \"Enterprise SaaS and IT\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"release governance\",\n      \"compliance\",\n      \"workflow\"\n    ],\n    \"system_context\": \"The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning.\"\n  },\n  \"persona\": {\n    \"name\": \"Marta Silva\",\n    \"description\": \"DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.\",\n    \"role\": \"DevOps Release Manager\",\n    \"goals\": [\n      \"enable safe delivery\",\n      \"clarify readiness evidence\",\n      \"speed up approvals\",\n      \"reduce surprises\"\n    ],\n    \"constraints\": [\n      \"many tool integrations\",\n      \"release pressure\",\n      \"mixed risk levels\"\n    ],\n    \"pain_points\": [\n      \"scattered evidence\",\n      \"unclear approval status\",\n      \"last-minute surprises\"\n    ],\n    \"decision_style\": \"control-oriented and evidence-based\",\n    \"biases\": [\n      \"prefers explicit gate criteria\",\n      \"is skeptical of manual sign-off chasing\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\\\",\\\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\\\",\\\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\\\",\\\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\\\"],\\\"nfrs\\\":[\\\"The release readiness view should support evidence coming from multiple tools.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\\\",\\\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\\\",\\\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\\\",\\\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\\\",\\\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\\\",\\\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\\\",\\\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\\\"],\\\"nfrs\\\":[\\\"Approvals should be traceable to individual reviewers.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\\\",\\\"acceptance_criteria\\\":[\\\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\\\",\\\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\\\",\\\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\\\",\\\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\\\"],\\\"nfrs\\\":[\\\"The system should preserve an auditable approval history.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\\\",\\\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\\\",\\\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\\\",\\\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\\\",\\\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\\\",\\\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\\\",\\\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\\\",\\\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\\\",\\\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\\\",\\\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\\\",\\\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\\\",\\\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\\\",\\\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\\\",\\\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\\\",\\\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\\\",\\\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\\\"],\\\"nfrs\\\":[\\\"The decision summary should present release readiness clearly for stakeholder review.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\\\",\\\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\\\",\\\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\\\",\\\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\\\"],\\\"nfrs\\\":[\\\"Exception handling should be traceable in the release record.\\\"]}]}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\"acceptance_criteria\":[\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"],\"nfrs\":[\"The release readiness view should support evidence coming from multiple tools.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\",\"acceptance_criteria\":[\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\",\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\",\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\",\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\",\"acceptance_criteria\":[\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\",\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\",\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\",\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\"],\"nfrs\":[\"Approvals should be traceable to individual reviewers.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\",\"acceptance_criteria\":[\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\",\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\",\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\",\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\"],\"nfrs\":[\"The system should preserve an auditable approval history.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\",\"acceptance_criteria\":[\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\",\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\",\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\",\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\",\"acceptance_criteria\":[\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\",\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\",\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\",\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\",\"acceptance_criteria\":[\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\",\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\",\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\",\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\",\"acceptance_criteria\":[\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\",\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\",\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\",\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\",\"acceptance_criteria\":[\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\",\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\",\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\",\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\"],\"nfrs\":[\"The decision summary should present release readiness clearly for stakeholder review.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\",\"acceptance_criteria\":[\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\",\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\",\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\",\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\"],\"nfrs\":[\"Exception handling should be traceable in the release record.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\"acceptance_criteria\":[\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"],\"nfrs\":[\"The release readiness view should support evidence coming from multiple tools.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\",\"acceptance_criteria\":[\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\",\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\",\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\",\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\",\"acceptance_criteria\":[\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\",\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\",\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\",\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\"],\"nfrs\":[\"Approvals should be traceable to individual reviewers.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\",\"acceptance_criteria\":[\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\",\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\",\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\",\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\"],\"nfrs\":[\"The system should preserve an auditable approval history.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\",\"acceptance_criteria\":[\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\",\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\",\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\",\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\",\"acceptance_criteria\":[\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\",\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\",\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\",\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\",\"acceptance_criteria\":[\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\",\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\",\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\",\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\",\"acceptance_criteria\":[\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\",\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\",\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\",\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\",\"acceptance_criteria\":[\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\",\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\",\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\",\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\"],\"nfrs\":[\"The decision summary should present release readiness clearly for stakeholder review.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\",\"acceptance_criteria\":[\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\",\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\",\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\",\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\"],\"nfrs\":[\"Exception handling should be traceable in the release record.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\"acceptance_criteria\":[\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"],\"nfrs\":[\"The release readiness view should support evidence coming from multiple tools.\"]},{\"user_story\":\"As",
+      "usage": {
+        "prompt_tokens": 2497,
+        "completion_tokens": 1487,
+        "total_tokens": 3984
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4923,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S23_release_approval_gate",
+        "problem": {
+          "title": "Software Release Approval Gate",
+          "problem_statement": "A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.",
+          "constraints": [
+            "evidence comes from multiple tools",
+            "release urgency pressures review discipline",
+            "some changes are low risk while others are sensitive",
+            "approvals must be traceable"
+          ],
+          "stakeholder_notes": [
+            "release managers",
+            "engineering leads",
+            "QA",
+            "security reviewers",
+            "change advisory stakeholders"
+          ],
+          "success_metrics": [
+            "faster release decisions",
+            "better auditability",
+            "fewer incomplete releases",
+            "lower coordination overhead"
+          ],
+          "ambiguity_triggers": [
+            "what constitutes release-ready",
+            "which checks are mandatory versus advisory",
+            "when emergency changes bypass standard flow"
+          ],
+          "industry": "Enterprise SaaS and IT",
+          "difficulty": "high",
+          "problem_type": [
+            "release governance",
+            "compliance",
+            "workflow"
+          ],
+          "system_context": "The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning."
+        },
+        "persona": {
+          "name": "Marta Silva",
+          "description": "DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.",
+          "role": "DevOps Release Manager",
+          "goals": [
+            "enable safe delivery",
+            "clarify readiness evidence",
+            "speed up approvals",
+            "reduce surprises"
+          ],
+          "constraints": [
+            "many tool integrations",
+            "release pressure",
+            "mixed risk levels"
+          ],
+          "pain_points": [
+            "scattered evidence",
+            "unclear approval status",
+            "last-minute surprises"
+          ],
+          "decision_style": "control-oriented and evidence-based",
+          "biases": [
+            "prefers explicit gate criteria",
+            "is skeptical of manual sign-off chasing"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\"stories\":[{\"user_story\":\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\"acceptance_criteria\":[\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"],\"nfrs\":[\"The release readiness view should support evidence coming from multiple tools.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\",\"acceptance_criteria\":[\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\",\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\",\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\",\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\",\"acceptance_criteria\":[\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\",\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\",\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\",\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\"],\"nfrs\":[\"Approvals should be traceable to individual reviewers.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\",\"acceptance_criteria\":[\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\",\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\",\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\",\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\"],\"nfrs\":[\"The system should preserve an auditable approval history.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\",\"acceptance_criteria\":[\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\",\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\",\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\",\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\",\"acceptance_criteria\":[\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\",\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\",\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\",\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\",\"acceptance_criteria\":[\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\",\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\",\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\",\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\",\"acceptance_criteria\":[\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\",\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\",\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\",\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\",\"acceptance_criteria\":[\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\",\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\",\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\",\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\"],\"nfrs\":[\"The decision summary should present release readiness clearly for stakeholder review.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\",\"acceptance_criteria\":[\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\",\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\",\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\",\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\"],\"nfrs\":[\"Exception handling should be traceable in the release record.\"]}]}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\"acceptance_criteria\":[\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"],\"nfrs\":[\"The release readiness view should support evidence coming from multiple tools.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\",\"acceptance_criteria\":[\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\",\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\",\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\",\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\",\"acceptance_criteria\":[\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\",\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\",\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\",\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\"],\"nfrs\":[\"Approvals should be traceable to individual reviewers.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\",\"acceptance_criteria\":[\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\",\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\",\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\",\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\"],\"nfrs\":[\"The system should preserve an auditable approval history.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\",\"acceptance_criteria\":[\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\",\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\",\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\",\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\",\"acceptance_criteria\":[\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\",\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\",\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\",\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\",\"acceptance_criteria\":[\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\",\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\",\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\",\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\",\"acceptance_criteria\":[\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\",\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\",\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\",\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\"],\"nfrs\":[]},{\"user_story\":\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\",\"acceptance_criteria\":[\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\",\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\",\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\",\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\"],\"nfrs\":[\"The decision summary should present release readiness clearly for stakeholder review.\"]},{\"user_story\":\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\",\"acceptance_criteria\":[\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\",\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\",\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\",\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\"],\"nfrs\":[\"Exception handling should be traceable in the release record.\"]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S23_release_approval_gate\",\n  \"problem\": {\n    \"title\": \"Software Release Approval Gate\",\n    \"problem_statement\": \"A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.\",\n    \"constraints\": [\n      \"evidence comes from multiple tools\",\n      \"release urgency pressures review discipline\",\n      \"some changes are low risk while others are sensitive\",\n      \"approvals must be traceable\"\n    ],\n    \"stakeholder_notes\": [\n      \"release managers\",\n      \"engineering leads\",\n      \"QA\",\n      \"security reviewers\",\n      \"change advisory stakeholders\"\n    ],\n    \"success_metrics\": [\n      \"faster release decisions\",\n      \"better auditability\",\n      \"fewer incomplete releases\",\n      \"lower coordination overhead\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what constitutes release-ready\",\n      \"which checks are mandatory versus advisory\",\n      \"when emergency changes bypass standard flow\"\n    ],\n    \"industry\": \"Enterprise SaaS and IT\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"release governance\",\n      \"compliance\",\n      \"workflow\"\n    ],\n    \"system_context\": \"The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning.\"\n  },\n  \"persona\": {\n    \"name\": \"Marta Silva\",\n    \"description\": \"DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.\",\n    \"role\": \"DevOps Release Manager\",\n    \"goals\": [\n      \"enable safe delivery\",\n      \"clarify readiness evidence\",\n      \"speed up approvals\",\n      \"reduce surprises\"\n    ],\n    \"constraints\": [\n      \"many tool integrations\",\n      \"release pressure\",\n      \"mixed risk levels\"\n    ],\n    \"pain_points\": [\n      \"scattered evidence\",\n      \"unclear approval status\",\n      \"last-minute surprises\"\n    ],\n    \"decision_style\": \"control-oriented and evidence-based\",\n    \"biases\": [\n      \"prefers explicit gate criteria\",\n      \"is skeptical of manual sign-off chasing\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\\\",\\\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\\\",\\\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\\\",\\\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\\\"],\\\"nfrs\\\":[\\\"The release readiness view should support evidence coming from multiple tools.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\\\",\\\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\\\",\\\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\\\",\\\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\\\",\\\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\\\",\\\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\\\",\\\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\\\"],\\\"nfrs\\\":[\\\"Approvals should be traceable to individual reviewers.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\\\",\\\"acceptance_criteria\\\":[\\\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\\\",\\\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\\\",\\\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\\\",\\\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\\\"],\\\"nfrs\\\":[\\\"The system should preserve an auditable approval history.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\\\",\\\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\\\",\\\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\\\",\\\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\\\",\\\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\\\",\\\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\\\",\\\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\\\",\\\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\\\",\\\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\\\",\\\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\\\",\\\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\\\",\\\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\\\",\\\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\\\",\\\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\\\",\\\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\\\",\\\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\\\"],\\\"nfrs\\\":[\\\"The decision summary should present release readiness clearly for stakeholder review.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\\\",\\\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\\\",\\\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\\\",\\\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\\\"],\\\"nfrs\\\":[\\\"Exception handling should be traceable in the release record.\\\"]}]}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\\\",\\\"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\\\",\\\"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\\\",\\\"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\\\"],\\\"nfrs\\\":[\\\"The release readiness view should support evidence coming from multiple tools.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\\\",\\\"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\\\",\\\"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\\\",\\\"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\\\",\\\"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\\\",\\\"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\\\",\\\"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\\\"],\\\"nfrs\\\":[\\\"Approvals should be traceable to individual reviewers.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\\\",\\\"acceptance_criteria\\\":[\\\"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\\\",\\\"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\\\",\\\"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\\\",\\\"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\\\"],\\\"nfrs\\\":[\\\"The system should preserve an auditable approval history.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\\\",\\\"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\\\",\\\"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\\\",\\\"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\\\",\\\"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\\\",\\\"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\\\",\\\"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\\\",\\\"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\\\",\\\"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\\\",\\\"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\\\",\\\"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\\\",\\\"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\\\",\\\"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\\\",\\\"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\\\",\\\"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\\\",\\\"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\\\"],\\\"nfrs\\\":[\\\"The decision summary should present release readiness clearly for stakeholder review.\\\"]},{\\\"user_story\\\":\\\"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\\\",\\\"acceptance_criteria\\\":[\\\"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\\\",\\\"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\\\",\\\"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\\\",\\\"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\\\"],\\\"nfrs\\\":[\\\"Exception handling should be traceable in the release record.\\\"]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\n      \"acceptance_criteria\": [\n        \"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\n        \"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\n        \"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\n        \"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"\n      ],\n      \"nfrs\": [\n        \"The release readiness view should support evidence coming from multiple tools.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\",\n      \"acceptance_criteria\": [\n        \"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\",\n        \"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\",\n        \"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\",\n        \"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\",\n      \"acceptance_criteria\": [\n        \"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\",\n        \"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\",\n        \"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\",\n        \"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\"\n      ],\n      \"nfrs\": [\n        \"Approvals should be traceable to individual reviewers.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\",\n      \"acceptance_criteria\": [\n        \"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\",\n        \"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\",\n        \"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\",\n        \"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\"\n      ],\n      \"nfrs\": [\n        \"The system should preserve an auditable approval history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\",\n        \"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\",\n        \"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\",\n        \"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\",\n      \"acceptance_criteria\": [\n        \"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\",\n        \"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\",\n        \"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\",\n        \"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\",\n      \"acceptance_criteria\": [\n        \"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\",\n        \"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\",\n        \"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\",\n        \"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\",\n      \"acceptance_criteria\": [\n        \"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\",\n        \"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\",\n        \"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\",\n        \"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\",\n        \"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\",\n        \"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\",\n        \"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\"\n      ],\n      \"nfrs\": [\n        \"The decision summary should present release readiness clearly for stakeholder review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\",\n      \"acceptance_criteria\": [\n        \"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\",\n        \"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\",\n        \"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\",\n        \"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\"\n      ],\n      \"nfrs\": [\n        \"Exception handling should be traceable in the release record.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\n        \"candidate_A_story_1\",\n        \"candidate_B_story_1\"\n      ],\n      \"why\": \"Retained as the clearest atomic story for consolidating multi-tool testing and compliance evidence. It directly supports release readiness assessment with independent, testable criteria.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\n        \"candidate_A_story_2\",\n        \"candidate_B_story_2\"\n      ],\n      \"why\": \"Kept because it uniquely defines mandatory versus advisory gate criteria, which is central to release governance. The acceptance criteria are explicit and independently testable.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\n        \"candidate_A_story_3\",\n        \"candidate_B_story_3\"\n      ],\n      \"why\": \"Selected for approval visibility by reviewer, which is distinct from audit logging and helps identify outstanding approvals quickly. This overlaps minimally with the separate approval-history story.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\n        \"candidate_A_story_4\",\n        \"candidate_B_story_4\"\n      ],\n      \"why\": \"Retained because it adds auditable traceability with reviewer identity and time, which is a separate concern from current approval status. The story is fully testable on its own.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\n        \"candidate_A_story_5\",\n        \"candidate_B_story_5\"\n      ],\n      \"why\": \"Kept for risk classification because low-risk versus sensitive releases imply different handling requirements. The story is clear and independent from the evidence and approval workflows.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\n        \"candidate_A_story_6\",\n        \"candidate_B_story_6\"\n      ],\n      \"why\": \"Retained because rollback planning is a distinct readiness input and aligns with the system context. The criteria make its presence, absence, and details independently verifiable.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\n        \"candidate_A_story_7\",\n        \"candidate_B_story_7\"\n      ],\n      \"why\": \"Kept as the most direct story for check outcome visibility, covering complete, missing, and failed states. It is distinct from the mandatory/advisory classification story.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\n        \"candidate_A_story_8\",\n        \"candidate_B_story_8\"\n      ],\n      \"why\": \"Selected to explicitly separate mandatory from advisory checks under pressure, which is a key governance need. It overlaps with readiness evaluation but remains focused on classification rules.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\n        \"candidate_A_story_9\",\n        \"candidate_B_story_9\"\n      ],\n      \"why\": \"Retained because a concise decision summary supports faster stakeholder communication and reflects the aggregated evidence. This is a distinct presentation need rather than a new governance feature.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\n        \"candidate_A_story_10\",\n        \"candidate_B_story_10\"\n      ],\n      \"why\": \"Kept for exception-path traceability in emergency changes, which is explicitly present in the source set and important for auditability. It is distinct from standard release approval flow.\"\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\n      \"acceptance_criteria\": [\n        \"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\n        \"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\n        \"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\n        \"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"\n      ],\n      \"nfrs\": [\n        \"The release readiness view should support evidence coming from multiple tools.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see explicit release gate criteria for a release so that I can judge readiness using clear standards instead of assumptions.\",\n      \"acceptance_criteria\": [\n        \"Given a release is being evaluated, when I open the gate criteria, then I can see the criteria used to determine release readiness.\",\n        \"Given gate criteria are displayed, when a criterion is mandatory, then it is clearly identified as mandatory.\",\n        \"Given gate criteria are displayed, when a criterion is advisory, then it is clearly identified as advisory.\",\n        \"Given a release does not satisfy a mandatory criterion, when the release is assessed, then the release is shown as not ready.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see the approval status of each required reviewer so that I can understand which approvals are still outstanding.\",\n      \"acceptance_criteria\": [\n        \"Given a release requires approvals, when I view the approval status, then I can see each required reviewer and their current status.\",\n        \"Given a required reviewer has approved, when the approval status is displayed, then their approval is marked as approved.\",\n        \"Given a required reviewer has not yet approved, when the approval status is displayed, then their status is shown as pending.\",\n        \"Given all required approvals are complete, when I view the approval status, then the release is shown as fully approved.\"\n      ],\n      \"nfrs\": [\n        \"Approvals should be traceable to individual reviewers.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to record approval decisions with reviewer identity and time so that approvals remain traceable for audit purposes.\",\n      \"acceptance_criteria\": [\n        \"Given a reviewer submits an approval decision, when the decision is saved, then the reviewer identity is recorded with the approval.\",\n        \"Given a reviewer submits an approval decision, when the decision is saved, then the time of the decision is recorded.\",\n        \"Given an approval decision has been saved, when I view the release history, then I can see the recorded approval decision.\",\n        \"Given a release has multiple approvals, when I review the history, then each approval entry is attributable to a specific reviewer.\"\n      ],\n      \"nfrs\": [\n        \"The system should preserve an auditable approval history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to mark a release as low risk or sensitive so that the gate can handle different review requirements appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given a release is being prepared, when I assign a risk classification, then the release is marked as either low risk or sensitive.\",\n        \"Given a release is marked as low risk, when I view the release summary, then the low-risk classification is visible.\",\n        \"Given a release is marked as sensitive, when I view the release summary, then the sensitive classification is visible.\",\n        \"Given a release classification is changed, when the update is saved, then the latest classification is shown in the release record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see whether a release includes rollback planning so that I can confirm recovery readiness before approval.\",\n      \"acceptance_criteria\": [\n        \"Given a release is under review, when rollback planning is present, then I can see that rollback planning exists for the release.\",\n        \"Given a release is under review, when rollback planning is missing, then the absence is visible in the release readiness view.\",\n        \"Given rollback planning is attached to a release, when I open the release record, then I can access the rollback planning details.\",\n        \"Given a release readiness assessment is shown, when rollback planning is included, then it is represented as part of the readiness evidence.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see which checks are complete, missing, or failed so that I can quickly identify blockers to release readiness.\",\n      \"acceptance_criteria\": [\n        \"Given a release has multiple checks, when I view the check status list, then each check is shown as complete, missing, or failed.\",\n        \"Given a check has failed, when I view the release readiness, then the failed check is visible as a blocker.\",\n        \"Given a check is missing, when I view the release readiness, then the missing check is visible as incomplete.\",\n        \"Given all required checks are complete, when I view the release readiness, then the release is shown as ready from the check perspective.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to separate mandatory checks from advisory checks so that I can apply consistent gate rules under release pressure.\",\n      \"acceptance_criteria\": [\n        \"Given a release checklist is displayed, when I review the checks, then mandatory checks are clearly separated from advisory checks.\",\n        \"Given a mandatory check is incomplete, when release readiness is evaluated, then the release is not shown as ready.\",\n        \"Given an advisory check is incomplete, when release readiness is evaluated, then the advisory check is shown without blocking the release by itself.\",\n        \"Given the checklist is displayed, when I inspect a check, then I can tell whether it affects release readiness.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to view a release decision summary so that I can communicate the readiness outcome to stakeholders quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a release has been assessed, when I open the decision summary, then I can see the release readiness outcome.\",\n        \"Given a release has pending required evidence, when I open the decision summary, then the summary reflects that the release is not ready.\",\n        \"Given a release has met the required gate criteria, when I open the decision summary, then the summary reflects that the release is ready.\",\n        \"Given a decision summary is shown, when I review it, then I can see the key evidence driving the outcome.\"\n      ],\n      \"nfrs\": [\n        \"The decision summary should present release readiness clearly for stakeholder review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to track emergency change handling separately from the standard release flow so that I can identify when a release follows an exception path.\",\n      \"acceptance_criteria\": [\n        \"Given a release is treated as an emergency change, when I view the workflow status, then the emergency handling path is visible.\",\n        \"Given a release is not treated as an emergency change, when I view the workflow status, then the standard release flow is visible.\",\n        \"Given an emergency change follows a different path, when I review the release record, then the path taken is recorded.\",\n        \"Given a release has an exception path, when I inspect the release history, then the exception is distinguishable from the standard flow.\"\n      ],\n      \"nfrs\": [\n        \"Exception handling should be traceable in the release record.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\n        \"candidate_A_story_1\",\n        \"candidate_B_story_1\"\n      ],\n      \"why\": \"Retained as the clearest atomic story for consolidating multi-tool testing and compliance evidence. It directly supports release readiness assessment with independent, testable criteria.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\n        \"candidate_A_story_2\",\n        \"candidate_B_story_2\"\n      ],\n      \"why\": \"Kept because it uniquely defines mandatory versus advisory gate criteria, which is central to release governance. The acceptance criteria are explicit and independently testable.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\n        \"candidate_A_story_3\",\n        \"candidate_B_story_3\"\n      ],\n      \"why\": \"Selected for approval visibility by reviewer, which is distinct from audit logging and helps identify outstanding approvals quickly. This overlaps minimally with the separate approval-history story.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\n        \"candidate_A_story_4\",\n        \"candidate_B_story_4\"\n      ],\n      \"why\": \"Retained because it adds auditable traceability with reviewer identity and time, which is a separate concern from current approval status. The story is fully testable on its own.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\n        \"candidate_A_story_5\",\n        \"candidate_B_story_5\"\n      ],\n      \"why\": \"Kept for risk classification because low-risk versus sensitive releases imply different handling requirements. The story is clear and independent from the evidence and approval workflows.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\n        \"candidate_A_story_6\",\n        \"candidate_B_story_6\"\n      ],\n      \"why\": \"Retained because rollback planning is a distinct readiness input and aligns with the system context. The criteria make its presence, absence, and details independently verifiable.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\n        \"candidate_A_story_7\",\n        \"candidate_B_story_7\"\n      ],\n      \"why\": \"Kept as the most direct story for check outcome visibility, covering complete, missing, and failed states. It is distinct from the mandatory/advisory classification story.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\n        \"candidate_A_story_8\",\n        \"candidate_B_story_8\"\n      ],\n      \"why\": \"Selected to explicitly separate mandatory from advisory checks under pressure, which is a key governance need. It overlaps with readiness evaluation but remains focused on classification rules.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\n        \"candidate_A_story_9\",\n        \"candidate_B_story_9\"\n      ],\n      \"why\": \"Retained because a concise decision summary supports faster stakeholder communication and reflects the aggregated evidence. This is a distinct presentation need rather than a new governance feature.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\n        \"candidate_A_story_10\",\n        \"candidate_B_story_10\"\n      ],\n      \"why\": \"Kept for exception-path traceability in emergency changes, which is explicitly present in the source set and important for auditability. It is distinct from standard release approval flow.\"\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to view consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready without chasing scattered updates.\",\n      \"acceptance_criteria\": [\n        \"Given a release has evidence from multiple tools, when I open the release readiness view, then I see the available testing and compliance evidence consolidated in one place.\",\n        \"Given a release readiness view shows evidence from multiple tools, when the evidence is displayed, then each item is associated with its source tool.\",\n        \"Given a release has missing evidence from at least one required source, when I open the release readiness view, then the missing source is visibly indicated.\",\n        \"Given a release has evidence available, when I review the release readiness view, then I can distinguish testing evidence from compliance evidence.\"\n      ],\n      \"nfrs\": [\n        \"The release re",
+      "usage": {
+        "prompt_tokens": 4040,
+        "completion_tokens": 2447,
+        "total_tokens": 6487
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 7888,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 7426,
+    "completion_tokens": 5421,
+    "total_tokens": 12847,
+    "latency_ms": 20236
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope",
+          "Referential"
+        ],
+        "rationale": "The terms 'evidence', 'testing and compliance checks', and 'multiple tools' lack defined boundaries, making it impossible to know how many or which integrations are required.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope",
+          "Action"
+        ],
+        "rationale": "It is unclear how gate criteria are defined, whether they are global or per-release, and who configures them.",
+        "overall": 3
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The mechanism for identifying 'required reviewers' is not specified, leaving a minor gap in scope.",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The story clearly defines the need to record identity and timestamp for approvals with no obvious ambiguity.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Condition"
+        ],
+        "rationale": "It is ambiguous whether risk classification is a strict binary choice or if other classifications exist.",
+        "overall": 3
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "'Rollback planning' is vague. It is unclear if this refers to a boolean flag, a document attachment, or a link to an external system.",
+        "overall": 3
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope",
+          "Referential"
+        ],
+        "rationale": "It is unclear how 'checks' differ from 'evidence' or 'gate criteria' mentioned in other stories, leading to scope overlap.",
+        "overall": 3
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope",
+          "Referential"
+        ],
+        "rationale": "The distinction between 'mandatory checks' here and 'mandatory criteria' in Story 2 is highly ambiguous and likely redundant.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "The phrase 'key evidence' lacks a strict definition of what specific data points are included in the summary.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Scope"
+        ],
+        "rationale": "The 'emergency handling path' and 'exception path' are undefined. It is unclear what rules, approvals, or checks are bypassed or altered.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: viewing consolidated evidence."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by reducing the need to chase updates."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need without dictating the UI or backend design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Core domain boundaries for 'multiple tools' and 'testing and compliance checks' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the specific integration targets and data formats."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The terms 'evidence', 'testing and compliance checks', and 'multiple tools' lack defined boundaries, making it impossible to know how many or which integrations are required."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent, though AC 1 and 4 overlap slightly regarding evidence display."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'missing evidence' without a defined list of required sources."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Expected visual indications are specified."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define what constitutes valid evidence or which tools are supported."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct aspects of the view."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing release gate criteria."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the need for clear standards in release readiness."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem without dictating the solution."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "It is unclear where 'explicit release gate criteria' originate or how they are configured."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation requires clarification on how criteria are attached to a release."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Action"
+            ],
+            "ambiguity_explanation": "It is unclear how gate criteria are defined, whether they are global or per-release, and who configures them."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC 2 and 3 are just splitting the display of a single property (mandatory vs advisory)."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once criteria configuration is defined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Clear visual states are defined."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not cover how criteria are evaluated or sourced."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially fragments the display of the criterion type into multiple ACs."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing approval status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Free of implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for tracking outstanding approvals."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user needs."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding how 'required reviewers' are determined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Slightly difficult to estimate without knowing the reviewer assignment logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The mechanism for identifying 'required reviewers' is not specified, leaving a minor gap in scope."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC 2 and 3 simply enumerate the states of a single status field."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable states."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Clear observable outcomes."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the basic states of approval."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragments the display of a single status field into multiple criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on recording approval decisions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports the auditability constraint."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the need without dictating database schema."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and straightforward."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Penalized due to severe artificial fragmentation in acceptance criteria."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The story clearly defines the need to record identity and timestamp for approvals with no obvious ambiguity."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC 1 and 2 split a single save action into two separate criteria."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "History view provides clear observability."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the necessary data points."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "Severe fragmentation: splitting the saving of one record (identity and time) into multiple sequential clauses."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on assigning a risk classification."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports handling mixed risk levels as per constraints."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the classification need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Slightly unclear if 'low risk' and 'sensitive' are the only two options."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Small and easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Condition"
+            ],
+            "ambiguity_explanation": "It is ambiguous whether risk classification is a strict binary choice or if other classifications exist."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC 2 and 3 enumerate the display of the two classification states."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visible in the release summary."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers assignment and display."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragments the display of an enum field into multiple ACs."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing rollback planning."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports recovery readiness."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The format and definition of 'rollback planning' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Hard to estimate without knowing if rollback planning is a text field, a file, or a complex structured object."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "'Rollback planning' is vague. It is unclear if this refers to a boolean flag, a document attachment, or a link to an external system."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC 1 and 4 overlap significantly regarding the presence of the planning."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Difficult to test without a definition of what constitutes valid rollback planning."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visibility is specified."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of the data structure."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Some repetition between seeing it exists and it being part of readiness evidence."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing check statuses."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps identify blockers quickly."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The term 'checks' overlaps ambiguously with 'evidence' from Story 1 and 'criteria' from Story 2."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation is hindered by the unclear relationship between checks, evidence, and criteria."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Referential"
+            ],
+            "ambiguity_explanation": "It is unclear how 'checks' differ from 'evidence' or 'gate criteria' mentioned in other stories, leading to scope overlap."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC 2 and 3 enumerate the display of different check statuses."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Testable states."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Clear visual outcomes."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main statuses."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificial fragmentation of status display into multiple criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on separating mandatory and advisory checks."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports consistent gate rules."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user needs."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Heavy overlap with Story 2, creating ambiguity about whether 'checks' and 'criteria' are the same entity."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Hard to estimate independently due to overlap with Story 2."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The distinction between 'mandatory checks' here and 'mandatory criteria' in Story 2 is highly ambiguous and likely redundant."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC 2 and 3 enumerate the blocking behavior of the two check types."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable logic."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Observable outcomes."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the behavioral difference."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Moderate fragmentation of the evaluation logic."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing a decision summary."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Aids communication with stakeholders."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for a summary."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "The definition of 'key evidence' is slightly subjective."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, though summary contents need final definition."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "The phrase 'key evidence' lacks a strict definition of what specific data points are included in the summary."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC 2 and 3 are just the two boolean states of the outcome mentioned in AC 1."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once 'key evidence' is defined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visible summary."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main outcomes."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragments the display of the readiness outcome into multiple ACs."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on tracking emergency changes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of emergency changes bypassing standard flows."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on tracking the exception."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The routing logic and rules for the 'emergency handling path' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining the actual workflow rules for emergency changes."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The 'emergency handling path' and 'exception path' are undefined. It is unclear what rules, approvals, or checks are bypassed or altered."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC 1 and 2 enumerate the display of the two path types."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test an undefined workflow."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visibility of the path is specified."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual behavior or rules of the emergency path."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Moderate fragmentation of path visibility."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Terminology overlaps and potentially conflicts across stories (e.g., 'evidence' vs 'checks' vs 'gate criteria')."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant feature bundling and overlap; Story 2 and Story 8 duplicate the concept of mandatory vs advisory requirements."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist; most stories rely on undefined core concepts like how a release, criteria, and checks are linked."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist regarding how integrations are configured, how reviewers are assigned, and how criteria are defined."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

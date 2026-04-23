@@ -1,0 +1,1472 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S16_fleet_maintenance_planner",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:08:17.252152+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S16_fleet_maintenance_planner",
+    "problem": {
+      "title": "Fleet Preventive Maintenance Planner",
+      "problem_statement": "A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.",
+      "constraints": [
+        "vehicles have different duty cycles",
+        "servicing reduces delivery capacity",
+        "breakdowns create cascading delays",
+        "maintenance slots are limited"
+      ],
+      "stakeholder_notes": [
+        "fleet maintenance team",
+        "dispatch planners",
+        "drivers",
+        "operations managers"
+      ],
+      "extra": {
+        "industry": "Logistics",
+        "difficulty": "medium",
+        "problem_type": [
+          "maintenance scheduling",
+          "prediction",
+          "asset operations"
+        ],
+        "system_context": "The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records.",
+        "success_metrics": [
+          "lower unplanned downtime",
+          "better service scheduling",
+          "higher vehicle availability",
+          "reduced emergency repair cost"
+        ],
+        "ambiguity_triggers": [
+          "what risk threshold should trigger preventive work",
+          "how scheduling conflicts should be resolved",
+          "how much prediction confidence is enough"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P16",
+      "name": "Gareth Flynn",
+      "description": "Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.",
+      "goals": [
+        "prevent breakdowns",
+        "keep vehicles available",
+        "make schedules realistic",
+        "reduce reactive repairs"
+      ],
+      "constraints": [
+        "limited workshop capacity",
+        "tight route commitments",
+        "uneven sensor and data quality"
+      ],
+      "domain_context": {
+        "role": "Fleet Maintenance Supervisor",
+        "decision_style": "practical and uptime-focused",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers actionable alerts",
+          "values mechanic judgment alongside system suggestions"
+        ],
+        "pain_points": [
+          "reactive repairs",
+          "missed service windows",
+          "poor coordination with dispatch"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.",
+      "acceptance_criteria": [
+        "Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.",
+        "Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.",
+        "Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.",
+        "Given the ranking is refreshed after source records change, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records."
+      ],
+      "nfrs": [
+        "The ranking must support mixed vehicle types including vans and trucks."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.",
+      "acceptance_criteria": [
+        "Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.",
+        "Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.",
+        "Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.",
+        "Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records."
+      ],
+      "nfrs": [
+        "The explanation must be understandable to a user with moderate technical level."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.",
+      "acceptance_criteria": [
+        "Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.",
+        "Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.",
+        "Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.",
+        "Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown."
+      ],
+      "nfrs": [
+        "The capability must support scheduling for vehicles with different duty cycles."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.",
+      "acceptance_criteria": [
+        "Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.",
+        "Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.",
+        "Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.",
+        "Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity."
+      ],
+      "nfrs": [
+        "The calendar must reflect limited workshop capacity."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.",
+      "acceptance_criteria": [
+        "Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.",
+        "Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.",
+        "Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.",
+        "Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period."
+      ],
+      "nfrs": [
+        "The scheduling view must support tight route commitments."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.",
+      "acceptance_criteria": [
+        "Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.",
+        "Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.",
+        "Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.",
+        "Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle."
+      ],
+      "nfrs": [
+        "The comparison must help maintain higher vehicle availability."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.",
+      "acceptance_criteria": [
+        "Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.",
+        "Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.",
+        "Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.",
+        "Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction."
+      ],
+      "nfrs": [
+        "Alerts must be actionable for maintenance planning."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.",
+      "acceptance_criteria": [
+        "Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.",
+        "Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.",
+        "Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.",
+        "Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support."
+      ],
+      "nfrs": [
+        "The workflow must support practical review by maintenance staff."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.",
+      "acceptance_criteria": [
+        "Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.",
+        "Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.",
+        "Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.",
+        "Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes."
+      ],
+      "nfrs": [
+        "The tracking must help reduce unplanned downtime."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.",
+      "acceptance_criteria": [
+        "Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.",
+        "Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.",
+        "Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.",
+        "Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review."
+      ],
+      "nfrs": [
+        "The refresh must handle uneven sensor and data quality."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S16_fleet_maintenance_planner",
+        "problem": {
+          "title": "Fleet Preventive Maintenance Planner",
+          "problem_statement": "A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.",
+          "constraints": [
+            "vehicles have different duty cycles",
+            "servicing reduces delivery capacity",
+            "breakdowns create cascading delays",
+            "maintenance slots are limited"
+          ],
+          "stakeholder_notes": [
+            "fleet maintenance team",
+            "dispatch planners",
+            "drivers",
+            "operations managers"
+          ],
+          "success_metrics": [
+            "lower unplanned downtime",
+            "better service scheduling",
+            "higher vehicle availability",
+            "reduced emergency repair cost"
+          ],
+          "ambiguity_triggers": [
+            "what risk threshold should trigger preventive work",
+            "how scheduling conflicts should be resolved",
+            "how much prediction confidence is enough"
+          ],
+          "industry": "Logistics",
+          "difficulty": "medium",
+          "problem_type": [
+            "maintenance scheduling",
+            "prediction",
+            "asset operations"
+          ],
+          "system_context": "The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records."
+        },
+        "persona": {
+          "name": "Gareth Flynn",
+          "description": "Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.",
+          "role": "Fleet Maintenance Supervisor",
+          "goals": [
+            "prevent breakdowns",
+            "keep vehicles available",
+            "make schedules realistic",
+            "reduce reactive repairs"
+          ],
+          "constraints": [
+            "limited workshop capacity",
+            "tight route commitments",
+            "uneven sensor and data quality"
+          ],
+          "pain_points": [
+            "reactive repairs",
+            "missed service windows",
+            "poor coordination with dispatch"
+          ],
+          "decision_style": "practical and uptime-focused",
+          "biases": [
+            "prefers actionable alerts",
+            "values mechanic judgment alongside system suggestions"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S16_fleet_maintenance_planner\",\n  \"problem\": {\n    \"title\": \"Fleet Preventive Maintenance Planner\",\n    \"problem_statement\": \"A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.\",\n    \"constraints\": [\n      \"vehicles have different duty cycles\",\n      \"servicing reduces delivery capacity\",\n      \"breakdowns create cascading delays\",\n      \"maintenance slots are limited\"\n    ],\n    \"stakeholder_notes\": [\n      \"fleet maintenance team\",\n      \"dispatch planners\",\n      \"drivers\",\n      \"operations managers\"\n    ],\n    \"success_metrics\": [\n      \"lower unplanned downtime\",\n      \"better service scheduling\",\n      \"higher vehicle availability\",\n      \"reduced emergency repair cost\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what risk threshold should trigger preventive work\",\n      \"how scheduling conflicts should be resolved\",\n      \"how much prediction confidence is enough\"\n    ],\n    \"industry\": \"Logistics\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"maintenance scheduling\",\n      \"prediction\",\n      \"asset operations\"\n    ],\n    \"system_context\": \"The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records.\"\n  },\n  \"persona\": {\n    \"name\": \"Gareth Flynn\",\n    \"description\": \"Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.\",\n    \"role\": \"Fleet Maintenance Supervisor\",\n    \"goals\": [\n      \"prevent breakdowns\",\n      \"keep vehicles available\",\n      \"make schedules realistic\",\n      \"reduce reactive repairs\"\n    ],\n    \"constraints\": [\n      \"limited workshop capacity\",\n      \"tight route commitments\",\n      \"uneven sensor and data quality\"\n    ],\n    \"pain_points\": [\n      \"reactive repairs\",\n      \"missed service windows\",\n      \"poor coordination with dispatch\"\n    ],\n    \"decision_style\": \"practical and uptime-focused\",\n    \"biases\": [\n      \"prefers actionable alerts\",\n      \"values mechanic judgment alongside system suggestions\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\"acceptance_criteria\":[\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\"Given the ranking is refreshed, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"],\"nfrs\":[\"The ranking must support mixed vehicle types including vans and trucks.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\",\"acceptance_criteria\":[\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\",\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\",\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\",\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\"],\"nfrs\":[\"The explanation must be understandable to a user with moderate technical level.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\",\"acceptance_criteria\":[\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\",\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\",\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\",\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\"],\"nfrs\":[\"The capability must support scheduling for vehicles with different duty cycles.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\",\"acceptance_criteria\":[\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\",\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\",\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\",\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\"],\"nfrs\":[\"The calendar must reflect limited workshop capacity.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\",\"acceptance_criteria\":[\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\",\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\",\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\",\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\"],\"nfrs\":[\"The scheduling view must support tight route commitments.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\",\"acceptance_criteria\":[\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\",\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\",\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\",\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\"],\"nfrs\":[\"The comparison must help maintain higher vehicle availability.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\",\"acceptance_criteria\":[\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\",\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\",\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\",\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\"],\"nfrs\":[\"Alerts must be actionable for maintenance planning.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\",\"acceptance_criteria\":[\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\",\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\",\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\",\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\"],\"nfrs\":[\"The workflow must support practical review by maintenance staff.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\",\"acceptance_criteria\":[\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\",\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\",\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\",\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\"],\"nfrs\":[\"The tracking must help reduce unplanned downtime.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\",\"acceptance_criteria\":[\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\",\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\",\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\",\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\"],\"nfrs\":[\"The record view must support moderate operational review speed.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\",\"acceptance_criteria\":[\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\",\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\",\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\",\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\"],\"nfrs\":[\"The refresh must handle uneven sensor and data quality.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\"acceptance_criteria\":[\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\"Given the ranking is refreshed, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"],\"nfrs\":[\"The ranking must support mixed vehicle types including vans and trucks.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\",\"acceptance_criteria\":[\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\",\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\",\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\",\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\"],\"nfrs\":[\"The explanation must be understandable to a user with moderate technical level.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\",\"acceptance_criteria\":[\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\",\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\",\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\",\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\"],\"nfrs\":[\"The capability must support scheduling for vehicles with different duty cycles.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\",\"acceptance_criteria\":[\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\",\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\",\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\",\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\"],\"nfrs\":[\"The calendar must reflect limited workshop capacity.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\",\"acceptance_criteria\":[\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\",\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\",\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\",\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\"],\"nfrs\":[\"The scheduling view must support tight route commitments.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\",\"acceptance_criteria\":[\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\",\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\",\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\",\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\"],\"nfrs\":[\"The comparison must help maintain higher vehicle availability.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\",\"acceptance_criteria\":[\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\",\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\",\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\",\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\"],\"nfrs\":[\"Alerts must be actionable for maintenance planning.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\",\"acceptance_criteria\":[\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\",\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\",\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\",\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\"],\"nfrs\":[\"The workflow must support practical review by maintenance staff.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\",\"acceptance_criteria\":[\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\",\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\",\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\",\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\"],\"nfrs\":[\"The tracking must help reduce unplanned downtime.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\",\"acceptance_criteria\":[\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\",\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\",\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\",\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\"],\"nfrs\":[\"The record view must support moderate operational review speed.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\",\"acceptance_criteria\":[\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\",\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\",\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\",\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\"],\"nfrs\":[\"The refresh must handle uneven sensor and data quality.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\"acceptance_criteria\":[\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\"Given the ranking is refreshed, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"],\"nfrs\":[\"The ranking must support mixed vehicle types including vans and trucks.\"]},{\"user_story\"",
+      "usage": {
+        "prompt_tokens": 876,
+        "completion_tokens": 1777,
+        "total_tokens": 2653
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 7213,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S16_fleet_maintenance_planner",
+        "problem": {
+          "title": "Fleet Preventive Maintenance Planner",
+          "problem_statement": "A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.",
+          "constraints": [
+            "vehicles have different duty cycles",
+            "servicing reduces delivery capacity",
+            "breakdowns create cascading delays",
+            "maintenance slots are limited"
+          ],
+          "stakeholder_notes": [
+            "fleet maintenance team",
+            "dispatch planners",
+            "drivers",
+            "operations managers"
+          ],
+          "success_metrics": [
+            "lower unplanned downtime",
+            "better service scheduling",
+            "higher vehicle availability",
+            "reduced emergency repair cost"
+          ],
+          "ambiguity_triggers": [
+            "what risk threshold should trigger preventive work",
+            "how scheduling conflicts should be resolved",
+            "how much prediction confidence is enough"
+          ],
+          "industry": "Logistics",
+          "difficulty": "medium",
+          "problem_type": [
+            "maintenance scheduling",
+            "prediction",
+            "asset operations"
+          ],
+          "system_context": "The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records."
+        },
+        "persona": {
+          "name": "Gareth Flynn",
+          "description": "Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.",
+          "role": "Fleet Maintenance Supervisor",
+          "goals": [
+            "prevent breakdowns",
+            "keep vehicles available",
+            "make schedules realistic",
+            "reduce reactive repairs"
+          ],
+          "constraints": [
+            "limited workshop capacity",
+            "tight route commitments",
+            "uneven sensor and data quality"
+          ],
+          "pain_points": [
+            "reactive repairs",
+            "missed service windows",
+            "poor coordination with dispatch"
+          ],
+          "decision_style": "practical and uptime-focused",
+          "biases": [
+            "prefers actionable alerts",
+            "values mechanic judgment alongside system suggestions"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\"stories\":[{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\"acceptance_criteria\":[\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\"Given the ranking is refreshed, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"],\"nfrs\":[\"The ranking must support mixed vehicle types including vans and trucks.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\",\"acceptance_criteria\":[\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\",\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\",\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\",\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\"],\"nfrs\":[\"The explanation must be understandable to a user with moderate technical level.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\",\"acceptance_criteria\":[\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\",\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\",\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\",\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\"],\"nfrs\":[\"The capability must support scheduling for vehicles with different duty cycles.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\",\"acceptance_criteria\":[\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\",\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\",\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\",\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\"],\"nfrs\":[\"The calendar must reflect limited workshop capacity.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\",\"acceptance_criteria\":[\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\",\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\",\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\",\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\"],\"nfrs\":[\"The scheduling view must support tight route commitments.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\",\"acceptance_criteria\":[\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\",\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\",\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\",\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\"],\"nfrs\":[\"The comparison must help maintain higher vehicle availability.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\",\"acceptance_criteria\":[\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\",\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\",\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\",\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\"],\"nfrs\":[\"Alerts must be actionable for maintenance planning.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\",\"acceptance_criteria\":[\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\",\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\",\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\",\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\"],\"nfrs\":[\"The workflow must support practical review by maintenance staff.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\",\"acceptance_criteria\":[\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\",\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\",\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\",\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\"],\"nfrs\":[\"The tracking must help reduce unplanned downtime.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\",\"acceptance_criteria\":[\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\",\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\",\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\",\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\"],\"nfrs\":[\"The record view must support moderate operational review speed.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\",\"acceptance_criteria\":[\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\",\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\",\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\",\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\"],\"nfrs\":[\"The refresh must handle uneven sensor and data quality.\"]}]}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S16_fleet_maintenance_planner\",\n  \"problem\": {\n    \"title\": \"Fleet Preventive Maintenance Planner\",\n    \"problem_statement\": \"A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.\",\n    \"constraints\": [\n      \"vehicles have different duty cycles\",\n      \"servicing reduces delivery capacity\",\n      \"breakdowns create cascading delays\",\n      \"maintenance slots are limited\"\n    ],\n    \"stakeholder_notes\": [\n      \"fleet maintenance team\",\n      \"dispatch planners\",\n      \"drivers\",\n      \"operations managers\"\n    ],\n    \"success_metrics\": [\n      \"lower unplanned downtime\",\n      \"better service scheduling\",\n      \"higher vehicle availability\",\n      \"reduced emergency repair cost\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what risk threshold should trigger preventive work\",\n      \"how scheduling conflicts should be resolved\",\n      \"how much prediction confidence is enough\"\n    ],\n    \"industry\": \"Logistics\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"maintenance scheduling\",\n      \"prediction\",\n      \"asset operations\"\n    ],\n    \"system_context\": \"The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records.\"\n  },\n  \"persona\": {\n    \"name\": \"Gareth Flynn\",\n    \"description\": \"Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.\",\n    \"role\": \"Fleet Maintenance Supervisor\",\n    \"goals\": [\n      \"prevent breakdowns\",\n      \"keep vehicles available\",\n      \"make schedules realistic\",\n      \"reduce reactive repairs\"\n    ],\n    \"constraints\": [\n      \"limited workshop capacity\",\n      \"tight route commitments\",\n      \"uneven sensor and data quality\"\n    ],\n    \"pain_points\": [\n      \"reactive repairs\",\n      \"missed service windows\",\n      \"poor coordination with dispatch\"\n    ],\n    \"decision_style\": \"practical and uptime-focused\",\n    \"biases\": [\n      \"prefers actionable alerts\",\n      \"values mechanic judgment alongside system suggestions\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\\\",\\\"acceptance_criteria\\\":[\\\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\\\",\\\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\\\",\\\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\\\",\\\"Given the ranking is refreshed, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\\\"],\\\"nfrs\\\":[\\\"The ranking must support mixed vehicle types including vans and trucks.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\\\",\\\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\\\",\\\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\\\",\\\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\\\"],\\\"nfrs\\\":[\\\"The explanation must be understandable to a user with moderate technical level.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\\\",\\\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\\\",\\\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\\\",\\\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\\\"],\\\"nfrs\\\":[\\\"The capability must support scheduling for vehicles with different duty cycles.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\\\",\\\"acceptance_criteria\\\":[\\\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\\\",\\\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\\\",\\\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\\\",\\\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\\\"],\\\"nfrs\\\":[\\\"The calendar must reflect limited workshop capacity.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\\\",\\\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\\\",\\\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\\\",\\\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\\\"],\\\"nfrs\\\":[\\\"The scheduling view must support tight route commitments.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\\\",\\\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\\\",\\\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\\\",\\\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\\\"],\\\"nfrs\\\":[\\\"The comparison must help maintain higher vehicle availability.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\\\",\\\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\\\",\\\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\\\",\\\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\\\"],\\\"nfrs\\\":[\\\"Alerts must be actionable for maintenance planning.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\\\",\\\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\\\",\\\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\\\",\\\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\\\"],\\\"nfrs\\\":[\\\"The workflow must support practical review by maintenance staff.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\\\",\\\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\\\",\\\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\\\",\\\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\\\"],\\\"nfrs\\\":[\\\"The tracking must help reduce unplanned downtime.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\\\",\\\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\\\",\\\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\\\",\\\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\\\"],\\\"nfrs\\\":[\\\"The record view must support moderate operational review speed.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\\\",\\\"acceptance_criteria\\\":[\\\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\\\",\\\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\\\",\\\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\\\",\\\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\\\"],\\\"nfrs\\\":[\\\"The refresh must handle uneven sensor and data quality.\\\"]}]}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\"acceptance_criteria\":[\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\"Given the ranking is refreshed after source records change, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"],\"nfrs\":[\"The ranking must support mixed vehicle types including vans and trucks.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\",\"acceptance_criteria\":[\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\",\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\",\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\",\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\"],\"nfrs\":[\"The explanation must be understandable to a user with moderate technical level.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\",\"acceptance_criteria\":[\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\",\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\",\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\",\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\"],\"nfrs\":[\"The capability must support scheduling for vehicles with different duty cycles.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\",\"acceptance_criteria\":[\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\",\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\",\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\",\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\"],\"nfrs\":[\"The calendar must reflect limited workshop capacity.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\",\"acceptance_criteria\":[\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\",\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\",\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\",\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\"],\"nfrs\":[\"The scheduling view must support tight route commitments.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\",\"acceptance_criteria\":[\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\",\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\",\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\",\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\"],\"nfrs\":[\"The comparison must help maintain higher vehicle availability.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\",\"acceptance_criteria\":[\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\",\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\",\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\",\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\"],\"nfrs\":[\"Alerts must be actionable for maintenance planning.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\",\"acceptance_criteria\":[\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\",\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\",\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\",\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\"],\"nfrs\":[\"The workflow must support practical review by maintenance staff.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\",\"acceptance_criteria\":[\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\",\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\",\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\",\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\"],\"nfrs\":[\"The tracking must help reduce unplanned downtime.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\",\"acceptance_criteria\":[\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\",\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\",\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\",\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\"],\"nfrs\":[\"The record view must support moderate operational review speed.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\",\"acceptance_criteria\":[\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\",\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\",\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\",\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\"],\"nfrs\":[\"The refresh must handle uneven sensor and data quality.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\"acceptance_criteria\":[\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\"Given the ranking is refreshed after source records change, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"],\"nfrs\":[\"The ranking must support mixed vehicle types including vans and trucks.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\",\"acceptance_criteria\":[\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\",\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\",\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\",\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\"],\"nfrs\":[\"The explanation must be understandable to a user with moderate technical level.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\",\"acceptance_criteria\":[\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\",\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\",\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\",\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\"],\"nfrs\":[\"The capability must support scheduling for vehicles with different duty cycles.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\",\"acceptance_criteria\":[\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\",\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\",\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\",\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\"],\"nfrs\":[\"The calendar must reflect limited workshop capacity.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\",\"acceptance_criteria\":[\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\",\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\",\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\",\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\"],\"nfrs\":[\"The scheduling view must support tight route commitments.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\",\"acceptance_criteria\":[\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\",\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\",\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\",\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\"],\"nfrs\":[\"The comparison must help maintain higher vehicle availability.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\",\"acceptance_criteria\":[\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\",\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\",\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\",\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\"],\"nfrs\":[\"Alerts must be actionable for maintenance planning.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\",\"acceptance_criteria\":[\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\",\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\",\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\",\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\"],\"nfrs\":[\"The workflow must support practical review by maintenance staff.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\",\"acceptance_criteria\":[\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\",\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\",\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\",\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\"],\"nfrs\":[\"The tracking must help reduce unplanned downtime.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\",\"acceptance_criteria\":[\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\",\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\",\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\",\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\"],\"nfrs\":[\"The record view must support moderate operational review speed.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\",\"acceptance_criteria\":[\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\",\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\",\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\",\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\"],\"nfrs\":[\"The refresh must handle uneven sensor and data quality.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\"acceptance_criteria\":[\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\"Given the ranking is refreshed after source records change, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"],\"nfrs\":[\"The ranking must support mixed vehicle types including vans ",
+      "usage": {
+        "prompt_tokens": 2793,
+        "completion_tokens": 1781,
+        "total_tokens": 4574
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5527,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S16_fleet_maintenance_planner",
+        "problem": {
+          "title": "Fleet Preventive Maintenance Planner",
+          "problem_statement": "A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.",
+          "constraints": [
+            "vehicles have different duty cycles",
+            "servicing reduces delivery capacity",
+            "breakdowns create cascading delays",
+            "maintenance slots are limited"
+          ],
+          "stakeholder_notes": [
+            "fleet maintenance team",
+            "dispatch planners",
+            "drivers",
+            "operations managers"
+          ],
+          "success_metrics": [
+            "lower unplanned downtime",
+            "better service scheduling",
+            "higher vehicle availability",
+            "reduced emergency repair cost"
+          ],
+          "ambiguity_triggers": [
+            "what risk threshold should trigger preventive work",
+            "how scheduling conflicts should be resolved",
+            "how much prediction confidence is enough"
+          ],
+          "industry": "Logistics",
+          "difficulty": "medium",
+          "problem_type": [
+            "maintenance scheduling",
+            "prediction",
+            "asset operations"
+          ],
+          "system_context": "The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records."
+        },
+        "persona": {
+          "name": "Gareth Flynn",
+          "description": "Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.",
+          "role": "Fleet Maintenance Supervisor",
+          "goals": [
+            "prevent breakdowns",
+            "keep vehicles available",
+            "make schedules realistic",
+            "reduce reactive repairs"
+          ],
+          "constraints": [
+            "limited workshop capacity",
+            "tight route commitments",
+            "uneven sensor and data quality"
+          ],
+          "pain_points": [
+            "reactive repairs",
+            "missed service windows",
+            "poor coordination with dispatch"
+          ],
+          "decision_style": "practical and uptime-focused",
+          "biases": [
+            "prefers actionable alerts",
+            "values mechanic judgment alongside system suggestions"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\"stories\":[{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\"acceptance_criteria\":[\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\"Given the ranking is refreshed, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"],\"nfrs\":[\"The ranking must support mixed vehicle types including vans and trucks.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\",\"acceptance_criteria\":[\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\",\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\",\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\",\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\"],\"nfrs\":[\"The explanation must be understandable to a user with moderate technical level.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\",\"acceptance_criteria\":[\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\",\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\",\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\",\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\"],\"nfrs\":[\"The capability must support scheduling for vehicles with different duty cycles.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\",\"acceptance_criteria\":[\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\",\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\",\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\",\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\"],\"nfrs\":[\"The calendar must reflect limited workshop capacity.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\",\"acceptance_criteria\":[\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\",\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\",\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\",\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\"],\"nfrs\":[\"The scheduling view must support tight route commitments.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\",\"acceptance_criteria\":[\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\",\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\",\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\",\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\"],\"nfrs\":[\"The comparison must help maintain higher vehicle availability.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\",\"acceptance_criteria\":[\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\",\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\",\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\",\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\"],\"nfrs\":[\"Alerts must be actionable for maintenance planning.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\",\"acceptance_criteria\":[\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\",\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\",\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\",\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\"],\"nfrs\":[\"The workflow must support practical review by maintenance staff.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\",\"acceptance_criteria\":[\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\",\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\",\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\",\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\"],\"nfrs\":[\"The tracking must help reduce unplanned downtime.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\",\"acceptance_criteria\":[\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\",\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\",\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\",\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\"],\"nfrs\":[\"The record view must support moderate operational review speed.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\",\"acceptance_criteria\":[\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\",\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\",\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\",\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\"],\"nfrs\":[\"The refresh must handle uneven sensor and data quality.\"]}]}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\"acceptance_criteria\":[\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\"Given the ranking is refreshed after source records change, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"],\"nfrs\":[\"The ranking must support mixed vehicle types including vans and trucks.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\",\"acceptance_criteria\":[\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\",\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\",\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\",\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\"],\"nfrs\":[\"The explanation must be understandable to a user with moderate technical level.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\",\"acceptance_criteria\":[\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\",\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\",\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\",\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\"],\"nfrs\":[\"The capability must support scheduling for vehicles with different duty cycles.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\",\"acceptance_criteria\":[\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\",\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\",\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\",\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\"],\"nfrs\":[\"The calendar must reflect limited workshop capacity.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\",\"acceptance_criteria\":[\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\",\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\",\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\",\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\"],\"nfrs\":[\"The scheduling view must support tight route commitments.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\",\"acceptance_criteria\":[\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\",\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\",\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\",\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\"],\"nfrs\":[\"The comparison must help maintain higher vehicle availability.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\",\"acceptance_criteria\":[\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\",\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\",\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\",\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\"],\"nfrs\":[\"Alerts must be actionable for maintenance planning.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\",\"acceptance_criteria\":[\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\",\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\",\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\",\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\"],\"nfrs\":[\"The workflow must support practical review by maintenance staff.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\",\"acceptance_criteria\":[\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\",\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\",\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\",\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\"],\"nfrs\":[\"The tracking must help reduce unplanned downtime.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\",\"acceptance_criteria\":[\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\",\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\",\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\",\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\"],\"nfrs\":[\"The record view must support moderate operational review speed.\"]},{\"user_story\":\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\",\"acceptance_criteria\":[\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\",\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\",\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\",\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\"],\"nfrs\":[\"The refresh must handle uneven sensor and data quality.\"]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S16_fleet_maintenance_planner\",\n  \"problem\": {\n    \"title\": \"Fleet Preventive Maintenance Planner\",\n    \"problem_statement\": \"A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.\",\n    \"constraints\": [\n      \"vehicles have different duty cycles\",\n      \"servicing reduces delivery capacity\",\n      \"breakdowns create cascading delays\",\n      \"maintenance slots are limited\"\n    ],\n    \"stakeholder_notes\": [\n      \"fleet maintenance team\",\n      \"dispatch planners\",\n      \"drivers\",\n      \"operations managers\"\n    ],\n    \"success_metrics\": [\n      \"lower unplanned downtime\",\n      \"better service scheduling\",\n      \"higher vehicle availability\",\n      \"reduced emergency repair cost\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what risk threshold should trigger preventive work\",\n      \"how scheduling conflicts should be resolved\",\n      \"how much prediction confidence is enough\"\n    ],\n    \"industry\": \"Logistics\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"maintenance scheduling\",\n      \"prediction\",\n      \"asset operations\"\n    ],\n    \"system_context\": \"The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records.\"\n  },\n  \"persona\": {\n    \"name\": \"Gareth Flynn\",\n    \"description\": \"Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.\",\n    \"role\": \"Fleet Maintenance Supervisor\",\n    \"goals\": [\n      \"prevent breakdowns\",\n      \"keep vehicles available\",\n      \"make schedules realistic\",\n      \"reduce reactive repairs\"\n    ],\n    \"constraints\": [\n      \"limited workshop capacity\",\n      \"tight route commitments\",\n      \"uneven sensor and data quality\"\n    ],\n    \"pain_points\": [\n      \"reactive repairs\",\n      \"missed service windows\",\n      \"poor coordination with dispatch\"\n    ],\n    \"decision_style\": \"practical and uptime-focused\",\n    \"biases\": [\n      \"prefers actionable alerts\",\n      \"values mechanic judgment alongside system suggestions\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\\\",\\\"acceptance_criteria\\\":[\\\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\\\",\\\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\\\",\\\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\\\",\\\"Given the ranking is refreshed, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\\\"],\\\"nfrs\\\":[\\\"The ranking must support mixed vehicle types including vans and trucks.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\\\",\\\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\\\",\\\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\\\",\\\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\\\"],\\\"nfrs\\\":[\\\"The explanation must be understandable to a user with moderate technical level.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\\\",\\\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\\\",\\\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\\\",\\\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\\\"],\\\"nfrs\\\":[\\\"The capability must support scheduling for vehicles with different duty cycles.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\\\",\\\"acceptance_criteria\\\":[\\\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\\\",\\\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\\\",\\\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\\\",\\\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\\\"],\\\"nfrs\\\":[\\\"The calendar must reflect limited workshop capacity.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\\\",\\\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\\\",\\\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\\\",\\\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\\\"],\\\"nfrs\\\":[\\\"The scheduling view must support tight route commitments.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\\\",\\\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\\\",\\\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\\\",\\\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\\\"],\\\"nfrs\\\":[\\\"The comparison must help maintain higher vehicle availability.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\\\",\\\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\\\",\\\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\\\",\\\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\\\"],\\\"nfrs\\\":[\\\"Alerts must be actionable for maintenance planning.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\\\",\\\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\\\",\\\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\\\",\\\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\\\"],\\\"nfrs\\\":[\\\"The workflow must support practical review by maintenance staff.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\\\",\\\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\\\",\\\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\\\",\\\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\\\"],\\\"nfrs\\\":[\\\"The tracking must help reduce unplanned downtime.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\\\",\\\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\\\",\\\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\\\",\\\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\\\"],\\\"nfrs\\\":[\\\"The record view must support moderate operational review speed.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\\\",\\\"acceptance_criteria\\\":[\\\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\\\",\\\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\\\",\\\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\\\",\\\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\\\"],\\\"nfrs\\\":[\\\"The refresh must handle uneven sensor and data quality.\\\"]}]}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\\\",\\\"acceptance_criteria\\\":[\\\"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\\\",\\\"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\\\",\\\"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\\\",\\\"Given the ranking is refreshed after source records change, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\\\"],\\\"nfrs\\\":[\\\"The ranking must support mixed vehicle types including vans and trucks.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\\\",\\\"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\\\",\\\"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\\\",\\\"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\\\"],\\\"nfrs\\\":[\\\"The explanation must be understandable to a user with moderate technical level.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\\\",\\\"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\\\",\\\"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\\\",\\\"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\\\"],\\\"nfrs\\\":[\\\"The capability must support scheduling for vehicles with different duty cycles.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\\\",\\\"acceptance_criteria\\\":[\\\"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\\\",\\\"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\\\",\\\"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\\\",\\\"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\\\"],\\\"nfrs\\\":[\\\"The calendar must reflect limited workshop capacity.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\\\",\\\"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\\\",\\\"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\\\",\\\"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\\\"],\\\"nfrs\\\":[\\\"The scheduling view must support tight route commitments.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\\\",\\\"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\\\",\\\"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\\\",\\\"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\\\"],\\\"nfrs\\\":[\\\"The comparison must help maintain higher vehicle availability.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\\\",\\\"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\\\",\\\"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\\\",\\\"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\\\"],\\\"nfrs\\\":[\\\"Alerts must be actionable for maintenance planning.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\\\",\\\"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\\\",\\\"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\\\",\\\"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\\\"],\\\"nfrs\\\":[\\\"The workflow must support practical review by maintenance staff.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\\\",\\\"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\\\",\\\"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\\\",\\\"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\\\"],\\\"nfrs\\\":[\\\"The tracking must help reduce unplanned downtime.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to see maintenance history alongside breakdown records for each vehicle so that I can make realistic decisions about future servicing.\\\",\\\"acceptance_criteria\\\":[\\\"Given a vehicle record exists, When I open it, Then I can see its service history and breakdown records together.\\\",\\\"Given a vehicle has multiple maintenance events, When I review the history, Then the events are shown in a way that preserves their sequence.\\\",\\\"Given a vehicle has a breakdown record, When I view the record, Then the breakdown is associated with that vehicle’s maintenance history.\\\",\\\"Given no breakdown records exist for a vehicle, When I open its record, Then the breakdown section is shown as empty rather than hidden.\\\"],\\\"nfrs\\\":[\\\"The record view must support moderate operational review speed.\\\"]},{\\\"user_story\\\":\\\"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\\\",\\\"acceptance_criteria\\\":[\\\"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\\\",\\\"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\\\",\\\"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\\\",\\\"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\\\"],\\\"nfrs\\\":[\\\"The refresh must handle uneven sensor and data quality.\\\"]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\n      \"acceptance_criteria\": [\n        \"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\n        \"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\n        \"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\n        \"Given the ranking is refreshed after source records change, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"\n      ],\n      \"nfrs\": [\n        \"The ranking must support mixed vehicle types including vans and trucks.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\",\n        \"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\",\n        \"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\",\n        \"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\"\n      ],\n      \"nfrs\": [\n        \"The explanation must be understandable to a user with moderate technical level.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\",\n        \"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\",\n        \"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\",\n        \"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\"\n      ],\n      \"nfrs\": [\n        \"The capability must support scheduling for vehicles with different duty cycles.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\",\n      \"acceptance_criteria\": [\n        \"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\",\n        \"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\",\n        \"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\",\n        \"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\"\n      ],\n      \"nfrs\": [\n        \"The calendar must reflect limited workshop capacity.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\",\n        \"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\",\n        \"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\",\n        \"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\"\n      ],\n      \"nfrs\": [\n        \"The scheduling view must support tight route commitments.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\",\n      \"acceptance_criteria\": [\n        \"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\",\n        \"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\",\n        \"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\",\n        \"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\"\n      ],\n      \"nfrs\": [\n        \"The comparison must help maintain higher vehicle availability.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\",\n        \"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\",\n        \"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\",\n        \"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\"\n      ],\n      \"nfrs\": [\n        \"Alerts must be actionable for maintenance planning.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\",\n        \"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\",\n        \"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\",\n        \"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\"\n      ],\n      \"nfrs\": [\n        \"The workflow must support practical review by maintenance staff.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\",\n        \"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\",\n        \"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\",\n        \"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\"\n      ],\n      \"nfrs\": [\n        \"The tracking must help reduce unplanned downtime.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\",\n      \"acceptance_criteria\": [\n        \"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\",\n        \"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\",\n        \"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\",\n        \"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\"\n      ],\n      \"nfrs\": [\n        \"The refresh must handle uneven sensor and data quality.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": []\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\n      \"acceptance_criteria\": [\n        \"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\n        \"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\n        \"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\n        \"Given the ranking is refreshed after source records change, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"\n      ],\n      \"nfrs\": [\n        \"The ranking must support mixed vehicle types including vans and trucks.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to view the factors behind a maintenance prediction so that I can judge whether the recommendation is practical.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle has a predicted maintenance need, When I open the vehicle details, Then I can see the mileage, service history, and breakdown records used in the prediction.\",\n        \"Given a vehicle prediction is shown, When I review the details, Then I can see the prediction confidence if it is available.\",\n        \"Given the system cannot use a record because of uneven data quality, When I view the prediction details, Then the unavailable or unusable record is identified as not used.\",\n        \"Given a prediction is displayed, When I compare it with the vehicle history, Then I can trace the recommendation back to the relevant maintenance records.\"\n      ],\n      \"nfrs\": [\n        \"The explanation must be understandable to a user with moderate technical level.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to create preventive maintenance jobs from predicted needs so that I can reduce unplanned breakdowns.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle is flagged as needing preventive work, When I create a maintenance job, Then the job is added to the servicing plan for that vehicle.\",\n        \"Given a maintenance job is created, When the job is saved, Then the vehicle is marked as scheduled for service.\",\n        \"Given a vehicle already has a planned maintenance job, When I attempt to create another preventive job for the same need, Then the system shows the existing job instead of creating a duplicate.\",\n        \"Given a preventive job is created, When I review the job details, Then the vehicle identifier and service reason are shown.\"\n      ],\n      \"nfrs\": [\n        \"The capability must support scheduling for vehicles with different duty cycles.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to see available workshop maintenance slots so that I can place servicing only where capacity exists.\",\n      \"acceptance_criteria\": [\n        \"Given the workshop has limited capacity, When I view the planning calendar, Then I see only the available maintenance slots.\",\n        \"Given a slot is already allocated to another vehicle, When I view the planning calendar, Then the slot is shown as unavailable.\",\n        \"Given I select a vehicle for service, When I browse slots, Then the planner shows slots that can accommodate that vehicle.\",\n        \"Given the available slots change, When the calendar is refreshed, Then the slot availability updates to match the current workshop capacity.\"\n      ],\n      \"nfrs\": [\n        \"The calendar must reflect limited workshop capacity.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to schedule servicing around delivery commitments so that maintenance reduces disruption to route operations.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle has a scheduled delivery commitment, When I propose a maintenance slot, Then the planner shows whether the slot conflicts with that commitment.\",\n        \"Given a maintenance slot overlaps a delivery commitment, When I try to schedule it, Then the system warns me about the conflict before saving.\",\n        \"Given a maintenance slot does not overlap a delivery commitment, When I save the schedule, Then the servicing is recorded without a conflict warning.\",\n        \"Given a vehicle is already assigned to service, When dispatch views the route plan, Then the vehicle is shown as unavailable during the service period.\"\n      ],\n      \"nfrs\": [\n        \"The scheduling view must support tight route commitments.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to compare maintenance options by their impact on vehicle availability so that I can choose the least disruptive schedule.\",\n      \"acceptance_criteria\": [\n        \"Given multiple open maintenance slots exist, When I compare options for a vehicle, Then I can see the vehicle availability impact for each slot.\",\n        \"Given one slot removes a vehicle from service for a longer period than another slot, When I compare the options, Then the longer-impact slot is identified as reducing availability more.\",\n        \"Given I select a maintenance slot, When I review the choice, Then the selected slot remains linked to the vehicle’s maintenance job.\",\n        \"Given a schedule choice is changed, When I save the new slot, Then the previous slot is released for use by another vehicle.\"\n      ],\n      \"nfrs\": [\n        \"The comparison must help maintain higher vehicle availability.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to receive actionable alerts for vehicles at elevated breakdown risk so that I can intervene before failures occur.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle’s predicted maintenance need exceeds the system’s risk trigger, When the planner runs, Then I receive an alert for that vehicle.\",\n        \"Given an alert is generated, When I view it, Then it identifies the vehicle and the reason for the alert.\",\n        \"Given a vehicle is already scheduled for preventive maintenance, When the planner runs again, Then the same open risk alert is not duplicated for that scheduled need.\",\n        \"Given a vehicle’s risk level changes, When the planner refreshes, Then the alert state updates to match the latest prediction.\"\n      ],\n      \"nfrs\": [\n        \"Alerts must be actionable for maintenance planning.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to record mechanic judgment on a predicted maintenance need so that I can combine system suggestions with workshop expertise.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle has a maintenance prediction, When I open the review screen, Then I can enter mechanic judgment on the recommendation.\",\n        \"Given mechanic judgment is saved, When I reopen the vehicle record, Then the judgment is displayed with the prediction.\",\n        \"Given a mechanic rejects a recommendation, When the decision is saved, Then the planner keeps the mechanic judgment attached to that vehicle’s maintenance record.\",\n        \"Given a mechanic supports the recommendation, When the decision is saved, Then the maintenance record reflects that support.\"\n      ],\n      \"nfrs\": [\n        \"The workflow must support practical review by maintenance staff.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to track vehicles that miss a service window so that I can reschedule them before they break down.\",\n      \"acceptance_criteria\": [\n        \"Given a vehicle has an upcoming maintenance window, When the window passes without a completed service, Then the vehicle is marked as having missed the service window.\",\n        \"Given a vehicle is marked as missed, When I open its record, Then I can see the original maintenance window that was missed.\",\n        \"Given a missed service window is identified, When I reschedule the vehicle, Then the vehicle can be assigned a new maintenance slot.\",\n        \"Given a vehicle is rescheduled after missing service, When I view the schedule, Then the new slot replaces the missed one for planning purposes.\"\n      ],\n      \"nfrs\": [\n        \"The tracking must help reduce unplanned downtime.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to refresh predictions from updated mileage, service history, and breakdown records so that I can keep maintenance planning current.\",\n      \"acceptance_criteria\": [\n        \"Given new mileage, service history, or breakdown records are available, When I refresh the planner, Then the affected vehicle predictions are recalculated.\",\n        \"Given a prediction changes after refresh, When I compare it with the previous view, Then I can see that the maintenance need has been updated.\",\n        \"Given no source records changed, When I refresh the planner, Then the existing predictions remain unchanged.\",\n        \"Given data quality is uneven, When a record cannot be used in a refresh, Then the planner keeps the record status visible for review.\"\n      ],\n      \"nfrs\": [\n        \"The refresh must handle uneven sensor and data quality.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": []\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Fleet Maintenance Supervisor, I want to see vehicles ranked by predicted maintenance need so that I can prioritize the most at-risk vans and trucks for service.\",\n      \"acceptance_criteria\": [\n        \"Given vehicles with mileage, service history, and breakdown records, When I open the maintenance planner, Then I see a list of vehicles ordered by predicted maintenance need.\",\n        \"Given a vehicle has higher predicted maintenance need than another vehicle, When the ranking is displayed, Then the higher-risk vehicle appears above the lower-risk vehicle.\",\n        \"Given a vehicle has no available prediction, When the ranking is displayed, Then the vehicle is still shown with its available maintenance history information.\",\n        \"Given the ranking is refreshed after source records change, When new mileage, service history, or breakdown records are available, Then the vehicle order is recalculated from the updated records.\"\n      ],\n",
+      "usage": {
+        "prompt_tokens": 4649,
+        "completion_tokens": 1875,
+        "total_tokens": 6524
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5569,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 8318,
+    "completion_tokens": 5433,
+    "total_tokens": 13751,
+    "latency_ms": 18309
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "referential"
+        ],
+        "rationale": "It is unclear how 'predicted maintenance need' is calculated or what quantitative metrics define a vehicle as 'at-risk'.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The phrase 'trace the recommendation back' is slightly vague regarding how deep the traceability needs to go.",
+        "overall": 4
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "No significant ambiguity detected; the intent and actions are clear.",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "It is not explicitly defined what conditions must be met for a slot to 'accommodate' a specific vehicle.",
+        "overall": 4
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "Scope ambiguity exists because it is entirely unclear how the system accesses or integrates with 'delivery commitments' and the dispatch route plan.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative"
+        ],
+        "rationale": "It is unclear how 'impact on vehicle availability' is quantified or calculated to allow for comparison.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The conditions and quantitative thresholds that define an 'elevated breakdown risk' or a 'risk trigger' are entirely missing.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "No ambiguity detected; the requirement to record and display judgment is straightforward.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "temporal"
+        ],
+        "rationale": "It is not explicitly stated at what exact time a window is evaluated as 'passed' (e.g., end of day, end of slot).",
+        "overall": 4
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "The action of 'refreshing' is slightly ambiguous regarding whether it is manual or automatic based on data ingestion.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 3.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on ranking vehicles by maintenance need."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for prioritizing maintenance."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than system design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'predicted maintenance need' lacks a defined algorithm or performance threshold."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the complexity and data requirements of the prediction algorithm."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "referential"
+            ],
+            "ambiguity_explanation": "It is unclear how 'predicted maintenance need' is calculated or what quantitative metrics define a vehicle as 'at-risk'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 overlap significantly in describing the sorting behavior."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test sorting without a defined prediction metric."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The ordered list is a clearly visible output."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing tie-breaking logic for vehicles with identical prediction scores."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC2 artificially fragment the sorting logic into two separate criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses entirely on viewing prediction factors."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous UI or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps users trust and verify system recommendations."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need for transparency in predictions."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding what constitutes 'uneven data quality'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Properly formatted sentence."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, though data lineage tracking might add slight complexity."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The phrase 'trace the recommendation back' is slightly vague regarding how deep the traceability needs to go."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent, though AC1 and AC4 overlap in intent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "AC4 ('trace the recommendation back') is subjective and hard to test objectively."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Outputs are visible, though 'traceability' UI is undefined."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main factors but lacks details on how confidence is calculated."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct aspects of the prediction details."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template perfectly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on creating a maintenance job."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Keeps description to the essential user need."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the goal of reducing unplanned breakdowns."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the operational need without dictating database structure."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Terms and actions are clear and well-understood in context."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete and grammatically correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Standard CRUD operation, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "No significant ambiguity detected; the intent and actions are clear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 describe the exact same state change from different perspectives."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Job creation and duplicate prevention are easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Job details and schedule status are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers creation, duplication handling, and detail viewing."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "The outcome of creating a job is artificially fragmented across AC1 and AC2."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses only on viewing available slots."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary design constraints included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Essential for capacity planning."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the scheduling problem."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "The phrase 'slots that can accommodate that vehicle' is slightly vague regarding constraints (e.g., size, mechanic skill)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Mostly estimable, but accommodation logic needs minor clarification."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "It is not explicitly defined what conditions must be met for a slot to 'accommodate' a specific vehicle."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing AC3 requires a strict definition of vehicle accommodation rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Slot availability is visually verifiable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers basic availability but lacks details on slot duration."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct states of slot availability."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed correctly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on scheduling around delivery commitments."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint that servicing reduces delivery capacity."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on operational disruption."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The integration target and data entities for 'delivery commitments' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the scope of integration with the external dispatch system."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "Scope ambiguity exists because it is entirely unclear how the system accesses or integrates with 'delivery commitments' and the dispatch route plan."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent different conflict scenarios."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test conflict warnings without defined integration targets for delivery commitments."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Warnings and status updates are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing details on how commitments are fetched or synced."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria handle distinct conflict states appropriately."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on comparing maintenance options."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value by minimizing disruption."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the business need of vehicle availability."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The metric for 'impact on vehicle availability' is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without defined routing logic or availability calculation rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative"
+            ],
+            "ambiguity_explanation": "It is unclear how 'impact on vehicle availability' is quantified or calculated to allow for comparison."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC3 and AC4 relate to saving/releasing slots, which belongs to scheduling, not comparing options."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively measure or test 'availability impact' without a defined formula."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Impact comparison is meant to be visible, though the metric is vague."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the definition of how impact is calculated."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "The comparison logic itself is not heavily fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on receiving risk alerts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports the goal of preventing breakdowns."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for intervention."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The 'system's risk trigger' and 'elevated breakdown risk' lack defined quantitative thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the alerting mechanism without defined risk thresholds and evaluation frequency."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The conditions and quantitative thresholds that define an 'elevated breakdown risk' or a 'risk trigger' are entirely missing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria represent distinct alerting scenarios."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test alerts without defined quantitative risk triggers."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Alerts and their updates are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definitions for the actual risk thresholds."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are well-structured and not artificially split."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clear."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on recording mechanic judgment."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the persona's bias for valuing mechanic judgment."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business process of reviewing predictions."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear intent and actions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Simple data entry and display task."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "No ambiguity detected; the requirement to record and display judgment is straightforward."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC3 and AC4 are mutually exclusive outcomes of the same save action."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Saving and displaying text/status is easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Judgment is visibly attached to the record."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers entry, display, and different judgment states."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC3 and AC4 artificially split the saving of mechanic judgment into separate 'reject' and 'support' criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on tracking and rescheduling missed services."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps prevent breakdowns from missed maintenance."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses a clear operational pain point."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Slight temporal ambiguity on exactly when a window is considered 'passed'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Estimable, though the trigger for marking a window as missed needs minor clarification."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "temporal"
+            ],
+            "ambiguity_explanation": "It is not explicitly stated at what exact time a window is evaluated as 'passed' (e.g., end of day, end of slot)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different stages of handling a missed service."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once the temporal trigger is defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Missed status and new slots are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers identification and rescheduling."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct steps in the workflow."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on refreshing predictions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensures planning is based on current data."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need for up-to-date information."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity on how 'uneven data quality' is handled during a refresh."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Estimable, assuming the prediction algorithm is defined elsewhere."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "The action of 'refreshing' is slightly ambiguous regarding whether it is manual or automatic based on data ingestion."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria represent distinct refresh outcomes."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, though dependent on the undefined prediction algorithm."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Updates and unchanged states are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers data changes, no changes, and bad data."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are well-structured."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 1 and Story 10 overlap significantly on the logic for refreshing predictions and recalculating order."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 10 duplicates the prediction refresh capability already specified in Story 1's acceptance criteria."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Multiple stories have strong hidden dependencies on the undefined 'prediction' concept (Story 1) and 'maintenance slots' (Story 4)."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "The set fails to define the core prediction algorithm, risk thresholds, and dispatch integration details mentioned in the problem statement."
+        },
+        "set_overall_score": 3
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

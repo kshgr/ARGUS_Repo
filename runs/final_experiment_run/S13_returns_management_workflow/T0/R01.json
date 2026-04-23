@@ -1,0 +1,1272 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S13_returns_management_workflow",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:55:57.586336+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S13_returns_management_workflow",
+    "problem": {
+      "title": "Returns Approval and Restocking Workflow",
+      "problem_statement": "An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.",
+      "constraints": [
+        "policies vary by category and seller",
+        "return fraud is growing",
+        "inspection outcomes are inconsistent",
+        "refund speed affects satisfaction"
+      ],
+      "stakeholder_notes": [
+        "returns operations staff",
+        "customer service",
+        "warehouse teams",
+        "fraud analysts",
+        "customers"
+      ],
+      "extra": {
+        "industry": "E-commerce",
+        "difficulty": "medium",
+        "problem_type": [
+          "workflow automation",
+          "fraud checks",
+          "operations"
+        ],
+        "system_context": "The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies.",
+        "success_metrics": [
+          "faster returns turnaround",
+          "lower fraud losses",
+          "better restocking decisions",
+          "higher customer satisfaction"
+        ],
+        "ambiguity_triggers": [
+          "what behavior should trigger suspicion",
+          "when refunds should be issued before inspection",
+          "how item condition categories are defined"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P13",
+      "name": "Rosa Jimenez",
+      "description": "Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.",
+      "goals": [
+        "improve returns speed",
+        "reduce abuse",
+        "recover inventory value",
+        "standardize exception handling"
+      ],
+      "constraints": [
+        "high volume variability",
+        "warehouse bottlenecks",
+        "different merchant rules"
+      ],
+      "domain_context": {
+        "role": "Returns Operations Head",
+        "decision_style": "efficiency-first and policy-aware",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers automated routing for standard cases",
+          "wants suspicious patterns escalated quickly"
+        ],
+        "pain_points": [
+          "manual exception handling",
+          "unclear refund timing",
+          "poor visibility into disposition"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Returns Operations Head, I want return requests to be evaluated against the applicable category and seller policy so that standard returns can be approved consistently.",
+      "acceptance_criteria": [
+        "Given a return request with a product category and seller, When the request is submitted, Then the system evaluates it against the applicable return policy for that category and seller.",
+        "Given a return request that meets the applicable return policy, When evaluation completes, Then the request is marked approved.",
+        "Given a return request that does not meet the applicable return policy, When evaluation completes, Then the request is not marked approved."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want suspicious return patterns to be flagged for review so that potential fraud is escalated quickly.",
+      "acceptance_criteria": [
+        "Given a return request that matches a suspicious pattern, When the request is evaluated, Then the system flags it for review.",
+        "Given a return request is flagged for review, When the workflow updates, Then the request is routed to the fraud review path instead of the standard approval path.",
+        "Given a return request is flagged for review, When the case is viewed by operations staff, Then the flagged status is visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want approved returns to be routed to restock, repair, or disposal based on inspection outcome so that warehouse teams can handle each item appropriately.",
+      "acceptance_criteria": [
+        "Given an approved return with a recorded inspection outcome, When disposition is determined, Then the item is routed to restock, repair, or disposal.",
+        "Given an item is routed to restock, When the warehouse queue is updated, Then the item appears in the restock queue.",
+        "Given an item is routed to repair or disposal, When the warehouse queue is updated, Then the item appears in the corresponding queue."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want inspection outcomes to be recorded using standardized disposition categories so that handling decisions are consistent.",
+      "acceptance_criteria": [
+        "Given an item is inspected, When the inspector records the result, Then the system requires one standardized disposition category.",
+        "Given a disposition category is recorded, When the return record is saved, Then the category is stored on the return record.",
+        "Given a return record has a recorded disposition category, When the record is viewed later, Then the same category is shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want refund timing to follow the applicable policy so that customers receive refunds at the correct stage of the return workflow.",
+      "acceptance_criteria": [
+        "Given a return request and its applicable policy, When the workflow reaches the refund decision point, Then the system determines whether the refund is issued before inspection or after inspection based on that policy.",
+        "Given a policy requires refund before inspection, When the return is approved, Then the refund is issued without waiting for inspection.",
+        "Given a policy requires refund after inspection, When the return is approved before inspection completes, Then the refund is not issued until inspection is completed."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want manual exception handling to be available for non-standard return cases so that unusual returns can be resolved without blocking the workflow.",
+      "acceptance_criteria": [
+        "Given a return request that cannot be resolved by standard policy rules, When the request is evaluated, Then the system routes it to manual exception handling.",
+        "Given a return is in manual exception handling, When a staff member reviews the case, Then they can record a handling decision.",
+        "Given a manual decision is recorded, When the case is saved, Then the return workflow continues according to that decision."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want return decisions to reflect merchant-specific rules so that different seller requirements are applied correctly.",
+      "acceptance_criteria": [
+        "Given a return request for a specific seller, When the request is evaluated, Then the seller's rules are used in the decision.",
+        "Given a seller rule conflicts with a broader default policy, When the request is evaluated, Then the seller rule is applied for that request.",
+        "Given a return decision is completed, When the record is viewed, Then the seller rule used in the decision is visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want customers to receive a clear return status so that they know whether their return is approved, under review, or routed for handling.",
+      "acceptance_criteria": [
+        "Given a return request changes state, When the state is updated, Then the customer-facing status reflects the new state.",
+        "Given a return is approved, When the customer checks the return status, Then the status shows approved.",
+        "Given a return is flagged for review or routed for manual handling, When the customer checks the return status, Then the status shows the corresponding state."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want warehouse teams to see the disposition queue for returned items so that they can process items without ambiguity.",
+      "acceptance_criteria": [
+        "Given a return item is assigned a disposition, When the warehouse view is opened, Then the item appears in the matching queue.",
+        "Given an item is in the restock queue, When a warehouse worker opens the queue, Then the item is listed with its restock disposition.",
+        "Given an item is in the repair or disposal queue, When a warehouse worker opens the queue, Then the item is listed with its assigned disposition."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want a return record to show the full workflow outcome so that I can understand how each case was resolved.",
+      "acceptance_criteria": [
+        "Given a return has been processed, When the record is viewed, Then the approval decision is shown.",
+        "Given a return has been inspected, When the record is viewed, Then the inspection outcome is shown.",
+        "Given a return has been routed to a disposition, When the record is viewed, Then the final disposition is shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S13_returns_management_workflow",
+        "problem": {
+          "title": "Returns Approval and Restocking Workflow",
+          "problem_statement": "An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.",
+          "constraints": [
+            "policies vary by category and seller",
+            "return fraud is growing",
+            "inspection outcomes are inconsistent",
+            "refund speed affects satisfaction"
+          ],
+          "stakeholder_notes": [
+            "returns operations staff",
+            "customer service",
+            "warehouse teams",
+            "fraud analysts",
+            "customers"
+          ],
+          "success_metrics": [
+            "faster returns turnaround",
+            "lower fraud losses",
+            "better restocking decisions",
+            "higher customer satisfaction"
+          ],
+          "ambiguity_triggers": [
+            "what behavior should trigger suspicion",
+            "when refunds should be issued before inspection",
+            "how item condition categories are defined"
+          ],
+          "industry": "E-commerce",
+          "difficulty": "medium",
+          "problem_type": [
+            "workflow automation",
+            "fraud checks",
+            "operations"
+          ],
+          "system_context": "The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies."
+        },
+        "persona": {
+          "name": "Rosa Jimenez",
+          "description": "Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.",
+          "role": "Returns Operations Head",
+          "goals": [
+            "improve returns speed",
+            "reduce abuse",
+            "recover inventory value",
+            "standardize exception handling"
+          ],
+          "constraints": [
+            "high volume variability",
+            "warehouse bottlenecks",
+            "different merchant rules"
+          ],
+          "pain_points": [
+            "manual exception handling",
+            "unclear refund timing",
+            "poor visibility into disposition"
+          ],
+          "decision_style": "efficiency-first and policy-aware",
+          "biases": [
+            "prefers automated routing for standard cases",
+            "wants suspicious patterns escalated quickly"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S13_returns_management_workflow\",\n  \"problem\": {\n    \"title\": \"Returns Approval and Restocking Workflow\",\n    \"problem_statement\": \"An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.\",\n    \"constraints\": [\n      \"policies vary by category and seller\",\n      \"return fraud is growing\",\n      \"inspection outcomes are inconsistent\",\n      \"refund speed affects satisfaction\"\n    ],\n    \"stakeholder_notes\": [\n      \"returns operations staff\",\n      \"customer service\",\n      \"warehouse teams\",\n      \"fraud analysts\",\n      \"customers\"\n    ],\n    \"success_metrics\": [\n      \"faster returns turnaround\",\n      \"lower fraud losses\",\n      \"better restocking decisions\",\n      \"higher customer satisfaction\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what behavior should trigger suspicion\",\n      \"when refunds should be issued before inspection\",\n      \"how item condition categories are defined\"\n    ],\n    \"industry\": \"E-commerce\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"workflow automation\",\n      \"fraud checks\",\n      \"operations\"\n    ],\n    \"system_context\": \"The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies.\"\n  },\n  \"persona\": {\n    \"name\": \"Rosa Jimenez\",\n    \"description\": \"Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.\",\n    \"role\": \"Returns Operations Head\",\n    \"goals\": [\n      \"improve returns speed\",\n      \"reduce abuse\",\n      \"recover inventory value\",\n      \"standardize exception handling\"\n    ],\n    \"constraints\": [\n      \"high volume variability\",\n      \"warehouse bottlenecks\",\n      \"different merchant rules\"\n    ],\n    \"pain_points\": [\n      \"manual exception handling\",\n      \"unclear refund timing\",\n      \"poor visibility into disposition\"\n    ],\n    \"decision_style\": \"efficiency-first and policy-aware\",\n    \"biases\": [\n      \"prefers automated routing for standard cases\",\n      \"wants suspicious patterns escalated quickly\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be evaluated against the applicable category and seller policy so that standard returns can be approved consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a product category and seller, When the request is submitted, Then the system evaluates it against the applicable return policy for that category and seller.\",\n        \"Given a return request that meets the applicable return policy, When evaluation completes, Then the request is marked approved.\",\n        \"Given a return request that does not meet the applicable return policy, When evaluation completes, Then the request is not marked approved.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want suspicious return patterns to be flagged for review so that potential fraud is escalated quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a suspicious pattern, When the request is evaluated, Then the system flags it for review.\",\n        \"Given a return request is flagged for review, When the workflow updates, Then the request is routed to the fraud review path instead of the standard approval path.\",\n        \"Given a return request is flagged for review, When the case is viewed by operations staff, Then the flagged status is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want approved returns to be routed to restock, repair, or disposal based on inspection outcome so that warehouse teams can handle each item appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given an approved return with a recorded inspection outcome, When disposition is determined, Then the item is routed to restock, repair, or disposal.\",\n        \"Given an item is routed to restock, When the warehouse queue is updated, Then the item appears in the restock queue.\",\n        \"Given an item is routed to repair or disposal, When the warehouse queue is updated, Then the item appears in the corresponding queue.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want inspection outcomes to be recorded using standardized disposition categories so that handling decisions are consistent.\",\n      \"acceptance_criteria\": [\n        \"Given an item is inspected, When the inspector records the result, Then the system requires one standardized disposition category.\",\n        \"Given a disposition category is recorded, When the return record is saved, Then the category is stored on the return record.\",\n        \"Given a return record has a recorded disposition category, When the record is viewed later, Then the same category is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want refund timing to follow the applicable policy so that customers receive refunds at the correct stage of the return workflow.\",\n      \"acceptance_criteria\": [\n        \"Given a return request and its applicable policy, When the workflow reaches the refund decision point, Then the system determines whether the refund is issued before inspection or after inspection based on that policy.\",\n        \"Given a policy requires refund before inspection, When the return is approved, Then the refund is issued without waiting for inspection.\",\n        \"Given a policy requires refund after inspection, When the return is approved before inspection completes, Then the refund is not issued until inspection is completed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want manual exception handling to be available for non-standard return cases so that unusual returns can be resolved without blocking the workflow.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that cannot be resolved by standard policy rules, When the request is evaluated, Then the system routes it to manual exception handling.\",\n        \"Given a return is in manual exception handling, When a staff member reviews the case, Then they can record a handling decision.\",\n        \"Given a manual decision is recorded, When the case is saved, Then the return workflow continues according to that decision.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return decisions to reflect merchant-specific rules so that different seller requirements are applied correctly.\",\n      \"acceptance_criteria\": [\n        \"Given a return request for a specific seller, When the request is evaluated, Then the seller's rules are used in the decision.\",\n        \"Given a seller rule conflicts with a broader default policy, When the request is evaluated, Then the seller rule is applied for that request.\",\n        \"Given a return decision is completed, When the record is viewed, Then the seller rule used in the decision is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want customers to receive a clear return status so that they know whether their return is approved, under review, or routed for handling.\",\n      \"acceptance_criteria\": [\n        \"Given a return request changes state, When the state is updated, Then the customer-facing status reflects the new state.\",\n        \"Given a return is approved, When the customer checks the return status, Then the status shows approved.\",\n        \"Given a return is flagged for review or routed for manual handling, When the customer checks the return status, Then the status shows the corresponding state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want warehouse teams to see the disposition queue for returned items so that they can process items without ambiguity.\",\n      \"acceptance_criteria\": [\n        \"Given a return item is assigned a disposition, When the warehouse view is opened, Then the item appears in the matching queue.\",\n        \"Given an item is in the restock queue, When a warehouse worker opens the queue, Then the item is listed with its restock disposition.\",\n        \"Given an item is in the repair or disposal queue, When a warehouse worker opens the queue, Then the item is listed with its assigned disposition.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want a return record to show the full workflow outcome so that I can understand how each case was resolved.\",\n      \"acceptance_criteria\": [\n        \"Given a return has been processed, When the record is viewed, Then the approval decision is shown.\",\n        \"Given a return has been inspected, When the record is viewed, Then the inspection outcome is shown.\",\n        \"Given a return has been routed to a disposition, When the record is viewed, Then the final disposition is shown.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be evaluated against the applicable category and seller policy so that standard returns can be approved consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a product category and seller, When the request is submitted, Then the system evaluates it against the applicable return policy for that category and seller.\",\n        \"Given a return request that meets the applicable return policy, When evaluation completes, Then the request is marked approved.\",\n        \"Given a return request that does not meet the applicable return policy, When evaluation completes, Then the request is not marked approved.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want suspicious return patterns to be flagged for review so that potential fraud is escalated quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a suspicious pattern, When the request is evaluated, Then the system flags it for review.\",\n        \"Given a return request is flagged for review, When the workflow updates, Then the request is routed to the fraud review path instead of the standard approval path.\",\n        \"Given a return request is flagged for review, When the case is viewed by operations staff, Then the flagged status is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want approved returns to be routed to restock, repair, or disposal based on inspection outcome so that warehouse teams can handle each item appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given an approved return with a recorded inspection outcome, When disposition is determined, Then the item is routed to restock, repair, or disposal.\",\n        \"Given an item is routed to restock, When the warehouse queue is updated, Then the item appears in the restock queue.\",\n        \"Given an item is routed to repair or disposal, When the warehouse queue is updated, Then the item appears in the corresponding queue.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want inspection outcomes to be recorded using standardized disposition categories so that handling decisions are consistent.\",\n      \"acceptance_criteria\": [\n        \"Given an item is inspected, When the inspector records the result, Then the system requires one standardized disposition category.\",\n        \"Given a disposition category is recorded, When the return record is saved, Then the category is stored on the return record.\",\n        \"Given a return record has a recorded disposition category, When the record is viewed later, Then the same category is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want refund timing to follow the applicable policy so that customers receive refunds at the correct stage of the return workflow.\",\n      \"acceptance_criteria\": [\n        \"Given a return request and its applicable policy, When the workflow reaches the refund decision point, Then the system determines whether the refund is issued before inspection or after inspection based on that policy.\",\n        \"Given a policy requires refund before inspection, When the return is approved, Then the refund is issued without waiting for inspection.\",\n        \"Given a policy requires refund after inspection, When the return is approved before inspection completes, Then the refund is not issued until inspection is completed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want manual exception handling to be available for non-standard return cases so that unusual returns can be resolved without blocking the workflow.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that cannot be resolved by standard policy rules, When the request is evaluated, Then the system routes it to manual exception handling.\",\n        \"Given a return is in manual exception handling, When a staff member reviews the case, Then they can record a handling decision.\",\n        \"Given a manual decision is recorded, When the case is saved, Then the return workflow continues according to that decision.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return decisions to reflect merchant-specific rules so that different seller requirements are applied correctly.\",\n      \"acceptance_criteria\": [\n        \"Given a return request for a specific seller, When the request is evaluated, Then the seller's rules are used in the decision.\",\n        \"Given a seller rule conflicts with a broader default policy, When the request is evaluated, Then the seller rule is applied for that request.\",\n        \"Given a return decision is completed, When the record is viewed, Then the seller rule used in the decision is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want customers to receive a clear return status so that they know whether their return is approved, under review, or routed for handling.\",\n      \"acceptance_criteria\": [\n        \"Given a return request changes state, When the state is updated, Then the customer-facing status reflects the new state.\",\n        \"Given a return is approved, When the customer checks the return status, Then the status shows approved.\",\n        \"Given a return is flagged for review or routed for manual handling, When the customer checks the return status, Then the status shows the corresponding state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want warehouse teams to see the disposition queue for returned items so that they can process items without ambiguity.\",\n      \"acceptance_criteria\": [\n        \"Given a return item is assigned a disposition, When the warehouse view is opened, Then the item appears in the matching queue.\",\n        \"Given an item is in the restock queue, When a warehouse worker opens the queue, Then the item is listed with its restock disposition.\",\n        \"Given an item is in the repair or disposal queue, When a warehouse worker opens the queue, Then the item is listed with its assigned disposition.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want a return record to show the full workflow outcome so that I can understand how each case was resolved.\",\n      \"acceptance_criteria\": [\n        \"Given a return has been processed, When the record is viewed, Then the approval decision is shown.\",\n        \"Given a return has been inspected, When the record is viewed, Then the inspection outcome is shown.\",\n        \"Given a return has been routed to a disposition, When the record is viewed, Then the final disposition is shown.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be evaluated against the applicable category and seller policy so that standard returns can be approved consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a product category and seller, When the request is submitted, Then the system evaluates it against the applicable return policy for that category and seller.\",\n        \"Given a return request that meets the applicable return policy, When evaluation completes, Then the request is marked approved.\",\n        \"Given a return request that does not meet the applicable return policy, When evaluation completes, Then the request is not marked approved.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want suspicious return patterns to be flagged for review so that potential fraud is escalated quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a suspic",
+      "usage": {
+        "prompt_tokens": 894,
+        "completion_tokens": 1332,
+        "total_tokens": 2226
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5787,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 1332,
+    "total_tokens": 2226,
+    "latency_ms": 5787
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "The terms 'applicable category and seller policy' and 'standard returns' are undefined, leaving the core routing logic and data entities unclear.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "The phrase 'suspicious return patterns' lacks measurable thresholds or specific behavioral conditions, making it impossible to implement objectively.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "The routing logic mapping specific 'inspection outcomes' to 'restock, repair, or disposal' is undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The 'standardized disposition categories' are not defined, leaving core data entities unspecified.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "temporal"
+        ],
+        "rationale": "The 'applicable policy' dictating refund timing is undefined, leaving the temporal conditions for refunds unclear.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "The condition 'non-standard return cases' is vague and lacks specific criteria for routing to manual exception handling.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "The 'merchant-specific rules' are undefined, leaving the scope and data entities of seller requirements unclear.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The term 'routed for handling' may be internal jargon and its mapping to customer-facing status is slightly ambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The specific 'disposition queue' structures and how they are segregated are not fully detailed.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The 'full workflow outcome' is mostly clear but lacks specific data fields to be displayed.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 4.0,
+      "mean_unique": 3.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: evaluating requests against policy."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of consistent approval."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The terms 'applicable category and seller policy' and 'standard returns' are undefined, leaving core routing logic unclear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined policy data entities and rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "The terms 'applicable category and seller policy' and 'standard returns' are undefined, leaving the core routing logic and data entities unclear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC2 and AC3 are mutually exclusive outcomes of the same evaluation condition."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'meets the applicable return policy' without defined policy rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Approval status marking is clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing criteria for handling missing policies or system errors during evaluation."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation between AC2 and AC3 representing binary outcomes."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: flagging suspicious patterns."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of fraud escalation."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The phrase 'suspicious return patterns' lacks measurable thresholds or specific behavioral conditions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined patterns or thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The phrase 'suspicious return patterns' lacks measurable thresholds or specific behavioral conditions, making it impossible to implement objectively."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC represents a distinct step in the flagging and routing process."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'matches a suspicious pattern' without defined thresholds or rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Flagged status and routing path are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual patterns or thresholds required for implementation."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Involves routing to three different queues, but represents a single routing mechanism."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of warehouse handling."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The routing logic mapping specific 'inspection outcomes' to 'restock, repair, or disposal' is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without the logic mapping outcomes to dispositions."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "The routing logic mapping specific 'inspection outcomes' to 'restock, repair, or disposal' is undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 and AC3 are just specific queue examples of the general routing in AC1."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test routing without the logic mapping inspection outcomes to dispositions."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Items appearing in queues is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the actual business logic for determining disposition."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially decomposes the routing behavior into multiple lines for different queues."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: recording disposition categories."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of consistent handling decisions."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The 'standardized disposition categories' are not defined, leaving core data entities unspecified."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the list of categories."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The 'standardized disposition categories' are not defined, leaving core data entities unspecified."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover requirement, storage, and retrieval independently."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test against 'standardized disposition categories' if the list is undefined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Stored and displayed categories are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the actual list of valid categories."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Standard CRUD operations, slightly fragmented but acceptable."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: refund timing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of correct refund stages."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The 'applicable policy' dictating refund timing is undefined, leaving temporal conditions unclear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined policies dictating the timing."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "temporal"
+            ],
+            "ambiguity_explanation": "The 'applicable policy' dictating refund timing is undefined, leaving the temporal conditions for refunds unclear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover decision point and the two distinct timing outcomes."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test without defined policies dictating the timing."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Refund issuance timing is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main timing scenarios well, assuming policies exist."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Distinct behavioral conditions, not fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: manual exception handling."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of resolving unusual returns."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The condition 'non-standard return cases' is vague and lacks specific criteria."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining what triggers an exception."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "The condition 'non-standard return cases' is vague and lacks specific criteria for routing to manual exception handling."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover routing, recording, and continuation independently."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'cannot be resolved by standard policy rules' without defining those rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Routing and workflow continuation are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing definitions of non-standard cases and valid manual decisions."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent a logical sequence of distinct testable states."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: applying merchant-specific rules."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of applying seller requirements."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The 'merchant-specific rules' are undefined, leaving the scope and data entities unclear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined merchant rules and default policies."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "The 'merchant-specific rules' are undefined, leaving the scope and data entities of seller requirements unclear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover rule application, conflict resolution, and visibility."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test without defined merchant rules and default policies."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visible seller rules are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers conflict resolution well, though lacks rule definitions."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Distinct testable conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: customer return status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of customer visibility."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "The term 'routed for handling' may be internal jargon, slightly ambiguous for customers."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Estimable, though state mappings need finalization."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'routed for handling' may be internal jargon and its mapping to customer-facing status is slightly ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 and AC3 are just specific state examples of the general rule in AC1."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "State mappings are clear and testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Customer-facing status is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers main states, though might miss edge cases."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially splits one state mapping behavior into multiple clauses."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: warehouse disposition queue visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of warehouse processing."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "The specific 'disposition queue' structures are not fully detailed."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Estimable, assuming queues are standard UI views."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The specific 'disposition queue' structures and how they are segregated are not fully detailed."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 and AC3 are specific examples of the general visibility in AC1."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Queue visibility is testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Items listed in queues are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the required queues."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially fragmented by listing different queues in separate criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: viewing the full workflow outcome."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of understanding case resolution."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "The 'full workflow outcome' is mostly clear but lacks specific data fields to be displayed."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Highly estimable as a standard record view."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The 'full workflow outcome' is mostly clear but lacks specific data fields to be displayed."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different fields to be displayed, mostly independent."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Display of specific fields is testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Displayed fields are observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the requested workflow outcomes."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Could easily be combined into a single criterion verifying the display of all three fields."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 4,
+          "issue": "Minor overlap between Story 1 and Story 7 regarding policy evaluation, though Story 7 addresses the conflict resolution."
+        },
+        "unique": {
+          "score": 3,
+          "issue": "Story 3 and Story 9 overlap significantly on the concept of routing items to disposition queues and viewing them."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard 'As a... I want... so that...' template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist: Story 3 depends on Story 4 for categories, Story 5 depends on Story 1/7 for policies, and Story 9 depends on Story 3."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist, such as how refunds are actually executed, how fraud reviews are resolved, and how customers are notified."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "experiment_id": "smoke_all_topos",
+  "run_files": 9,
+  "reports_dir": "runs\\smoke_all_topos\\reports",
+  "files": [
+    "runs\\smoke_all_topos\\reports\\token_usage_per_run.csv",
+    "runs\\smoke_all_topos\\reports\\token_usage_per_agent_call.csv",
+    "runs\\smoke_all_topos\\reports\\token_usage_by_topology.csv",
+    "runs\\smoke_all_topos\\reports\\token_usage_by_topology_and_agent.csv",
+    "runs\\smoke_all_topos\\reports\\tokens_by_topology.png",
+    "runs\\smoke_all_topos\\reports\\tokens_by_topology_and_agent.png"
+  ]
+}

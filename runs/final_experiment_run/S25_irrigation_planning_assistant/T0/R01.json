@@ -1,0 +1,1298 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S25_irrigation_planning_assistant",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:36:09.290940+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S25_irrigation_planning_assistant",
+    "problem": {
+      "title": "Irrigation Planning Assistant",
+      "problem_statement": "A commercial farm wants an assistant that recommends irrigation timing and quantity using weather forecasts, soil moisture, and crop stage information.",
+      "constraints": [
+        "water is limited",
+        "weather forecasts are imperfect",
+        "fields have different priorities",
+        "operational schedules affect timing"
+      ],
+      "stakeholder_notes": [
+        "farm operations manager",
+        "field supervisors",
+        "irrigation technicians",
+        "owners"
+      ],
+      "extra": {
+        "industry": "Agriculture",
+        "difficulty": "medium",
+        "problem_type": [
+          "resource optimization",
+          "forecasting",
+          "scheduling"
+        ],
+        "system_context": "The farm manages irrigation across multiple fields with different crops, soil conditions, and water availability constraints.",
+        "success_metrics": [
+          "better water efficiency",
+          "healthier crops",
+          "reduced guesswork",
+          "fewer missed irrigation windows"
+        ],
+        "ambiguity_triggers": [
+          "how conservative recommendations should be under uncertain forecasts",
+          "how crop priority should influence allocation",
+          "when field judgment should override system advice"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P25",
+      "name": "Harjit Gill",
+      "description": "Farm operations manager coordinating irrigation and field execution under tight water constraints.",
+      "goals": [
+        "use water efficiently",
+        "protect crop health",
+        "keep execution simple",
+        "reduce guesswork"
+      ],
+      "constraints": [
+        "limited labor windows",
+        "forecast uncertainty",
+        "equipment availability"
+      ],
+      "domain_context": {
+        "role": "Farm Operations Manager",
+        "decision_style": "practical and resource-aware",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers recommendations easy to act on",
+          "tr usts field observations strongly"
+        ],
+        "pain_points": [
+          "guesswork in timing",
+          "uneven field needs",
+          "wasted water"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a farm operations manager, I want to receive an irrigation timing recommendation for each field so that I can decide when to schedule watering under limited water and labor windows.",
+      "acceptance_criteria": [
+        "Given a field has weather forecast, soil moisture, and crop stage information When the assistant generates a recommendation Then it provides a recommended irrigation time for that field",
+        "Given a field has no available forecast, soil moisture, or crop stage information When the assistant generates recommendations Then it does not produce a timing recommendation for that field",
+        "Given multiple fields are eligible for irrigation When the assistant generates recommendations Then it returns a recommendation for each eligible field",
+        "Given operational schedule constraints exist for a field When the assistant generates the recommendation Then the recommended timing is shown in a form that can be matched to the field’s available execution window"
+      ],
+      "nfrs": [
+        "Recommendations should be easy to act on for field supervisors and irrigation technicians"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm operations manager, I want to receive an irrigation quantity recommendation for each field so that I can apply water efficiently without overwatering.",
+      "acceptance_criteria": [
+        "Given a field has weather forecast, soil moisture, and crop stage information When the assistant generates a recommendation Then it provides a recommended irrigation quantity for that field",
+        "Given a field already has sufficient soil moisture When the assistant generates a recommendation Then the recommended quantity reflects the field’s moisture condition",
+        "Given water is limited across fields When the assistant generates recommendations Then it produces a quantity recommendation for each eligible field rather than a generic farm-wide amount",
+        "Given a field does not have the required inputs When the assistant generates recommendations Then it does not provide a quantity recommendation for that field"
+      ],
+      "nfrs": [
+        "Recommendations should support better water efficiency"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm operations manager, I want field recommendations to account for crop stage so that I can protect crop health with irrigation suited to growth needs.",
+      "acceptance_criteria": [
+        "Given two fields have different crop stages When the assistant generates recommendations Then the irrigation recommendation differs based on crop stage if other inputs are not the same",
+        "Given a field has a crop stage that indicates higher water sensitivity When the assistant generates recommendations Then the field’s recommendation reflects that stage information",
+        "Given a field’s crop stage is unavailable When the assistant generates recommendations Then the assistant does not infer a crop stage and use it silently in the recommendation",
+        "Given crop stage information changes for a field When the assistant regenerates recommendations Then the field’s recommendation updates to reflect the new stage"
+      ],
+      "nfrs": [
+        "Recommendations should help maintain healthier crops"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm operations manager, I want fields to be prioritized when water is limited so that higher-priority fields are recommended for irrigation first.",
+      "acceptance_criteria": [
+        "Given multiple fields compete for limited water When the assistant generates recommendations Then it orders or flags fields by priority for irrigation execution",
+        "Given two fields have similar irrigation needs and different priorities When the assistant generates recommendations Then the higher-priority field is recommended ahead of the lower-priority field",
+        "Given a field has the highest priority among eligible fields When the assistant generates recommendations Then that field is clearly identifiable in the output",
+        "Given water is insufficient to irrigate all eligible fields When the assistant generates recommendations Then the output does not imply that every field can be irrigated"
+      ],
+      "nfrs": [
+        "Priority handling should be consistent across repeated recommendation runs"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm operations manager, I want weather forecast uncertainty to be reflected in irrigation recommendations so that I can make cautious decisions when forecasts are imperfect.",
+      "acceptance_criteria": [
+        "Given the weather forecast is uncertain When the assistant generates recommendations Then the recommendation reflects that uncertainty rather than presenting the forecast as certain",
+        "Given a field’s irrigation timing depends heavily on the forecast When the assistant generates recommendations Then the field’s recommendation indicates that forecast uncertainty affects the plan",
+        "Given weather forecast and soil moisture suggest different irrigation needs When the assistant generates recommendations Then the recommendation incorporates both inputs instead of using weather alone",
+        "Given no weather forecast is available When the assistant generates recommendations Then the assistant does not claim forecast-based timing for that field"
+      ],
+      "nfrs": [
+        "The recommendation should remain practical for resource-aware planning"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm operations manager, I want irrigation recommendations to consider operational schedules so that I can plan watering around labor and equipment availability.",
+      "acceptance_criteria": [
+        "Given a field’s operational schedule is unavailable for irrigation at a proposed time When the assistant generates recommendations Then it does not recommend that time for the field",
+        "Given equipment availability limits irrigation execution When the assistant generates recommendations Then the recommendation fits within the available equipment window",
+        "Given labor windows constrain execution When the assistant generates recommendations Then the timing aligns with a workable field execution window",
+        "Given a recommended irrigation time conflicts with operations When the assistant regenerates recommendations Then the conflicting time is replaced with an executable alternative"
+      ],
+      "nfrs": [
+        "Recommendations should reduce missed irrigation windows"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm operations manager, I want to see the soil moisture input used in the recommendation so that I can trust the suggested irrigation need.",
+      "acceptance_criteria": [
+        "Given a field has soil moisture information When the assistant generates a recommendation Then the soil moisture value or condition used is displayed with the recommendation",
+        "Given soil moisture is the main factor driving a recommendation When the assistant generates recommendations Then the output makes that dependency visible",
+        "Given soil moisture information changes for a field When the assistant regenerates recommendations Then the displayed recommendation changes accordingly",
+        "Given soil moisture information is missing for a field When the assistant generates recommendations Then the assistant indicates that the field’s recommendation is limited by missing moisture input"
+      ],
+      "nfrs": [
+        "Displayed inputs should help reduce guesswork"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm operations manager, I want to compare irrigation recommendations across fields so that I can allocate water to the most important areas first.",
+      "acceptance_criteria": [
+        "Given multiple fields have active recommendations When the assistant generates results Then it presents the recommendations in a comparable field-by-field view",
+        "Given fields have different priorities and irrigation needs When the assistant generates results Then the view allows me to distinguish which fields should be addressed first",
+        "Given one field has no recommendation because of missing inputs When the assistant generates results Then that field is clearly separated from fields with actionable recommendations",
+        "Given recommendations are regenerated When the assistant compares fields Then the ordering or grouping reflects the latest recommendations"
+      ],
+      "nfrs": [
+        "Comparison should support quick operational review"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm operations manager, I want recommendations to be regenerated when field conditions change so that I can react to new weather or soil moisture information.",
+      "acceptance_criteria": [
+        "Given a field’s weather forecast changes When the assistant regenerates recommendations Then the field’s timing or quantity recommendation updates",
+        "Given a field’s soil moisture changes When the assistant regenerates recommendations Then the field’s irrigation recommendation updates",
+        "Given a field’s crop stage changes When the assistant regenerates recommendations Then the field’s recommendation is recalculated",
+        "Given the underlying field conditions have not changed When the assistant regenerates recommendations Then the recommendation remains the same"
+      ],
+      "nfrs": [
+        "Recommendation updates should be consistent with current field conditions"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm operations manager, I want to know when the assistant lacks enough information to recommend irrigation so that I can rely on field judgment instead of guesswork.",
+      "acceptance_criteria": [
+        "Given a field is missing one or more required inputs When the assistant generates recommendations Then it identifies the field as lacking enough information",
+        "Given the assistant cannot produce a recommendation for a field When the assistant generates results Then it does not provide a timing or quantity value for that field",
+        "Given a field recommendation is blocked by missing information When the assistant generates results Then the missing information is shown clearly",
+        "Given field observations are available but system inputs are incomplete When the assistant generates results Then the assistant still marks the recommendation as limited by missing inputs"
+      ],
+      "nfrs": [
+        "The assistant should support practical decision-making when system advice is incomplete"
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S25_irrigation_planning_assistant",
+        "problem": {
+          "title": "Irrigation Planning Assistant",
+          "problem_statement": "A commercial farm wants an assistant that recommends irrigation timing and quantity using weather forecasts, soil moisture, and crop stage information.",
+          "constraints": [
+            "water is limited",
+            "weather forecasts are imperfect",
+            "fields have different priorities",
+            "operational schedules affect timing"
+          ],
+          "stakeholder_notes": [
+            "farm operations manager",
+            "field supervisors",
+            "irrigation technicians",
+            "owners"
+          ],
+          "success_metrics": [
+            "better water efficiency",
+            "healthier crops",
+            "reduced guesswork",
+            "fewer missed irrigation windows"
+          ],
+          "ambiguity_triggers": [
+            "how conservative recommendations should be under uncertain forecasts",
+            "how crop priority should influence allocation",
+            "when field judgment should override system advice"
+          ],
+          "industry": "Agriculture",
+          "difficulty": "medium",
+          "problem_type": [
+            "resource optimization",
+            "forecasting",
+            "scheduling"
+          ],
+          "system_context": "The farm manages irrigation across multiple fields with different crops, soil conditions, and water availability constraints."
+        },
+        "persona": {
+          "name": "Harjit Gill",
+          "description": "Farm operations manager coordinating irrigation and field execution under tight water constraints.",
+          "role": "Farm Operations Manager",
+          "goals": [
+            "use water efficiently",
+            "protect crop health",
+            "keep execution simple",
+            "reduce guesswork"
+          ],
+          "constraints": [
+            "limited labor windows",
+            "forecast uncertainty",
+            "equipment availability"
+          ],
+          "pain_points": [
+            "guesswork in timing",
+            "uneven field needs",
+            "wasted water"
+          ],
+          "decision_style": "practical and resource-aware",
+          "biases": [
+            "prefers recommendations easy to act on",
+            "tr usts field observations strongly"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S25_irrigation_planning_assistant\",\n  \"problem\": {\n    \"title\": \"Irrigation Planning Assistant\",\n    \"problem_statement\": \"A commercial farm wants an assistant that recommends irrigation timing and quantity using weather forecasts, soil moisture, and crop stage information.\",\n    \"constraints\": [\n      \"water is limited\",\n      \"weather forecasts are imperfect\",\n      \"fields have different priorities\",\n      \"operational schedules affect timing\"\n    ],\n    \"stakeholder_notes\": [\n      \"farm operations manager\",\n      \"field supervisors\",\n      \"irrigation technicians\",\n      \"owners\"\n    ],\n    \"success_metrics\": [\n      \"better water efficiency\",\n      \"healthier crops\",\n      \"reduced guesswork\",\n      \"fewer missed irrigation windows\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how conservative recommendations should be under uncertain forecasts\",\n      \"how crop priority should influence allocation\",\n      \"when field judgment should override system advice\"\n    ],\n    \"industry\": \"Agriculture\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"resource optimization\",\n      \"forecasting\",\n      \"scheduling\"\n    ],\n    \"system_context\": \"The farm manages irrigation across multiple fields with different crops, soil conditions, and water availability constraints.\"\n  },\n  \"persona\": {\n    \"name\": \"Harjit Gill\",\n    \"description\": \"Farm operations manager coordinating irrigation and field execution under tight water constraints.\",\n    \"role\": \"Farm Operations Manager\",\n    \"goals\": [\n      \"use water efficiently\",\n      \"protect crop health\",\n      \"keep execution simple\",\n      \"reduce guesswork\"\n    ],\n    \"constraints\": [\n      \"limited labor windows\",\n      \"forecast uncertainty\",\n      \"equipment availability\"\n    ],\n    \"pain_points\": [\n      \"guesswork in timing\",\n      \"uneven field needs\",\n      \"wasted water\"\n    ],\n    \"decision_style\": \"practical and resource-aware\",\n    \"biases\": [\n      \"prefers recommendations easy to act on\",\n      \"tr usts field observations strongly\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a farm operations manager, I want to receive an irrigation timing recommendation for each field so that I can decide when to schedule watering under limited water and labor windows.\",\"acceptance_criteria\":[\"Given a field has weather forecast, soil moisture, and crop stage information When the assistant generates a recommendation Then it provides a recommended irrigation time for that field\",\"Given a field has no available forecast, soil moisture, or crop stage information When the assistant generates recommendations Then it does not produce a timing recommendation for that field\",\"Given multiple fields are eligible for irrigation When the assistant generates recommendations Then it returns a recommendation for each eligible field\",\"Given operational schedule constraints exist for a field When the assistant generates the recommendation Then the recommended timing is shown in a form that can be matched to the field’s available execution window\"],\"nfrs\":[\"Recommendations should be easy to act on for field supervisors and irrigation technicians\"]},{\"user_story\":\"As a farm operations manager, I want to receive an irrigation quantity recommendation for each field so that I can apply water efficiently without overwatering.\",\"acceptance_criteria\":[\"Given a field has weather forecast, soil moisture, and crop stage information When the assistant generates a recommendation Then it provides a recommended irrigation quantity for that field\",\"Given a field already has sufficient soil moisture When the assistant generates a recommendation Then the recommended quantity reflects the field’s moisture condition\",\"Given water is limited across fields When the assistant generates recommendations Then it produces a quantity recommendation for each eligible field rather than a generic farm-wide amount\",\"Given a field does not have the required inputs When the assistant generates recommendations Then it does not provide a quantity recommendation for that field\"],\"nfrs\":[\"Recommendations should support better water efficiency\"]},{\"user_story\":\"As a farm operations manager, I want field recommendations to account for crop stage so that I can protect crop health with irrigation suited to growth needs.\",\"acceptance_criteria\":[\"Given two fields have different crop stages When the assistant generates recommendations Then the irrigation recommendation differs based on crop stage if other inputs are not the same\",\"Given a field has a crop stage that indicates higher water sensitivity When the assistant generates recommendations Then the field’s recommendation reflects that stage information\",\"Given a field’s crop stage is unavailable When the assistant generates recommendations Then the assistant does not infer a crop stage and use it silently in the recommendation\",\"Given crop stage information changes for a field When the assistant regenerates recommendations Then the field’s recommendation updates to reflect the new stage\"],\"nfrs\":[\"Recommendations should help maintain healthier crops\"]},{\"user_story\":\"As a farm operations manager, I want fields to be prioritized when water is limited so that higher-priority fields are recommended for irrigation first.\",\"acceptance_criteria\":[\"Given multiple fields compete for limited water When the assistant generates recommendations Then it orders or flags fields by priority for irrigation execution\",\"Given two fields have similar irrigation needs and different priorities When the assistant generates recommendations Then the higher-priority field is recommended ahead of the lower-priority field\",\"Given a field has the highest priority among eligible fields When the assistant generates recommendations Then that field is clearly identifiable in the output\",\"Given water is insufficient to irrigate all eligible fields When the assistant generates recommendations Then the output does not imply that every field can be irrigated\"],\"nfrs\":[\"Priority handling should be consistent across repeated recommendation runs\"]},{\"user_story\":\"As a farm operations manager, I want weather forecast uncertainty to be reflected in irrigation recommendations so that I can make cautious decisions when forecasts are imperfect.\",\"acceptance_criteria\":[\"Given the weather forecast is uncertain When the assistant generates recommendations Then the recommendation reflects that uncertainty rather than presenting the forecast as certain\",\"Given a field’s irrigation timing depends heavily on the forecast When the assistant generates recommendations Then the field’s recommendation indicates that forecast uncertainty affects the plan\",\"Given weather forecast and soil moisture suggest different irrigation needs When the assistant generates recommendations Then the recommendation incorporates both inputs instead of using weather alone\",\"Given no weather forecast is available When the assistant generates recommendations Then the assistant does not claim forecast-based timing for that field\"],\"nfrs\":[\"The recommendation should remain practical for resource-aware planning\"]},{\"user_story\":\"As a farm operations manager, I want irrigation recommendations to consider operational schedules so that I can plan watering around labor and equipment availability.\",\"acceptance_criteria\":[\"Given a field’s operational schedule is unavailable for irrigation at a proposed time When the assistant generates recommendations Then it does not recommend that time for the field\",\"Given equipment availability limits irrigation execution When the assistant generates recommendations Then the recommendation fits within the available equipment window\",\"Given labor windows constrain execution When the assistant generates recommendations Then the timing aligns with a workable field execution window\",\"Given a recommended irrigation time conflicts with operations When the assistant regenerates recommendations Then the conflicting time is replaced with an executable alternative\"],\"nfrs\":[\"Recommendations should reduce missed irrigation windows\"]},{\"user_story\":\"As a farm operations manager, I want to see the soil moisture input used in the recommendation so that I can trust the suggested irrigation need.\",\"acceptance_criteria\":[\"Given a field has soil moisture information When the assistant generates a recommendation Then the soil moisture value or condition used is displayed with the recommendation\",\"Given soil moisture is the main factor driving a recommendation When the assistant generates recommendations Then the output makes that dependency visible\",\"Given soil moisture information changes for a field When the assistant regenerates recommendations Then the displayed recommendation changes accordingly\",\"Given soil moisture information is missing for a field When the assistant generates recommendations Then the assistant indicates that the field’s recommendation is limited by missing moisture input\"],\"nfrs\":[\"Displayed inputs should help reduce guesswork\"]},{\"user_story\":\"As a farm operations manager, I want to compare irrigation recommendations across fields so that I can allocate water to the most important areas first.\",\"acceptance_criteria\":[\"Given multiple fields have active recommendations When the assistant generates results Then it presents the recommendations in a comparable field-by-field view\",\"Given fields have different priorities and irrigation needs When the assistant generates results Then the view allows me to distinguish which fields should be addressed first\",\"Given one field has no recommendation because of missing inputs When the assistant generates results Then that field is clearly separated from fields with actionable recommendations\",\"Given recommendations are regenerated When the assistant compares fields Then the ordering or grouping reflects the latest recommendations\"],\"nfrs\":[\"Comparison should support quick operational review\"]},{\"user_story\":\"As a farm operations manager, I want recommendations to be regenerated when field conditions change so that I can react to new weather or soil moisture information.\",\"acceptance_criteria\":[\"Given a field’s weather forecast changes When the assistant regenerates recommendations Then the field’s timing or quantity recommendation updates\",\"Given a field’s soil moisture changes When the assistant regenerates recommendations Then the field’s irrigation recommendation updates\",\"Given a field’s crop stage changes When the assistant regenerates recommendations Then the field’s recommendation is recalculated\",\"Given the underlying field conditions have not changed When the assistant regenerates recommendations Then the recommendation remains the same\"],\"nfrs\":[\"Recommendation updates should be consistent with current field conditions\"]},{\"user_story\":\"As a farm operations manager, I want to know when the assistant lacks enough information to recommend irrigation so that I can rely on field judgment instead of guesswork.\",\"acceptance_criteria\":[\"Given a field is missing one or more required inputs When the assistant generates recommendations Then it identifies the field as lacking enough information\",\"Given the assistant cannot produce a recommendation for a field When the assistant generates results Then it does not provide a timing or quantity value for that field\",\"Given a field recommendation is blocked by missing information When the assistant generates results Then the missing information is shown clearly\",\"Given field observations are available but system inputs are incomplete When the assistant generates results Then the assistant still marks the recommendation as limited by missing inputs\"],\"nfrs\":[\"The assistant should support practical decision-making when system advice is incomplete\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a farm operations manager, I want to receive an irrigation timing recommendation for each field so that I can decide when to schedule watering under limited water and labor windows.\",\"acceptance_criteria\":[\"Given a field has weather forecast, soil moisture, and crop stage information When the assistant generates a recommendation Then it provides a recommended irrigation time for that field\",\"Given a field has no available forecast, soil moisture, or crop stage information When the assistant generates recommendations Then it does not produce a timing recommendation for that field\",\"Given multiple fields are eligible for irrigation When the assistant generates recommendations Then it returns a recommendation for each eligible field\",\"Given operational schedule constraints exist for a field When the assistant generates the recommendation Then the recommended timing is shown in a form that can be matched to the field’s available execution window\"],\"nfrs\":[\"Recommendations should be easy to act on for field supervisors and irrigation technicians\"]},{\"user_story\":\"As a farm operations manager, I want to receive an irrigation quantity recommendation for each field so that I can apply water efficiently without overwatering.\",\"acceptance_criteria\":[\"Given a field has weather forecast, soil moisture, and crop stage information When the assistant generates a recommendation Then it provides a recommended irrigation quantity for that field\",\"Given a field already has sufficient soil moisture When the assistant generates a recommendation Then the recommended quantity reflects the field’s moisture condition\",\"Given water is limited across fields When the assistant generates recommendations Then it produces a quantity recommendation for each eligible field rather than a generic farm-wide amount\",\"Given a field does not have the required inputs When the assistant generates recommendations Then it does not provide a quantity recommendation for that field\"],\"nfrs\":[\"Recommendations should support better water efficiency\"]},{\"user_story\":\"As a farm operations manager, I want field recommendations to account for crop stage so that I can protect crop health with irrigation suited to growth needs.\",\"acceptance_criteria\":[\"Given two fields have different crop stages When the assistant generates recommendations Then the irrigation recommendation differs based on crop stage if other inputs are not the same\",\"Given a field has a crop stage that indicates higher water sensitivity When the assistant generates recommendations Then the field’s recommendation reflects that stage information\",\"Given a field’s crop stage is unavailable When the assistant generates recommendations Then the assistant does not infer a crop stage and use it silently in the recommendation\",\"Given crop stage information changes for a field When the assistant regenerates recommendations Then the field’s recommendation updates to reflect the new stage\"],\"nfrs\":[\"Recommendations should help maintain healthier crops\"]},{\"user_story\":\"As a farm operations manager, I want fields to be prioritized when water is limited so that higher-priority fields are recommended for irrigation first.\",\"acceptance_criteria\":[\"Given multiple fields compete for limited water When the assistant generates recommendations Then it orders or flags fields by priority for irrigation execution\",\"Given two fields have similar irrigation needs and different priorities When the assistant generates recommendations Then the higher-priority field is recommended ahead of the lower-priority field\",\"Given a field has the highest priority among eligible fields When the assistant generates recommendations Then that field is clearly identifiable in the output\",\"Given water is insufficient to irrigate all eligible fields When the assistant generates recommendations Then the output does not imply that every field can be irrigated\"],\"nfrs\":[\"Priority handling should be consistent across repeated recommendation runs\"]},{\"user_story\":\"As a farm operations manager, I want weather forecast uncertainty to be reflected in irrigation recommendations so that I can make cautious decisions when forecasts are imperfect.\",\"acceptance_criteria\":[\"Given the weather forecast is uncertain When the assistant generates recommendations Then the recommendation reflects that uncertainty rather than presenting the forecast as certain\",\"Given a field’s irrigation timing depends heavily on the forecast When the assistant generates recommendations Then the field’s recommendation indicates that forecast uncertainty affects the plan\",\"Given weather forecast and soil moisture suggest different irrigation needs When the assistant generates recommendations Then the recommendation incorporates both inputs instead of using weather alone\",\"Given no weather forecast is available When the assistant generates recommendations Then the assistant does not claim forecast-based timing for that field\"],\"nfrs\":[\"The recommendation should remain practical for resource-aware planning\"]},{\"user_story\":\"As a farm operations manager, I want irrigation recommendations to consider operational schedules so that I can plan watering around labor and equipment availability.\",\"acceptance_criteria\":[\"Given a field’s operational schedule is unavailable for irrigation at a proposed time When the assistant generates recommendations Then it does not recommend that time for the field\",\"Given equipment availability limits irrigation execution When the assistant generates recommendations Then the recommendation fits within the available equipment window\",\"Given labor windows constrain execution When the assistant generates recommendations Then the timing aligns with a workable field execution window\",\"Given a recommended irrigation time conflicts with operations When the assistant regenerates recommendations Then the conflicting time is replaced with an executable alternative\"],\"nfrs\":[\"Recommendations should reduce missed irrigation windows\"]},{\"user_story\":\"As a farm operations manager, I want to see the soil moisture input used in the recommendation so that I can trust the suggested irrigation need.\",\"acceptance_criteria\":[\"Given a field has soil moisture information When the assistant generates a recommendation Then the soil moisture value or condition used is displayed with the recommendation\",\"Given soil moisture is the main factor driving a recommendation When the assistant generates recommendations Then the output makes that dependency visible\",\"Given soil moisture information changes for a field When the assistant regenerates recommendations Then the displayed recommendation changes accordingly\",\"Given soil moisture information is missing for a field When the assistant generates recommendations Then the assistant indicates that the field’s recommendation is limited by missing moisture input\"],\"nfrs\":[\"Displayed inputs should help reduce guesswork\"]},{\"user_story\":\"As a farm operations manager, I want to compare irrigation recommendations across fields so that I can allocate water to the most important areas first.\",\"acceptance_criteria\":[\"Given multiple fields have active recommendations When the assistant generates results Then it presents the recommendations in a comparable field-by-field view\",\"Given fields have different priorities and irrigation needs When the assistant generates results Then the view allows me to distinguish which fields should be addressed first\",\"Given one field has no recommendation because of missing inputs When the assistant generates results Then that field is clearly separated from fields with actionable recommendations\",\"Given recommendations are regenerated When the assistant compares fields Then the ordering or grouping reflects the latest recommendations\"],\"nfrs\":[\"Comparison should support quick operational review\"]},{\"user_story\":\"As a farm operations manager, I want recommendations to be regenerated when field conditions change so that I can react to new weather or soil moisture information.\",\"acceptance_criteria\":[\"Given a field’s weather forecast changes When the assistant regenerates recommendations Then the field’s timing or quantity recommendation updates\",\"Given a field’s soil moisture changes When the assistant regenerates recommendations Then the field’s irrigation recommendation updates\",\"Given a field’s crop stage changes When the assistant regenerates recommendations Then the field’s recommendation is recalculated\",\"Given the underlying field conditions have not changed When the assistant regenerates recommendations Then the recommendation remains the same\"],\"nfrs\":[\"Recommendation updates should be consistent with current field conditions\"]},{\"user_story\":\"As a farm operations manager, I want to know when the assistant lacks enough information to recommend irrigation so that I can rely on field judgment instead of guesswork.\",\"acceptance_criteria\":[\"Given a field is missing one or more required inputs When the assistant generates recommendations Then it identifies the field as lacking enough information\",\"Given the assistant cannot produce a recommendation for a field When the assistant generates results Then it does not provide a timing or quantity value for that field\",\"Given a field recommendation is blocked by missing information When the assistant generates results Then the missing information is shown clearly\",\"Given field observations are available but system inputs are incomplete When the assistant generates results Then the assistant still marks the recommendation as limited by missing inputs\"],\"nfrs\":[\"The assistant should support practical decision-making when system advice is incomplete\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a farm operations manager, I want to receive an irrigation timing recommendation for each field so that I can decide when to schedule watering under limited water and labor windows.\",\"acceptance_criteria\":[\"Given a field has weather forecast, soil moisture, and crop stage information When the assistant generates a recommendation Then it provides a recommended irrigation time for that field\",\"Given a field has no available forecast, soil moisture, or crop stage information When the assistant generates recommendations Then it does not produce a timing recommendation for that field\",\"Given multiple fields are eligible for irrigation When the assistant generates recommendations Then it returns a recommendation for each eligible field\",\"Given operational schedule constraints exist for a field When the assistant generates the recommendation Then the recommended timing is shown in a form that can be matched to the field’s available execution window\"],\"nfrs\":[\"Rec",
+      "usage": {
+        "prompt_tokens": 875,
+        "completion_tokens": 1582,
+        "total_tokens": 2457
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6235,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 875,
+    "completion_tokens": 1582,
+    "total_tokens": 2457,
+    "latency_ms": 6235
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 3,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Quantitative",
+          "Scope"
+        ],
+        "rationale": "The format of the 'timing recommendation' (e.g., specific hour vs. day) and the scope of 'labor windows' are undefined.",
+        "overall": 3
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Quantitative"
+        ],
+        "rationale": "The specific unit of measurement for the 'quantity recommendation' (e.g., gallons, mm) is not defined.",
+        "overall": 4
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Condition",
+          "Referential"
+        ],
+        "rationale": "It is unclear how different 'crop stages' specifically alter the irrigation recommendations.",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Condition",
+          "Action"
+        ],
+        "rationale": "The threshold for 'when water is limited' and the exact logic to prioritize fields are ambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 2,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Action"
+        ],
+        "rationale": "The concept of 'forecast uncertainty' lacks quantitative thresholds, and how it should be 'reflected' is entirely undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope",
+          "Action"
+        ],
+        "rationale": "The domain boundaries for 'operational schedules' and 'equipment availability' are undefined, including data sources and integration targets.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "Minor ambiguity regarding whether 'condition used' refers to raw data values or categorized states.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The scope of the comparison is ambiguous; it is unclear which specific data points are included in the 'field-by-field view'.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Temporal"
+        ],
+        "rationale": "It is slightly ambiguous whether regeneration happens in real-time upon data change or via a scheduled batch process.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Condition"
+        ],
+        "rationale": "The exact threshold for what constitutes 'enough information' vs 'missing inputs' is not strictly defined.",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 3.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: timing recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for scheduling."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than system design."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Ambiguity in the format of 'timing recommendation' and the definition of 'labor windows'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires defining the output format and scheduling constraints before estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The format of the 'timing recommendation' (e.g., specific hour vs. day) and the scope of 'labor windows' are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "AC4 'form that can be matched' is subjective and lacks a measurable threshold."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "AC4 lacks specific observable output for the matched form."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the basic scenarios for timing."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: quantity recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for water efficiency."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Unit of quantity is implied but not explicitly specified."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear enough to estimate, assuming standard volume units."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The specific unit of measurement for the 'quantity recommendation' (e.g., gallons, mm) is not defined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria are independent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "AC2 'reflects the field's moisture condition' lacks a measurable threshold or formula."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Outputs are generally observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main scenarios for quantity."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: crop stage integration."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for crop health."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "How crop stage affects water needs is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires agronomic logic definition for crop stages before estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Referential"
+            ],
+            "ambiguity_explanation": "It is unclear how different 'crop stages' specifically alter the irrigation recommendations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "AC1 contains a logical flaw ('if other inputs are not the same') making it untestable, and AC2 'reflects' is vague."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "AC2 lacks specific observable output."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of specific stage behaviors."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: prioritization."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for resource allocation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Prioritization logic and 'water is limited' threshold are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs clear rules for priority calculation to be estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Action"
+            ],
+            "ambiguity_explanation": "The threshold for 'when water is limited' and the exact logic to prioritize fields are ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "AC4 'does not imply' is subjective and hard to test objectively."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Outputs are generally observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main prioritization scenarios."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: forecast uncertainty."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for risk management."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Uncertainty to be reflected' is highly subjective and undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing how to quantify and display uncertainty."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Action"
+            ],
+            "ambiguity_explanation": "The concept of 'forecast uncertainty' lacks quantitative thresholds, and how it should be 'reflected' is entirely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "AC1 and AC2 lack measurable outputs and rely on subjective interpretations of 'reflects' and 'indicates'."
+            },
+            "ac_observability": {
+              "score": 2,
+              "issue": "No specific UI or data output is defined for showing uncertainty."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks concrete scenarios for handling uncertainty."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: operational schedules."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for execution planning."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Scope of 'operational schedules' and 'equipment availability' is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Integration with external scheduling systems or complex data entry is undefined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Action"
+            ],
+            "ambiguity_explanation": "The domain boundaries for 'operational schedules' and 'equipment availability' are undefined, including data sources and integration targets."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Requires complex setup of schedules, though testable if data structures were defined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Outputs are generally observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main scheduling constraints."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: displaying soil moisture."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for user trust."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity on 'condition used'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear enough to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "Minor ambiguity regarding whether 'condition used' refers to raw data values or categorized states."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "AC2 'makes that dependency visible' is subjective."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Outputs are generally observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main display scenarios."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: comparing recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for allocation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "What specific metrics are compared in the view is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear enough to estimate the view creation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The scope of the comparison is ambiguous; it is unclear which specific data points are included in the 'field-by-field view'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "AC2 'allows me to distinguish' is subjective and depends on user perception."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Outputs are generally observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main comparison scenarios."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: regeneration."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for reacting to changes."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear trigger, but temporal ambiguity on when regeneration happens."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear enough to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Temporal"
+            ],
+            "ambiguity_explanation": "It is slightly ambiguous whether regeneration happens in real-time upon data change or via a scheduled batch process."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1, AC2, and AC3 represent the same logical condition split by input type."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Criteria are testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Outputs are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main regeneration triggers."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1, AC2, and AC3 artificially fragment the single behavior of 'regenerate on input change' into multiple lines."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: handling missing information."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for preventing guesswork."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "What constitutes 'enough information' is slightly ambiguous."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear enough to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Condition"
+            ],
+            "ambiguity_explanation": "The exact threshold for what constitutes 'enough information' vs 'missing inputs' is not strictly defined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1, AC3, and AC4 overlap significantly in describing the UI state for missing information."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Criteria are testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Outputs are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main missing info scenarios."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1, AC3, and AC4 are essentially describing the same UI state of showing missing information, artificially fragmented."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 1 and 6 overlap significantly on scheduling and labor windows, creating potential conflicts in implementation logic."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 10's handling of missing inputs duplicates ACs already present in Stories 1, 2, 3, 5, and 7. Story 1 and 6 overlap on scheduling."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow a consistent template and structure."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: Stories 3-9 all require the core 'recommendation' engine and data models introduced in Stories 1 and 2."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist: there are no stories covering data ingestion for weather/soil/crop stages, or field configuration."
+        },
+        "set_overall_score": 3
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

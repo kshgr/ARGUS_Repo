@@ -1,0 +1,1286 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S17_last_mile_route_planning",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:08:34.980531+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S17_last_mile_route_planning",
+    "problem": {
+      "title": "Last-Mile Route Planning Assistant",
+      "problem_statement": "A same-day delivery company wants a planning assistant that proposes efficient routes while balancing promised delivery windows, traffic risk, and driver shift constraints.",
+      "constraints": [
+        "traffic changes rapidly",
+        "customer windows vary in strictness",
+        "driver shift compliance matters",
+        "manual replanning is time-consuming"
+      ],
+      "stakeholder_notes": [
+        "route planners",
+        "drivers",
+        "operations managers",
+        "customers"
+      ],
+      "extra": {
+        "industry": "Logistics",
+        "difficulty": "high",
+        "problem_type": [
+          "optimization",
+          "routing",
+          "workforce constraints"
+        ],
+        "system_context": "The company assigns hundreds of orders daily to drivers operating under time windows, labor rules, and changing traffic conditions.",
+        "success_metrics": [
+          "lower late delivery rate",
+          "better route efficiency",
+          "higher planner productivity",
+          "lower driver overtime"
+        ],
+        "ambiguity_triggers": [
+          "how hard customer windows should be treated",
+          "when routes should auto-reoptimize",
+          "how route fairness should be measured"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P17",
+      "name": "Mei Chen",
+      "description": "Delivery operations planner managing dispatch efficiency in a volatile same-day delivery environment.",
+      "goals": [
+        "improve on-time delivery",
+        "increase route efficiency",
+        "maintain flexibility",
+        "reduce planner firefighting"
+      ],
+      "constraints": [
+        "volatile demand",
+        "driver fatigue limits",
+        "constant traffic changes"
+      ],
+      "domain_context": {
+        "role": "Delivery Operations Planner",
+        "decision_style": "optimization-minded and responsive",
+        "technical_level": "high",
+        "biases": [
+          "likes suggestion engines but wants fast overrides",
+          "prefers route plans that remain stable unless needed"
+        ],
+        "pain_points": [
+          "manual replanning",
+          "late disruption response",
+          "missed windows"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to propose a route plan that balances delivery windows, traffic risk, and driver shift constraints so that I can assign orders with fewer late deliveries and less overtime.",
+      "acceptance_criteria": [
+        "Given a set of same-day orders, delivery windows, traffic conditions, and driver shift limits, When I request a route plan, Then the assistant returns an ordered assignment of orders to drivers.",
+        "Given the same inputs, When the assistant generates the plan, Then the plan includes delivery windows for each assigned order.",
+        "Given the same inputs, When the assistant generates the plan, Then the plan accounts for current traffic conditions in the proposed route sequence.",
+        "Given the same inputs, When the assistant generates the plan, Then the plan respects driver shift constraints in the proposed assignments."
+      ],
+      "nfrs": [
+        "The assistant should generate a plan without requiring manual route construction for each order set."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to flag orders that are at risk of missing their promised delivery windows so that I can prioritize intervention on the most time-sensitive deliveries.",
+      "acceptance_criteria": [
+        "Given a proposed route plan and order delivery windows, When the assistant evaluates the plan, Then it identifies orders at risk of missing their windows.",
+        "Given an order is flagged as at risk, When I view the route plan, Then the order is marked distinctly from non-risk orders.",
+        "Given multiple orders have different window strictness, When the assistant evaluates risk, Then it distinguishes the more time-sensitive orders from less strict ones.",
+        "Given a route plan is updated, When the assistant reevaluates risk, Then the set of flagged orders changes to reflect the updated plan."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to suggest route replans when traffic conditions change so that I can respond quickly to disruptions.",
+      "acceptance_criteria": [
+        "Given an active route plan and updated traffic conditions, When the assistant detects a material change, Then it proposes a revised route plan.",
+        "Given a revised route plan is proposed, When I compare it to the active plan, Then the changed stops or sequence are shown.",
+        "Given a traffic change occurs, When the assistant proposes a replan, Then the original plan remains available for review.",
+        "Given a revised route plan is accepted, When the plan is saved, Then the active plan reflects the updated routing."
+      ],
+      "nfrs": [
+        "The assistant should support timely replanning in response to changing traffic conditions."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to keep route plans stable unless a change is needed so that I can reduce unnecessary churn for drivers and dispatch.",
+      "acceptance_criteria": [
+        "Given no change in orders, traffic, or driver constraints, When I request a refreshed plan, Then the assistant returns the current route plan unchanged.",
+        "Given a minor traffic change that does not affect feasibility, When the assistant evaluates the plan, Then it does not propose a new route plan.",
+        "Given a proposed replan, When I review the changes, Then only the affected orders or drivers are shown as changed.",
+        "Given a route plan is updated, When the assistant saves the plan, Then unchanged assignments remain the same."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to validate route plans against driver shift compliance so that I can avoid assigning work that violates labor limits.",
+      "acceptance_criteria": [
+        "Given a proposed route plan and driver shift limits, When the assistant validates the plan, Then it identifies any assignments that exceed a driver shift limit.",
+        "Given a route plan contains no shift violations, When the assistant validates the plan, Then it marks the plan as compliant with driver shift constraints.",
+        "Given a violation is found, When I review the plan, Then the affected driver and assignment are identified.",
+        "Given I adjust assignments, When the assistant revalidates the plan, Then the compliance status updates accordingly."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to let me override a suggested route so that I can apply operational judgment when needed.",
+      "acceptance_criteria": [
+        "Given a suggested route plan, When I change an order assignment or stop sequence, Then the assistant saves my override.",
+        "Given I apply an override, When the route plan is displayed again, Then the overridden segment reflects my change.",
+        "Given an override creates a constraint issue, When the plan is saved, Then the assistant flags the affected constraint violation.",
+        "Given a saved override exists, When the assistant generates future suggestions for the same plan, Then the override is preserved unless I change it again."
+      ],
+      "nfrs": [
+        "The assistant should support fast planner overrides without requiring full manual replanning."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to compare route options so that I can choose the most efficient plan for the current dispatch.",
+      "acceptance_criteria": [
+        "Given multiple feasible route options, When the assistant presents them, Then each option is listed as a separate choice.",
+        "Given multiple route options, When I review them, Then I can compare their delivery-window adherence and traffic exposure.",
+        "Given multiple route options, When the assistant presents them, Then the driver shift impact for each option is visible.",
+        "Given I select one route option, When the choice is saved, Then that option becomes the active plan."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to use the current set of orders and drivers when generating routes so that I can plan dispatch for the day’s actual workload.",
+      "acceptance_criteria": [
+        "Given a set of current same-day orders and available drivers, When I request a route plan, Then the assistant uses those orders and drivers in the proposal.",
+        "Given orders are added or removed, When I regenerate the route plan, Then the new plan reflects the updated order set.",
+        "Given driver availability changes, When I regenerate the route plan, Then the updated driver set is reflected in the proposal.",
+        "Given the inputs are unchanged, When I regenerate the route plan, Then the same input set is used for the new proposal."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to show why a route was chosen so that I can trust and explain dispatch decisions.",
+      "acceptance_criteria": [
+        "Given a proposed route plan, When I open the plan details, Then the assistant shows the factors that influenced the plan.",
+        "Given a route plan was selected because of a delivery window, When I review the explanation, Then the relevant window is shown as part of the rationale.",
+        "Given a route plan was selected because of traffic risk, When I review the explanation, Then the traffic condition is shown as part of the rationale.",
+        "Given a route plan was selected because of driver shift constraints, When I review the explanation, Then the affected constraint is shown as part of the rationale."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a delivery operations planner, I want the assistant to highlight driver overtime risk in route plans so that I can keep labor usage under control.",
+      "acceptance_criteria": [
+        "Given a proposed route plan and driver shift limits, When the assistant evaluates labor impact, Then it identifies drivers at risk of overtime.",
+        "Given a driver is at overtime risk, When I view the route plan, Then the affected driver is labeled clearly.",
+        "Given I modify the assignment, When the plan is reevaluated, Then the overtime risk labels update to match the new plan.",
+        "Given no driver exceeds shift limits, When the plan is evaluated, Then no overtime risk is shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S17_last_mile_route_planning",
+        "problem": {
+          "title": "Last-Mile Route Planning Assistant",
+          "problem_statement": "A same-day delivery company wants a planning assistant that proposes efficient routes while balancing promised delivery windows, traffic risk, and driver shift constraints.",
+          "constraints": [
+            "traffic changes rapidly",
+            "customer windows vary in strictness",
+            "driver shift compliance matters",
+            "manual replanning is time-consuming"
+          ],
+          "stakeholder_notes": [
+            "route planners",
+            "drivers",
+            "operations managers",
+            "customers"
+          ],
+          "success_metrics": [
+            "lower late delivery rate",
+            "better route efficiency",
+            "higher planner productivity",
+            "lower driver overtime"
+          ],
+          "ambiguity_triggers": [
+            "how hard customer windows should be treated",
+            "when routes should auto-reoptimize",
+            "how route fairness should be measured"
+          ],
+          "industry": "Logistics",
+          "difficulty": "high",
+          "problem_type": [
+            "optimization",
+            "routing",
+            "workforce constraints"
+          ],
+          "system_context": "The company assigns hundreds of orders daily to drivers operating under time windows, labor rules, and changing traffic conditions."
+        },
+        "persona": {
+          "name": "Mei Chen",
+          "description": "Delivery operations planner managing dispatch efficiency in a volatile same-day delivery environment.",
+          "role": "Delivery Operations Planner",
+          "goals": [
+            "improve on-time delivery",
+            "increase route efficiency",
+            "maintain flexibility",
+            "reduce planner firefighting"
+          ],
+          "constraints": [
+            "volatile demand",
+            "driver fatigue limits",
+            "constant traffic changes"
+          ],
+          "pain_points": [
+            "manual replanning",
+            "late disruption response",
+            "missed windows"
+          ],
+          "decision_style": "optimization-minded and responsive",
+          "biases": [
+            "likes suggestion engines but wants fast overrides",
+            "prefers route plans that remain stable unless needed"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S17_last_mile_route_planning\",\n  \"problem\": {\n    \"title\": \"Last-Mile Route Planning Assistant\",\n    \"problem_statement\": \"A same-day delivery company wants a planning assistant that proposes efficient routes while balancing promised delivery windows, traffic risk, and driver shift constraints.\",\n    \"constraints\": [\n      \"traffic changes rapidly\",\n      \"customer windows vary in strictness\",\n      \"driver shift compliance matters\",\n      \"manual replanning is time-consuming\"\n    ],\n    \"stakeholder_notes\": [\n      \"route planners\",\n      \"drivers\",\n      \"operations managers\",\n      \"customers\"\n    ],\n    \"success_metrics\": [\n      \"lower late delivery rate\",\n      \"better route efficiency\",\n      \"higher planner productivity\",\n      \"lower driver overtime\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how hard customer windows should be treated\",\n      \"when routes should auto-reoptimize\",\n      \"how route fairness should be measured\"\n    ],\n    \"industry\": \"Logistics\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"optimization\",\n      \"routing\",\n      \"workforce constraints\"\n    ],\n    \"system_context\": \"The company assigns hundreds of orders daily to drivers operating under time windows, labor rules, and changing traffic conditions.\"\n  },\n  \"persona\": {\n    \"name\": \"Mei Chen\",\n    \"description\": \"Delivery operations planner managing dispatch efficiency in a volatile same-day delivery environment.\",\n    \"role\": \"Delivery Operations Planner\",\n    \"goals\": [\n      \"improve on-time delivery\",\n      \"increase route efficiency\",\n      \"maintain flexibility\",\n      \"reduce planner firefighting\"\n    ],\n    \"constraints\": [\n      \"volatile demand\",\n      \"driver fatigue limits\",\n      \"constant traffic changes\"\n    ],\n    \"pain_points\": [\n      \"manual replanning\",\n      \"late disruption response\",\n      \"missed windows\"\n    ],\n    \"decision_style\": \"optimization-minded and responsive\",\n    \"biases\": [\n      \"likes suggestion engines but wants fast overrides\",\n      \"prefers route plans that remain stable unless needed\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a delivery operations planner, I want the assistant to propose a route plan that balances delivery windows, traffic risk, and driver shift constraints so that I can assign orders with fewer late deliveries and less overtime.\",\"acceptance_criteria\":[\"Given a set of same-day orders, delivery windows, traffic conditions, and driver shift limits, When I request a route plan, Then the assistant returns an ordered assignment of orders to drivers.\",\"Given the same inputs, When the assistant generates the plan, Then the plan includes delivery windows for each assigned order.\",\"Given the same inputs, When the assistant generates the plan, Then the plan accounts for current traffic conditions in the proposed route sequence.\",\"Given the same inputs, When the assistant generates the plan, Then the plan respects driver shift constraints in the proposed assignments.\"],\"nfrs\":[\"The assistant should generate a plan without requiring manual route construction for each order set.\"]},{\"user_story\":\"As a delivery operations planner, I want the assistant to flag orders that are at risk of missing their promised delivery windows so that I can prioritize intervention on the most time-sensitive deliveries.\",\"acceptance_criteria\":[\"Given a proposed route plan and order delivery windows, When the assistant evaluates the plan, Then it identifies orders at risk of missing their windows.\",\"Given an order is flagged as at risk, When I view the route plan, Then the order is marked distinctly from non-risk orders.\",\"Given multiple orders have different window strictness, When the assistant evaluates risk, Then it distinguishes the more time-sensitive orders from less strict ones.\",\"Given a route plan is updated, When the assistant reevaluates risk, Then the set of flagged orders changes to reflect the updated plan.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to suggest route replans when traffic conditions change so that I can respond quickly to disruptions.\",\"acceptance_criteria\":[\"Given an active route plan and updated traffic conditions, When the assistant detects a material change, Then it proposes a revised route plan.\",\"Given a revised route plan is proposed, When I compare it to the active plan, Then the changed stops or sequence are shown.\",\"Given a traffic change occurs, When the assistant proposes a replan, Then the original plan remains available for review.\",\"Given a revised route plan is accepted, When the plan is saved, Then the active plan reflects the updated routing.\"],\"nfrs\":[\"The assistant should support timely replanning in response to changing traffic conditions.\"]},{\"user_story\":\"As a delivery operations planner, I want the assistant to keep route plans stable unless a change is needed so that I can reduce unnecessary churn for drivers and dispatch.\",\"acceptance_criteria\":[\"Given no change in orders, traffic, or driver constraints, When I request a refreshed plan, Then the assistant returns the current route plan unchanged.\",\"Given a minor traffic change that does not affect feasibility, When the assistant evaluates the plan, Then it does not propose a new route plan.\",\"Given a proposed replan, When I review the changes, Then only the affected orders or drivers are shown as changed.\",\"Given a route plan is updated, When the assistant saves the plan, Then unchanged assignments remain the same.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to validate route plans against driver shift compliance so that I can avoid assigning work that violates labor limits.\",\"acceptance_criteria\":[\"Given a proposed route plan and driver shift limits, When the assistant validates the plan, Then it identifies any assignments that exceed a driver shift limit.\",\"Given a route plan contains no shift violations, When the assistant validates the plan, Then it marks the plan as compliant with driver shift constraints.\",\"Given a violation is found, When I review the plan, Then the affected driver and assignment are identified.\",\"Given I adjust assignments, When the assistant revalidates the plan, Then the compliance status updates accordingly.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to let me override a suggested route so that I can apply operational judgment when needed.\",\"acceptance_criteria\":[\"Given a suggested route plan, When I change an order assignment or stop sequence, Then the assistant saves my override.\",\"Given I apply an override, When the route plan is displayed again, Then the overridden segment reflects my change.\",\"Given an override creates a constraint issue, When the plan is saved, Then the assistant flags the affected constraint violation.\",\"Given a saved override exists, When the assistant generates future suggestions for the same plan, Then the override is preserved unless I change it again.\"],\"nfrs\":[\"The assistant should support fast planner overrides without requiring full manual replanning.\"]},{\"user_story\":\"As a delivery operations planner, I want the assistant to compare route options so that I can choose the most efficient plan for the current dispatch.\",\"acceptance_criteria\":[\"Given multiple feasible route options, When the assistant presents them, Then each option is listed as a separate choice.\",\"Given multiple route options, When I review them, Then I can compare their delivery-window adherence and traffic exposure.\",\"Given multiple route options, When the assistant presents them, Then the driver shift impact for each option is visible.\",\"Given I select one route option, When the choice is saved, Then that option becomes the active plan.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to use the current set of orders and drivers when generating routes so that I can plan dispatch for the day’s actual workload.\",\"acceptance_criteria\":[\"Given a set of current same-day orders and available drivers, When I request a route plan, Then the assistant uses those orders and drivers in the proposal.\",\"Given orders are added or removed, When I regenerate the route plan, Then the new plan reflects the updated order set.\",\"Given driver availability changes, When I regenerate the route plan, Then the updated driver set is reflected in the proposal.\",\"Given the inputs are unchanged, When I regenerate the route plan, Then the same input set is used for the new proposal.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to show why a route was chosen so that I can trust and explain dispatch decisions.\",\"acceptance_criteria\":[\"Given a proposed route plan, When I open the plan details, Then the assistant shows the factors that influenced the plan.\",\"Given a route plan was selected because of a delivery window, When I review the explanation, Then the relevant window is shown as part of the rationale.\",\"Given a route plan was selected because of traffic risk, When I review the explanation, Then the traffic condition is shown as part of the rationale.\",\"Given a route plan was selected because of driver shift constraints, When I review the explanation, Then the affected constraint is shown as part of the rationale.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to highlight driver overtime risk in route plans so that I can keep labor usage under control.\",\"acceptance_criteria\":[\"Given a proposed route plan and driver shift limits, When the assistant evaluates labor impact, Then it identifies drivers at risk of overtime.\",\"Given a driver is at overtime risk, When I view the route plan, Then the affected driver is labeled clearly.\",\"Given I modify the assignment, When the plan is reevaluated, Then the overtime risk labels update to match the new plan.\",\"Given no driver exceeds shift limits, When the plan is evaluated, Then no overtime risk is shown.\"],\"nfrs\":[]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a delivery operations planner, I want the assistant to propose a route plan that balances delivery windows, traffic risk, and driver shift constraints so that I can assign orders with fewer late deliveries and less overtime.\",\"acceptance_criteria\":[\"Given a set of same-day orders, delivery windows, traffic conditions, and driver shift limits, When I request a route plan, Then the assistant returns an ordered assignment of orders to drivers.\",\"Given the same inputs, When the assistant generates the plan, Then the plan includes delivery windows for each assigned order.\",\"Given the same inputs, When the assistant generates the plan, Then the plan accounts for current traffic conditions in the proposed route sequence.\",\"Given the same inputs, When the assistant generates the plan, Then the plan respects driver shift constraints in the proposed assignments.\"],\"nfrs\":[\"The assistant should generate a plan without requiring manual route construction for each order set.\"]},{\"user_story\":\"As a delivery operations planner, I want the assistant to flag orders that are at risk of missing their promised delivery windows so that I can prioritize intervention on the most time-sensitive deliveries.\",\"acceptance_criteria\":[\"Given a proposed route plan and order delivery windows, When the assistant evaluates the plan, Then it identifies orders at risk of missing their windows.\",\"Given an order is flagged as at risk, When I view the route plan, Then the order is marked distinctly from non-risk orders.\",\"Given multiple orders have different window strictness, When the assistant evaluates risk, Then it distinguishes the more time-sensitive orders from less strict ones.\",\"Given a route plan is updated, When the assistant reevaluates risk, Then the set of flagged orders changes to reflect the updated plan.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to suggest route replans when traffic conditions change so that I can respond quickly to disruptions.\",\"acceptance_criteria\":[\"Given an active route plan and updated traffic conditions, When the assistant detects a material change, Then it proposes a revised route plan.\",\"Given a revised route plan is proposed, When I compare it to the active plan, Then the changed stops or sequence are shown.\",\"Given a traffic change occurs, When the assistant proposes a replan, Then the original plan remains available for review.\",\"Given a revised route plan is accepted, When the plan is saved, Then the active plan reflects the updated routing.\"],\"nfrs\":[\"The assistant should support timely replanning in response to changing traffic conditions.\"]},{\"user_story\":\"As a delivery operations planner, I want the assistant to keep route plans stable unless a change is needed so that I can reduce unnecessary churn for drivers and dispatch.\",\"acceptance_criteria\":[\"Given no change in orders, traffic, or driver constraints, When I request a refreshed plan, Then the assistant returns the current route plan unchanged.\",\"Given a minor traffic change that does not affect feasibility, When the assistant evaluates the plan, Then it does not propose a new route plan.\",\"Given a proposed replan, When I review the changes, Then only the affected orders or drivers are shown as changed.\",\"Given a route plan is updated, When the assistant saves the plan, Then unchanged assignments remain the same.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to validate route plans against driver shift compliance so that I can avoid assigning work that violates labor limits.\",\"acceptance_criteria\":[\"Given a proposed route plan and driver shift limits, When the assistant validates the plan, Then it identifies any assignments that exceed a driver shift limit.\",\"Given a route plan contains no shift violations, When the assistant validates the plan, Then it marks the plan as compliant with driver shift constraints.\",\"Given a violation is found, When I review the plan, Then the affected driver and assignment are identified.\",\"Given I adjust assignments, When the assistant revalidates the plan, Then the compliance status updates accordingly.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to let me override a suggested route so that I can apply operational judgment when needed.\",\"acceptance_criteria\":[\"Given a suggested route plan, When I change an order assignment or stop sequence, Then the assistant saves my override.\",\"Given I apply an override, When the route plan is displayed again, Then the overridden segment reflects my change.\",\"Given an override creates a constraint issue, When the plan is saved, Then the assistant flags the affected constraint violation.\",\"Given a saved override exists, When the assistant generates future suggestions for the same plan, Then the override is preserved unless I change it again.\"],\"nfrs\":[\"The assistant should support fast planner overrides without requiring full manual replanning.\"]},{\"user_story\":\"As a delivery operations planner, I want the assistant to compare route options so that I can choose the most efficient plan for the current dispatch.\",\"acceptance_criteria\":[\"Given multiple feasible route options, When the assistant presents them, Then each option is listed as a separate choice.\",\"Given multiple route options, When I review them, Then I can compare their delivery-window adherence and traffic exposure.\",\"Given multiple route options, When the assistant presents them, Then the driver shift impact for each option is visible.\",\"Given I select one route option, When the choice is saved, Then that option becomes the active plan.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to use the current set of orders and drivers when generating routes so that I can plan dispatch for the day’s actual workload.\",\"acceptance_criteria\":[\"Given a set of current same-day orders and available drivers, When I request a route plan, Then the assistant uses those orders and drivers in the proposal.\",\"Given orders are added or removed, When I regenerate the route plan, Then the new plan reflects the updated order set.\",\"Given driver availability changes, When I regenerate the route plan, Then the updated driver set is reflected in the proposal.\",\"Given the inputs are unchanged, When I regenerate the route plan, Then the same input set is used for the new proposal.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to show why a route was chosen so that I can trust and explain dispatch decisions.\",\"acceptance_criteria\":[\"Given a proposed route plan, When I open the plan details, Then the assistant shows the factors that influenced the plan.\",\"Given a route plan was selected because of a delivery window, When I review the explanation, Then the relevant window is shown as part of the rationale.\",\"Given a route plan was selected because of traffic risk, When I review the explanation, Then the traffic condition is shown as part of the rationale.\",\"Given a route plan was selected because of driver shift constraints, When I review the explanation, Then the affected constraint is shown as part of the rationale.\"],\"nfrs\":[]},{\"user_story\":\"As a delivery operations planner, I want the assistant to highlight driver overtime risk in route plans so that I can keep labor usage under control.\",\"acceptance_criteria\":[\"Given a proposed route plan and driver shift limits, When the assistant evaluates labor impact, Then it identifies drivers at risk of overtime.\",\"Given a driver is at overtime risk, When I view the route plan, Then the affected driver is labeled clearly.\",\"Given I modify the assignment, When the plan is reevaluated, Then the overtime risk labels update to match the new plan.\",\"Given no driver exceeds shift limits, When the plan is evaluated, Then no overtime risk is shown.\"],\"nfrs\":[]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a delivery operations planner, I want the assistant to propose a route plan that balances delivery windows, traffic risk, and driver shift constraints so that I can assign orders with fewer late deliveries and less overtime.\",\"acceptance_criteria\":[\"Given a set of same-day orders, delivery windows, traffic conditions, and driver shift limits, When I request a route plan, Then the assistant returns an ordered assignment of orders to drivers.\",\"Given the same inputs, When the assistant generates the plan, Then the plan includes delivery windows for each assigned order.\",\"Given the same inputs, When the assistant generates the plan, Then the plan accounts for current traffic conditions in the proposed route sequence.\",\"Given the same inputs, When the assistant generates the plan, Then the plan respects driver shift constraints in the proposed assignments.\"],\"nfrs\":[\"The assistant should generate a plan without requiring manual route construction for each orde",
+      "usage": {
+        "prompt_tokens": 880,
+        "completion_tokens": 1525,
+        "total_tokens": 2405
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 7998,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 880,
+    "completion_tokens": 1525,
+    "total_tokens": 2405,
+    "latency_ms": 7998
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The term 'balances' lacks defined routing logic or weighting. 'Traffic risk' lacks measurable thresholds.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "'At risk' and 'time-sensitive' lack quantitative thresholds or defined conditions for triggering the flag.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "'Material change' is highly ambiguous and lacks a quantitative threshold to trigger a replan.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "Terms like 'minor traffic change', 'feasibility', and 'unless needed' lack strict quantitative or conditional definitions.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "'Driver shift limits' refers to external rules that are not explicitly defined here, causing minor referential ambiguity.",
+        "overall": 3
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "Minor scope ambiguity regarding how extensive an override can be before the whole route invalidates.",
+        "overall": 4
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "referential"
+        ],
+        "rationale": "'Most efficient' and 'traffic exposure' lack quantitative definitions or specific metrics for comparison.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 3,
+          "problem_oriented": 4,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement to use current data is clear and unambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "referential"
+        ],
+        "rationale": "'Show why' and 'factors' have undefined scope. It is unclear how deep the explanation must go for a complex optimization engine.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "'Overtime risk' lacks a quantitative threshold (e.g., within 30 minutes of limit) to differentiate it from a strict violation.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Fully satisfies the role-means-rationale structure."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Combines route generation, constraint balancing, and assignment into a single complex workflow."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details or extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear business value by addressing the core routing problem."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than specifying the underlying algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Undefined routing logic for 'balances' and undefined thresholds for 'traffic risk'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Undefined boundaries for the optimization logic and constraint weights make estimation highly difficult."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The term 'balances' lacks defined routing logic or weighting. 'Traffic risk' lacks measurable thresholds."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "ACs are fragments of a single generation action rather than independent conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Accounts for current traffic' lacks a measurable baseline for objective testing."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Output is visible, but the internal balancing mechanism is hidden from observation."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to define how conflicting constraints are resolved during generation."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "Severely fragmented; splits one scenario into multiple 'And' clauses for each constraint."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly formatted with role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on flagging at-risk orders."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary design details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the pain point of late disruption response."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem without dictating the UI implementation."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Undefined performance thresholds for 'at risk' and 'time-sensitive'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined quantitative risk thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "'At risk' and 'time-sensitive' lack quantitative thresholds or defined conditions for triggering the flag."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Mostly independent conditions covering identification, UI marking, and dynamic updates."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'at risk' without defined metrics or time buffers."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Distinct marking of orders is clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the mathematical definition or threshold of risk calculation."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Acceptable separation of concerns across the criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template perfectly."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Mostly atomic, though detecting changes and proposing replans are slightly distinct phases."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides high value for responding to volatile traffic."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to respond to disruptions."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Undefined threshold for what constitutes a 'material change'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete and well-written."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Trigger logic for replanning is undefined, making scope unclear."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "'Material change' is highly ambiguous and lacks a quantitative threshold to trigger a replan."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct behaviors for trigger, comparison, history, and acceptance."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Material change' is untestable without a defined threshold."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "UI changes and plan comparisons are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of what constitutes a material change in traffic."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Good separation of distinct testable conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Correctly structured."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: plan stability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Free of implementation specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the persona's bias for stable route plans."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the desired outcome (stability) without technical design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Undefined routing logic for 'unless a change is needed' and 'minor traffic change'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Stability thresholds and feasibility definitions are missing, preventing accurate estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "Terms like 'minor traffic change', 'feasibility', and 'unless needed' lack strict quantitative or conditional definitions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Reasonable separation of stability scenarios."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Minor change' and 'feasibility' lack measurable definitions for testing."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The unchanged state of the plan is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to define the boundary between minor and material changes."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Adequate separation of criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the required format."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on validating shift compliance."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports labor compliance goals."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the validation need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Relatively clear, though specific labor rules are external to the story."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard validation logic against known limits is estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "'Driver shift limits' refers to external rules that are not explicitly defined here, causing minor referential ambiguity."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 overlap in identifying the violation and the affected driver."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable assuming shift limits are provided as clear data inputs."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Violations and compliance marks are explicitly visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the validation flow well."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Slight fragmentation between finding a violation and showing who it affects."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Perfectly structured."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses entirely on manual overrides."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI or database specifics included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the persona's desire for fast overrides."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the operational need clearly."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, minor ambiguity on how constraints are re-evaluated post-override."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear scope for implementing manual overrides."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "Minor scope ambiguity regarding how extensive an override can be before the whole route invalidates."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions for saving, displaying, validating, and preserving overrides."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Clear pass/fail conditions for applying overrides."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Overrides and resulting flags are explicitly visible."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the full lifecycle of an override."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation detected."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on comparing route options."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary design details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value by enabling informed decision-making."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the comparison need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Undefined performance thresholds for 'most efficient' and 'traffic exposure'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Comparison metrics are undefined, making the scope of the comparison engine unclear."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "referential"
+            ],
+            "ambiguity_explanation": "'Most efficient' and 'traffic exposure' lack quantitative definitions or specific metrics for comparison."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC2 and AC3 list fields rather than distinct behaviors."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Traffic exposure' needs a specific metric to be objectively testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Comparison UI and metrics are visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definition of how efficiency is calculated or displayed."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Fragments the data points shown in the comparison view across multiple criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on data ingestion for routing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 3,
+              "issue": "States a baseline system expectation (using current data) rather than a distinct new feature providing unique value."
+            },
+            "problem_oriented": {
+              "score": 4,
+              "issue": "Slightly solution-oriented in dictating input parameters."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and unambiguous requirement."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Simple data ingestion requirement is easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement to use current data is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC2, AC3, and AC4 are just variations of the same 'uses current data' rule."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by changing inputs and observing outputs."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Output reflects inputs clearly."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers data changes adequately."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Highly fragmented; splits the basic concept of dynamic inputs into multiple redundant clauses."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on route explainability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Builds trust in the optimization engine."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for explanation."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Undefined scope for 'show why' and 'factors' in a complex optimization context."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Explainable AI/optimization requires strict boundaries that are missing here, making estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "referential"
+            ],
+            "ambiguity_explanation": "'Show why' and 'factors' have undefined scope. It is unclear how deep the explanation must go for a complex optimization engine."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC2, AC3, and AC4 are just specific data examples of the general rule in AC1."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Hard to objectively test if the explanation accurately reflects the engine's internal mathematical weights."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Explanations are visible in the UI."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of how complex multi-factor decisions are explained."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "Severely fragmented; splits one behavior 'show factors' into separate lines for each factor type."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on highlighting overtime risk."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses labor usage control."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the risk identification problem."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Undefined threshold for 'overtime risk'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the threshold for risk versus actual violation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "'Overtime risk' lacks a quantitative threshold (e.g., within 30 minutes of limit) to differentiate it from a strict violation."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 overlap in identifying and labeling the risk."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'risk' without a defined measurable threshold."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Labels are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the definition of the risk threshold."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Slight fragmentation between evaluation and UI labeling."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Tension exists between Story 3's replanning triggers and Story 4's stability requirements. Overlap in shift logic between Story 5 and Story 10."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 5 and Story 10 overlap significantly on driver shift limits. Story 8 overlaps with the basic premise of Story 1."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Stories 2 through 10 have strong hidden dependencies on the route plan generation introduced in Story 1."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Missing crucial elements mentioned in the problem statement, such as route fairness metrics, integration targets for traffic data, and driver dispatch execution."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

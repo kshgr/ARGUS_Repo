@@ -1,0 +1,1272 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S26_crop_disease_detection_workflow",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:39:44.400262+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S26_crop_disease_detection_workflow",
+    "problem": {
+      "title": "Crop Disease Early Detection Workflow",
+      "problem_statement": "An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.",
+      "constraints": [
+        "image signals may be noisy",
+        "false alarms waste inspection effort",
+        "disease spread speed varies",
+        "field access may be limited"
+      ],
+      "stakeholder_notes": [
+        "agronomists",
+        "field scouts",
+        "farm managers",
+        "operations leadership"
+      ],
+      "extra": {
+        "industry": "Agriculture",
+        "difficulty": "high",
+        "problem_type": [
+          "detection",
+          "alerting",
+          "inspection workflow"
+        ],
+        "system_context": "The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review.",
+        "success_metrics": [
+          "earlier detection",
+          "better inspection prioritization",
+          "reduced crop loss",
+          "clear action tracking"
+        ],
+        "ambiguity_triggers": [
+          "what confidence should trigger field inspection",
+          "how severity should be ranked",
+          "when treatment recommendations should be included"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P26",
+      "name": "Lucia Romero",
+      "description": "Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.",
+      "goals": [
+        "detect outbreaks earlier",
+        "use inspections efficiently",
+        "avoid unnecessary interventions",
+        "preserve response traceability"
+      ],
+      "constraints": [
+        "large field coverage",
+        "limited scout availability",
+        "weather-dependent access"
+      ],
+      "domain_context": {
+        "role": "Lead Agronomist",
+        "decision_style": "evidence-sensitive and precautionary",
+        "technical_level": "high",
+        "biases": [
+          "prefers confidence-linked alerts",
+          "trusts agronomist verification on borderline signals"
+        ],
+        "pain_points": [
+          "late outbreak recognition",
+          "noisy signals",
+          "poor follow-up traceability"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.",
+      "acceptance_criteria": [
+        "Given drone imagery or mobile scouting reports are available, when the workflow processes them, then it creates a possible outbreak flag for crop areas with disease signals.",
+        "Given image signals are noisy, when the workflow processes the inputs, then it still retains the flagged crop area for agronomist review rather than removing it automatically.",
+        "Given no disease signals are detected in the available inputs, when the workflow runs, then it does not create a possible outbreak flag for that crop area.",
+        "Given a possible outbreak flag is created, when it is saved, then it is associated with the specific crop area and source input type used to detect it."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scouts focus on the most urgent crop areas first.",
+      "acceptance_criteria": [
+        "Given multiple possible outbreak flags exist, when the workflow ranks them, then it orders them into an inspection priority list.",
+        "Given a crop area has a stronger disease signal than another crop area, when the workflow ranks the flags, then the stronger signal appears higher in the inspection priority list.",
+        "Given disease spread speed varies across crop areas, when the workflow ranks the flags, then it can place faster-spreading risks ahead of slower-spreading risks.",
+        "Given a possible outbreak flag has been ranked, when scouts view the list, then the priority ranking is visible for that crop area."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want confidence-linked alerts for possible outbreaks so that I can avoid unnecessary interventions from weak signals.",
+      "acceptance_criteria": [
+        "Given a possible outbreak flag is created, when the workflow evaluates it, then it attaches a confidence value or confidence level to the alert.",
+        "Given a possible outbreak flag has low confidence, when the alert is shown to the agronomist, then the confidence is visible on the alert.",
+        "Given a possible outbreak flag has borderline confidence, when the alert is reviewed, then it remains available for agronomist verification instead of being suppressed automatically.",
+        "Given a possible outbreak flag has high confidence, when the alert is shown, then it is presented as a stronger inspection candidate than a lower-confidence flag in the same queue."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases are reviewed before action is taken.",
+      "acceptance_criteria": [
+        "Given a possible outbreak flag has borderline confidence, when the workflow processes it, then it routes the flag to agronomist review.",
+        "Given a borderline flag is under agronomist review, when the agronomist approves it, then the flag is marked as verified.",
+        "Given a borderline flag is under agronomist review, when the agronomist rejects it, then the flag is marked as not confirmed.",
+        "Given a borderline flag is verified or rejected, when the review is saved, then the review outcome is recorded with the flag."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want to log inspection actions taken in response to a flagged crop area so that response history is traceable.",
+      "acceptance_criteria": [
+        "Given a crop area has a possible outbreak flag, when a scout performs an inspection, then the inspection is logged against that crop area.",
+        "Given an inspection is logged, when the record is saved, then the inspection outcome is stored with the flag.",
+        "Given multiple inspections occur for the same crop area, when the records are viewed, then they appear as separate logged actions in the response history.",
+        "Given an inspection log exists, when the agronomist opens the crop area record, then the logged inspection is visible in the action history."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want to record treatment recommendations only after agronomist review so that interventions are evidence-based.",
+      "acceptance_criteria": [
+        "Given a possible outbreak flag has not been reviewed by an agronomist, when the workflow displays the flag, then treatment recommendations are not shown.",
+        "Given a possible outbreak flag has been verified by an agronomist, when the workflow displays the flag, then treatment recommendations can be included with the record.",
+        "Given a treatment recommendation is added, when it is saved, then it is linked to the verified crop area flag.",
+        "Given a treatment recommendation exists, when the agronomist views the response history, then the recommendation is visible alongside the verified flag."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want field access constraints to be reflected in inspection planning so that scouts are not assigned inaccessible crop areas.",
+      "acceptance_criteria": [
+        "Given a crop area has limited field access, when the workflow creates an inspection plan, then it marks the crop area as access constrained.",
+        "Given a crop area is marked as access constrained, when the inspection priority list is viewed, then the access constraint is visible alongside the crop area.",
+        "Given a crop area is access constrained, when inspections are assigned, then the assignment keeps the access constraint visible to the scout.",
+        "Given field access is not limited for a crop area, when the inspection plan is created, then the crop area is not marked as access constrained."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want drone imagery and mobile scouting reports to be combined into a single crop-area record so that I can review all evidence together.",
+      "acceptance_criteria": [
+        "Given drone imagery and a mobile scouting report exist for the same crop area, when the workflow processes them, then both inputs are linked to one crop-area record.",
+        "Given a crop-area record contains both input types, when the agronomist opens the record, then the drone imagery and scouting report are both visible.",
+        "Given only one input type exists for a crop area, when the workflow processes it, then the crop-area record contains that available input type.",
+        "Given multiple inputs are linked to the same crop area, when the record is saved, then the source inputs remain traceable individually."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want response actions to be tied to the original outbreak flag so that follow-up remains traceable over time.",
+      "acceptance_criteria": [
+        "Given an outbreak flag exists, when a response action is recorded, then the action is linked to that original flag.",
+        "Given multiple response actions are recorded for the same flag, when the record is viewed, then each action appears in the flag history.",
+        "Given a response action is linked to a flag, when the agronomist opens the flag record, then the linked actions are visible from that record.",
+        "Given a response action is saved, when the record is reopened later, then the linkage to the original flag remains intact."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want the workflow to preserve a clear status for each flagged crop area so that operations leadership can track what has been detected and what has been done.",
+      "acceptance_criteria": [
+        "Given a crop area has been flagged, when the workflow updates its state, then the crop area shows a current status.",
+        "Given an inspection is completed for a flagged crop area, when the status is updated, then the inspection outcome is reflected in the crop area status.",
+        "Given a treatment recommendation or other response action is recorded, when the status is updated, then the response action is reflected in the crop area status.",
+        "Given a crop area record is viewed, when the status is displayed, then the current status is visible without opening individual action records."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S26_crop_disease_detection_workflow",
+        "problem": {
+          "title": "Crop Disease Early Detection Workflow",
+          "problem_statement": "An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.",
+          "constraints": [
+            "image signals may be noisy",
+            "false alarms waste inspection effort",
+            "disease spread speed varies",
+            "field access may be limited"
+          ],
+          "stakeholder_notes": [
+            "agronomists",
+            "field scouts",
+            "farm managers",
+            "operations leadership"
+          ],
+          "success_metrics": [
+            "earlier detection",
+            "better inspection prioritization",
+            "reduced crop loss",
+            "clear action tracking"
+          ],
+          "ambiguity_triggers": [
+            "what confidence should trigger field inspection",
+            "how severity should be ranked",
+            "when treatment recommendations should be included"
+          ],
+          "industry": "Agriculture",
+          "difficulty": "high",
+          "problem_type": [
+            "detection",
+            "alerting",
+            "inspection workflow"
+          ],
+          "system_context": "The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review."
+        },
+        "persona": {
+          "name": "Lucia Romero",
+          "description": "Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.",
+          "role": "Lead Agronomist",
+          "goals": [
+            "detect outbreaks earlier",
+            "use inspections efficiently",
+            "avoid unnecessary interventions",
+            "preserve response traceability"
+          ],
+          "constraints": [
+            "large field coverage",
+            "limited scout availability",
+            "weather-dependent access"
+          ],
+          "pain_points": [
+            "late outbreak recognition",
+            "noisy signals",
+            "poor follow-up traceability"
+          ],
+          "decision_style": "evidence-sensitive and precautionary",
+          "biases": [
+            "prefers confidence-linked alerts",
+            "trusts agronomist verification on borderline signals"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S26_crop_disease_detection_workflow\",\n  \"problem\": {\n    \"title\": \"Crop Disease Early Detection Workflow\",\n    \"problem_statement\": \"An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.\",\n    \"constraints\": [\n      \"image signals may be noisy\",\n      \"false alarms waste inspection effort\",\n      \"disease spread speed varies\",\n      \"field access may be limited\"\n    ],\n    \"stakeholder_notes\": [\n      \"agronomists\",\n      \"field scouts\",\n      \"farm managers\",\n      \"operations leadership\"\n    ],\n    \"success_metrics\": [\n      \"earlier detection\",\n      \"better inspection prioritization\",\n      \"reduced crop loss\",\n      \"clear action tracking\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what confidence should trigger field inspection\",\n      \"how severity should be ranked\",\n      \"when treatment recommendations should be included\"\n    ],\n    \"industry\": \"Agriculture\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"detection\",\n      \"alerting\",\n      \"inspection workflow\"\n    ],\n    \"system_context\": \"The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review.\"\n  },\n  \"persona\": {\n    \"name\": \"Lucia Romero\",\n    \"description\": \"Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.\",\n    \"role\": \"Lead Agronomist\",\n    \"goals\": [\n      \"detect outbreaks earlier\",\n      \"use inspections efficiently\",\n      \"avoid unnecessary interventions\",\n      \"preserve response traceability\"\n    ],\n    \"constraints\": [\n      \"large field coverage\",\n      \"limited scout availability\",\n      \"weather-dependent access\"\n    ],\n    \"pain_points\": [\n      \"late outbreak recognition\",\n      \"noisy signals\",\n      \"poor follow-up traceability\"\n    ],\n    \"decision_style\": \"evidence-sensitive and precautionary\",\n    \"biases\": [\n      \"prefers confidence-linked alerts\",\n      \"trusts agronomist verification on borderline signals\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\n      \"acceptance_criteria\": [\n        \"Given drone imagery or mobile scouting reports are available, when the workflow processes them, then it creates a possible outbreak flag for crop areas with disease signals.\",\n        \"Given image signals are noisy, when the workflow processes the inputs, then it still retains the flagged crop area for agronomist review rather than removing it automatically.\",\n        \"Given no disease signals are detected in the available inputs, when the workflow runs, then it does not create a possible outbreak flag for that crop area.\",\n        \"Given a possible outbreak flag is created, when it is saved, then it is associated with the specific crop area and source input type used to detect it.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scouts focus on the most urgent crop areas first.\",\n      \"acceptance_criteria\": [\n        \"Given multiple possible outbreak flags exist, when the workflow ranks them, then it orders them into an inspection priority list.\",\n        \"Given a crop area has a stronger disease signal than another crop area, when the workflow ranks the flags, then the stronger signal appears higher in the inspection priority list.\",\n        \"Given disease spread speed varies across crop areas, when the workflow ranks the flags, then it can place faster-spreading risks ahead of slower-spreading risks.\",\n        \"Given a possible outbreak flag has been ranked, when scouts view the list, then the priority ranking is visible for that crop area.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want confidence-linked alerts for possible outbreaks so that I can avoid unnecessary interventions from weak signals.\",\n      \"acceptance_criteria\": [\n        \"Given a possible outbreak flag is created, when the workflow evaluates it, then it attaches a confidence value or confidence level to the alert.\",\n        \"Given a possible outbreak flag has low confidence, when the alert is shown to the agronomist, then the confidence is visible on the alert.\",\n        \"Given a possible outbreak flag has borderline confidence, when the alert is reviewed, then it remains available for agronomist verification instead of being suppressed automatically.\",\n        \"Given a possible outbreak flag has high confidence, when the alert is shown, then it is presented as a stronger inspection candidate than a lower-confidence flag in the same queue.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases are reviewed before action is taken.\",\n      \"acceptance_criteria\": [\n        \"Given a possible outbreak flag has borderline confidence, when the workflow processes it, then it routes the flag to agronomist review.\",\n        \"Given a borderline flag is under agronomist review, when the agronomist approves it, then the flag is marked as verified.\",\n        \"Given a borderline flag is under agronomist review, when the agronomist rejects it, then the flag is marked as not confirmed.\",\n        \"Given a borderline flag is verified or rejected, when the review is saved, then the review outcome is recorded with the flag.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want to log inspection actions taken in response to a flagged crop area so that response history is traceable.\",\n      \"acceptance_criteria\": [\n        \"Given a crop area has a possible outbreak flag, when a scout performs an inspection, then the inspection is logged against that crop area.\",\n        \"Given an inspection is logged, when the record is saved, then the inspection outcome is stored with the flag.\",\n        \"Given multiple inspections occur for the same crop area, when the records are viewed, then they appear as separate logged actions in the response history.\",\n        \"Given an inspection log exists, when the agronomist opens the crop area record, then the logged inspection is visible in the action history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want to record treatment recommendations only after agronomist review so that interventions are evidence-based.\",\n      \"acceptance_criteria\": [\n        \"Given a possible outbreak flag has not been reviewed by an agronomist, when the workflow displays the flag, then treatment recommendations are not shown.\",\n        \"Given a possible outbreak flag has been verified by an agronomist, when the workflow displays the flag, then treatment recommendations can be included with the record.\",\n        \"Given a treatment recommendation is added, when it is saved, then it is linked to the verified crop area flag.\",\n        \"Given a treatment recommendation exists, when the agronomist views the response history, then the recommendation is visible alongside the verified flag.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want field access constraints to be reflected in inspection planning so that scouts are not assigned inaccessible crop areas.\",\n      \"acceptance_criteria\": [\n        \"Given a crop area has limited field access, when the workflow creates an inspection plan, then it marks the crop area as access constrained.\",\n        \"Given a crop area is marked as access constrained, when the inspection priority list is viewed, then the access constraint is visible alongside the crop area.\",\n        \"Given a crop area is access constrained, when inspections are assigned, then the assignment keeps the access constraint visible to the scout.\",\n        \"Given field access is not limited for a crop area, when the inspection plan is created, then the crop area is not marked as access constrained.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want drone imagery and mobile scouting reports to be combined into a single crop-area record so that I can review all evidence together.\",\n      \"acceptance_criteria\": [\n        \"Given drone imagery and a mobile scouting report exist for the same crop area, when the workflow processes them, then both inputs are linked to one crop-area record.\",\n        \"Given a crop-area record contains both input types, when the agronomist opens the record, then the drone imagery and scouting report are both visible.\",\n        \"Given only one input type exists for a crop area, when the workflow processes it, then the crop-area record contains that available input type.\",\n        \"Given multiple inputs are linked to the same crop area, when the record is saved, then the source inputs remain traceable individually.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want response actions to be tied to the original outbreak flag so that follow-up remains traceable over time.\",\n      \"acceptance_criteria\": [\n        \"Given an outbreak flag exists, when a response action is recorded, then the action is linked to that original flag.\",\n        \"Given multiple response actions are recorded for the same flag, when the record is viewed, then each action appears in the flag history.\",\n        \"Given a response action is linked to a flag, when the agronomist opens the flag record, then the linked actions are visible from that record.\",\n        \"Given a response action is saved, when the record is reopened later, then the linkage to the original flag remains intact.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want the workflow to preserve a clear status for each flagged crop area so that operations leadership can track what has been detected and what has been done.\",\n      \"acceptance_criteria\": [\n        \"Given a crop area has been flagged, when the workflow updates its state, then the crop area shows a current status.\",\n        \"Given an inspection is completed for a flagged crop area, when the status is updated, then the inspection outcome is reflected in the crop area status.\",\n        \"Given a treatment recommendation or other response action is recorded, when the status is updated, then the response action is reflected in the crop area status.\",\n        \"Given a crop area record is viewed, when the status is displayed, then the current status is visible without opening individual action records.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\n      \"acceptance_criteria\": [\n        \"Given drone imagery or mobile scouting reports are available, when the workflow processes them, then it creates a possible outbreak flag for crop areas with disease signals.\",\n        \"Given image signals are noisy, when the workflow processes the inputs, then it still retains the flagged crop area for agronomist review rather than removing it automatically.\",\n        \"Given no disease signals are detected in the available inputs, when the workflow runs, then it does not create a possible outbreak flag for that crop area.\",\n        \"Given a possible outbreak flag is created, when it is saved, then it is associated with the specific crop area and source input type used to detect it.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scouts focus on the most urgent crop areas first.\",\n      \"acceptance_criteria\": [\n        \"Given multiple possible outbreak flags exist, when the workflow ranks them, then it orders them into an inspection priority list.\",\n        \"Given a crop area has a stronger disease signal than another crop area, when the workflow ranks the flags, then the stronger signal appears higher in the inspection priority list.\",\n        \"Given disease spread speed varies across crop areas, when the workflow ranks the flags, then it can place faster-spreading risks ahead of slower-spreading risks.\",\n        \"Given a possible outbreak flag has been ranked, when scouts view the list, then the priority ranking is visible for that crop area.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want confidence-linked alerts for possible outbreaks so that I can avoid unnecessary interventions from weak signals.\",\n      \"acceptance_criteria\": [\n        \"Given a possible outbreak flag is created, when the workflow evaluates it, then it attaches a confidence value or confidence level to the alert.\",\n        \"Given a possible outbreak flag has low confidence, when the alert is shown to the agronomist, then the confidence is visible on the alert.\",\n        \"Given a possible outbreak flag has borderline confidence, when the alert is reviewed, then it remains available for agronomist verification instead of being suppressed automatically.\",\n        \"Given a possible outbreak flag has high confidence, when the alert is shown, then it is presented as a stronger inspection candidate than a lower-confidence flag in the same queue.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases are reviewed before action is taken.\",\n      \"acceptance_criteria\": [\n        \"Given a possible outbreak flag has borderline confidence, when the workflow processes it, then it routes the flag to agronomist review.\",\n        \"Given a borderline flag is under agronomist review, when the agronomist approves it, then the flag is marked as verified.\",\n        \"Given a borderline flag is under agronomist review, when the agronomist rejects it, then the flag is marked as not confirmed.\",\n        \"Given a borderline flag is verified or rejected, when the review is saved, then the review outcome is recorded with the flag.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want to log inspection actions taken in response to a flagged crop area so that response history is traceable.\",\n      \"acceptance_criteria\": [\n        \"Given a crop area has a possible outbreak flag, when a scout performs an inspection, then the inspection is logged against that crop area.\",\n        \"Given an inspection is logged, when the record is saved, then the inspection outcome is stored with the flag.\",\n        \"Given multiple inspections occur for the same crop area, when the records are viewed, then they appear as separate logged actions in the response history.\",\n        \"Given an inspection log exists, when the agronomist opens the crop area record, then the logged inspection is visible in the action history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want to record treatment recommendations only after agronomist review so that interventions are evidence-based.\",\n      \"acceptance_criteria\": [\n        \"Given a possible outbreak flag has not been reviewed by an agronomist, when the workflow displays the flag, then treatment recommendations are not shown.\",\n        \"Given a possible outbreak flag has been verified by an agronomist, when the workflow displays the flag, then treatment recommendations can be included with the record.\",\n        \"Given a treatment recommendation is added, when it is saved, then it is linked to the verified crop area flag.\",\n        \"Given a treatment recommendation exists, when the agronomist views the response history, then the recommendation is visible alongside the verified flag.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want field access constraints to be reflected in inspection planning so that scouts are not assigned inaccessible crop areas.\",\n      \"acceptance_criteria\": [\n        \"Given a crop area has limited field access, when the workflow creates an inspection plan, then it marks the crop area as access constrained.\",\n        \"Given a crop area is marked as access constrained, when the inspection priority list is viewed, then the access constraint is visible alongside the crop area.\",\n        \"Given a crop area is access constrained, when inspections are assigned, then the assignment keeps the access constraint visible to the scout.\",\n        \"Given field access is not limited for a crop area, when the inspection plan is created, then the crop area is not marked as access constrained.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want drone imagery and mobile scouting reports to be combined into a single crop-area record so that I can review all evidence together.\",\n      \"acceptance_criteria\": [\n        \"Given drone imagery and a mobile scouting report exist for the same crop area, when the workflow processes them, then both inputs are linked to one crop-area record.\",\n        \"Given a crop-area record contains both input types, when the agronomist opens the record, then the drone imagery and scouting report are both visible.\",\n        \"Given only one input type exists for a crop area, when the workflow processes it, then the crop-area record contains that available input type.\",\n        \"Given multiple inputs are linked to the same crop area, when the record is saved, then the source inputs remain traceable individually.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want response actions to be tied to the original outbreak flag so that follow-up remains traceable over time.\",\n      \"acceptance_criteria\": [\n        \"Given an outbreak flag exists, when a response action is recorded, then the action is linked to that original flag.\",\n        \"Given multiple response actions are recorded for the same flag, when the record is viewed, then each action appears in the flag history.\",\n        \"Given a response action is linked to a flag, when the agronomist opens the flag record, then the linked actions are visible from that record.\",\n        \"Given a response action is saved, when the record is reopened later, then the linkage to the original flag remains intact.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist, I want the workflow to preserve a clear status for each flagged crop area so that operations leadership can track what has been detected and what has been done.\",\n      \"acceptance_criteria\": [\n        \"Given a crop area has been flagged, when the workflow updates its state, then the crop area shows a current status.\",\n        \"Given an inspection is completed for a flagged crop area, when the status is updated, then the inspection outcome is reflected in the crop area status.\",\n        \"Given a treatment recommendation or other response action is recorded, when the status is updated, then the response action is reflected in the crop area status.\",\n        \"Given a crop area record is viewed, when the status is displayed, then the current status is visible without opening individual action records.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\n      \"acceptance_criteria\": [\n        \"Given drone imagery or mobile scouting reports are available, when the workflow processes them, then it creates a possible outbreak flag for crop areas with disease signals.\",\n        \"Given image signals are noisy, when the workflow processes the inputs, then it still retains the flagged crop area for agronomist review rather than removing it automatically.\",\n        \"Given no disease signals are detected in the available inputs, when the workflow runs, then it does not create a possible outbreak flag for that crop area.\",\n        \"Given a possible outbreak flag is created, when it is saved, then it is associated with the specific crop area and source input type used to detect it.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a lead agronomist",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 1703,
+        "total_tokens": 2590
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 11454,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 887,
+    "completion_tokens": 1703,
+    "total_tokens": 2590,
+    "latency_ms": 11454
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition"
+        ],
+        "rationale": "The terms 'disease signals' and 'noisy' lack measurable thresholds, leaving the condition for flagging an outbreak open to interpretation.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative"
+        ],
+        "rationale": "The criteria for ranking, such as 'stronger disease signal' and 'faster-spreading risks', lack measurable definitions or formulas.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative"
+        ],
+        "rationale": "The thresholds for 'low', 'borderline', and 'high' confidence are not specified, leading to divergent implementations of the alerting logic.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Quantitative"
+        ],
+        "rationale": "The term 'borderline signals' refers to an undefined confidence threshold, making the trigger condition for this workflow unclear.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The exact data fields required for an 'inspection action' are not fully specified, though the intent is clear.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The format and scope of 'treatment recommendations' are not detailed.",
+        "overall": 3
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Condition"
+        ],
+        "rationale": "It is unclear how the system determines that a crop area has 'limited field access' (e.g., manual input vs. weather API integration).",
+        "overall": 3
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The exact UI layout or data structure for combining these two distinct report types is not specified.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The distinction between 'response actions' here and 'inspection actions' in Story 5 is slightly blurred.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The specific statuses (e.g., 'Flagged', 'Inspected', 'Treated') are not enumerated, leaving the state machine undefined.",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Processes two distinct external data sources (drone imagery and mobile reports) which require separate ingestion workflows."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details and extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by enabling earlier risk detection."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The terms 'disease signals' and 'noisy' lack measurable thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Lack of thresholds for disease signals makes the effort to build the detection logic unestimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The terms 'disease signals' and 'noisy' lack measurable thresholds, leaving the condition for flagging an outbreak open to interpretation."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent mostly distinct conditions (positive, negative, edge case)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'noisy' or 'disease signals' without defined numerical thresholds."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "System output (creating or retaining a flag) is clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main scenarios of the story adequately."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on prioritizing the inspection list."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by optimizing scout effort."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of limited scout availability."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Criteria for ranking like 'stronger disease signal' and 'faster-spreading risks' lack measurable definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Ranking algorithm parameters are undefined, making it impossible to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The criteria for ranking, such as 'stronger disease signal' and 'faster-spreading risks', lack measurable definitions or formulas."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion tests a different ranking rule."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test ranking without defined metrics for signal strength or spread speed."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The priority ranking is visible to the user."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the ranking logic well, assuming thresholds existed."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial decomposition detected."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on attaching and displaying confidence levels."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by preventing unnecessary interventions."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Thresholds for 'low', 'borderline', and 'high' confidence are not specified."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Confidence calculation logic and thresholds are completely undefined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The thresholds for 'low', 'borderline', and 'high' confidence are not specified, leading to divergent implementations of the alerting logic."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion addresses a distinct confidence tier."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Testers cannot verify confidence levels without defined numerical thresholds."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visibility of confidence is clear, though 'stronger inspection candidate' is slightly vague."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the different confidence tiers adequately."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial decomposition detected."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on the verification workflow for borderline cases."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by ensuring human review for uncertain cases."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'borderline signals' refers to an undefined confidence threshold."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Depends on the undefined 'borderline' threshold from another story."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The term 'borderline signals' refers to an undefined confidence threshold, making the trigger condition for this workflow unclear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "Criteria are slightly sequential (route -> approve/reject -> save)."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing depends on the vague 'borderline' definition, though the review actions themselves are testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Review outcomes are clearly recorded and visible."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the approval and rejection paths fully."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Slight fragmentation between approving/rejecting and saving the outcome."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on logging inspections."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for traceability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor scope ambiguity on what specific data constitutes an 'inspection action'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "AC fragmentation and sequential flow make the true scope hard to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The exact data fields required for an 'inspection action' are not fully specified, though the intent is clear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "The ACs represent a single sequential flow split into performing, saving, and viewing the same log."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Logging actions are generally testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Logged inspections are visible in the history."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the logging process adequately."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially decomposes the simple behavior of logging an inspection into multiple fragments."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on recording treatment recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by ensuring evidence-based interventions."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, minor ambiguity on the structure of 'treatment recommendations'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Scope is small and generally estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The format and scope of 'treatment recommendations' are not detailed."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "Criteria 3 and 4 are sequential to criterion 2."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Visibility rules based on verification status are testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Recommendations are clearly visible or hidden based on state."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the conditional display and saving logic well."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Slight fragmentation between adding, saving, and viewing the recommendation."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on handling field access constraints."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by preventing wasted scout effort."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Condition ambiguity on how 'field access constraints' are determined or inputted."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation depends on whether access constraints are manually entered or integrated from an external system."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Condition"
+            ],
+            "ambiguity_explanation": "It is unclear how the system determines that a crop area has 'limited field access' (e.g., manual input vs. weather API integration)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent mostly independent views of the same constraint."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test the constraint logic without knowing the source of the access data."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Access constraints are clearly visible in the UI."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the display of constraints across different views."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Combines two distinct data entities and integration pipelines (drone imagery and mobile scouting reports)."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by centralizing evidence."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, minor ambiguity on how the combination is visualized."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Complexity of merging different data types makes estimation slightly difficult."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The exact UI layout or data structure for combining these two distinct report types is not specified."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different combinations of inputs independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Linking and visibility of inputs are highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Combined records are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers both single and multiple input scenarios."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on linking response actions to flags."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for long-term traceability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity on what constitutes a 'response action' vs an 'inspection action' from Story 5."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Highly fragmented ACs obscure the actual effort required."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The distinction between 'response actions' here and 'inspection actions' in Story 5 is slightly blurred."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "ACs are highly fragmented, repeating the concept of linking an action to a flag across saving, viewing, and reopening."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Database linkages are testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Linked actions are visible in the flag history."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the linking behavior."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificial decomposition of a single database linkage into four separate criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on maintaining a clear status for crop areas."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for operations leadership tracking."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Scope ambiguity regarding the exact lifecycle states that make up a 'clear status'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires defining the state machine for the crop area status before estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The specific statuses (e.g., 'Flagged', 'Inspected', 'Treated') are not enumerated, leaving the state machine undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent independent triggers for status updates."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testers cannot verify state transitions without a defined list of valid statuses."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Status is visible, though the exact values are unknown."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main triggers for status changes."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 5 and Story 9 overlap significantly in their goal of linking actions/inspections to the original flag."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Clear duplication of capability between Story 5 logging inspections to a flag and Story 9 tying response actions to a flag."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: Story 4 relies on Story 3's confidence levels; Story 6 relies on Story 4's verification."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist, such as how drone imagery is ingested and the definition of the status lifecycle."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

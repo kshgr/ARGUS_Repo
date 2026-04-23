@@ -1,0 +1,1462 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S13_returns_management_workflow",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:58:42.007031+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S13_returns_management_workflow",
+    "problem": {
+      "title": "Returns Approval and Restocking Workflow",
+      "problem_statement": "An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.",
+      "constraints": [
+        "policies vary by category and seller",
+        "return fraud is growing",
+        "inspection outcomes are inconsistent",
+        "refund speed affects satisfaction"
+      ],
+      "stakeholder_notes": [
+        "returns operations staff",
+        "customer service",
+        "warehouse teams",
+        "fraud analysts",
+        "customers"
+      ],
+      "extra": {
+        "industry": "E-commerce",
+        "difficulty": "medium",
+        "problem_type": [
+          "workflow automation",
+          "fraud checks",
+          "operations"
+        ],
+        "system_context": "The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies.",
+        "success_metrics": [
+          "faster returns turnaround",
+          "lower fraud losses",
+          "better restocking decisions",
+          "higher customer satisfaction"
+        ],
+        "ambiguity_triggers": [
+          "what behavior should trigger suspicion",
+          "when refunds should be issued before inspection",
+          "how item condition categories are defined"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P13",
+      "name": "Rosa Jimenez",
+      "description": "Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.",
+      "goals": [
+        "improve returns speed",
+        "reduce abuse",
+        "recover inventory value",
+        "standardize exception handling"
+      ],
+      "constraints": [
+        "high volume variability",
+        "warehouse bottlenecks",
+        "different merchant rules"
+      ],
+      "domain_context": {
+        "role": "Returns Operations Head",
+        "decision_style": "efficiency-first and policy-aware",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers automated routing for standard cases",
+          "wants suspicious patterns escalated quickly"
+        ],
+        "pain_points": [
+          "manual exception handling",
+          "unclear refund timing",
+          "poor visibility into disposition"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.",
+      "acceptance_criteria": [
+        "Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.",
+        "Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.",
+        "Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want return requests that match a suspicious pattern to be flagged for fraud review so that fraud analysts can review them before the return is completed.",
+      "acceptance_criteria": [
+        "Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.",
+        "Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.",
+        "Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want return inspections to assign one condition outcome so that disposition decisions are standardized.",
+      "acceptance_criteria": [
+        "Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.",
+        "Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.",
+        "Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want inspected returned items to be routed to restock, repair, or disposal so that inventory is handled appropriately.",
+      "acceptance_criteria": [
+        "Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.",
+        "Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.",
+        "Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.",
+      "acceptance_criteria": [
+        "Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.",
+        "Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.",
+        "Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.",
+      "acceptance_criteria": [
+        "Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.",
+        "Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.",
+        "Given a return request is handled automatically, when the process completes, then the request is not left in an exception state."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want returns processing state to be visible so that I can track each return's current status.",
+      "acceptance_criteria": [
+        "Given a return request is received, when the workflow starts, then the request shows its current processing state.",
+        "Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.",
+        "Given a return request is completed, when the workflow closes, then the final status is visible in the return record."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.",
+      "acceptance_criteria": [
+        "Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.",
+        "Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.",
+        "Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.",
+      "acceptance_criteria": [
+        "Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.",
+        "Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.",
+        "Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.",
+      "acceptance_criteria": [
+        "Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.",
+        "Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.",
+        "Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S13_returns_management_workflow",
+        "problem": {
+          "title": "Returns Approval and Restocking Workflow",
+          "problem_statement": "An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.",
+          "constraints": [
+            "policies vary by category and seller",
+            "return fraud is growing",
+            "inspection outcomes are inconsistent",
+            "refund speed affects satisfaction"
+          ],
+          "stakeholder_notes": [
+            "returns operations staff",
+            "customer service",
+            "warehouse teams",
+            "fraud analysts",
+            "customers"
+          ],
+          "success_metrics": [
+            "faster returns turnaround",
+            "lower fraud losses",
+            "better restocking decisions",
+            "higher customer satisfaction"
+          ],
+          "ambiguity_triggers": [
+            "what behavior should trigger suspicion",
+            "when refunds should be issued before inspection",
+            "how item condition categories are defined"
+          ],
+          "industry": "E-commerce",
+          "difficulty": "medium",
+          "problem_type": [
+            "workflow automation",
+            "fraud checks",
+            "operations"
+          ],
+          "system_context": "The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies."
+        },
+        "persona": {
+          "name": "Rosa Jimenez",
+          "description": "Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.",
+          "role": "Returns Operations Head",
+          "goals": [
+            "improve returns speed",
+            "reduce abuse",
+            "recover inventory value",
+            "standardize exception handling"
+          ],
+          "constraints": [
+            "high volume variability",
+            "warehouse bottlenecks",
+            "different merchant rules"
+          ],
+          "pain_points": [
+            "manual exception handling",
+            "unclear refund timing",
+            "poor visibility into disposition"
+          ],
+          "decision_style": "efficiency-first and policy-aware",
+          "biases": [
+            "prefers automated routing for standard cases",
+            "wants suspicious patterns escalated quickly"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S13_returns_management_workflow\",\n  \"problem\": {\n    \"title\": \"Returns Approval and Restocking Workflow\",\n    \"problem_statement\": \"An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.\",\n    \"constraints\": [\n      \"policies vary by category and seller\",\n      \"return fraud is growing\",\n      \"inspection outcomes are inconsistent\",\n      \"refund speed affects satisfaction\"\n    ],\n    \"stakeholder_notes\": [\n      \"returns operations staff\",\n      \"customer service\",\n      \"warehouse teams\",\n      \"fraud analysts\",\n      \"customers\"\n    ],\n    \"success_metrics\": [\n      \"faster returns turnaround\",\n      \"lower fraud losses\",\n      \"better restocking decisions\",\n      \"higher customer satisfaction\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what behavior should trigger suspicion\",\n      \"when refunds should be issued before inspection\",\n      \"how item condition categories are defined\"\n    ],\n    \"industry\": \"E-commerce\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"workflow automation\",\n      \"fraud checks\",\n      \"operations\"\n    ],\n    \"system_context\": \"The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies.\"\n  },\n  \"persona\": {\n    \"name\": \"Rosa Jimenez\",\n    \"description\": \"Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.\",\n    \"role\": \"Returns Operations Head\",\n    \"goals\": [\n      \"improve returns speed\",\n      \"reduce abuse\",\n      \"recover inventory value\",\n      \"standardize exception handling\"\n    ],\n    \"constraints\": [\n      \"high volume variability\",\n      \"warehouse bottlenecks\",\n      \"different merchant rules\"\n    ],\n    \"pain_points\": [\n      \"manual exception handling\",\n      \"unclear refund timing\",\n      \"poor visibility into disposition\"\n    ],\n    \"decision_style\": \"efficiency-first and policy-aware\",\n    \"biases\": [\n      \"prefers automated routing for standard cases\",\n      \"wants suspicious patterns escalated quickly\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\n        \"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\n        \"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want suspicious return patterns to be escalated quickly so that fraud risks are reviewed before a return is completed.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\",\n        \"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\",\n        \"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return inspections to capture a consistent item condition outcome so that disposition decisions are standardized.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\",\n        \"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\",\n        \"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returned items to be routed to restock, repair, or disposal based on inspection outcome so that inventory is handled appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\",\n        \"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\",\n        \"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\",\n      \"acceptance_criteria\": [\n        \"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\",\n        \"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\",\n        \"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\",\n        \"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\",\n        \"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returns turnaround status to be visible so that I can track processing speed across the workflow.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is received, when the workflow starts, then the request shows its current processing state.\",\n        \"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\",\n        \"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\",\n        \"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\",\n        \"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\",\n      \"acceptance_criteria\": [\n        \"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\",\n        \"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\",\n        \"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\",\n        \"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\",\n        \"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\n        \"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\n        \"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want suspicious return patterns to be escalated quickly so that fraud risks are reviewed before a return is completed.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\",\n        \"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\",\n        \"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return inspections to capture a consistent item condition outcome so that disposition decisions are standardized.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\",\n        \"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\",\n        \"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returned items to be routed to restock, repair, or disposal based on inspection outcome so that inventory is handled appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\",\n        \"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\",\n        \"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\",\n      \"acceptance_criteria\": [\n        \"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\",\n        \"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\",\n        \"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\",\n        \"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\",\n        \"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returns turnaround status to be visible so that I can track processing speed across the workflow.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is received, when the workflow starts, then the request shows its current processing state.\",\n        \"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\",\n        \"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\",\n        \"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\",\n        \"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\",\n      \"acceptance_criteria\": [\n        \"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\",\n        \"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\",\n        \"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\",\n        \"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\",\n        \"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\n        \"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\n        \"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want suspicious return patterns to be escalated quickly so that fraud risks are reviewed before a return is completed.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a ",
+      "usage": {
+        "prompt_tokens": 894,
+        "completion_tokens": 1308,
+        "total_tokens": 2202
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5283,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S13_returns_management_workflow",
+        "problem": {
+          "title": "Returns Approval and Restocking Workflow",
+          "problem_statement": "An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.",
+          "constraints": [
+            "policies vary by category and seller",
+            "return fraud is growing",
+            "inspection outcomes are inconsistent",
+            "refund speed affects satisfaction"
+          ],
+          "stakeholder_notes": [
+            "returns operations staff",
+            "customer service",
+            "warehouse teams",
+            "fraud analysts",
+            "customers"
+          ],
+          "success_metrics": [
+            "faster returns turnaround",
+            "lower fraud losses",
+            "better restocking decisions",
+            "higher customer satisfaction"
+          ],
+          "ambiguity_triggers": [
+            "what behavior should trigger suspicion",
+            "when refunds should be issued before inspection",
+            "how item condition categories are defined"
+          ],
+          "industry": "E-commerce",
+          "difficulty": "medium",
+          "problem_type": [
+            "workflow automation",
+            "fraud checks",
+            "operations"
+          ],
+          "system_context": "The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies."
+        },
+        "persona": {
+          "name": "Rosa Jimenez",
+          "description": "Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.",
+          "role": "Returns Operations Head",
+          "goals": [
+            "improve returns speed",
+            "reduce abuse",
+            "recover inventory value",
+            "standardize exception handling"
+          ],
+          "constraints": [
+            "high volume variability",
+            "warehouse bottlenecks",
+            "different merchant rules"
+          ],
+          "pain_points": [
+            "manual exception handling",
+            "unclear refund timing",
+            "poor visibility into disposition"
+          ],
+          "decision_style": "efficiency-first and policy-aware",
+          "biases": [
+            "prefers automated routing for standard cases",
+            "wants suspicious patterns escalated quickly"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\n        \"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\n        \"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want suspicious return patterns to be escalated quickly so that fraud risks are reviewed before a return is completed.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\",\n        \"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\",\n        \"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return inspections to capture a consistent item condition outcome so that disposition decisions are standardized.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\",\n        \"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\",\n        \"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returned items to be routed to restock, repair, or disposal based on inspection outcome so that inventory is handled appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\",\n        \"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\",\n        \"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\",\n      \"acceptance_criteria\": [\n        \"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\",\n        \"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\",\n        \"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\",\n        \"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\",\n        \"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returns turnaround status to be visible so that I can track processing speed across the workflow.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is received, when the workflow starts, then the request shows its current processing state.\",\n        \"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\",\n        \"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\",\n        \"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\",\n        \"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\",\n      \"acceptance_criteria\": [\n        \"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\",\n        \"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\",\n        \"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\",\n        \"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\",\n        \"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\"\n      ]\n    }\n  ]\n}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S13_returns_management_workflow\",\n  \"problem\": {\n    \"title\": \"Returns Approval and Restocking Workflow\",\n    \"problem_statement\": \"An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.\",\n    \"constraints\": [\n      \"policies vary by category and seller\",\n      \"return fraud is growing\",\n      \"inspection outcomes are inconsistent\",\n      \"refund speed affects satisfaction\"\n    ],\n    \"stakeholder_notes\": [\n      \"returns operations staff\",\n      \"customer service\",\n      \"warehouse teams\",\n      \"fraud analysts\",\n      \"customers\"\n    ],\n    \"success_metrics\": [\n      \"faster returns turnaround\",\n      \"lower fraud losses\",\n      \"better restocking decisions\",\n      \"higher customer satisfaction\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what behavior should trigger suspicion\",\n      \"when refunds should be issued before inspection\",\n      \"how item condition categories are defined\"\n    ],\n    \"industry\": \"E-commerce\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"workflow automation\",\n      \"fraud checks\",\n      \"operations\"\n    ],\n    \"system_context\": \"The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies.\"\n  },\n  \"persona\": {\n    \"name\": \"Rosa Jimenez\",\n    \"description\": \"Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.\",\n    \"role\": \"Returns Operations Head\",\n    \"goals\": [\n      \"improve returns speed\",\n      \"reduce abuse\",\n      \"recover inventory value\",\n      \"standardize exception handling\"\n    ],\n    \"constraints\": [\n      \"high volume variability\",\n      \"warehouse bottlenecks\",\n      \"different merchant rules\"\n    ],\n    \"pain_points\": [\n      \"manual exception handling\",\n      \"unclear refund timing\",\n      \"poor visibility into disposition\"\n    ],\n    \"decision_style\": \"efficiency-first and policy-aware\",\n    \"biases\": [\n      \"prefers automated routing for standard cases\",\n      \"wants suspicious patterns escalated quickly\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\n  \\\"stories\\\": [\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\\\",\\n        \\\"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\\\",\\n        \\\"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want suspicious return patterns to be escalated quickly so that fraud risks are reviewed before a return is completed.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\\\",\\n        \\\"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\\\",\\n        \\\"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want return inspections to capture a consistent item condition outcome so that disposition decisions are standardized.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\\\",\\n        \\\"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\\\",\\n        \\\"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want returned items to be routed to restock, repair, or disposal based on inspection outcome so that inventory is handled appropriately.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\\\",\\n        \\\"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\\\",\\n        \\\"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\\\",\\n        \\\"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\\\",\\n        \\\"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\\\",\\n        \\\"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\\\",\\n        \\\"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want returns turnaround status to be visible so that I can track processing speed across the workflow.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request is received, when the workflow starts, then the request shows its current processing state.\\\",\\n        \\\"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\\\",\\n        \\\"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\\\",\\n        \\\"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\\\",\\n        \\\"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\\\",\\n        \\\"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\\\",\\n        \\\"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\\\",\\n        \\\"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\\\",\\n        \\\"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\\\"\\n      ]\\n    }\\n  ]\\n}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\"acceptance_criteria\":[\"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want return requests that match a suspicious pattern to be flagged for fraud review so that fraud analysts can review them before the return is completed.\",\"acceptance_criteria\":[\"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\",\"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\",\"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want return inspections to assign one condition outcome so that disposition decisions are standardized.\",\"acceptance_criteria\":[\"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\",\"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\",\"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want inspected returned items to be routed to restock, repair, or disposal so that inventory is handled appropriately.\",\"acceptance_criteria\":[\"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\",\"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\",\"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\",\"acceptance_criteria\":[\"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\",\"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\",\"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\",\"acceptance_criteria\":[\"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\",\"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\",\"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want returns processing state to be visible so that I can track each return's current status.\",\"acceptance_criteria\":[\"Given a return request is received, when the workflow starts, then the request shows its current processing state.\",\"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\",\"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\",\"acceptance_criteria\":[\"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\",\"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\",\"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\",\"acceptance_criteria\":[\"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\",\"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\",\"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\",\"acceptance_criteria\":[\"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\",\"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\",\"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\"],\"nfrs\":[]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\"acceptance_criteria\":[\"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want return requests that match a suspicious pattern to be flagged for fraud review so that fraud analysts can review them before the return is completed.\",\"acceptance_criteria\":[\"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\",\"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\",\"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want return inspections to assign one condition outcome so that disposition decisions are standardized.\",\"acceptance_criteria\":[\"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\",\"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\",\"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want inspected returned items to be routed to restock, repair, or disposal so that inventory is handled appropriately.\",\"acceptance_criteria\":[\"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\",\"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\",\"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\",\"acceptance_criteria\":[\"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\",\"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\",\"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\",\"acceptance_criteria\":[\"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\",\"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\",\"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want returns processing state to be visible so that I can track each return's current status.\",\"acceptance_criteria\":[\"Given a return request is received, when the workflow starts, then the request shows its current processing state.\",\"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\",\"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\",\"acceptance_criteria\":[\"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\",\"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\",\"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\",\"acceptance_criteria\":[\"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\",\"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\",\"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\",\"acceptance_criteria\":[\"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\",\"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\",\"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\"],\"nfrs\":[]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\"acceptance_criteria\":[\"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want return requests that match a suspicious pattern to be flagged for fraud review so that fraud analysts can review them before the return is completed.\",\"acceptance_criteria\":[\"Given a return request that matches a suspicious pattern, when the request is processe",
+      "usage": {
+        "prompt_tokens": 2372,
+        "completion_tokens": 1185,
+        "total_tokens": 3557
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4115,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S13_returns_management_workflow",
+        "problem": {
+          "title": "Returns Approval and Restocking Workflow",
+          "problem_statement": "An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.",
+          "constraints": [
+            "policies vary by category and seller",
+            "return fraud is growing",
+            "inspection outcomes are inconsistent",
+            "refund speed affects satisfaction"
+          ],
+          "stakeholder_notes": [
+            "returns operations staff",
+            "customer service",
+            "warehouse teams",
+            "fraud analysts",
+            "customers"
+          ],
+          "success_metrics": [
+            "faster returns turnaround",
+            "lower fraud losses",
+            "better restocking decisions",
+            "higher customer satisfaction"
+          ],
+          "ambiguity_triggers": [
+            "what behavior should trigger suspicion",
+            "when refunds should be issued before inspection",
+            "how item condition categories are defined"
+          ],
+          "industry": "E-commerce",
+          "difficulty": "medium",
+          "problem_type": [
+            "workflow automation",
+            "fraud checks",
+            "operations"
+          ],
+          "system_context": "The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies."
+        },
+        "persona": {
+          "name": "Rosa Jimenez",
+          "description": "Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.",
+          "role": "Returns Operations Head",
+          "goals": [
+            "improve returns speed",
+            "reduce abuse",
+            "recover inventory value",
+            "standardize exception handling"
+          ],
+          "constraints": [
+            "high volume variability",
+            "warehouse bottlenecks",
+            "different merchant rules"
+          ],
+          "pain_points": [
+            "manual exception handling",
+            "unclear refund timing",
+            "poor visibility into disposition"
+          ],
+          "decision_style": "efficiency-first and policy-aware",
+          "biases": [
+            "prefers automated routing for standard cases",
+            "wants suspicious patterns escalated quickly"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\n        \"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\n        \"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want suspicious return patterns to be escalated quickly so that fraud risks are reviewed before a return is completed.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\",\n        \"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\",\n        \"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return inspections to capture a consistent item condition outcome so that disposition decisions are standardized.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\",\n        \"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\",\n        \"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returned items to be routed to restock, repair, or disposal based on inspection outcome so that inventory is handled appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\",\n        \"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\",\n        \"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\",\n      \"acceptance_criteria\": [\n        \"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\",\n        \"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\",\n        \"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\",\n        \"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\",\n        \"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returns turnaround status to be visible so that I can track processing speed across the workflow.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is received, when the workflow starts, then the request shows its current processing state.\",\n        \"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\",\n        \"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\",\n        \"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\",\n        \"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\",\n      \"acceptance_criteria\": [\n        \"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\",\n        \"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\",\n        \"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\",\n        \"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\",\n        \"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\"\n      ]\n    }\n  ]\n}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\"acceptance_criteria\":[\"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want return requests that match a suspicious pattern to be flagged for fraud review so that fraud analysts can review them before the return is completed.\",\"acceptance_criteria\":[\"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\",\"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\",\"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want return inspections to assign one condition outcome so that disposition decisions are standardized.\",\"acceptance_criteria\":[\"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\",\"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\",\"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want inspected returned items to be routed to restock, repair, or disposal so that inventory is handled appropriately.\",\"acceptance_criteria\":[\"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\",\"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\",\"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\",\"acceptance_criteria\":[\"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\",\"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\",\"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\",\"acceptance_criteria\":[\"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\",\"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\",\"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want returns processing state to be visible so that I can track each return's current status.\",\"acceptance_criteria\":[\"Given a return request is received, when the workflow starts, then the request shows its current processing state.\",\"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\",\"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\",\"acceptance_criteria\":[\"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\",\"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\",\"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\",\"acceptance_criteria\":[\"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\",\"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\",\"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\"],\"nfrs\":[]},{\"user_story\":\"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\",\"acceptance_criteria\":[\"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\",\"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\",\"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\"],\"nfrs\":[]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S13_returns_management_workflow\",\n  \"problem\": {\n    \"title\": \"Returns Approval and Restocking Workflow\",\n    \"problem_statement\": \"An online retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.\",\n    \"constraints\": [\n      \"policies vary by category and seller\",\n      \"return fraud is growing\",\n      \"inspection outcomes are inconsistent\",\n      \"refund speed affects satisfaction\"\n    ],\n    \"stakeholder_notes\": [\n      \"returns operations staff\",\n      \"customer service\",\n      \"warehouse teams\",\n      \"fraud analysts\",\n      \"customers\"\n    ],\n    \"success_metrics\": [\n      \"faster returns turnaround\",\n      \"lower fraud losses\",\n      \"better restocking decisions\",\n      \"higher customer satisfaction\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what behavior should trigger suspicion\",\n      \"when refunds should be issued before inspection\",\n      \"how item condition categories are defined\"\n    ],\n    \"industry\": \"E-commerce\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"workflow automation\",\n      \"fraud checks\",\n      \"operations\"\n    ],\n    \"system_context\": \"The retailer receives high volumes of returns across apparel, electronics, and home goods, each with different refund and inspection policies.\"\n  },\n  \"persona\": {\n    \"name\": \"Rosa Jimenez\",\n    \"description\": \"Returns operations head balancing customer goodwill, warehouse flow, and fraud prevention.\",\n    \"role\": \"Returns Operations Head\",\n    \"goals\": [\n      \"improve returns speed\",\n      \"reduce abuse\",\n      \"recover inventory value\",\n      \"standardize exception handling\"\n    ],\n    \"constraints\": [\n      \"high volume variability\",\n      \"warehouse bottlenecks\",\n      \"different merchant rules\"\n    ],\n    \"pain_points\": [\n      \"manual exception handling\",\n      \"unclear refund timing\",\n      \"poor visibility into disposition\"\n    ],\n    \"decision_style\": \"efficiency-first and policy-aware\",\n    \"biases\": [\n      \"prefers automated routing for standard cases\",\n      \"wants suspicious patterns escalated quickly\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\n  \\\"stories\\\": [\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\\\",\\n        \\\"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\\\",\\n        \\\"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want suspicious return patterns to be escalated quickly so that fraud risks are reviewed before a return is completed.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\\\",\\n        \\\"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\\\",\\n        \\\"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want return inspections to capture a consistent item condition outcome so that disposition decisions are standardized.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\\\",\\n        \\\"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\\\",\\n        \\\"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want returned items to be routed to restock, repair, or disposal based on inspection outcome so that inventory is handled appropriately.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\\\",\\n        \\\"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\\\",\\n        \\\"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\\\",\\n        \\\"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\\\",\\n        \\\"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\\\",\\n        \\\"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\\\",\\n        \\\"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want returns turnaround status to be visible so that I can track processing speed across the workflow.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request is received, when the workflow starts, then the request shows its current processing state.\\\",\\n        \\\"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\\\",\\n        \\\"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\\\",\\n        \\\"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\\\",\\n        \\\"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\\\",\\n        \\\"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\\\",\\n        \\\"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\\\",\\n        \\\"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\\\",\\n        \\\"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\\\"\\n      ]\\n    }\\n  ]\\n}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\\\",\\\"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\\\",\\\"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Returns Operations Head, I want return requests that match a suspicious pattern to be flagged for fraud review so that fraud analysts can review them before the return is completed.\\\",\\\"acceptance_criteria\\\":[\\\"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\\\",\\\"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\\\",\\\"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Returns Operations Head, I want return inspections to assign one condition outcome so that disposition decisions are standardized.\\\",\\\"acceptance_criteria\\\":[\\\"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\\\",\\\"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\\\",\\\"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Returns Operations Head, I want inspected returned items to be routed to restock, repair, or disposal so that inventory is handled appropriately.\\\",\\\"acceptance_criteria\\\":[\\\"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\\\",\\\"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\\\",\\\"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\\\",\\\"acceptance_criteria\\\":[\\\"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\\\",\\\"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\\\",\\\"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\\\",\\\"acceptance_criteria\\\":[\\\"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\\\",\\\"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\\\",\\\"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Returns Operations Head, I want returns processing state to be visible so that I can track each return's current status.\\\",\\\"acceptance_criteria\\\":[\\\"Given a return request is received, when the workflow starts, then the request shows its current processing state.\\\",\\\"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\\\",\\\"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\\\",\\\"acceptance_criteria\\\":[\\\"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\\\",\\\"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\\\",\\\"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\\\",\\\"acceptance_criteria\\\":[\\\"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\\\",\\\"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\\\",\\\"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\\\",\\\"acceptance_criteria\\\":[\\\"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\\\",\\\"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\\\",\\\"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\\\"],\\\"nfrs\\\":[]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\n        \"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\n        \"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests that match a suspicious pattern to be flagged for fraud review so that fraud analysts can review them before the return is completed.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\",\n        \"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\",\n        \"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return inspections to assign one condition outcome so that disposition decisions are standardized.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\",\n        \"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\",\n        \"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want inspected returned items to be routed to restock, repair, or disposal so that inventory is handled appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\",\n        \"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\",\n        \"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\",\n      \"acceptance_criteria\": [\n        \"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\",\n        \"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\",\n        \"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\",\n        \"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\",\n        \"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returns processing state to be visible so that I can track each return's current status.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is received, when the workflow starts, then the request shows its current processing state.\",\n        \"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\",\n        \"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\",\n        \"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\",\n        \"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\",\n      \"acceptance_criteria\": [\n        \"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\",\n        \"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\",\n        \"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\",\n        \"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\",\n        \"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\"\n      ],\n      \"nfrs\": []\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\n        \"candidate_generator_story_1\",\n        \"candidate_refiner_story_1\"\n      ],\n      \"why\": \"Kept the clearer, fully specified routing story and standardized wording. It is atomic and independently testable.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\n        \"candidate_generator_story_2\",\n        \"candidate_refiner_story_2\"\n      ],\n      \"why\": \"Kept the fraud escalation story because it directly addresses suspicious-pattern handling and analyst visibility. The refined wording was standardized for consistency.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\n        \"candidate_generator_story_3\",\n        \"candidate_refiner_story_3\"\n      ],\n      \"why\": \"Selected the inspection outcome story because it is distinct from disposition routing and defines a testable inspection result. The terminology was normalized for clarity.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\n        \"candidate_generator_story_4\",\n        \"candidate_refiner_story_4\"\n      ],\n      \"why\": \"Kept the disposition routing story as an atomic workflow step after inspection. It has clear acceptance criteria for each disposition path.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\n        \"candidate_generator_story_5\",\n        \"candidate_refiner_story_5\"\n      ],\n      \"why\": \"Retained the refund timing story because it uniquely covers pre- and post-inspection refund policy. It is independently testable against policy rules.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\n        \"candidate_generator_story_6\",\n        \"candidate_refiner_story_6\"\n      ],\n      \"why\": \"Kept the exception-handling story because it reduces overlap with routing by focusing on non-standard cases. It remains clear and testable.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\n        \"candidate_generator_story_7\",\n        \"candidate_refiner_story_7\"\n      ],\n      \"why\": \"Selected the processing-state visibility story to cover operational tracking without duplicating customer-facing status. The wording was tightened for consistency.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\n        \"candidate_generator_story_8\",\n        \"candidate_refiner_story_8\"\n      ],\n      \"why\": \"Kept the warehouse disposition visibility story because it is operationally distinct from customer status and supports warehouse execution. Acceptance criteria are directly testable.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\n        \"candidate_generator_story_9\",\n        \"candidate_refiner_story_9\"\n      ],\n      \"why\": \"Retained the policy-application story to capture category- and seller-based rule differences explicitly. It overlaps with routing, but this version focuses on policy resolution itself.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\n        \"candidate_generator_story_10\",\n        \"candidate_refiner_story_10\"\n      ],\n      \"why\": \"Kept the customer-facing status story because it addresses customer visibility separately from internal workflow state. The story is straightforward and independently verifiable.\"\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\n        \"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\n        \"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests that match a suspicious pattern to be flagged for fraud review so that fraud analysts can review them before the return is completed.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches a suspicious pattern, when the request is processed, then the system flags it for fraud review.\",\n        \"Given a return request flagged for fraud review, when the flag is created, then the request is not treated as a standard return.\",\n        \"Given a return request is flagged for fraud review, when the workflow updates, then the case is visible to fraud analysts.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return inspections to assign one condition outcome so that disposition decisions are standardized.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item is inspected, when the inspection is completed, then the item is assigned one defined condition outcome.\",\n        \"Given an inspection outcome is recorded, when the record is saved, then the outcome is available for later disposition routing.\",\n        \"Given a returned item has not been inspected, when the workflow is viewed, then the item has no condition outcome recorded.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want inspected returned items to be routed to restock, repair, or disposal so that inventory is handled appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given an inspected returned item with a restock-eligible outcome, when disposition is determined, then the item is routed to restock.\",\n        \"Given an inspected returned item with a repair-eligible outcome, when disposition is determined, then the item is routed to repair.\",\n        \"Given an inspected returned item with a disposal-eligible outcome, when disposition is determined, then the item is routed to disposal.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want refund timing to follow policy by category and seller so that customers are refunded according to the correct return rules.\",\n      \"acceptance_criteria\": [\n        \"Given a return request in a category and seller policy that allows refund before inspection, when the return is approved, then the refund is issued without waiting for inspection.\",\n        \"Given a return request in a category and seller policy that requires inspection before refund, when the return is approved, then the refund is not issued until inspection is completed.\",\n        \"Given a return request with a policy that defines refund timing, when the workflow is processed, then the refund status reflects the policy outcome.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want manual exception handling to be reduced for standard returns so that warehouse flow stays efficient.\",\n      \"acceptance_criteria\": [\n        \"Given a return request that matches standard policy, when the request is processed, then it is completed without manual exception handling.\",\n        \"Given a return request requires an exception, when the workflow cannot match a standard rule, then it is sent to manual review.\",\n        \"Given a return request is handled automatically, when the process completes, then the request is not left in an exception state.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want returns processing state to be visible so that I can track each return's current status.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is received, when the workflow starts, then the request shows its current processing state.\",\n        \"Given a return request moves from approval to inspection or disposition, when the state changes, then the updated state is visible.\",\n        \"Given a return request is completed, when the workflow closes, then the final status is visible in the return record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want warehouse teams to see the assigned disposition for each returned item so that they can process items without ambiguity.\",\n      \"acceptance_criteria\": [\n        \"Given a returned item has an assigned disposition, when the warehouse views the item, then the disposition is visible.\",\n        \"Given a returned item is routed to restock, repair, or disposal, when the assignment is saved, then the warehouse can distinguish the route from the item record.\",\n        \"Given a returned item has not yet been assigned a disposition, when the warehouse views the item, then no disposition is shown.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want policy differences by category and seller to be applied during returns processing so that merchant rules are respected.\",\n      \"acceptance_criteria\": [\n        \"Given two return requests in different categories, when each request is processed, then the system applies the category-specific policy for each one.\",\n        \"Given two return requests for different sellers, when each request is processed, then the system applies the seller-specific policy for each one.\",\n        \"Given a return request matches both category and seller rules, when policies are applied, then the resulting workflow follows the relevant combined rules.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want customers to receive a clear return status so that they have visibility into approval and processing progress.\",\n      \"acceptance_criteria\": [\n        \"Given a return request is approved, when the status is updated, then the customer-facing return status shows approval.\",\n        \"Given a return request is under inspection, when the status is updated, then the customer-facing return status shows inspection in progress.\",\n        \"Given a return request is completed, when the workflow ends, then the customer-facing return status shows completion.\"\n      ],\n      \"nfrs\": []\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\n        \"candidate_generator_story_1\",\n        \"candidate_refiner_story_1\"\n      ],\n      \"why\": \"Kept the clearer, fully specified routing story and standardized wording. It is atomic and independently testable.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\n        \"candidate_generator_story_2\",\n        \"candidate_refiner_story_2\"\n      ],\n      \"why\": \"Kept the fraud escalation story because it directly addresses suspicious-pattern handling and analyst visibility. The refined wording was standardized for consistency.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\n        \"candidate_generator_story_3\",\n        \"candidate_refiner_story_3\"\n      ],\n      \"why\": \"Selected the inspection outcome story because it is distinct from disposition routing and defines a testable inspection result. The terminology was normalized for clarity.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\n        \"candidate_generator_story_4\",\n        \"candidate_refiner_story_4\"\n      ],\n      \"why\": \"Kept the disposition routing story as an atomic workflow step after inspection. It has clear acceptance criteria for each disposition path.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\n        \"candidate_generator_story_5\",\n        \"candidate_refiner_story_5\"\n      ],\n      \"why\": \"Retained the refund timing story because it uniquely covers pre- and post-inspection refund policy. It is independently testable against policy rules.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\n        \"candidate_generator_story_6\",\n        \"candidate_refiner_story_6\"\n      ],\n      \"why\": \"Kept the exception-handling story because it reduces overlap with routing by focusing on non-standard cases. It remains clear and testable.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\n        \"candidate_generator_story_7\",\n        \"candidate_refiner_story_7\"\n      ],\n      \"why\": \"Selected the processing-state visibility story to cover operational tracking without duplicating customer-facing status. The wording was tightened for consistency.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\n        \"candidate_generator_story_8\",\n        \"candidate_refiner_story_8\"\n      ],\n      \"why\": \"Kept the warehouse disposition visibility story because it is operationally distinct from customer status and supports warehouse execution. Acceptance criteria are directly testable.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\n        \"candidate_generator_story_9\",\n        \"candidate_refiner_story_9\"\n      ],\n      \"why\": \"Retained the policy-application story to capture category- and seller-based rule differences explicitly. It overlaps with routing, but this version focuses on policy resolution itself.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\n        \"candidate_generator_story_10\",\n        \"candidate_refiner_story_10\"\n      ],\n      \"why\": \"Kept the customer-facing status story because it addresses customer visibility separately from internal workflow state. The story is straightforward and independently verifiable.\"\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests to be automatically routed by category and seller policy so that standard returns are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a return request with a known category and seller policy, when the request is submitted, then the system routes it according to the matching policy rules.\",\n        \"Given a return request that matches standard policy, when routing is completed, then the request is marked as automatically routed without manual assignment.\",\n        \"Given a return request with no matching category or seller policy, when routing is attempted, then the request is held for manual review.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Returns Operations Head, I want return requests that match a suspicious pattern to be flagged for fraud review so that fraud analysts can review them before the return is completed.\",\n      \"acceptance_criter",
+      "usage": {
+        "prompt_tokens": 3587,
+        "completion_tokens": 2071,
+        "total_tokens": 5658
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6566,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 6853,
+    "completion_tokens": 4564,
+    "total_tokens": 11417,
+    "latency_ms": 15964
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "It is unclear what constitutes a 'standard return' or how the system evaluates 'matching policy rules'.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "The trigger for the action ('suspicious pattern') is undefined, leading to divergent implementations of fraud detection.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The phrase 'one defined condition outcome' refers to an undefined list of statuses, leaving domain boundaries unclear.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "It is unclear what makes an item 'restock-eligible', 'repair-eligible', or 'disposal-eligible'.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "The conditions under which a policy 'allows refund before inspection' are undefined, leaving domain boundaries unclear.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 2,
+          "problem_oriented": 4,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 1
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "referential"
+        ],
+        "rationale": "'Reduced' lacks a measurable threshold. 'Standard returns' and 'exception' lack clear definitions.",
+        "overall": 1
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "The scope of where the state is 'visible' (e.g., dashboard, specific record view) is slightly vague but interpretation remains largely unchanged.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "Minor scope ambiguity regarding exactly where in the warehouse system the disposition is viewed.",
+        "overall": 4
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 3,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "It is unclear how the system determines the 'relevant combined rules' when category and seller policies conflict.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "action",
+          "scope"
+        ],
+        "rationale": "The action 'receive' could imply active notification (email/SMS) or passive viewing (web portal), leading to different implementations.",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: automatic routing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of routing without dictating the technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The routing logic and definitions of 'category and seller policy' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be accurately estimated without knowing the complexity and structure of the policy rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "It is unclear what constitutes a 'standard return' or how the system evaluates 'matching policy rules'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct routing outcome."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testable in theory, but 'standard policy' lacks a measurable definition."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "System routing and marking are observable state changes."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers main paths but lacks specifics on policy configuration."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: flagging for fraud."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for fraud prevention."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a user need without technical design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'suspicious pattern' is highly ambiguous and undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the effort required to detect fraud without defined patterns or rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "The trigger for the action ('suspicious pattern') is undefined, leading to divergent implementations of fraud detection."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC2 and AC3 are just consequences of AC1, not independent conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'suspicious pattern' without a definition."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Flagging and visibility are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing definitions of patterns and the subsequent resolution workflow."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "One behavioral flow (flagging a case) is artificially split into three criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on assigning a condition outcome."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature providing standardization value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The specific 'condition outcomes' are not defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the data entities and possible outcomes."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The phrase 'one defined condition outcome' refers to an undefined list of statuses, leaving domain boundaries unclear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC3 are distinct, but AC2 is a natural consequence of AC1."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Requires a defined list of outcomes to test properly."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Assignment of an outcome is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks the actual list of valid condition outcomes."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation between assigning the outcome and saving the record."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Handles three different dispositions, but they belong to one inseparable routing capability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature and value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on inventory handling."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The logic mapping inspection outcomes to dispositions is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the routing logic and integration targets."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "It is unclear what makes an item 'restock-eligible', 'repair-eligible', or 'disposal-eligible'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion covers a distinct disposition route."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test without knowing the eligibility rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Routing to a specific disposition is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the three main dispositions mentioned."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on refund timing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature providing customer value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business rule application."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The specific policies and how they are evaluated are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the complexity of the policy engine."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "The conditions under which a policy 'allows refund before inspection' are undefined, leaving domain boundaries unclear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 are independent, but AC3 is a generic summary."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Requires defined policies to execute tests."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Issuance of a refund is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the two main timing scenarios."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "AC3 is somewhat redundant and fragments the overall testing."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on exception handling reduction."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 2,
+              "issue": "Expresses a goal ('reduced manual exception handling') rather than a specific software feature."
+            },
+            "problem_oriented": {
+              "score": 4,
+              "issue": "States a problem but lacks a clear functional means to solve it."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'reduced', 'standard returns', and 'efficient' are highly vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 1,
+              "issue": "A goal cannot be estimated without specific functional requirements."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "referential"
+            ],
+            "ambiguity_explanation": "'Reduced' lacks a measurable threshold. 'Standard returns' and 'exception' lack clear definitions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1 and AC3 describe the exact same outcome from different angles."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test without definitions for 'standard policy' and 'exception'."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Completion and manual review routing are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define what triggers an exception."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC3 artificially fragment the concept of successful automatic processing."
+            }
+          },
+          "overall_story_score": 1
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on state visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature providing tracking value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for visibility."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though 'visible' could refer to various interfaces."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard status tracking is generally estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "The scope of where the state is 'visible' (e.g., dashboard, specific record view) is slightly vague but interpretation remains largely unchanged."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Covers different lifecycle stages independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by checking status updates."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status changes are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the beginning, middle, and end of the workflow."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slightly fragmented; could be consolidated into a single state-change rule."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on disposition visibility for warehouse teams."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature providing operational value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on warehouse processing needs."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear, though the specific UI mechanism is omitted."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Simple visibility feature, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "Minor scope ambiguity regarding exactly where in the warehouse system the disposition is viewed."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1 and AC2 describe the exact same requirement."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by viewing an item record."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Disposition is visibly displayed."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers both assigned and unassigned states."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC2 artificially fragment the visibility requirement."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on applying policy differences."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 3,
+              "issue": "Acts more as a cross-cutting business rule than a standalone feature, overlapping heavily with Stories 1 and 5."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on respecting merchant rules."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Conflict resolution logic for 'combined rules' is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the rules engine without knowing how conflicts between category and seller policies are resolved."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "It is unclear how the system determines the 'relevant combined rules' when category and seller policies conflict."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Covers category, seller, and combined scenarios independently."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test the combined scenario without conflict resolution rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Workflow following rules is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of how conflicts are handled."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and not fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on customer status visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature providing customer value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on customer visibility."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The method by which customers 'receive' the status is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs clarification on delivery method (e.g., email, portal) to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "action",
+              "scope"
+            ],
+            "ambiguity_explanation": "The action 'receive' could imply active notification (email/SMS) or passive viewing (web portal), leading to different implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Covers different statuses independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by checking the customer-facing output."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status display is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main customer-facing statuses."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slightly fragmented across different states, but acceptable."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Significant overlap between Stories 1, 5, and 9 regarding policy application could lead to conflicting implementations if rules are not centralized."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Stories 1, 5, and 9 overlap heavily on applying category and seller policies. Story 6 overlaps with Story 1 regarding standard returns."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow a consistent syntax and structure."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist: Story 4 depends on Story 3's outcomes; Story 8 depends on Story 4's routing; Story 5 depends on Story 1/9's policy engine."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist: how policies are configured, how fraud analysts resolve flags, and how warehouse teams physically update the system after routing."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

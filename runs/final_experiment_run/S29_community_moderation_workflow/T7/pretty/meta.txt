@@ -1,0 +1,5 @@
+experiment_id: final_experiment_run
+scenario_id: S29_community_moderation_workflow
+topology_id: T7
+replicate_id: R01
+generator_model: gpt-5.4-mini

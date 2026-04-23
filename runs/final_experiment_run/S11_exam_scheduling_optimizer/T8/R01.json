@@ -1,0 +1,1470 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S11_exam_scheduling_optimizer",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:52:01.039405+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S11_exam_scheduling_optimizer",
+    "problem": {
+      "title": "University Exam Scheduling Optimizer",
+      "problem_statement": "A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.",
+      "constraints": [
+        "students take modules across departments",
+        "room capacity and accessibility matter",
+        "certain exams require special setups",
+        "late changes create cascade effects"
+      ],
+      "stakeholder_notes": [
+        "academic operations",
+        "students",
+        "module coordinators",
+        "room scheduling staff"
+      ],
+      "extra": {
+        "industry": "EdTech",
+        "difficulty": "high",
+        "problem_type": [
+          "scheduling",
+          "conflict resolution",
+          "resource planning"
+        ],
+        "system_context": "The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues.",
+        "success_metrics": [
+          "fewer exam clashes",
+          "better room utilization",
+          "faster timetable creation",
+          "reduced manual rework"
+        ],
+        "ambiguity_triggers": [
+          "how near-clashes should be handled",
+          "what level of optimization is acceptable",
+          "who approves exception handling"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P11",
+      "name": "Liam O'Sullivan",
+      "description": "Academic operations manager coordinating semester timetables and exception handling across faculties.",
+      "goals": [
+        "avoid student clashes",
+        "keep timetables feasible",
+        "manage exceptions clearly",
+        "reduce rework"
+      ],
+      "constraints": [
+        "many moving parts",
+        "short turnaround windows",
+        "dependence on accurate enrollment data"
+      ],
+      "domain_context": {
+        "role": "Academic Operations Manager",
+        "decision_style": "constraint-aware and optimization-minded",
+        "technical_level": "high",
+        "biases": [
+          "prefers feasible schedules over fragile optima",
+          "values admin override capability"
+        ],
+        "pain_points": [
+          "hidden clashes",
+          "room bottlenecks",
+          "late instructor requests"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.",
+      "acceptance_criteria": [
+        "Given modules, enrolled cohorts, rooms, and exam requirements are available, when I request a timetable proposal, then the system generates at least one exam timetable.",
+        "Given the timetable proposal is generated, when I review it, then each scheduled exam is assigned to a time slot and room.",
+        "Given room capacity and accessibility constraints are available, when the timetable is generated, then no exam is assigned to a room that cannot accommodate its expected cohort or accessibility need.",
+        "Given a module requires a special setup, when the timetable is generated, then that exam is assigned only to a room and slot that support the required setup."
+      ],
+      "nfrs": [
+        "The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.",
+      "acceptance_criteria": [
+        "Given a student is enrolled in multiple modules, when the timetable is checked, then any overlapping exam assignments for that student are flagged as a clash.",
+        "Given modules are scheduled across departments, when the timetable is checked, then clashes are identified regardless of department boundaries.",
+        "Given a clash is detected, when I view the timetable, then the conflicting exams are clearly marked.",
+        "Given no overlapping exam assignments exist for a student, when the timetable is checked, then no clash is flagged for that student."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.",
+      "acceptance_criteria": [
+        "Given an exam has an expected cohort size and a room has a stated capacity, when the timetable is checked, then the system flags any exam assigned to a room with insufficient capacity.",
+        "Given an exam is assigned to a room with sufficient capacity, when the timetable is checked, then the system does not flag a capacity issue for that assignment.",
+        "Given multiple exams are scheduled, when the timetable is reviewed, then each room capacity issue is shown with the affected exam and room.",
+        "Given a room is used for an exam, when the timetable is generated, then the assignment respects the room capacity constraint."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.",
+      "acceptance_criteria": [
+        "Given an exam requires accessibility support and a room does not provide it, when the timetable is checked, then the system flags the assignment as an accessibility mismatch.",
+        "Given an exam requires accessibility support and a room provides it, when the timetable is checked, then the system does not flag an accessibility mismatch.",
+        "Given an accessibility mismatch is detected, when I review the timetable, then the exam and room are identified in the flag.",
+        "Given the timetable is generated, when accessibility requirements are available, then exams requiring accessibility support are only assigned to suitable rooms."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.",
+      "acceptance_criteria": [
+        "Given an exam requires a special setup, when the timetable is generated, then the exam is assigned only to a room that supports that setup.",
+        "Given a room does not support the required special setup, when the timetable is generated, then the exam is not assigned to that room.",
+        "Given multiple exams with different setup requirements exist, when the timetable is generated, then each exam is matched to a room that supports its own setup requirement.",
+        "Given a special setup requirement is unavailable for any room, when I request a timetable proposal, then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.",
+      "acceptance_criteria": [
+        "Given an exam change is requested after the timetable has been proposed, when I open the exception workflow, then I can record the requested change against the affected exam.",
+        "Given an exception is recorded, when I review the timetable, then the affected exam is marked as an exception.",
+        "Given an exception affects a scheduled exam, when the system updates the timetable, then the change is reflected in the timetable view.",
+        "Given multiple exceptions exist, when I review exception handling, then each exception is visible with its related exam."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.",
+      "acceptance_criteria": [
+        "Given a scheduled exam is moved to a different time slot, when the change is applied, then the system shows the other exams affected by that change.",
+        "Given a room assignment changes, when the change is applied, then the system identifies any exams impacted by the revised room usage.",
+        "Given a late change creates a new clash or capacity issue, when the impact is calculated, then the system flags the newly introduced issue.",
+        "Given no other exam is affected by a change, when the impact is calculated, then the system shows no cascade effect for that change."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.",
+      "acceptance_criteria": [
+        "Given two or more timetable proposals exist, when I open the comparison view, then I can view them side by side.",
+        "Given timetable proposals differ in clashes, room use, or unscheduled exams, when I compare them, then the differences are shown for each proposal.",
+        "Given a proposal has fewer conflicts than another proposal, when I compare the proposals, then the conflict counts are visible for both proposals.",
+        "Given I select a proposal, when I confirm the selection, then the chosen proposal becomes the active timetable."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.",
+      "acceptance_criteria": [
+        "Given multiple scheduling options are available, when the system proposes a timetable, then it does not introduce clashes or capacity violations in order to improve a less important arrangement.",
+        "Given a feasible timetable exists, when the system generates a proposal, then the proposal includes only feasible exam assignments.",
+        "Given a proposed change would create a room capacity or accessibility issue, when the timetable is optimized, then the system does not apply that change.",
+        "Given no fully feasible assignment exists for an exam, when the timetable is generated, then the exam remains unscheduled rather than being placed in an invalid slot."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.",
+      "acceptance_criteria": [
+        "Given an exception is blocking timetable completion, when I use the admin override, then I can approve the exception handling action.",
+        "Given an admin override is applied, when I review the timetable, then the override is recorded against the affected exam or room assignment.",
+        "Given I do not use the admin override, when the exception remains unresolved, then the timetable keeps the affected item flagged as needing attention.",
+        "Given an override is approved, when the timetable is updated, then the approved exception is reflected in the schedule."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S11_exam_scheduling_optimizer",
+        "problem": {
+          "title": "University Exam Scheduling Optimizer",
+          "problem_statement": "A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.",
+          "constraints": [
+            "students take modules across departments",
+            "room capacity and accessibility matter",
+            "certain exams require special setups",
+            "late changes create cascade effects"
+          ],
+          "stakeholder_notes": [
+            "academic operations",
+            "students",
+            "module coordinators",
+            "room scheduling staff"
+          ],
+          "success_metrics": [
+            "fewer exam clashes",
+            "better room utilization",
+            "faster timetable creation",
+            "reduced manual rework"
+          ],
+          "ambiguity_triggers": [
+            "how near-clashes should be handled",
+            "what level of optimization is acceptable",
+            "who approves exception handling"
+          ],
+          "industry": "EdTech",
+          "difficulty": "high",
+          "problem_type": [
+            "scheduling",
+            "conflict resolution",
+            "resource planning"
+          ],
+          "system_context": "The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues."
+        },
+        "persona": {
+          "name": "Liam O'Sullivan",
+          "description": "Academic operations manager coordinating semester timetables and exception handling across faculties.",
+          "role": "Academic Operations Manager",
+          "goals": [
+            "avoid student clashes",
+            "keep timetables feasible",
+            "manage exceptions clearly",
+            "reduce rework"
+          ],
+          "constraints": [
+            "many moving parts",
+            "short turnaround windows",
+            "dependence on accurate enrollment data"
+          ],
+          "pain_points": [
+            "hidden clashes",
+            "room bottlenecks",
+            "late instructor requests"
+          ],
+          "decision_style": "constraint-aware and optimization-minded",
+          "biases": [
+            "prefers feasible schedules over fragile optima",
+            "values admin override capability"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S11_exam_scheduling_optimizer\",\n  \"problem\": {\n    \"title\": \"University Exam Scheduling Optimizer\",\n    \"problem_statement\": \"A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.\",\n    \"constraints\": [\n      \"students take modules across departments\",\n      \"room capacity and accessibility matter\",\n      \"certain exams require special setups\",\n      \"late changes create cascade effects\"\n    ],\n    \"stakeholder_notes\": [\n      \"academic operations\",\n      \"students\",\n      \"module coordinators\",\n      \"room scheduling staff\"\n    ],\n    \"success_metrics\": [\n      \"fewer exam clashes\",\n      \"better room utilization\",\n      \"faster timetable creation\",\n      \"reduced manual rework\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how near-clashes should be handled\",\n      \"what level of optimization is acceptable\",\n      \"who approves exception handling\"\n    ],\n    \"industry\": \"EdTech\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"scheduling\",\n      \"conflict resolution\",\n      \"resource planning\"\n    ],\n    \"system_context\": \"The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues.\"\n  },\n  \"persona\": {\n    \"name\": \"Liam O'Sullivan\",\n    \"description\": \"Academic operations manager coordinating semester timetables and exception handling across faculties.\",\n    \"role\": \"Academic Operations Manager\",\n    \"goals\": [\n      \"avoid student clashes\",\n      \"keep timetables feasible\",\n      \"manage exceptions clearly\",\n      \"reduce rework\"\n    ],\n    \"constraints\": [\n      \"many moving parts\",\n      \"short turnaround windows\",\n      \"dependence on accurate enrollment data\"\n    ],\n    \"pain_points\": [\n      \"hidden clashes\",\n      \"room bottlenecks\",\n      \"late instructor requests\"\n    ],\n    \"decision_style\": \"constraint-aware and optimization-minded\",\n    \"biases\": [\n      \"prefers feasible schedules over fragile optima\",\n      \"values admin override capability\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\n      \"acceptance_criteria\": [\n        \"Given modules, enrolled cohorts, rooms, and exam requirements are available, When I request a timetable proposal, Then the system generates at least one exam timetable.\",\n        \"Given the timetable proposal is generated, When I review it, Then each scheduled exam is assigned to a time slot and room.\",\n        \"Given room capacity and accessibility constraints are available, When the timetable is generated, Then the proposal does not place an exam in a room that cannot accommodate its expected cohort or accessibility need.\",\n        \"Given a module requires a special setup, When the timetable is generated, Then the proposal only places that exam in a room and slot that support the required setup.\"\n      ],\n      \"nfrs\": [\n        \"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\",\n      \"acceptance_criteria\": [\n        \"Given a student is enrolled in multiple modules, When the timetable is checked, Then any overlapping exam assignments for that student are flagged as a clash.\",\n        \"Given modules are scheduled across departments, When the timetable is checked, Then clashes are identified regardless of department boundaries.\",\n        \"Given a clash is detected, When I view the timetable, Then the conflicting exams are clearly marked.\",\n        \"Given no overlapping exam assignments exist for a student, When the timetable is checked, Then no clash is flagged for that student.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\",\n      \"acceptance_criteria\": [\n        \"Given an exam has an expected cohort size and a room has a stated capacity, When the timetable is checked, Then the system flags any exam assigned to a room with insufficient capacity.\",\n        \"Given an exam is assigned to a room with sufficient capacity, When the timetable is checked, Then the system does not flag a capacity issue for that assignment.\",\n        \"Given multiple exams are scheduled, When the timetable is reviewed, Then each room capacity issue is shown with the affected exam and room.\",\n        \"Given a room is used for an exam, When the timetable is generated, Then the assignment respects the room capacity constraint.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\",\n      \"acceptance_criteria\": [\n        \"Given an exam requires accessibility support and a room does not provide it, When the timetable is checked, Then the system flags the assignment as an accessibility mismatch.\",\n        \"Given an exam requires accessibility support and a room provides it, When the timetable is checked, Then the system does not flag an accessibility mismatch.\",\n        \"Given an accessibility mismatch is detected, When I review the timetable, Then the exam and room are identified in the flag.\",\n        \"Given the timetable is generated, When accessibility requirements are available, Then exams requiring accessibility support are only assigned to suitable rooms.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\",\n      \"acceptance_criteria\": [\n        \"Given an exam requires a special setup, When the timetable is generated, Then the exam is assigned only to a room that supports that setup.\",\n        \"Given a room does not support the required special setup, When the timetable is generated, Then the exam is not assigned to that room.\",\n        \"Given multiple exams with different setup requirements exist, When the timetable is generated, Then each exam is matched to a room that supports its own setup requirement.\",\n        \"Given a special setup requirement is unavailable for any room, When I request a timetable proposal, Then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\",\n      \"acceptance_criteria\": [\n        \"Given an exam change is requested after the timetable has been proposed, When I open the exception workflow, Then I can record the requested change against the affected exam.\",\n        \"Given an exception is recorded, When I review the timetable, Then the affected exam is marked as an exception.\",\n        \"Given an exception affects a scheduled exam, When the system updates the timetable, Then the change is reflected in the timetable view.\",\n        \"Given multiple exceptions exist, When I review exception handling, Then each exception is visible with its related exam.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\",\n      \"acceptance_criteria\": [\n        \"Given a scheduled exam is moved to a different time slot, When the change is applied, Then the system shows the other exams affected by that change.\",\n        \"Given a room assignment changes, When the change is applied, Then the system identifies any exams impacted by the revised room usage.\",\n        \"Given a late change creates a new clash or capacity issue, When the impact is calculated, Then the system flags the newly introduced issue.\",\n        \"Given no other exam is affected by a change, When the impact is calculated, Then the system shows no cascade effect for that change.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\",\n      \"acceptance_criteria\": [\n        \"Given two or more timetable proposals exist, When I open the comparison view, Then I can view them side by side.\",\n        \"Given timetable proposals differ in clashes, room use, or unscheduled exams, When I compare them, Then the differences are shown for each proposal.\",\n        \"Given a proposal has fewer conflicts than another proposal, When I compare the proposals, Then the conflict counts are visible for both proposals.\",\n        \"Given I select a proposal, When I confirm the selection, Then the chosen proposal becomes the active timetable.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\",\n      \"acceptance_criteria\": [\n        \"Given multiple scheduling options are available, When the system proposes a timetable, Then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\",\n        \"Given a feasible timetable exists, When the system generates a proposal, Then the proposal includes only feasible exam assignments.\",\n        \"Given a proposed change would create a room capacity or accessibility issue, When the timetable is optimized, Then the system does not apply that change.\",\n        \"Given no fully feasible assignment exists for an exam, When the timetable is generated, Then the exam remains unscheduled rather than being placed in an invalid slot.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\",\n      \"acceptance_criteria\": [\n        \"Given an exception is blocking timetable completion, When I use the admin override, Then I can approve the exception handling action.\",\n        \"Given an admin override is applied, When I review the timetable, Then the override is recorded against the affected exam or room assignment.\",\n        \"Given I do not use the admin override, When the exception remains unresolved, Then the timetable keeps the affected item flagged as needing attention.\",\n        \"Given an override is approved, When the timetable is updated, Then the approved exception is reflected in the schedule.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\",\n      \"acceptance_criteria\": [\n        \"Given an exam cannot be placed without breaking a constraint, When the timetable is generated, Then the exam is listed as unscheduled.\",\n        \"Given an exam is listed as unscheduled, When I review the timetable, Then the system shows the reason it could not be scheduled.\",\n        \"Given at least one exam is unscheduled, When I view the timetable status, Then the schedule is not marked as fully complete.\",\n        \"Given all exams have valid placements, When I review the timetable status, Then no exam is listed as unscheduled.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\n      \"acceptance_criteria\": [\n        \"Given modules, enrolled cohorts, rooms, and exam requirements are available, When I request a timetable proposal, Then the system generates at least one exam timetable.\",\n        \"Given the timetable proposal is generated, When I review it, Then each scheduled exam is assigned to a time slot and room.\",\n        \"Given room capacity and accessibility constraints are available, When the timetable is generated, Then the proposal does not place an exam in a room that cannot accommodate its expected cohort or accessibility need.\",\n        \"Given a module requires a special setup, When the timetable is generated, Then the proposal only places that exam in a room and slot that support the required setup.\"\n      ],\n      \"nfrs\": [\n        \"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\",\n      \"acceptance_criteria\": [\n        \"Given a student is enrolled in multiple modules, When the timetable is checked, Then any overlapping exam assignments for that student are flagged as a clash.\",\n        \"Given modules are scheduled across departments, When the timetable is checked, Then clashes are identified regardless of department boundaries.\",\n        \"Given a clash is detected, When I view the timetable, Then the conflicting exams are clearly marked.\",\n        \"Given no overlapping exam assignments exist for a student, When the timetable is checked, Then no clash is flagged for that student.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\",\n      \"acceptance_criteria\": [\n        \"Given an exam has an expected cohort size and a room has a stated capacity, When the timetable is checked, Then the system flags any exam assigned to a room with insufficient capacity.\",\n        \"Given an exam is assigned to a room with sufficient capacity, When the timetable is checked, Then the system does not flag a capacity issue for that assignment.\",\n        \"Given multiple exams are scheduled, When the timetable is reviewed, Then each room capacity issue is shown with the affected exam and room.\",\n        \"Given a room is used for an exam, When the timetable is generated, Then the assignment respects the room capacity constraint.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\",\n      \"acceptance_criteria\": [\n        \"Given an exam requires accessibility support and a room does not provide it, When the timetable is checked, Then the system flags the assignment as an accessibility mismatch.\",\n        \"Given an exam requires accessibility support and a room provides it, When the timetable is checked, Then the system does not flag an accessibility mismatch.\",\n        \"Given an accessibility mismatch is detected, When I review the timetable, Then the exam and room are identified in the flag.\",\n        \"Given the timetable is generated, When accessibility requirements are available, Then exams requiring accessibility support are only assigned to suitable rooms.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\",\n      \"acceptance_criteria\": [\n        \"Given an exam requires a special setup, When the timetable is generated, Then the exam is assigned only to a room that supports that setup.\",\n        \"Given a room does not support the required special setup, When the timetable is generated, Then the exam is not assigned to that room.\",\n        \"Given multiple exams with different setup requirements exist, When the timetable is generated, Then each exam is matched to a room that supports its own setup requirement.\",\n        \"Given a special setup requirement is unavailable for any room, When I request a timetable proposal, Then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\",\n      \"acceptance_criteria\": [\n        \"Given an exam change is requested after the timetable has been proposed, When I open the exception workflow, Then I can record the requested change against the affected exam.\",\n        \"Given an exception is recorded, When I review the timetable, Then the affected exam is marked as an exception.\",\n        \"Given an exception affects a scheduled exam, When the system updates the timetable, Then the change is reflected in the timetable view.\",\n        \"Given multiple exceptions exist, When I review exception handling, Then each exception is visible with its related exam.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\",\n      \"acceptance_criteria\": [\n        \"Given a scheduled exam is moved to a different time slot, When the change is applied, Then the system shows the other exams affected by that change.\",\n        \"Given a room assignment changes, When the change is applied, Then the system identifies any exams impacted by the revised room usage.\",\n        \"Given a late change creates a new clash or capacity issue, When the impact is calculated, Then the system flags the newly introduced issue.\",\n        \"Given no other exam is affected by a change, When the impact is calculated, Then the system shows no cascade effect for that change.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\",\n      \"acceptance_criteria\": [\n        \"Given two or more timetable proposals exist, When I open the comparison view, Then I can view them side by side.\",\n        \"Given timetable proposals differ in clashes, room use, or unscheduled exams, When I compare them, Then the differences are shown for each proposal.\",\n        \"Given a proposal has fewer conflicts than another proposal, When I compare the proposals, Then the conflict counts are visible for both proposals.\",\n        \"Given I select a proposal, When I confirm the selection, Then the chosen proposal becomes the active timetable.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\",\n      \"acceptance_criteria\": [\n        \"Given multiple scheduling options are available, When the system proposes a timetable, Then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\",\n        \"Given a feasible timetable exists, When the system generates a proposal, Then the proposal includes only feasible exam assignments.\",\n        \"Given a proposed change would create a room capacity or accessibility issue, When the timetable is optimized, Then the system does not apply that change.\",\n        \"Given no fully feasible assignment exists for an exam, When the timetable is generated, Then the exam remains unscheduled rather than being placed in an invalid slot.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\",\n      \"acceptance_criteria\": [\n        \"Given an exception is blocking timetable completion, When I use the admin override, Then I can approve the exception handling action.\",\n        \"Given an admin override is applied, When I review the timetable, Then the override is recorded against the affected exam or room assignment.\",\n        \"Given I do not use the admin override, When the exception remains unresolved, Then the timetable keeps the affected item flagged as needing attention.\",\n        \"Given an override is approved, When the timetable is updated, Then the approved exception is reflected in the schedule.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\",\n      \"acceptance_criteria\": [\n        \"Given an exam cannot be placed without breaking a constraint, When the timetable is generated, Then the exam is listed as unscheduled.\",\n        \"Given an exam is listed as unscheduled, When I review the timetable, Then the system shows the reason it could not be scheduled.\",\n        \"Given at least one exam is unscheduled, When I view the timetable status, Then the schedule is not marked as fully complete.\",\n        \"Given all exams have valid placements, When I review the timetable status, Then no exam is listed as unscheduled.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\n      \"acceptance_criteria\": [\n        \"Given modules, enrolled cohorts, rooms, and exam requirements are available, When I request a timetable proposal, Then the system generates at least one exam timetable.\",\n        \"Given the timetable proposal is generated, When I review it, Then each scheduled exam is assigned to a time slot and room.\",\n        \"Given room capacity and accessibility constraints are available, When the timetable is generated, Then the proposal does not place an exam in a room that cannot accommodate its expected cohort or accessibility need.\",\n        \"Given a module requires a special setup, When the timetable is generated, Then the proposal only places that exam in a room and slot that support the required setup.\"\n      ],\n      \"nfrs\": [\n        \"The timetable proposal s",
+      "usage": {
+        "prompt_tokens": 885,
+        "completion_tokens": 1900,
+        "total_tokens": 2785
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 7882,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S11_exam_scheduling_optimizer",
+        "problem": {
+          "title": "University Exam Scheduling Optimizer",
+          "problem_statement": "A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.",
+          "constraints": [
+            "students take modules across departments",
+            "room capacity and accessibility matter",
+            "certain exams require special setups",
+            "late changes create cascade effects"
+          ],
+          "stakeholder_notes": [
+            "academic operations",
+            "students",
+            "module coordinators",
+            "room scheduling staff"
+          ],
+          "success_metrics": [
+            "fewer exam clashes",
+            "better room utilization",
+            "faster timetable creation",
+            "reduced manual rework"
+          ],
+          "ambiguity_triggers": [
+            "how near-clashes should be handled",
+            "what level of optimization is acceptable",
+            "who approves exception handling"
+          ],
+          "industry": "EdTech",
+          "difficulty": "high",
+          "problem_type": [
+            "scheduling",
+            "conflict resolution",
+            "resource planning"
+          ],
+          "system_context": "The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues."
+        },
+        "persona": {
+          "name": "Liam O'Sullivan",
+          "description": "Academic operations manager coordinating semester timetables and exception handling across faculties.",
+          "role": "Academic Operations Manager",
+          "goals": [
+            "avoid student clashes",
+            "keep timetables feasible",
+            "manage exceptions clearly",
+            "reduce rework"
+          ],
+          "constraints": [
+            "many moving parts",
+            "short turnaround windows",
+            "dependence on accurate enrollment data"
+          ],
+          "pain_points": [
+            "hidden clashes",
+            "room bottlenecks",
+            "late instructor requests"
+          ],
+          "decision_style": "constraint-aware and optimization-minded",
+          "biases": [
+            "prefers feasible schedules over fragile optima",
+            "values admin override capability"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\n      \"acceptance_criteria\": [\n        \"Given modules, enrolled cohorts, rooms, and exam requirements are available, When I request a timetable proposal, Then the system generates at least one exam timetable.\",\n        \"Given the timetable proposal is generated, When I review it, Then each scheduled exam is assigned to a time slot and room.\",\n        \"Given room capacity and accessibility constraints are available, When the timetable is generated, Then the proposal does not place an exam in a room that cannot accommodate its expected cohort or accessibility need.\",\n        \"Given a module requires a special setup, When the timetable is generated, Then the proposal only places that exam in a room and slot that support the required setup.\"\n      ],\n      \"nfrs\": [\n        \"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\",\n      \"acceptance_criteria\": [\n        \"Given a student is enrolled in multiple modules, When the timetable is checked, Then any overlapping exam assignments for that student are flagged as a clash.\",\n        \"Given modules are scheduled across departments, When the timetable is checked, Then clashes are identified regardless of department boundaries.\",\n        \"Given a clash is detected, When I view the timetable, Then the conflicting exams are clearly marked.\",\n        \"Given no overlapping exam assignments exist for a student, When the timetable is checked, Then no clash is flagged for that student.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\",\n      \"acceptance_criteria\": [\n        \"Given an exam has an expected cohort size and a room has a stated capacity, When the timetable is checked, Then the system flags any exam assigned to a room with insufficient capacity.\",\n        \"Given an exam is assigned to a room with sufficient capacity, When the timetable is checked, Then the system does not flag a capacity issue for that assignment.\",\n        \"Given multiple exams are scheduled, When the timetable is reviewed, Then each room capacity issue is shown with the affected exam and room.\",\n        \"Given a room is used for an exam, When the timetable is generated, Then the assignment respects the room capacity constraint.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\",\n      \"acceptance_criteria\": [\n        \"Given an exam requires accessibility support and a room does not provide it, When the timetable is checked, Then the system flags the assignment as an accessibility mismatch.\",\n        \"Given an exam requires accessibility support and a room provides it, When the timetable is checked, Then the system does not flag an accessibility mismatch.\",\n        \"Given an accessibility mismatch is detected, When I review the timetable, Then the exam and room are identified in the flag.\",\n        \"Given the timetable is generated, When accessibility requirements are available, Then exams requiring accessibility support are only assigned to suitable rooms.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\",\n      \"acceptance_criteria\": [\n        \"Given an exam requires a special setup, When the timetable is generated, Then the exam is assigned only to a room that supports that setup.\",\n        \"Given a room does not support the required special setup, When the timetable is generated, Then the exam is not assigned to that room.\",\n        \"Given multiple exams with different setup requirements exist, When the timetable is generated, Then each exam is matched to a room that supports its own setup requirement.\",\n        \"Given a special setup requirement is unavailable for any room, When I request a timetable proposal, Then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\",\n      \"acceptance_criteria\": [\n        \"Given an exam change is requested after the timetable has been proposed, When I open the exception workflow, Then I can record the requested change against the affected exam.\",\n        \"Given an exception is recorded, When I review the timetable, Then the affected exam is marked as an exception.\",\n        \"Given an exception affects a scheduled exam, When the system updates the timetable, Then the change is reflected in the timetable view.\",\n        \"Given multiple exceptions exist, When I review exception handling, Then each exception is visible with its related exam.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\",\n      \"acceptance_criteria\": [\n        \"Given a scheduled exam is moved to a different time slot, When the change is applied, Then the system shows the other exams affected by that change.\",\n        \"Given a room assignment changes, When the change is applied, Then the system identifies any exams impacted by the revised room usage.\",\n        \"Given a late change creates a new clash or capacity issue, When the impact is calculated, Then the system flags the newly introduced issue.\",\n        \"Given no other exam is affected by a change, When the impact is calculated, Then the system shows no cascade effect for that change.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\",\n      \"acceptance_criteria\": [\n        \"Given two or more timetable proposals exist, When I open the comparison view, Then I can view them side by side.\",\n        \"Given timetable proposals differ in clashes, room use, or unscheduled exams, When I compare them, Then the differences are shown for each proposal.\",\n        \"Given a proposal has fewer conflicts than another proposal, When I compare the proposals, Then the conflict counts are visible for both proposals.\",\n        \"Given I select a proposal, When I confirm the selection, Then the chosen proposal becomes the active timetable.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\",\n      \"acceptance_criteria\": [\n        \"Given multiple scheduling options are available, When the system proposes a timetable, Then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\",\n        \"Given a feasible timetable exists, When the system generates a proposal, Then the proposal includes only feasible exam assignments.\",\n        \"Given a proposed change would create a room capacity or accessibility issue, When the timetable is optimized, Then the system does not apply that change.\",\n        \"Given no fully feasible assignment exists for an exam, When the timetable is generated, Then the exam remains unscheduled rather than being placed in an invalid slot.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\",\n      \"acceptance_criteria\": [\n        \"Given an exception is blocking timetable completion, When I use the admin override, Then I can approve the exception handling action.\",\n        \"Given an admin override is applied, When I review the timetable, Then the override is recorded against the affected exam or room assignment.\",\n        \"Given I do not use the admin override, When the exception remains unresolved, Then the timetable keeps the affected item flagged as needing attention.\",\n        \"Given an override is approved, When the timetable is updated, Then the approved exception is reflected in the schedule.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\",\n      \"acceptance_criteria\": [\n        \"Given an exam cannot be placed without breaking a constraint, When the timetable is generated, Then the exam is listed as unscheduled.\",\n        \"Given an exam is listed as unscheduled, When I review the timetable, Then the system shows the reason it could not be scheduled.\",\n        \"Given at least one exam is unscheduled, When I view the timetable status, Then the schedule is not marked as fully complete.\",\n        \"Given all exams have valid placements, When I review the timetable status, Then no exam is listed as unscheduled.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S11_exam_scheduling_optimizer\",\n  \"problem\": {\n    \"title\": \"University Exam Scheduling Optimizer\",\n    \"problem_statement\": \"A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.\",\n    \"constraints\": [\n      \"students take modules across departments\",\n      \"room capacity and accessibility matter\",\n      \"certain exams require special setups\",\n      \"late changes create cascade effects\"\n    ],\n    \"stakeholder_notes\": [\n      \"academic operations\",\n      \"students\",\n      \"module coordinators\",\n      \"room scheduling staff\"\n    ],\n    \"success_metrics\": [\n      \"fewer exam clashes\",\n      \"better room utilization\",\n      \"faster timetable creation\",\n      \"reduced manual rework\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how near-clashes should be handled\",\n      \"what level of optimization is acceptable\",\n      \"who approves exception handling\"\n    ],\n    \"industry\": \"EdTech\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"scheduling\",\n      \"conflict resolution\",\n      \"resource planning\"\n    ],\n    \"system_context\": \"The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues.\"\n  },\n  \"persona\": {\n    \"name\": \"Liam O'Sullivan\",\n    \"description\": \"Academic operations manager coordinating semester timetables and exception handling across faculties.\",\n    \"role\": \"Academic Operations Manager\",\n    \"goals\": [\n      \"avoid student clashes\",\n      \"keep timetables feasible\",\n      \"manage exceptions clearly\",\n      \"reduce rework\"\n    ],\n    \"constraints\": [\n      \"many moving parts\",\n      \"short turnaround windows\",\n      \"dependence on accurate enrollment data\"\n    ],\n    \"pain_points\": [\n      \"hidden clashes\",\n      \"room bottlenecks\",\n      \"late instructor requests\"\n    ],\n    \"decision_style\": \"constraint-aware and optimization-minded\",\n    \"biases\": [\n      \"prefers feasible schedules over fragile optima\",\n      \"values admin override capability\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\n  \\\"stories\\\": [\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given modules, enrolled cohorts, rooms, and exam requirements are available, When I request a timetable proposal, Then the system generates at least one exam timetable.\\\",\\n        \\\"Given the timetable proposal is generated, When I review it, Then each scheduled exam is assigned to a time slot and room.\\\",\\n        \\\"Given room capacity and accessibility constraints are available, When the timetable is generated, Then the proposal does not place an exam in a room that cannot accommodate its expected cohort or accessibility need.\\\",\\n        \\\"Given a module requires a special setup, When the timetable is generated, Then the proposal only places that exam in a room and slot that support the required setup.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a student is enrolled in multiple modules, When the timetable is checked, Then any overlapping exam assignments for that student are flagged as a clash.\\\",\\n        \\\"Given modules are scheduled across departments, When the timetable is checked, Then clashes are identified regardless of department boundaries.\\\",\\n        \\\"Given a clash is detected, When I view the timetable, Then the conflicting exams are clearly marked.\\\",\\n        \\\"Given no overlapping exam assignments exist for a student, When the timetable is checked, Then no clash is flagged for that student.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam has an expected cohort size and a room has a stated capacity, When the timetable is checked, Then the system flags any exam assigned to a room with insufficient capacity.\\\",\\n        \\\"Given an exam is assigned to a room with sufficient capacity, When the timetable is checked, Then the system does not flag a capacity issue for that assignment.\\\",\\n        \\\"Given multiple exams are scheduled, When the timetable is reviewed, Then each room capacity issue is shown with the affected exam and room.\\\",\\n        \\\"Given a room is used for an exam, When the timetable is generated, Then the assignment respects the room capacity constraint.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam requires accessibility support and a room does not provide it, When the timetable is checked, Then the system flags the assignment as an accessibility mismatch.\\\",\\n        \\\"Given an exam requires accessibility support and a room provides it, When the timetable is checked, Then the system does not flag an accessibility mismatch.\\\",\\n        \\\"Given an accessibility mismatch is detected, When I review the timetable, Then the exam and room are identified in the flag.\\\",\\n        \\\"Given the timetable is generated, When accessibility requirements are available, Then exams requiring accessibility support are only assigned to suitable rooms.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam requires a special setup, When the timetable is generated, Then the exam is assigned only to a room that supports that setup.\\\",\\n        \\\"Given a room does not support the required special setup, When the timetable is generated, Then the exam is not assigned to that room.\\\",\\n        \\\"Given multiple exams with different setup requirements exist, When the timetable is generated, Then each exam is matched to a room that supports its own setup requirement.\\\",\\n        \\\"Given a special setup requirement is unavailable for any room, When I request a timetable proposal, Then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam change is requested after the timetable has been proposed, When I open the exception workflow, Then I can record the requested change against the affected exam.\\\",\\n        \\\"Given an exception is recorded, When I review the timetable, Then the affected exam is marked as an exception.\\\",\\n        \\\"Given an exception affects a scheduled exam, When the system updates the timetable, Then the change is reflected in the timetable view.\\\",\\n        \\\"Given multiple exceptions exist, When I review exception handling, Then each exception is visible with its related exam.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a scheduled exam is moved to a different time slot, When the change is applied, Then the system shows the other exams affected by that change.\\\",\\n        \\\"Given a room assignment changes, When the change is applied, Then the system identifies any exams impacted by the revised room usage.\\\",\\n        \\\"Given a late change creates a new clash or capacity issue, When the impact is calculated, Then the system flags the newly introduced issue.\\\",\\n        \\\"Given no other exam is affected by a change, When the impact is calculated, Then the system shows no cascade effect for that change.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given two or more timetable proposals exist, When I open the comparison view, Then I can view them side by side.\\\",\\n        \\\"Given timetable proposals differ in clashes, room use, or unscheduled exams, When I compare them, Then the differences are shown for each proposal.\\\",\\n        \\\"Given a proposal has fewer conflicts than another proposal, When I compare the proposals, Then the conflict counts are visible for both proposals.\\\",\\n        \\\"Given I select a proposal, When I confirm the selection, Then the chosen proposal becomes the active timetable.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given multiple scheduling options are available, When the system proposes a timetable, Then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\\\",\\n        \\\"Given a feasible timetable exists, When the system generates a proposal, Then the proposal includes only feasible exam assignments.\\\",\\n        \\\"Given a proposed change would create a room capacity or accessibility issue, When the timetable is optimized, Then the system does not apply that change.\\\",\\n        \\\"Given no fully feasible assignment exists for an exam, When the timetable is generated, Then the exam remains unscheduled rather than being placed in an invalid slot.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exception is blocking timetable completion, When I use the admin override, Then I can approve the exception handling action.\\\",\\n        \\\"Given an admin override is applied, When I review the timetable, Then the override is recorded against the affected exam or room assignment.\\\",\\n        \\\"Given I do not use the admin override, When the exception remains unresolved, Then the timetable keeps the affected item flagged as needing attention.\\\",\\n        \\\"Given an override is approved, When the timetable is updated, Then the approved exception is reflected in the schedule.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam cannot be placed without breaking a constraint, When the timetable is generated, Then the exam is listed as unscheduled.\\\",\\n        \\\"Given an exam is listed as unscheduled, When I review the timetable, Then the system shows the reason it could not be scheduled.\\\",\\n        \\\"Given at least one exam is unscheduled, When I view the timetable status, Then the schedule is not marked as fully complete.\\\",\\n        \\\"Given all exams have valid placements, When I review the timetable status, Then no exam is listed as unscheduled.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    }\\n  ]\\n}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\"acceptance_criteria\":[\"Given modules, enrolled cohorts, rooms, and exam requirements are available, when I request a timetable proposal, then the system generates at least one exam timetable.\",\"Given the timetable proposal is generated, when I review it, then each scheduled exam is assigned to a time slot and room.\",\"Given room capacity and accessibility constraints are available, when the timetable is generated, then no exam is assigned to a room that cannot accommodate its expected cohort or accessibility need.\",\"Given a module requires a special setup, when the timetable is generated, then that exam is assigned only to a room and slot that support the required setup.\"],\"nfrs\":[\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\",\"acceptance_criteria\":[\"Given a student is enrolled in multiple modules, when the timetable is checked, then any overlapping exam assignments for that student are flagged as a clash.\",\"Given modules are scheduled across departments, when the timetable is checked, then clashes are identified regardless of department boundaries.\",\"Given a clash is detected, when I view the timetable, then the conflicting exams are clearly marked.\",\"Given no overlapping exam assignments exist for a student, when the timetable is checked, then no clash is flagged for that student.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\",\"acceptance_criteria\":[\"Given an exam has an expected cohort size and a room has a stated capacity, when the timetable is checked, then the system flags any exam assigned to a room with insufficient capacity.\",\"Given an exam is assigned to a room with sufficient capacity, when the timetable is checked, then the system does not flag a capacity issue for that assignment.\",\"Given multiple exams are scheduled, when the timetable is reviewed, then each room capacity issue is shown with the affected exam and room.\",\"Given a room is used for an exam, when the timetable is generated, then the assignment respects the room capacity constraint.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\",\"acceptance_criteria\":[\"Given an exam requires accessibility support and a room does not provide it, when the timetable is checked, then the system flags the assignment as an accessibility mismatch.\",\"Given an exam requires accessibility support and a room provides it, when the timetable is checked, then the system does not flag an accessibility mismatch.\",\"Given an accessibility mismatch is detected, when I review the timetable, then the exam and room are identified in the flag.\",\"Given the timetable is generated, when accessibility requirements are available, then exams requiring accessibility support are only assigned to suitable rooms.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\",\"acceptance_criteria\":[\"Given an exam requires a special setup, when the timetable is generated, then the exam is assigned only to a room that supports that setup.\",\"Given a room does not support the required special setup, when the timetable is generated, then the exam is not assigned to that room.\",\"Given multiple exams with different setup requirements exist, when the timetable is generated, then each exam is matched to a room that supports its own setup requirement.\",\"Given a special setup requirement is unavailable for any room, when I request a timetable proposal, then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\",\"acceptance_criteria\":[\"Given an exam change is requested after the timetable has been proposed, when I open the exception workflow, then I can record the requested change against the affected exam.\",\"Given an exception is recorded, when I review the timetable, then the affected exam is marked as an exception.\",\"Given an exception affects a scheduled exam, when the system updates the timetable, then the change is reflected in the timetable view.\",\"Given multiple exceptions exist, when I review exception handling, then each exception is visible with its related exam.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\",\"acceptance_criteria\":[\"Given a scheduled exam is moved to a different time slot, when the change is applied, then the system shows the other exams affected by that change.\",\"Given a room assignment changes, when the change is applied, then the system identifies any exams impacted by the revised room usage.\",\"Given a late change creates a new clash or capacity issue, when the impact is calculated, then the system flags the newly introduced issue.\",\"Given no other exam is affected by a change, when the impact is calculated, then the system shows no cascade effect for that change.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\",\"acceptance_criteria\":[\"Given two or more timetable proposals exist, when I open the comparison view, then I can view them side by side.\",\"Given timetable proposals differ in clashes, room use, or unscheduled exams, when I compare them, then the differences are shown for each proposal.\",\"Given a proposal has fewer conflicts than another proposal, when I compare the proposals, then the conflict counts are visible for both proposals.\",\"Given I select a proposal, when I confirm the selection, then the chosen proposal becomes the active timetable.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\",\"acceptance_criteria\":[\"Given multiple scheduling options are available, when the system proposes a timetable, then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\",\"Given a feasible timetable exists, when the system generates a proposal, then the proposal includes only feasible exam assignments.\",\"Given a proposed change would create a room capacity or accessibility issue, when the timetable is optimized, then the system does not apply that change.\",\"Given no fully feasible assignment exists for an exam, when the timetable is generated, then the exam remains unscheduled rather than being placed in an invalid slot.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\",\"acceptance_criteria\":[\"Given an exception is blocking timetable completion, when I use the admin override, then I can approve the exception handling action.\",\"Given an admin override is applied, when I review the timetable, then the override is recorded against the affected exam or room assignment.\",\"Given I do not use the admin override, when the exception remains unresolved, then the timetable keeps the affected item flagged as needing attention.\",\"Given an override is approved, when the timetable is updated, then the approved exception is reflected in the schedule.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\",\"acceptance_criteria\":[\"Given an exam cannot be placed without breaking a constraint, when the timetable is generated, then the exam is listed as unscheduled.\",\"Given an exam is listed as unscheduled, when I review the timetable, then the system shows the reason it could not be scheduled.\",\"Given at least one exam is unscheduled, when I view the timetable status, then the schedule is not marked as fully complete.\",\"Given all exams have valid placements, when I review the timetable status, then no exam is listed as unscheduled.\"],\"nfrs\":[] }]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\"acceptance_criteria\":[\"Given modules, enrolled cohorts, rooms, and exam requirements are available, when I request a timetable proposal, then the system generates at least one exam timetable.\",\"Given the timetable proposal is generated, when I review it, then each scheduled exam is assigned to a time slot and room.\",\"Given room capacity and accessibility constraints are available, when the timetable is generated, then no exam is assigned to a room that cannot accommodate its expected cohort or accessibility need.\",\"Given a module requires a special setup, when the timetable is generated, then that exam is assigned only to a room and slot that support the required setup.\"],\"nfrs\":[\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\",\"acceptance_criteria\":[\"Given a student is enrolled in multiple modules, when the timetable is checked, then any overlapping exam assignments for that student are flagged as a clash.\",\"Given modules are scheduled across departments, when the timetable is checked, then clashes are identified regardless of department boundaries.\",\"Given a clash is detected, when I view the timetable, then the conflicting exams are clearly marked.\",\"Given no overlapping exam assignments exist for a student, when the timetable is checked, then no clash is flagged for that student.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\",\"acceptance_criteria\":[\"Given an exam has an expected cohort size and a room has a stated capacity, when the timetable is checked, then the system flags any exam assigned to a room with insufficient capacity.\",\"Given an exam is assigned to a room with sufficient capacity, when the timetable is checked, then the system does not flag a capacity issue for that assignment.\",\"Given multiple exams are scheduled, when the timetable is reviewed, then each room capacity issue is shown with the affected exam and room.\",\"Given a room is used for an exam, when the timetable is generated, then the assignment respects the room capacity constraint.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\",\"acceptance_criteria\":[\"Given an exam requires accessibility support and a room does not provide it, when the timetable is checked, then the system flags the assignment as an accessibility mismatch.\",\"Given an exam requires accessibility support and a room provides it, when the timetable is checked, then the system does not flag an accessibility mismatch.\",\"Given an accessibility mismatch is detected, when I review the timetable, then the exam and room are identified in the flag.\",\"Given the timetable is generated, when accessibility requirements are available, then exams requiring accessibility support are only assigned to suitable rooms.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\",\"acceptance_criteria\":[\"Given an exam requires a special setup, when the timetable is generated, then the exam is assigned only to a room that supports that setup.\",\"Given a room does not support the required special setup, when the timetable is generated, then the exam is not assigned to that room.\",\"Given multiple exams with different setup requirements exist, when the timetable is generated, then each exam is matched to a room that supports its own setup requirement.\",\"Given a special setup requirement is unavailable for any room, when I request a timetable proposal, then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\",\"acceptance_criteria\":[\"Given an exam change is requested after the timetable has been proposed, when I open the exception workflow, then I can record the requested change against the affected exam.\",\"Given an exception is recorded, when I review the timetable, then the affected exam is marked as an exception.\",\"Given an exception affects a scheduled exam, when the system updates the timetable, then the change is reflected in the timetable view.\",\"Given multiple exceptions exist, when I review exception handling, then each exception is visible with its related exam.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\",\"acceptance_criteria\":[\"Given a scheduled exam is moved to a different time slot, when the change is applied, then the system shows the other exams affected by that change.\",\"Given a room assignment changes, when the change is applied, then the system identifies any exams impacted by the revised room usage.\",\"Given a late change creates a new clash or capacity issue, when the impact is calculated, then the system flags the newly introduced issue.\",\"Given no other exam is affected by a change, when the impact is calculated, then the system shows no cascade effect for that change.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\",\"acceptance_criteria\":[\"Given two or more timetable proposals exist, when I open the comparison view, then I can view them side by side.\",\"Given timetable proposals differ in clashes, room use, or unscheduled exams, when I compare them, then the differences are shown for each proposal.\",\"Given a proposal has fewer conflicts than another proposal, when I compare the proposals, then the conflict counts are visible for both proposals.\",\"Given I select a proposal, when I confirm the selection, then the chosen proposal becomes the active timetable.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\",\"acceptance_criteria\":[\"Given multiple scheduling options are available, when the system proposes a timetable, then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\",\"Given a feasible timetable exists, when the system generates a proposal, then the proposal includes only feasible exam assignments.\",\"Given a proposed change would create a room capacity or accessibility issue, when the timetable is optimized, then the system does not apply that change.\",\"Given no fully feasible assignment exists for an exam, when the timetable is generated, then the exam remains unscheduled rather than being placed in an invalid slot.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\",\"acceptance_criteria\":[\"Given an exception is blocking timetable completion, when I use the admin override, then I can approve the exception handling action.\",\"Given an admin override is applied, when I review the timetable, then the override is recorded against the affected exam or room assignment.\",\"Given I do not use the admin override, when the exception remains unresolved, then the timetable keeps the affected item flagged as needing attention.\",\"Given an override is approved, when the timetable is updated, then the approved exception is reflected in the schedule.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\",\"acceptance_criteria\":[\"Given an exam cannot be placed without breaking a constraint, when the timetable is generated, then the exam is listed as unscheduled.\",\"Given an exam is listed as unscheduled, when I review the timetable, then the system shows the reason it could not be scheduled.\",\"Given at least one exam is unscheduled, when I view the timetable status, then the schedule is not marked as fully complete.\",\"Given all exams have valid placements, when I review the timetable status, then no exam is listed as unscheduled.\"],\"nfrs\":[] }]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\"acceptance_criteria\":[\"Given modules, enrolled cohorts, rooms, and exam requirements are available, when I request a timetable proposal, then the system generates at least one exam timetable.\",\"Given the timetable proposal is generated, when I review it, then each scheduled exam is assigned to a time slot and room.\",\"Given room capacity and accessibility constraints are available, when the timetable is generated, then no exam is assigned to a room that cannot accommodate its expected cohort or accessibility need.\",\"Given a module requires a special setup, when the timetable is generated, then that exam is assigned only to a room and slot that support the required setup.\"],\"nfrs\":[\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"]},{\"user_story\":\"",
+      "usage": {
+        "prompt_tokens": 3032,
+        "completion_tokens": 1658,
+        "total_tokens": 4690
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4718,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S11_exam_scheduling_optimizer",
+        "problem": {
+          "title": "University Exam Scheduling Optimizer",
+          "problem_statement": "A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.",
+          "constraints": [
+            "students take modules across departments",
+            "room capacity and accessibility matter",
+            "certain exams require special setups",
+            "late changes create cascade effects"
+          ],
+          "stakeholder_notes": [
+            "academic operations",
+            "students",
+            "module coordinators",
+            "room scheduling staff"
+          ],
+          "success_metrics": [
+            "fewer exam clashes",
+            "better room utilization",
+            "faster timetable creation",
+            "reduced manual rework"
+          ],
+          "ambiguity_triggers": [
+            "how near-clashes should be handled",
+            "what level of optimization is acceptable",
+            "who approves exception handling"
+          ],
+          "industry": "EdTech",
+          "difficulty": "high",
+          "problem_type": [
+            "scheduling",
+            "conflict resolution",
+            "resource planning"
+          ],
+          "system_context": "The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues."
+        },
+        "persona": {
+          "name": "Liam O'Sullivan",
+          "description": "Academic operations manager coordinating semester timetables and exception handling across faculties.",
+          "role": "Academic Operations Manager",
+          "goals": [
+            "avoid student clashes",
+            "keep timetables feasible",
+            "manage exceptions clearly",
+            "reduce rework"
+          ],
+          "constraints": [
+            "many moving parts",
+            "short turnaround windows",
+            "dependence on accurate enrollment data"
+          ],
+          "pain_points": [
+            "hidden clashes",
+            "room bottlenecks",
+            "late instructor requests"
+          ],
+          "decision_style": "constraint-aware and optimization-minded",
+          "biases": [
+            "prefers feasible schedules over fragile optima",
+            "values admin override capability"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\n      \"acceptance_criteria\": [\n        \"Given modules, enrolled cohorts, rooms, and exam requirements are available, When I request a timetable proposal, Then the system generates at least one exam timetable.\",\n        \"Given the timetable proposal is generated, When I review it, Then each scheduled exam is assigned to a time slot and room.\",\n        \"Given room capacity and accessibility constraints are available, When the timetable is generated, Then the proposal does not place an exam in a room that cannot accommodate its expected cohort or accessibility need.\",\n        \"Given a module requires a special setup, When the timetable is generated, Then the proposal only places that exam in a room and slot that support the required setup.\"\n      ],\n      \"nfrs\": [\n        \"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\",\n      \"acceptance_criteria\": [\n        \"Given a student is enrolled in multiple modules, When the timetable is checked, Then any overlapping exam assignments for that student are flagged as a clash.\",\n        \"Given modules are scheduled across departments, When the timetable is checked, Then clashes are identified regardless of department boundaries.\",\n        \"Given a clash is detected, When I view the timetable, Then the conflicting exams are clearly marked.\",\n        \"Given no overlapping exam assignments exist for a student, When the timetable is checked, Then no clash is flagged for that student.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\",\n      \"acceptance_criteria\": [\n        \"Given an exam has an expected cohort size and a room has a stated capacity, When the timetable is checked, Then the system flags any exam assigned to a room with insufficient capacity.\",\n        \"Given an exam is assigned to a room with sufficient capacity, When the timetable is checked, Then the system does not flag a capacity issue for that assignment.\",\n        \"Given multiple exams are scheduled, When the timetable is reviewed, Then each room capacity issue is shown with the affected exam and room.\",\n        \"Given a room is used for an exam, When the timetable is generated, Then the assignment respects the room capacity constraint.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\",\n      \"acceptance_criteria\": [\n        \"Given an exam requires accessibility support and a room does not provide it, When the timetable is checked, Then the system flags the assignment as an accessibility mismatch.\",\n        \"Given an exam requires accessibility support and a room provides it, When the timetable is checked, Then the system does not flag an accessibility mismatch.\",\n        \"Given an accessibility mismatch is detected, When I review the timetable, Then the exam and room are identified in the flag.\",\n        \"Given the timetable is generated, When accessibility requirements are available, Then exams requiring accessibility support are only assigned to suitable rooms.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\",\n      \"acceptance_criteria\": [\n        \"Given an exam requires a special setup, When the timetable is generated, Then the exam is assigned only to a room that supports that setup.\",\n        \"Given a room does not support the required special setup, When the timetable is generated, Then the exam is not assigned to that room.\",\n        \"Given multiple exams with different setup requirements exist, When the timetable is generated, Then each exam is matched to a room that supports its own setup requirement.\",\n        \"Given a special setup requirement is unavailable for any room, When I request a timetable proposal, Then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\",\n      \"acceptance_criteria\": [\n        \"Given an exam change is requested after the timetable has been proposed, When I open the exception workflow, Then I can record the requested change against the affected exam.\",\n        \"Given an exception is recorded, When I review the timetable, Then the affected exam is marked as an exception.\",\n        \"Given an exception affects a scheduled exam, When the system updates the timetable, Then the change is reflected in the timetable view.\",\n        \"Given multiple exceptions exist, When I review exception handling, Then each exception is visible with its related exam.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\",\n      \"acceptance_criteria\": [\n        \"Given a scheduled exam is moved to a different time slot, When the change is applied, Then the system shows the other exams affected by that change.\",\n        \"Given a room assignment changes, When the change is applied, Then the system identifies any exams impacted by the revised room usage.\",\n        \"Given a late change creates a new clash or capacity issue, When the impact is calculated, Then the system flags the newly introduced issue.\",\n        \"Given no other exam is affected by a change, When the impact is calculated, Then the system shows no cascade effect for that change.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\",\n      \"acceptance_criteria\": [\n        \"Given two or more timetable proposals exist, When I open the comparison view, Then I can view them side by side.\",\n        \"Given timetable proposals differ in clashes, room use, or unscheduled exams, When I compare them, Then the differences are shown for each proposal.\",\n        \"Given a proposal has fewer conflicts than another proposal, When I compare the proposals, Then the conflict counts are visible for both proposals.\",\n        \"Given I select a proposal, When I confirm the selection, Then the chosen proposal becomes the active timetable.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\",\n      \"acceptance_criteria\": [\n        \"Given multiple scheduling options are available, When the system proposes a timetable, Then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\",\n        \"Given a feasible timetable exists, When the system generates a proposal, Then the proposal includes only feasible exam assignments.\",\n        \"Given a proposed change would create a room capacity or accessibility issue, When the timetable is optimized, Then the system does not apply that change.\",\n        \"Given no fully feasible assignment exists for an exam, When the timetable is generated, Then the exam remains unscheduled rather than being placed in an invalid slot.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\",\n      \"acceptance_criteria\": [\n        \"Given an exception is blocking timetable completion, When I use the admin override, Then I can approve the exception handling action.\",\n        \"Given an admin override is applied, When I review the timetable, Then the override is recorded against the affected exam or room assignment.\",\n        \"Given I do not use the admin override, When the exception remains unresolved, Then the timetable keeps the affected item flagged as needing attention.\",\n        \"Given an override is approved, When the timetable is updated, Then the approved exception is reflected in the schedule.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\",\n      \"acceptance_criteria\": [\n        \"Given an exam cannot be placed without breaking a constraint, When the timetable is generated, Then the exam is listed as unscheduled.\",\n        \"Given an exam is listed as unscheduled, When I review the timetable, Then the system shows the reason it could not be scheduled.\",\n        \"Given at least one exam is unscheduled, When I view the timetable status, Then the schedule is not marked as fully complete.\",\n        \"Given all exams have valid placements, When I review the timetable status, Then no exam is listed as unscheduled.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\"acceptance_criteria\":[\"Given modules, enrolled cohorts, rooms, and exam requirements are available, when I request a timetable proposal, then the system generates at least one exam timetable.\",\"Given the timetable proposal is generated, when I review it, then each scheduled exam is assigned to a time slot and room.\",\"Given room capacity and accessibility constraints are available, when the timetable is generated, then no exam is assigned to a room that cannot accommodate its expected cohort or accessibility need.\",\"Given a module requires a special setup, when the timetable is generated, then that exam is assigned only to a room and slot that support the required setup.\"],\"nfrs\":[\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\",\"acceptance_criteria\":[\"Given a student is enrolled in multiple modules, when the timetable is checked, then any overlapping exam assignments for that student are flagged as a clash.\",\"Given modules are scheduled across departments, when the timetable is checked, then clashes are identified regardless of department boundaries.\",\"Given a clash is detected, when I view the timetable, then the conflicting exams are clearly marked.\",\"Given no overlapping exam assignments exist for a student, when the timetable is checked, then no clash is flagged for that student.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\",\"acceptance_criteria\":[\"Given an exam has an expected cohort size and a room has a stated capacity, when the timetable is checked, then the system flags any exam assigned to a room with insufficient capacity.\",\"Given an exam is assigned to a room with sufficient capacity, when the timetable is checked, then the system does not flag a capacity issue for that assignment.\",\"Given multiple exams are scheduled, when the timetable is reviewed, then each room capacity issue is shown with the affected exam and room.\",\"Given a room is used for an exam, when the timetable is generated, then the assignment respects the room capacity constraint.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\",\"acceptance_criteria\":[\"Given an exam requires accessibility support and a room does not provide it, when the timetable is checked, then the system flags the assignment as an accessibility mismatch.\",\"Given an exam requires accessibility support and a room provides it, when the timetable is checked, then the system does not flag an accessibility mismatch.\",\"Given an accessibility mismatch is detected, when I review the timetable, then the exam and room are identified in the flag.\",\"Given the timetable is generated, when accessibility requirements are available, then exams requiring accessibility support are only assigned to suitable rooms.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\",\"acceptance_criteria\":[\"Given an exam requires a special setup, when the timetable is generated, then the exam is assigned only to a room that supports that setup.\",\"Given a room does not support the required special setup, when the timetable is generated, then the exam is not assigned to that room.\",\"Given multiple exams with different setup requirements exist, when the timetable is generated, then each exam is matched to a room that supports its own setup requirement.\",\"Given a special setup requirement is unavailable for any room, when I request a timetable proposal, then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\",\"acceptance_criteria\":[\"Given an exam change is requested after the timetable has been proposed, when I open the exception workflow, then I can record the requested change against the affected exam.\",\"Given an exception is recorded, when I review the timetable, then the affected exam is marked as an exception.\",\"Given an exception affects a scheduled exam, when the system updates the timetable, then the change is reflected in the timetable view.\",\"Given multiple exceptions exist, when I review exception handling, then each exception is visible with its related exam.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\",\"acceptance_criteria\":[\"Given a scheduled exam is moved to a different time slot, when the change is applied, then the system shows the other exams affected by that change.\",\"Given a room assignment changes, when the change is applied, then the system identifies any exams impacted by the revised room usage.\",\"Given a late change creates a new clash or capacity issue, when the impact is calculated, then the system flags the newly introduced issue.\",\"Given no other exam is affected by a change, when the impact is calculated, then the system shows no cascade effect for that change.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\",\"acceptance_criteria\":[\"Given two or more timetable proposals exist, when I open the comparison view, then I can view them side by side.\",\"Given timetable proposals differ in clashes, room use, or unscheduled exams, when I compare them, then the differences are shown for each proposal.\",\"Given a proposal has fewer conflicts than another proposal, when I compare the proposals, then the conflict counts are visible for both proposals.\",\"Given I select a proposal, when I confirm the selection, then the chosen proposal becomes the active timetable.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\",\"acceptance_criteria\":[\"Given multiple scheduling options are available, when the system proposes a timetable, then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\",\"Given a feasible timetable exists, when the system generates a proposal, then the proposal includes only feasible exam assignments.\",\"Given a proposed change would create a room capacity or accessibility issue, when the timetable is optimized, then the system does not apply that change.\",\"Given no fully feasible assignment exists for an exam, when the timetable is generated, then the exam remains unscheduled rather than being placed in an invalid slot.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\",\"acceptance_criteria\":[\"Given an exception is blocking timetable completion, when I use the admin override, then I can approve the exception handling action.\",\"Given an admin override is applied, when I review the timetable, then the override is recorded against the affected exam or room assignment.\",\"Given I do not use the admin override, when the exception remains unresolved, then the timetable keeps the affected item flagged as needing attention.\",\"Given an override is approved, when the timetable is updated, then the approved exception is reflected in the schedule.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\",\"acceptance_criteria\":[\"Given an exam cannot be placed without breaking a constraint, when the timetable is generated, then the exam is listed as unscheduled.\",\"Given an exam is listed as unscheduled, when I review the timetable, then the system shows the reason it could not be scheduled.\",\"Given at least one exam is unscheduled, when I view the timetable status, then the schedule is not marked as fully complete.\",\"Given all exams have valid placements, when I review the timetable status, then no exam is listed as unscheduled.\"],\"nfrs\":[] }]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S11_exam_scheduling_optimizer\",\n  \"problem\": {\n    \"title\": \"University Exam Scheduling Optimizer\",\n    \"problem_statement\": \"A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.\",\n    \"constraints\": [\n      \"students take modules across departments\",\n      \"room capacity and accessibility matter\",\n      \"certain exams require special setups\",\n      \"late changes create cascade effects\"\n    ],\n    \"stakeholder_notes\": [\n      \"academic operations\",\n      \"students\",\n      \"module coordinators\",\n      \"room scheduling staff\"\n    ],\n    \"success_metrics\": [\n      \"fewer exam clashes\",\n      \"better room utilization\",\n      \"faster timetable creation\",\n      \"reduced manual rework\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how near-clashes should be handled\",\n      \"what level of optimization is acceptable\",\n      \"who approves exception handling\"\n    ],\n    \"industry\": \"EdTech\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"scheduling\",\n      \"conflict resolution\",\n      \"resource planning\"\n    ],\n    \"system_context\": \"The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues.\"\n  },\n  \"persona\": {\n    \"name\": \"Liam O'Sullivan\",\n    \"description\": \"Academic operations manager coordinating semester timetables and exception handling across faculties.\",\n    \"role\": \"Academic Operations Manager\",\n    \"goals\": [\n      \"avoid student clashes\",\n      \"keep timetables feasible\",\n      \"manage exceptions clearly\",\n      \"reduce rework\"\n    ],\n    \"constraints\": [\n      \"many moving parts\",\n      \"short turnaround windows\",\n      \"dependence on accurate enrollment data\"\n    ],\n    \"pain_points\": [\n      \"hidden clashes\",\n      \"room bottlenecks\",\n      \"late instructor requests\"\n    ],\n    \"decision_style\": \"constraint-aware and optimization-minded\",\n    \"biases\": [\n      \"prefers feasible schedules over fragile optima\",\n      \"values admin override capability\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\n  \\\"stories\\\": [\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given modules, enrolled cohorts, rooms, and exam requirements are available, When I request a timetable proposal, Then the system generates at least one exam timetable.\\\",\\n        \\\"Given the timetable proposal is generated, When I review it, Then each scheduled exam is assigned to a time slot and room.\\\",\\n        \\\"Given room capacity and accessibility constraints are available, When the timetable is generated, Then the proposal does not place an exam in a room that cannot accommodate its expected cohort or accessibility need.\\\",\\n        \\\"Given a module requires a special setup, When the timetable is generated, Then the proposal only places that exam in a room and slot that support the required setup.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a student is enrolled in multiple modules, When the timetable is checked, Then any overlapping exam assignments for that student are flagged as a clash.\\\",\\n        \\\"Given modules are scheduled across departments, When the timetable is checked, Then clashes are identified regardless of department boundaries.\\\",\\n        \\\"Given a clash is detected, When I view the timetable, Then the conflicting exams are clearly marked.\\\",\\n        \\\"Given no overlapping exam assignments exist for a student, When the timetable is checked, Then no clash is flagged for that student.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam has an expected cohort size and a room has a stated capacity, When the timetable is checked, Then the system flags any exam assigned to a room with insufficient capacity.\\\",\\n        \\\"Given an exam is assigned to a room with sufficient capacity, When the timetable is checked, Then the system does not flag a capacity issue for that assignment.\\\",\\n        \\\"Given multiple exams are scheduled, When the timetable is reviewed, Then each room capacity issue is shown with the affected exam and room.\\\",\\n        \\\"Given a room is used for an exam, When the timetable is generated, Then the assignment respects the room capacity constraint.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam requires accessibility support and a room does not provide it, When the timetable is checked, Then the system flags the assignment as an accessibility mismatch.\\\",\\n        \\\"Given an exam requires accessibility support and a room provides it, When the timetable is checked, Then the system does not flag an accessibility mismatch.\\\",\\n        \\\"Given an accessibility mismatch is detected, When I review the timetable, Then the exam and room are identified in the flag.\\\",\\n        \\\"Given the timetable is generated, When accessibility requirements are available, Then exams requiring accessibility support are only assigned to suitable rooms.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam requires a special setup, When the timetable is generated, Then the exam is assigned only to a room that supports that setup.\\\",\\n        \\\"Given a room does not support the required special setup, When the timetable is generated, Then the exam is not assigned to that room.\\\",\\n        \\\"Given multiple exams with different setup requirements exist, When the timetable is generated, Then each exam is matched to a room that supports its own setup requirement.\\\",\\n        \\\"Given a special setup requirement is unavailable for any room, When I request a timetable proposal, Then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam change is requested after the timetable has been proposed, When I open the exception workflow, Then I can record the requested change against the affected exam.\\\",\\n        \\\"Given an exception is recorded, When I review the timetable, Then the affected exam is marked as an exception.\\\",\\n        \\\"Given an exception affects a scheduled exam, When the system updates the timetable, Then the change is reflected in the timetable view.\\\",\\n        \\\"Given multiple exceptions exist, When I review exception handling, Then each exception is visible with its related exam.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a scheduled exam is moved to a different time slot, When the change is applied, Then the system shows the other exams affected by that change.\\\",\\n        \\\"Given a room assignment changes, When the change is applied, Then the system identifies any exams impacted by the revised room usage.\\\",\\n        \\\"Given a late change creates a new clash or capacity issue, When the impact is calculated, Then the system flags the newly introduced issue.\\\",\\n        \\\"Given no other exam is affected by a change, When the impact is calculated, Then the system shows no cascade effect for that change.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given two or more timetable proposals exist, When I open the comparison view, Then I can view them side by side.\\\",\\n        \\\"Given timetable proposals differ in clashes, room use, or unscheduled exams, When I compare them, Then the differences are shown for each proposal.\\\",\\n        \\\"Given a proposal has fewer conflicts than another proposal, When I compare the proposals, Then the conflict counts are visible for both proposals.\\\",\\n        \\\"Given I select a proposal, When I confirm the selection, Then the chosen proposal becomes the active timetable.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given multiple scheduling options are available, When the system proposes a timetable, Then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\\\",\\n        \\\"Given a feasible timetable exists, When the system generates a proposal, Then the proposal includes only feasible exam assignments.\\\",\\n        \\\"Given a proposed change would create a room capacity or accessibility issue, When the timetable is optimized, Then the system does not apply that change.\\\",\\n        \\\"Given no fully feasible assignment exists for an exam, When the timetable is generated, Then the exam remains unscheduled rather than being placed in an invalid slot.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exception is blocking timetable completion, When I use the admin override, Then I can approve the exception handling action.\\\",\\n        \\\"Given an admin override is applied, When I review the timetable, Then the override is recorded against the affected exam or room assignment.\\\",\\n        \\\"Given I do not use the admin override, When the exception remains unresolved, Then the timetable keeps the affected item flagged as needing attention.\\\",\\n        \\\"Given an override is approved, When the timetable is updated, Then the approved exception is reflected in the schedule.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an exam cannot be placed without breaking a constraint, When the timetable is generated, Then the exam is listed as unscheduled.\\\",\\n        \\\"Given an exam is listed as unscheduled, When I review the timetable, Then the system shows the reason it could not be scheduled.\\\",\\n        \\\"Given at least one exam is unscheduled, When I view the timetable status, Then the schedule is not marked as fully complete.\\\",\\n        \\\"Given all exams have valid placements, When I review the timetable status, Then no exam is listed as unscheduled.\\\"\\n      ],\\n      \\\"nfrs\\\": []\\n    }\\n  ]\\n}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\\\",\\\"acceptance_criteria\\\":[\\\"Given modules, enrolled cohorts, rooms, and exam requirements are available, when I request a timetable proposal, then the system generates at least one exam timetable.\\\",\\\"Given the timetable proposal is generated, when I review it, then each scheduled exam is assigned to a time slot and room.\\\",\\\"Given room capacity and accessibility constraints are available, when the timetable is generated, then no exam is assigned to a room that cannot accommodate its expected cohort or accessibility need.\\\",\\\"Given a module requires a special setup, when the timetable is generated, then that exam is assigned only to a room and slot that support the required setup.\\\"],\\\"nfrs\\\":[\\\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\\\"]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\\\",\\\"acceptance_criteria\\\":[\\\"Given a student is enrolled in multiple modules, when the timetable is checked, then any overlapping exam assignments for that student are flagged as a clash.\\\",\\\"Given modules are scheduled across departments, when the timetable is checked, then clashes are identified regardless of department boundaries.\\\",\\\"Given a clash is detected, when I view the timetable, then the conflicting exams are clearly marked.\\\",\\\"Given no overlapping exam assignments exist for a student, when the timetable is checked, then no clash is flagged for that student.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\\\",\\\"acceptance_criteria\\\":[\\\"Given an exam has an expected cohort size and a room has a stated capacity, when the timetable is checked, then the system flags any exam assigned to a room with insufficient capacity.\\\",\\\"Given an exam is assigned to a room with sufficient capacity, when the timetable is checked, then the system does not flag a capacity issue for that assignment.\\\",\\\"Given multiple exams are scheduled, when the timetable is reviewed, then each room capacity issue is shown with the affected exam and room.\\\",\\\"Given a room is used for an exam, when the timetable is generated, then the assignment respects the room capacity constraint.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\\\",\\\"acceptance_criteria\\\":[\\\"Given an exam requires accessibility support and a room does not provide it, when the timetable is checked, then the system flags the assignment as an accessibility mismatch.\\\",\\\"Given an exam requires accessibility support and a room provides it, when the timetable is checked, then the system does not flag an accessibility mismatch.\\\",\\\"Given an accessibility mismatch is detected, when I review the timetable, then the exam and room are identified in the flag.\\\",\\\"Given the timetable is generated, when accessibility requirements are available, then exams requiring accessibility support are only assigned to suitable rooms.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\\\",\\\"acceptance_criteria\\\":[\\\"Given an exam requires a special setup, when the timetable is generated, then the exam is assigned only to a room that supports that setup.\\\",\\\"Given a room does not support the required special setup, when the timetable is generated, then the exam is not assigned to that room.\\\",\\\"Given multiple exams with different setup requirements exist, when the timetable is generated, then each exam is matched to a room that supports its own setup requirement.\\\",\\\"Given a special setup requirement is unavailable for any room, when I request a timetable proposal, then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\\\",\\\"acceptance_criteria\\\":[\\\"Given an exam change is requested after the timetable has been proposed, when I open the exception workflow, then I can record the requested change against the affected exam.\\\",\\\"Given an exception is recorded, when I review the timetable, then the affected exam is marked as an exception.\\\",\\\"Given an exception affects a scheduled exam, when the system updates the timetable, then the change is reflected in the timetable view.\\\",\\\"Given multiple exceptions exist, when I review exception handling, then each exception is visible with its related exam.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\\\",\\\"acceptance_criteria\\\":[\\\"Given a scheduled exam is moved to a different time slot, when the change is applied, then the system shows the other exams affected by that change.\\\",\\\"Given a room assignment changes, when the change is applied, then the system identifies any exams impacted by the revised room usage.\\\",\\\"Given a late change creates a new clash or capacity issue, when the impact is calculated, then the system flags the newly introduced issue.\\\",\\\"Given no other exam is affected by a change, when the impact is calculated, then the system shows no cascade effect for that change.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\\\",\\\"acceptance_criteria\\\":[\\\"Given two or more timetable proposals exist, when I open the comparison view, then I can view them side by side.\\\",\\\"Given timetable proposals differ in clashes, room use, or unscheduled exams, when I compare them, then the differences are shown for each proposal.\\\",\\\"Given a proposal has fewer conflicts than another proposal, when I compare the proposals, then the conflict counts are visible for both proposals.\\\",\\\"Given I select a proposal, when I confirm the selection, then the chosen proposal becomes the active timetable.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple scheduling options are available, when the system proposes a timetable, then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\\\",\\\"Given a feasible timetable exists, when the system generates a proposal, then the proposal includes only feasible exam assignments.\\\",\\\"Given a proposed change would create a room capacity or accessibility issue, when the timetable is optimized, then the system does not apply that change.\\\",\\\"Given no fully feasible assignment exists for an exam, when the timetable is generated, then the exam remains unscheduled rather than being placed in an invalid slot.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\\\",\\\"acceptance_criteria\\\":[\\\"Given an exception is blocking timetable completion, when I use the admin override, then I can approve the exception handling action.\\\",\\\"Given an admin override is applied, when I review the timetable, then the override is recorded against the affected exam or room assignment.\\\",\\\"Given I do not use the admin override, when the exception remains unresolved, then the timetable keeps the affected item flagged as needing attention.\\\",\\\"Given an override is approved, when the timetable is updated, then the approved exception is reflected in the schedule.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\\\",\\\"acceptance_criteria\\\":[\\\"Given an exam cannot be placed without breaking a constraint, when the timetable is generated, then the exam is listed as unscheduled.\\\",\\\"Given an exam is listed as unscheduled, when I review the timetable, then the system shows the reason it could not be scheduled.\\\",\\\"Given at least one exam is unscheduled, when I view the timetable status, then the schedule is not marked as fully complete.\\\",\\\"Given all exams have valid placements, when I review the timetable status, then no exam is listed as unscheduled.\\\"],\\\"nfrs\\\":[] }]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\"acceptance_criteria\":[\"Given modules, enrolled cohorts, rooms, and exam requirements are available, when I request a timetable proposal, then the system generates at least one exam timetable.\",\"Given the timetable proposal is generated, when I review it, then each scheduled exam is assigned to a time slot and room.\",\"Given room capacity and accessibility constraints are available, when the timetable is generated, then no exam is assigned to a room that cannot accommodate its expected cohort or accessibility need.\",\"Given a module requires a special setup, when the timetable is generated, then that exam is assigned only to a room and slot that support the required setup.\"],\"nfrs\":[\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\",\"acceptance_criteria\":[\"Given a student is enrolled in multiple modules, when the timetable is checked, then any overlapping exam assignments for that student are flagged as a clash.\",\"Given modules are scheduled across departments, when the timetable is checked, then clashes are identified regardless of department boundaries.\",\"Given a clash is detected, when I view the timetable, then the conflicting exams are clearly marked.\",\"Given no overlapping exam assignments exist for a student, when the timetable is checked, then no clash is flagged for that student.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\",\"acceptance_criteria\":[\"Given an exam has an expected cohort size and a room has a stated capacity, when the timetable is checked, then the system flags any exam assigned to a room with insufficient capacity.\",\"Given an exam is assigned to a room with sufficient capacity, when the timetable is checked, then the system does not flag a capacity issue for that assignment.\",\"Given multiple exams are scheduled, when the timetable is reviewed, then each room capacity issue is shown with the affected exam and room.\",\"Given a room is used for an exam, when the timetable is generated, then the assignment respects the room capacity constraint.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\",\"acceptance_criteria\":[\"Given an exam requires accessibility support and a room does not provide it, when the timetable is checked, then the system flags the assignment as an accessibility mismatch.\",\"Given an exam requires accessibility support and a room provides it, when the timetable is checked, then the system does not flag an accessibility mismatch.\",\"Given an accessibility mismatch is detected, when I review the timetable, then the exam and room are identified in the flag.\",\"Given the timetable is generated, when accessibility requirements are available, then exams requiring accessibility support are only assigned to suitable rooms.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\",\"acceptance_criteria\":[\"Given an exam requires a special setup, when the timetable is generated, then the exam is assigned only to a room that supports that setup.\",\"Given a room does not support the required special setup, when the timetable is generated, then the exam is not assigned to that room.\",\"Given multiple exams with different setup requirements exist, when the timetable is generated, then each exam is matched to a room that supports its own setup requirement.\",\"Given a special setup requirement is unavailable for any room, when I request a timetable proposal, then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\",\"acceptance_criteria\":[\"Given an exam change is requested after the timetable has been proposed, when I open the exception workflow, then I can record the requested change against the affected exam.\",\"Given an exception is recorded, when I review the timetable, then the affected exam is marked as an exception.\",\"Given an exception affects a scheduled exam, when the system updates the timetable, then the change is reflected in the timetable view.\",\"Given multiple exceptions exist, when I review exception handling, then each exception is visible with its related exam.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\",\"acceptance_criteria\":[\"Given a scheduled exam is moved to a different time slot, when the change is applied, then the system shows the other exams affected by that change.\",\"Given a room assignment changes, when the change is applied, then the system identifies any exams impacted by the revised room usage.\",\"Given a late change creates a new clash or capacity issue, when the impact is calculated, then the system flags the newly introduced issue.\",\"Given no other exam is affected by a change, when the impact is calculated, then the system shows no cascade effect for that change.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\",\"acceptance_criteria\":[\"Given two or more timetable proposals exist, when I open the comparison view, then I can view them side by side.\",\"Given timetable proposals differ in clashes, room use, or unscheduled exams, when I compare them, then the differences are shown for each proposal.\",\"Given a proposal has fewer conflicts than another proposal, when I compare the proposals, then the conflict counts are visible for both proposals.\",\"Given I select a proposal, when I confirm the selection, then the chosen proposal becomes the active timetable.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\",\"acceptance_criteria\":[\"Given multiple scheduling options are available, when the system proposes a timetable, then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\",\"Given a feasible timetable exists, when the system generates a proposal, then the proposal includes only feasible exam assignments.\",\"Given a proposed change would create a room capacity or accessibility issue, when the timetable is optimized, then the system does not apply that change.\",\"Given no fully feasible assignment exists for an exam, when the timetable is generated, then the exam remains unscheduled rather than being placed in an invalid slot.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\",\"acceptance_criteria\":[\"Given an exception is blocking timetable completion, when I use the admin override, then I can approve the exception handling action.\",\"Given an admin override is applied, when I review the timetable, then the override is recorded against the affected exam or room assignment.\",\"Given I do not use the admin override, when the exception remains unresolved, then the timetable keeps the affected item flagged as needing attention.\",\"Given an override is approved, when the timetable is updated, then the approved exception is reflected in the schedule.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\",\"acceptance_criteria\":[\"Given an exam cannot be placed without breaking a constraint, when the timetable is generated, then the exam is listed as unscheduled.\",\"Given an exam is listed as unscheduled, when I review the timetable, then the system shows the reason it could not be scheduled.\",\"Given at least one exam is unscheduled, when I view the timetable status, then the schedule is not marked as fully complete.\",\"Given all exams have valid placements, when I review the timetable status, then no exam is listed as unscheduled.\"],\"nfrs\":[]}],\"aggregation_rationale\":[{\"story_id\":\"1\",\"chosen_from\":[\"candidate_A_story_1\",\"candidate_B_story_1\"],\"why\":\"Retained as the core end-to-end timetable generation story; the candidates were substantively identical, so this version was selected for clarity and completeness.\"},{\"story_id\":\"2\",\"chosen_from\":[\"candidate_A_story_2\",\"candidate_B_story_2\"],\"why\":\"Kept because it is atomic and independently testable for clash detection across departments, with no meaningful overlap beyond related constraint stories.\"},{\"story_id\":\"3\",\"chosen_from\":[\"candidate_A_story_3\",\"candidate_B_story_3\"],\"why\":\"Kept as a focused capacity-validation story; it cleanly separates room size checks from accessibility and setup requirements.\"},{\"story_id\":\"4\",\"chosen_from\":[\"candidate_A_story_4\",\"candidate_B_story_4\"],\"why\":\"Kept as the standalone accessibility constraint story, distinct from capacity and special setup handling.\"},{\"story_id\":\"5\",\"chosen_from\":[\"candidate_A_story_5\",\"candidate_B_story_5\"],\"why\":\"Kept because special setup requirements are a separate scheduling constraint and are best validated independently from general room suitability.\"},{\"story_id\":\"6\",\"chosen_from\":[\"candidate_A_story_6\",\"candidate_B_story_6\"],\"why\":\"Kept to cover exception recording and visibility after late changes; it remains distinct from cascade impact and approval mechanics.\"},{\"story_id\":\"7\",\"chosen_from\":[\"candidate_A_story_7\",\"candidate_B_story_7\"],\"why\":\"Kept as the dedicated cascade-effects story, capturing downstream impact from late changes without duplicating exception handling.\"},{\"story_id\":\"8\",\"chosen_from\":[\"candidate_A_story_8\",\"candidate_B_story_8\"],\"why\":\"Kept because proposal comparison and selection is a separate admin decision-support capability and has clear acceptance criteria.\"},{\"story_id\":\"9\",\"chosen_from\":[\"candidate_A_story_9\",\"candidate_B_story_9\"],\"why\":\"Kept to express the optimization preference for feasible schedules over fragile optima; it complements but does not duplicate the core timetable proposal story.\"},{\"story_id\":\"10\",\"chosen_from\":[\"candidate_A_story_10\",\"candidate_B_story_10\"],\"why\":\"Kept as the explicit admin override control for urgent exception handling, which is distinct from simply recording exceptions.\"},{\"story_id\":\"11\",\"chosen_from\":[\"candidate_A_story_11\",\"candidate_B_story_11\"],\"why\":\"Kept because identifying unscheduled exams is a separate operational outcome needed to resolve remaining feasibility gaps.\"}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\"acceptance_criteria\":[\"Given modules, enrolled cohorts, rooms, and exam requirements are available, when I request a timetable proposal, then the system generates at least one exam timetable.\",\"Given the timetable proposal is generated, when I review it, then each scheduled exam is assigned to a time slot and room.\",\"Given room capacity and accessibility constraints are available, when the timetable is generated, then no exam is assigned to a room that cannot accommodate its expected cohort or accessibility need.\",\"Given a module requires a special setup, when the timetable is generated, then that exam is assigned only to a room and slot that support the required setup.\"],\"nfrs\":[\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to highlight exam clashes so that I can prevent students from being scheduled into overlapping exams.\",\"acceptance_criteria\":[\"Given a student is enrolled in multiple modules, when the timetable is checked, then any overlapping exam assignments for that student are flagged as a clash.\",\"Given modules are scheduled across departments, when the timetable is checked, then clashes are identified regardless of department boundaries.\",\"Given a clash is detected, when I view the timetable, then the conflicting exams are clearly marked.\",\"Given no overlapping exam assignments exist for a student, when the timetable is checked, then no clash is flagged for that student.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag room capacity issues so that I can avoid assigning exams to undersized rooms.\",\"acceptance_criteria\":[\"Given an exam has an expected cohort size and a room has a stated capacity, when the timetable is checked, then the system flags any exam assigned to a room with insufficient capacity.\",\"Given an exam is assigned to a room with sufficient capacity, when the timetable is checked, then the system does not flag a capacity issue for that assignment.\",\"Given multiple exams are scheduled, when the timetable is reviewed, then each room capacity issue is shown with the affected exam and room.\",\"Given a room is used for an exam, when the timetable is generated, then the assignment respects the room capacity constraint.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag accessibility mismatches so that I can ensure exams are scheduled in suitable rooms.\",\"acceptance_criteria\":[\"Given an exam requires accessibility support and a room does not provide it, when the timetable is checked, then the system flags the assignment as an accessibility mismatch.\",\"Given an exam requires accessibility support and a room provides it, when the timetable is checked, then the system does not flag an accessibility mismatch.\",\"Given an accessibility mismatch is detected, when I review the timetable, then the exam and room are identified in the flag.\",\"Given the timetable is generated, when accessibility requirements are available, then exams requiring accessibility support are only assigned to suitable rooms.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to match special exam setups to appropriate rooms so that required arrangements are in place before the exam.\",\"acceptance_criteria\":[\"Given an exam requires a special setup, when the timetable is generated, then the exam is assigned only to a room that supports that setup.\",\"Given a room does not support the required special setup, when the timetable is generated, then the exam is not assigned to that room.\",\"Given multiple exams with different setup requirements exist, when the timetable is generated, then each exam is matched to a room that supports its own setup requirement.\",\"Given a special setup requirement is unavailable for any room, when I request a timetable proposal, then the system identifies the exam as unscheduled rather than assigning it to an unsuitable room.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to manage exam exceptions clearly so that I can handle late changes without losing control of the timetable.\",\"acceptance_criteria\":[\"Given an exam change is requested after the timetable has been proposed, when I open the exception workflow, then I can record the requested change against the affected exam.\",\"Given an exception is recorded, when I review the timetable, then the affected exam is marked as an exception.\",\"Given an exception affects a scheduled exam, when the system updates the timetable, then the change is reflected in the timetable view.\",\"Given multiple exceptions exist, when I review exception handling, then each exception is visible with its related exam.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand what else must be adjusted.\",\"acceptance_criteria\":[\"Given a scheduled exam is moved to a different time slot, when the change is applied, then the system shows the other exams affected by that change.\",\"Given a room assignment changes, when the change is applied, then the system identifies any exams impacted by the revised room usage.\",\"Given a late change creates a new clash or capacity issue, when the impact is calculated, then the system flags the newly introduced issue.\",\"Given no other exam is affected by a change, when the impact is calculated, then the system shows no cascade effect for that change.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to compare timetable proposals so that I can choose the most feasible option.\",\"acceptance_criteria\":[\"Given two or more timetable proposals exist, when I open the comparison view, then I can view them side by side.\",\"Given timetable proposals differ in clashes, room use, or unscheduled exams, when I compare them, then the differences are shown for each proposal.\",\"Given a proposal has fewer conflicts than another proposal, when I compare the proposals, then the conflict counts are visible for both proposals.\",\"Given I select a proposal, when I confirm the selection, then the chosen proposal becomes the active timetable.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to prioritize feasible schedules over fragile optima so that the timetable remains robust under real constraints.\",\"acceptance_criteria\":[\"Given multiple scheduling options are available, when the system proposes a timetable, then it does not introduce clashes or capacity violations in order to improve a less important arrangement.\",\"Given a feasible timetable exists, when the system generates a proposal, then the proposal includes only feasible exam assignments.\",\"Given a proposed change would create a room capacity or accessibility issue, when the timetable is optimized, then the system does not apply that change.\",\"Given no fully feasible assignment exists for an exam, when the timetable is generated, then the exam remains unscheduled rather than being placed in an invalid slot.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want an admin override for exception handling so that I can resolve urgent scheduling issues when needed.\",\"acceptance_criteria\":[\"Given an exception is blocking timetable completion, when I use the admin override, then I can approve the exception handling action.\",\"Given an admin override is applied, when I review the timetable, then the override is recorded against the affected exam or room assignment.\",\"Given I do not use the admin override, when the exception remains unresolved, then the timetable keeps the affected item flagged as needing attention.\",\"Given an override is approved, when the timetable is updated, then the approved exception is reflected in the schedule.\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to identify unscheduled exams so that I can resolve remaining feasibility gaps.\",\"acceptance_criteria\":[\"Given an exam cannot be placed without breaking a constraint, when the timetable is generated, then the exam is listed as unscheduled.\",\"Given an exam is listed as unscheduled, when I review the timetable, then the system shows the reason it could not be scheduled.\",\"Given at least one exam is unscheduled, when I view the timetable status, then the schedule is not marked as fully complete.\",\"Given all exams have valid placements, when I review the timetable status, then no exam is listed as unscheduled.\"],\"nfrs\":[]}],\"aggregation_rationale\":[{\"story_id\":\"1\",\"chosen_from\":[\"candidate_A_story_1\",\"candidate_B_story_1\"],\"why\":\"Retained as the core end-to-end timetable generation story; the candidates were substantively identical, so this version was selected for clarity and completeness.\"},{\"story_id\":\"2\",\"chosen_from\":[\"candidate_A_story_2\",\"candidate_B_story_2\"],\"why\":\"Kept because it is atomic and independently testable for clash detection across departments, with no meaningful overlap beyond related constraint stories.\"},{\"story_id\":\"3\",\"chosen_from\":[\"candidate_A_story_3\",\"candidate_B_story_3\"],\"why\":\"Kept as a focused capacity-validation story; it cleanly separates room size checks from accessibility and setup requirements.\"},{\"story_id\":\"4\",\"chosen_from\":[\"candidate_A_story_4\",\"candidate_B_story_4\"],\"why\":\"Kept as the standalone accessibility constraint story, distinct from capacity and special setup handling.\"},{\"story_id\":\"5\",\"chosen_from\":[\"candidate_A_story_5\",\"candidate_B_story_5\"],\"why\":\"Kept because special setup requirements are a separate scheduling constraint and are best validated independently from general room suitability.\"},{\"story_id\":\"6\",\"chosen_from\":[\"candidate_A_story_6\",\"candidate_B_story_6\"],\"why\":\"Kept to cover exception recording and visibility after late changes; it remains distinct from cascade impact and approval mechanics.\"},{\"story_id\":\"7\",\"chosen_from\":[\"candidate_A_story_7\",\"candidate_B_story_7\"],\"why\":\"Kept as the dedicated cascade-effects story, capturing downstream impact from late changes without duplicating exception handling.\"},{\"story_id\":\"8\",\"chosen_from\":[\"candidate_A_story_8\",\"candidate_B_story_8\"],\"why\":\"Kept because proposal comparison and selection is a separate admin decision-support capability and has clear acceptance criteria.\"},{\"story_id\":\"9\",\"chosen_from\":[\"candidate_A_story_9\",\"candidate_B_story_9\"],\"why\":\"Kept to express the optimization preference for feasible schedules over fragile optima; it complements but does not duplicate the core timetable proposal story.\"},{\"story_id\":\"10\",\"chosen_from\":[\"candidate_A_story_10\",\"candidate_B_story_10\"],\"why\":\"Kept as the explicit admin override control for urgent exception handling, which is distinct from simply recording exceptions.\"},{\"story_id\":\"11\",\"chosen_from\":[\"candidate_A_story_11\",\"candidate_B_story_11\"],\"why\":\"Kept because identifying unscheduled exams is a separate operational outcome needed to resolve remaining feasibility gaps.\"}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can schedule end-of-semester exams efficiently.\",\"acceptance_criteria\":[\"Given modules, enrolled cohorts, rooms, and exam requirements are available, when I request a timetable proposal, then the system generates at least one exam timetable.\",\"Given the timetable proposal is generated, when I review it, then each scheduled exam is assigned to a time slot and room.\",\"Given room capacity and accessibility constraints are available, when the timetable is generated, then no exam is assigned to a room that cannot accommodate its expected cohort or accessibility need.\",\"Given a module requires a special setup, when the timetable is generated, then that exam is assigned only to a room and slot that support the required setup.\"],\"nfrs\":[\"The timetable proposal should be generated within a reasonable turnaround window suitable for semester scheduling.\"]},{\"user_story\":\"",
+      "usage": {
+        "prompt_tokens": 4755,
+        "completion_tokens": 2172,
+        "total_tokens": 6927
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6823,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 8672,
+    "completion_tokens": 5730,
+    "total_tokens": 14402,
+    "latency_ms": 19423
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 3,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "'Feasible' is a broad condition without strict boundaries, and 'efficiently' is a vague quantitative/qualitative target.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "'Clearly marked' is a subjective condition, though the core logic of a clash is clear.",
+        "overall": 3
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "quantitative"
+        ],
+        "rationale": "'Insufficient capacity' is mostly clear but lacks specific quantitative thresholds (e.g., exact seat counts vs enrolled).",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "'Accessibility support' is a broad reference that could mean wheelchair access, visual aids, etc.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "'Special setup' is a broad reference that needs specific enumeration (e.g., lab equipment, software).",
+        "overall": 3
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "action",
+          "condition"
+        ],
+        "rationale": "'Manage exam exceptions clearly' is vague in both the action required and the condition that defines an exception.",
+        "overall": 3
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "condition"
+        ],
+        "rationale": "'Cascade effects' has an undefined scope (how many levels deep?) and the condition for what constitutes an effect is vague.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "'Most feasible option' is a subjective condition, though the comparison metrics are defined.",
+        "overall": 4
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 3,
+          "problem_oriented": 3,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "'Fragile optima' and 'less important arrangement' are highly subjective conditions lacking quantitative definitions.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "action",
+          "scope"
+        ],
+        "rationale": "'Admin override' is vague regarding the scope of constraints it can bypass and the exact action taken.",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 2.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Bundles multiple complex constraint-solving workflows (capacity, accessibility, clashes) into a single generation action."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details and extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Generating a timetable provides immense and clear user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than system architecture."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'feasible' is highly ambiguous and lacks strict boundary definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Building a core scheduling algorithm is an epic with unbounded complexity, not a single estimable story."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "'Feasible' is a broad condition without strict boundaries, and 'efficiently' is a vague quantitative/qualitative target."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC3 and AC4 act as constraints on the generation in AC1/AC2 rather than fully independent flows."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Testing 'generates at least one' is vague; it is unclear how the system behaves if constraints are mathematically unsatisfiable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The output is observable, but the exact format of the timetable proposal is unspecified."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks criteria defining the boundaries of 'feasible' (e.g., clash constraints are deferred to other stories)."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct constraints rather than fragmented steps."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on highlighting exam clashes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Preventing student clashes is a core value proposition."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of overlapping exams."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity in 'clearly marked', but the core logic is clear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clash detection logic is well-scoped and estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "'Clearly marked' is a subjective condition, though the core logic of a clash is clear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC4 describe the exact same rule from opposite perspectives."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Easily testable, though 'clearly marked' requires a visual check."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visual marking is observable, but the specific UI indicator is not defined."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the core logic of clash detection well."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 (overlapping -> clash) and AC4 (no overlap -> no clash) artificially fragment a single behavioral rule."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on flagging room capacity issues."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Avoiding undersized rooms provides clear value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the capacity problem."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding exact quantitative thresholds for capacity vs enrollment."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Capacity checking is a straightforward, estimable feature."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "quantitative"
+            ],
+            "ambiguity_explanation": "'Insufficient capacity' is mostly clear but lacks specific quantitative thresholds (e.g., exact seat counts vs enrolled)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 are logical inverses of the same capacity rule."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, assuming capacity and cohort data are strictly numerical."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Flagging specific exams and rooms is highly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers capacity flagging."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC2 artificially split the capacity check into two separate criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on flagging accessibility mismatches."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensuring suitable rooms provides clear value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the accessibility problem."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity in 'accessibility support' which needs specific referential enumeration."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Matching accessibility tags is well-scoped and estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "'Accessibility support' is a broad reference that could mean wheelchair access, visual aids, etc."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 are logical inverses of the same accessibility rule."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, assuming accessibility tags match exactly."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Flagging specific exams and rooms is highly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers accessibility flagging."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC2 artificially split the accessibility check into two separate criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on matching special setups."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensuring required arrangements are in place provides clear value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the setup problem."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity in 'special exam setups' which requires specific referential enumeration."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Matching setup tags is well-scoped and estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "'Special setup' is a broad reference that needs specific enumeration (e.g., lab equipment, software)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 are logical inverses of the same setup rule."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, assuming setup requirements are strictly categorized."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Room assignments and unscheduled statuses are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the matching logic well."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC2 artificially split the setup matching rule into two separate criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Managing exceptions could involve multiple sub-workflows (recording, updating, viewing)."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Handling late changes provides clear operational value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of late changes."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The definition of an 'exception' and the action to 'manage' it are vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Scope is somewhat broad due to the vague definition of exception handling."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "action",
+              "condition"
+            ],
+            "ambiguity_explanation": "'Manage exam exceptions clearly' is vague in both the action required and the condition that defines an exception."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct aspects of exception handling."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Vague definition of 'exception handling action' makes objective testing difficult."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Exceptions are marked and visible, though the exact UI is unspecified."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to define what constitutes an exception (e.g., manual override vs rule violation)."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Bundles multiple types of cascade calculations (time, room, capacity)."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Understanding impact of changes provides clear value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of hidden impacts."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The scope and depth of 'cascade effects' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Calculating N-order cascade effects is algorithmically complex and unbounded."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "condition"
+            ],
+            "ambiguity_explanation": "'Cascade effects' has an undefined scope (how many levels deep?) and the condition for what constitutes an effect is vague."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different types of cascade triggers."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Testing unbounded N-order cascade effects is highly complex and lacks clear boundaries."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Impacted exams are shown, making the effect observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of how deep the cascade calculation goes."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC1 and AC2 split the same cascade calculation behavior by the type of change (time vs room)."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Bundles viewing, comparing, and selecting proposals."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Comparing options provides clear decision-making value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of choosing the best schedule."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity in 'most feasible option', but comparison metrics are defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Building a side-by-side comparison UI for complex data is large but estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "'Most feasible option' is a subjective condition, though the comparison metrics are defined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct steps in the comparison and selection process."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Comparing conflict counts and differences is objectively testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Side-by-side view and active timetable status are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the comparison and selection workflow adequately."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single algorithmic prioritization goal."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 3,
+              "issue": "Reads more like an internal algorithm tuning parameter than a distinct user feature."
+            },
+            "problem_oriented": {
+              "score": 3,
+              "issue": "Dictates internal optimization logic rather than a pure user problem."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'fragile optima' and 'less important arrangement' are highly subjective."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate subjective algorithmic tuning without mathematical definitions."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "'Fragile optima' and 'less important arrangement' are highly subjective conditions lacking quantitative definitions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent different algorithmic constraints."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test subjective terms like 'less important arrangement'."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Internal algorithmic prioritization is difficult to observe directly."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks mathematical or logical definitions for the optimization weights."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct constraints."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on the admin override capability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Resolving urgent issues via override provides clear value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of blocked timetables."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "It is unclear exactly which hard constraints the override is allowed to bypass."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimable, but requires clarification on the boundaries of the override power."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "action",
+              "scope"
+            ],
+            "ambiguity_explanation": "'Admin override' is vague regarding the scope of constraints it can bypass and the exact action taken."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct states of the override workflow."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing requires knowing exactly which hard constraints the override is allowed to bypass, which is undefined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Override records and schedule updates are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of the boundaries of admin power (e.g., can they force a double-booking?)."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 2,
+          "issue": "Story 1, 5, and 9 state the system strictly generates feasible timetables and leaves exams unscheduled if impossible. However, Stories 3 and 4 state the system flags capacity and accessibility issues on generated timetables, creating a contradiction between strict generation and post-generation flagging."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant overlap exists between Story 1, 3, 4, 5, and 9 regarding generation constraints. Story 9 is largely a restatement of Story 1's feasibility requirement."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard 'As a... I want... so that...' template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Stories 2-5 and 8 heavily depend on the epic timetable generation in Story 1. Story 7 depends on the exception handling introduced in Story 6."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "The set lacks stories for data ingestion (modules, rooms, cohorts), constraint definition, and how students or staff view the finalized timetable."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": [
+      "Parsed 11 stories; truncating to 10."
+    ]
+  }
+}

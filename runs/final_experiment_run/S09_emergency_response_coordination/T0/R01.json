@@ -1,0 +1,1292 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S09_emergency_response_coordination",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:43:07.612431+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S09_emergency_response_coordination",
+    "problem": {
+      "title": "Emergency Field Response Coordination Tool",
+      "problem_statement": "A disaster management authority wants a system that helps triage incidents, assign teams based on proximity and capability, and provide a live view of response progress.",
+      "constraints": [
+        "situations evolve quickly",
+        "communications may be unreliable",
+        "resource availability changes in real time",
+        "public safety risk is high"
+      ],
+      "stakeholder_notes": [
+        "incident coordinators",
+        "field teams",
+        "regional supervisors",
+        "partner agencies"
+      ],
+      "extra": {
+        "industry": "GovTech",
+        "difficulty": "high",
+        "problem_type": [
+          "dispatch",
+          "resource allocation",
+          "situational awareness"
+        ],
+        "system_context": "The authority coordinates field teams during storms, floods, and infrastructure failures across multiple districts.",
+        "success_metrics": [
+          "faster dispatch",
+          "better resource utilization",
+          "clear field visibility",
+          "reduced duplicate deployments"
+        ],
+        "ambiguity_triggers": [
+          "how severity should be defined",
+          "when manual override should take precedence",
+          "how conflicting updates are resolved"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P09",
+      "name": "Sofia Almeida",
+      "description": "Disaster response coordinator overseeing multi-agency field operations under fast-changing conditions.",
+      "goals": [
+        "speed up safe dispatch",
+        "use resources well",
+        "maintain operational clarity",
+        "escalate severe incidents quickly"
+      ],
+      "constraints": [
+        "time pressure",
+        "patchy connectivity",
+        "cross-agency coordination"
+      ],
+      "domain_context": {
+        "role": "Disaster Response Coordinator",
+        "decision_style": "decisive and triage-oriented",
+        "technical_level": "moderate",
+        "biases": [
+          "values live visibility",
+          "prefers systems that allow quick manual intervention"
+        ],
+        "pain_points": [
+          "duplicate dispatches",
+          "unclear resource status",
+          "late escalation"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a disaster response coordinator, I want to triage an incoming incident so that I can prioritize the most urgent response first.",
+      "acceptance_criteria": [
+        "Given an incident is created, When the coordinator records its triage details, Then the incident is saved with a triage status.",
+        "Given an incident has a triage status, When the coordinator views the incident, Then the triage status is visible.",
+        "Given an incident has not been triaged, When the coordinator opens the incident, Then the incident is shown as awaiting triage."
+      ],
+      "nfrs": [
+        "The triage workflow must support fast interaction under time pressure."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a disaster response coordinator, I want to assign a field team to an incident based on proximity and capability so that the nearest suitable team is dispatched.",
+      "acceptance_criteria": [
+        "Given an incident location and required capability, When the coordinator requests team assignment, Then the system shows teams that match the capability and are available.",
+        "Given multiple matching teams are shown, When the coordinator selects one, Then the incident is assigned to that team.",
+        "Given a team is assigned to an incident, When the coordinator views the incident, Then the assigned team is displayed."
+      ],
+      "nfrs": [
+        "The assignment view must support rapid decision-making during evolving situations."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a disaster response coordinator, I want to see live field team status so that I can track which teams are available, assigned, or unavailable.",
+      "acceptance_criteria": [
+        "Given a field team reports a status update, When the update is received, Then the team's status is updated in the live view.",
+        "Given the live view is open, When the coordinator refreshes or reopens it, Then the current status for each team is displayed.",
+        "Given a team is assigned to an incident, When the coordinator views the live status, Then the team is shown as assigned."
+      ],
+      "nfrs": [
+        "The live view must reflect changing resource availability in real time."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a disaster response coordinator, I want to monitor incident progress in a live view so that I can maintain situational awareness across districts.",
+      "acceptance_criteria": [
+        "Given an incident has response updates, When the updates are recorded, Then the incident progress changes in the live view.",
+        "Given the live view is open, When the coordinator reviews incidents, Then each incident shows its current progress state.",
+        "Given multiple incidents exist across districts, When the coordinator views the live screen, Then incidents from different districts are visible together."
+      ],
+      "nfrs": [
+        "The live view must provide clear operational visibility for field coordination."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a disaster response coordinator, I want to escalate a severe incident quickly so that high-risk situations receive immediate attention.",
+      "acceptance_criteria": [
+        "Given an incident is marked severe, When the coordinator escalates it, Then the incident is flagged as escalated.",
+        "Given an incident is escalated, When the coordinator views the incident, Then the escalation state is visible.",
+        "Given an incident is not severe, When the coordinator views escalation options, Then the system does not show it as already escalated."
+      ],
+      "nfrs": [
+        "The escalation action must support fast intervention under time pressure."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a disaster response coordinator, I want to manually override an assignment so that I can intervene when the suggested dispatch is not appropriate.",
+      "acceptance_criteria": [
+        "Given the system suggests a team assignment, When the coordinator applies a manual override, Then the incident is assigned to the selected team.",
+        "Given a manual override is applied, When the coordinator views the incident, Then the override is visible in the assignment details.",
+        "Given a manual override exists, When the coordinator opens the incident again, Then the overridden assignment remains active."
+      ],
+      "nfrs": [
+        "The system must allow quick manual intervention by the coordinator."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a disaster response coordinator, I want to record an incident update so that field progress stays current despite patchy connectivity.",
+      "acceptance_criteria": [
+        "Given the coordinator has an incident open, When they enter an update and submit it, Then the update is attached to the incident.",
+        "Given an update is attached to an incident, When the coordinator views the incident, Then the update appears in the incident history.",
+        "Given multiple updates exist for an incident, When the coordinator reviews the history, Then the updates are shown in the order they were recorded."
+      ],
+      "nfrs": [
+        "The update workflow must tolerate unreliable communications."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a disaster response coordinator, I want to see duplicate deployments identified so that I can avoid sending multiple teams to the same incident unnecessarily.",
+      "acceptance_criteria": [
+        "Given a team is already assigned to an incident, When another assignment is attempted for the same incident, Then the system shows the existing assignment.",
+        "Given the same incident is selected again, When the coordinator reviews assignments, Then the current assigned team is visible.",
+        "Given duplicate deployment risk exists, When the coordinator checks the incident, Then the system indicates that an assignment already exists."
+      ],
+      "nfrs": [
+        "The assignment experience must support reduced duplicate deployments."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a disaster response coordinator, I want to view incidents by district so that I can coordinate response across multiple districts.",
+      "acceptance_criteria": [
+        "Given incidents exist in different districts, When the coordinator opens the district view, Then incidents are grouped by district.",
+        "Given the coordinator selects a district, When the district is opened, Then only incidents for that district are shown.",
+        "Given an incident changes district, When the update is saved, Then the incident appears in the new district grouping."
+      ],
+      "nfrs": [
+        "The district view must support multi-district operational clarity."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a disaster response coordinator, I want to review partner agency involvement on an incident so that cross-agency coordination remains clear.",
+      "acceptance_criteria": [
+        "Given a partner agency is associated with an incident, When the coordinator opens the incident, Then the partner agency is displayed.",
+        "Given an incident has multiple agencies involved, When the coordinator reviews the incident, Then all associated agencies are visible.",
+        "Given no partner agency is associated, When the coordinator opens the incident, Then the incident shows no partner agency involvement."
+      ],
+      "nfrs": [
+        "The incident view must support cross-agency coordination under fast-changing conditions."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S09_emergency_response_coordination",
+        "problem": {
+          "title": "Emergency Field Response Coordination Tool",
+          "problem_statement": "A disaster management authority wants a system that helps triage incidents, assign teams based on proximity and capability, and provide a live view of response progress.",
+          "constraints": [
+            "situations evolve quickly",
+            "communications may be unreliable",
+            "resource availability changes in real time",
+            "public safety risk is high"
+          ],
+          "stakeholder_notes": [
+            "incident coordinators",
+            "field teams",
+            "regional supervisors",
+            "partner agencies"
+          ],
+          "success_metrics": [
+            "faster dispatch",
+            "better resource utilization",
+            "clear field visibility",
+            "reduced duplicate deployments"
+          ],
+          "ambiguity_triggers": [
+            "how severity should be defined",
+            "when manual override should take precedence",
+            "how conflicting updates are resolved"
+          ],
+          "industry": "GovTech",
+          "difficulty": "high",
+          "problem_type": [
+            "dispatch",
+            "resource allocation",
+            "situational awareness"
+          ],
+          "system_context": "The authority coordinates field teams during storms, floods, and infrastructure failures across multiple districts."
+        },
+        "persona": {
+          "name": "Sofia Almeida",
+          "description": "Disaster response coordinator overseeing multi-agency field operations under fast-changing conditions.",
+          "role": "Disaster Response Coordinator",
+          "goals": [
+            "speed up safe dispatch",
+            "use resources well",
+            "maintain operational clarity",
+            "escalate severe incidents quickly"
+          ],
+          "constraints": [
+            "time pressure",
+            "patchy connectivity",
+            "cross-agency coordination"
+          ],
+          "pain_points": [
+            "duplicate dispatches",
+            "unclear resource status",
+            "late escalation"
+          ],
+          "decision_style": "decisive and triage-oriented",
+          "biases": [
+            "values live visibility",
+            "prefers systems that allow quick manual intervention"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S09_emergency_response_coordination\",\n  \"problem\": {\n    \"title\": \"Emergency Field Response Coordination Tool\",\n    \"problem_statement\": \"A disaster management authority wants a system that helps triage incidents, assign teams based on proximity and capability, and provide a live view of response progress.\",\n    \"constraints\": [\n      \"situations evolve quickly\",\n      \"communications may be unreliable\",\n      \"resource availability changes in real time\",\n      \"public safety risk is high\"\n    ],\n    \"stakeholder_notes\": [\n      \"incident coordinators\",\n      \"field teams\",\n      \"regional supervisors\",\n      \"partner agencies\"\n    ],\n    \"success_metrics\": [\n      \"faster dispatch\",\n      \"better resource utilization\",\n      \"clear field visibility\",\n      \"reduced duplicate deployments\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how severity should be defined\",\n      \"when manual override should take precedence\",\n      \"how conflicting updates are resolved\"\n    ],\n    \"industry\": \"GovTech\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"dispatch\",\n      \"resource allocation\",\n      \"situational awareness\"\n    ],\n    \"system_context\": \"The authority coordinates field teams during storms, floods, and infrastructure failures across multiple districts.\"\n  },\n  \"persona\": {\n    \"name\": \"Sofia Almeida\",\n    \"description\": \"Disaster response coordinator overseeing multi-agency field operations under fast-changing conditions.\",\n    \"role\": \"Disaster Response Coordinator\",\n    \"goals\": [\n      \"speed up safe dispatch\",\n      \"use resources well\",\n      \"maintain operational clarity\",\n      \"escalate severe incidents quickly\"\n    ],\n    \"constraints\": [\n      \"time pressure\",\n      \"patchy connectivity\",\n      \"cross-agency coordination\"\n    ],\n    \"pain_points\": [\n      \"duplicate dispatches\",\n      \"unclear resource status\",\n      \"late escalation\"\n    ],\n    \"decision_style\": \"decisive and triage-oriented\",\n    \"biases\": [\n      \"values live visibility\",\n      \"prefers systems that allow quick manual intervention\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a disaster response coordinator, I want to triage an incoming incident so that I can prioritize the most urgent response first.\",\"acceptance_criteria\":[\"Given an incident is created, When the coordinator records its triage details, Then the incident is saved with a triage status.\",\"Given an incident has a triage status, When the coordinator views the incident, Then the triage status is visible.\",\"Given an incident has not been triaged, When the coordinator opens the incident, Then the incident is shown as awaiting triage.\"],\"nfrs\":[\"The triage workflow must support fast interaction under time pressure.\"]},{\"user_story\":\"As a disaster response coordinator, I want to assign a field team to an incident based on proximity and capability so that the nearest suitable team is dispatched.\",\"acceptance_criteria\":[\"Given an incident location and required capability, When the coordinator requests team assignment, Then the system shows teams that match the capability and are available.\",\"Given multiple matching teams are shown, When the coordinator selects one, Then the incident is assigned to that team.\",\"Given a team is assigned to an incident, When the coordinator views the incident, Then the assigned team is displayed.\"],\"nfrs\":[\"The assignment view must support rapid decision-making during evolving situations.\"]},{\"user_story\":\"As a disaster response coordinator, I want to see live field team status so that I can track which teams are available, assigned, or unavailable.\",\"acceptance_criteria\":[\"Given a field team reports a status update, When the update is received, Then the team's status is updated in the live view.\",\"Given the live view is open, When the coordinator refreshes or reopens it, Then the current status for each team is displayed.\",\"Given a team is assigned to an incident, When the coordinator views the live status, Then the team is shown as assigned.\"],\"nfrs\":[\"The live view must reflect changing resource availability in real time.\"]},{\"user_story\":\"As a disaster response coordinator, I want to monitor incident progress in a live view so that I can maintain situational awareness across districts.\",\"acceptance_criteria\":[\"Given an incident has response updates, When the updates are recorded, Then the incident progress changes in the live view.\",\"Given the live view is open, When the coordinator reviews incidents, Then each incident shows its current progress state.\",\"Given multiple incidents exist across districts, When the coordinator views the live screen, Then incidents from different districts are visible together.\"],\"nfrs\":[\"The live view must provide clear operational visibility for field coordination.\"]},{\"user_story\":\"As a disaster response coordinator, I want to escalate a severe incident quickly so that high-risk situations receive immediate attention.\",\"acceptance_criteria\":[\"Given an incident is marked severe, When the coordinator escalates it, Then the incident is flagged as escalated.\",\"Given an incident is escalated, When the coordinator views the incident, Then the escalation state is visible.\",\"Given an incident is not severe, When the coordinator views escalation options, Then the system does not show it as already escalated.\"],\"nfrs\":[\"The escalation action must support fast intervention under time pressure.\"]},{\"user_story\":\"As a disaster response coordinator, I want to manually override an assignment so that I can intervene when the suggested dispatch is not appropriate.\",\"acceptance_criteria\":[\"Given the system suggests a team assignment, When the coordinator applies a manual override, Then the incident is assigned to the selected team.\",\"Given a manual override is applied, When the coordinator views the incident, Then the override is visible in the assignment details.\",\"Given a manual override exists, When the coordinator opens the incident again, Then the overridden assignment remains active.\"],\"nfrs\":[\"The system must allow quick manual intervention by the coordinator.\"]},{\"user_story\":\"As a disaster response coordinator, I want to record an incident update so that field progress stays current despite patchy connectivity.\",\"acceptance_criteria\":[\"Given the coordinator has an incident open, When they enter an update and submit it, Then the update is attached to the incident.\",\"Given an update is attached to an incident, When the coordinator views the incident, Then the update appears in the incident history.\",\"Given multiple updates exist for an incident, When the coordinator reviews the history, Then the updates are shown in the order they were recorded.\"],\"nfrs\":[\"The update workflow must tolerate unreliable communications.\"]},{\"user_story\":\"As a disaster response coordinator, I want to see duplicate deployments identified so that I can avoid sending multiple teams to the same incident unnecessarily.\",\"acceptance_criteria\":[\"Given a team is already assigned to an incident, When another assignment is attempted for the same incident, Then the system shows the existing assignment.\",\"Given the same incident is selected again, When the coordinator reviews assignments, Then the current assigned team is visible.\",\"Given duplicate deployment risk exists, When the coordinator checks the incident, Then the system indicates that an assignment already exists.\"],\"nfrs\":[\"The assignment experience must support reduced duplicate deployments.\"]},{\"user_story\":\"As a disaster response coordinator, I want to view incidents by district so that I can coordinate response across multiple districts.\",\"acceptance_criteria\":[\"Given incidents exist in different districts, When the coordinator opens the district view, Then incidents are grouped by district.\",\"Given the coordinator selects a district, When the district is opened, Then only incidents for that district are shown.\",\"Given an incident changes district, When the update is saved, Then the incident appears in the new district grouping.\"],\"nfrs\":[\"The district view must support multi-district operational clarity.\"]},{\"user_story\":\"As a disaster response coordinator, I want to review partner agency involvement on an incident so that cross-agency coordination remains clear.\",\"acceptance_criteria\":[\"Given a partner agency is associated with an incident, When the coordinator opens the incident, Then the partner agency is displayed.\",\"Given an incident has multiple agencies involved, When the coordinator reviews the incident, Then all associated agencies are visible.\",\"Given no partner agency is associated, When the coordinator opens the incident, Then the incident shows no partner agency involvement.\"],\"nfrs\":[\"The incident view must support cross-agency coordination under fast-changing conditions.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a disaster response coordinator, I want to triage an incoming incident so that I can prioritize the most urgent response first.\",\"acceptance_criteria\":[\"Given an incident is created, When the coordinator records its triage details, Then the incident is saved with a triage status.\",\"Given an incident has a triage status, When the coordinator views the incident, Then the triage status is visible.\",\"Given an incident has not been triaged, When the coordinator opens the incident, Then the incident is shown as awaiting triage.\"],\"nfrs\":[\"The triage workflow must support fast interaction under time pressure.\"]},{\"user_story\":\"As a disaster response coordinator, I want to assign a field team to an incident based on proximity and capability so that the nearest suitable team is dispatched.\",\"acceptance_criteria\":[\"Given an incident location and required capability, When the coordinator requests team assignment, Then the system shows teams that match the capability and are available.\",\"Given multiple matching teams are shown, When the coordinator selects one, Then the incident is assigned to that team.\",\"Given a team is assigned to an incident, When the coordinator views the incident, Then the assigned team is displayed.\"],\"nfrs\":[\"The assignment view must support rapid decision-making during evolving situations.\"]},{\"user_story\":\"As a disaster response coordinator, I want to see live field team status so that I can track which teams are available, assigned, or unavailable.\",\"acceptance_criteria\":[\"Given a field team reports a status update, When the update is received, Then the team's status is updated in the live view.\",\"Given the live view is open, When the coordinator refreshes or reopens it, Then the current status for each team is displayed.\",\"Given a team is assigned to an incident, When the coordinator views the live status, Then the team is shown as assigned.\"],\"nfrs\":[\"The live view must reflect changing resource availability in real time.\"]},{\"user_story\":\"As a disaster response coordinator, I want to monitor incident progress in a live view so that I can maintain situational awareness across districts.\",\"acceptance_criteria\":[\"Given an incident has response updates, When the updates are recorded, Then the incident progress changes in the live view.\",\"Given the live view is open, When the coordinator reviews incidents, Then each incident shows its current progress state.\",\"Given multiple incidents exist across districts, When the coordinator views the live screen, Then incidents from different districts are visible together.\"],\"nfrs\":[\"The live view must provide clear operational visibility for field coordination.\"]},{\"user_story\":\"As a disaster response coordinator, I want to escalate a severe incident quickly so that high-risk situations receive immediate attention.\",\"acceptance_criteria\":[\"Given an incident is marked severe, When the coordinator escalates it, Then the incident is flagged as escalated.\",\"Given an incident is escalated, When the coordinator views the incident, Then the escalation state is visible.\",\"Given an incident is not severe, When the coordinator views escalation options, Then the system does not show it as already escalated.\"],\"nfrs\":[\"The escalation action must support fast intervention under time pressure.\"]},{\"user_story\":\"As a disaster response coordinator, I want to manually override an assignment so that I can intervene when the suggested dispatch is not appropriate.\",\"acceptance_criteria\":[\"Given the system suggests a team assignment, When the coordinator applies a manual override, Then the incident is assigned to the selected team.\",\"Given a manual override is applied, When the coordinator views the incident, Then the override is visible in the assignment details.\",\"Given a manual override exists, When the coordinator opens the incident again, Then the overridden assignment remains active.\"],\"nfrs\":[\"The system must allow quick manual intervention by the coordinator.\"]},{\"user_story\":\"As a disaster response coordinator, I want to record an incident update so that field progress stays current despite patchy connectivity.\",\"acceptance_criteria\":[\"Given the coordinator has an incident open, When they enter an update and submit it, Then the update is attached to the incident.\",\"Given an update is attached to an incident, When the coordinator views the incident, Then the update appears in the incident history.\",\"Given multiple updates exist for an incident, When the coordinator reviews the history, Then the updates are shown in the order they were recorded.\"],\"nfrs\":[\"The update workflow must tolerate unreliable communications.\"]},{\"user_story\":\"As a disaster response coordinator, I want to see duplicate deployments identified so that I can avoid sending multiple teams to the same incident unnecessarily.\",\"acceptance_criteria\":[\"Given a team is already assigned to an incident, When another assignment is attempted for the same incident, Then the system shows the existing assignment.\",\"Given the same incident is selected again, When the coordinator reviews assignments, Then the current assigned team is visible.\",\"Given duplicate deployment risk exists, When the coordinator checks the incident, Then the system indicates that an assignment already exists.\"],\"nfrs\":[\"The assignment experience must support reduced duplicate deployments.\"]},{\"user_story\":\"As a disaster response coordinator, I want to view incidents by district so that I can coordinate response across multiple districts.\",\"acceptance_criteria\":[\"Given incidents exist in different districts, When the coordinator opens the district view, Then incidents are grouped by district.\",\"Given the coordinator selects a district, When the district is opened, Then only incidents for that district are shown.\",\"Given an incident changes district, When the update is saved, Then the incident appears in the new district grouping.\"],\"nfrs\":[\"The district view must support multi-district operational clarity.\"]},{\"user_story\":\"As a disaster response coordinator, I want to review partner agency involvement on an incident so that cross-agency coordination remains clear.\",\"acceptance_criteria\":[\"Given a partner agency is associated with an incident, When the coordinator opens the incident, Then the partner agency is displayed.\",\"Given an incident has multiple agencies involved, When the coordinator reviews the incident, Then all associated agencies are visible.\",\"Given no partner agency is associated, When the coordinator opens the incident, Then the incident shows no partner agency involvement.\"],\"nfrs\":[\"The incident view must support cross-agency coordination under fast-changing conditions.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a disaster response coordinator, I want to triage an incoming incident so that I can prioritize the most urgent response first.\",\"acceptance_criteria\":[\"Given an incident is created, When the coordinator records its triage details, Then the incident is saved with a triage status.\",\"Given an incident has a triage status, When the coordinator views the incident, Then the triage status is visible.\",\"Given an incident has not been triaged, When the coordinator opens the incident, Then the incident is shown as awaiting triage.\"],\"nfrs\":[\"The triage workflow must support fast interaction under time pressure.\"]},{\"user_story\":\"As a disaster response coordinator, I want to assign a field team to an incident based on proximity and capability so that the nearest suitable team is dispatched.\",\"acceptance_criteria\":[\"Given an incident location and required capability, When the coordinator requests team assignment, Then the system shows teams that match the capability ",
+      "usage": {
+        "prompt_tokens": 880,
+        "completion_tokens": 1255,
+        "total_tokens": 2135
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4852,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 880,
+    "completion_tokens": 1255,
+    "total_tokens": 2135,
+    "latency_ms": 4852
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 4,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope",
+          "Referential"
+        ],
+        "rationale": "Triage details and severity levels are undefined, leaving the core data entities and prioritization logic unclear.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Scope"
+        ],
+        "rationale": "Proximity lacks a defined metric (e.g., routing logic vs straight line) and capability data entities are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Temporal",
+          "Scope"
+        ],
+        "rationale": "Performance thresholds for 'live' updates and the specific data entities comprising a 'status update' are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The specific 'progress states' and data entities involved in an incident's lifecycle are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 4,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Scope"
+        ],
+        "rationale": "The system actions triggered by an escalation (e.g., routing logic, notifications) are completely undefined beyond a visual flag.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Condition"
+        ],
+        "rationale": "The routing logic and state transitions for the previously assigned team when an override occurs are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Action"
+        ],
+        "rationale": "The story mentions patchy connectivity but fails to define conflict resolution logic, data entities, or offline sync mechanisms.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 1,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Condition"
+        ],
+        "rationale": "The condition 'duplicate deployment risk' is slightly vague but contextually implies assigning a second team.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "District boundaries are assumed to be predefined data entities, though not explicitly detailed.",
+        "overall": 4
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope",
+          "Referential"
+        ],
+        "rationale": "The integration targets and data entities defining a 'partner agency' and their involvement are completely undefined.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 2.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on the triage action."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 4,
+              "issue": "Triage provides clear value for prioritization, though details are vague."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to prioritize incidents."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Triage details and severity levels are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Lack of defined severity levels makes estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Referential"
+            ],
+            "ambiguity_explanation": "Triage details and severity levels are undefined, leaving the core data entities and prioritization logic unclear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC 2 and 3 are merely inverse visibility checks of AC 1."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot objectively test without defined triage statuses."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Status visibility is clearly stated."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to cover prioritization logic mentioned in the rationale."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragments a single state change into multiple visibility checks."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Combines filtering by proximity/capability with the assignment action."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary UI or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Assigning nearest suitable team provides high value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the dispatch problem directly."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Proximity metrics and capability data entities are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Routing logic and capability matching complexity are unknown."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Scope"
+            ],
+            "ambiguity_explanation": "Proximity lacks a defined metric (e.g., routing logic vs straight line) and capability data entities are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "ACs represent a single sequential flow split into parts."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test proximity without defined measurement metrics."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "System outputs (showing teams, assigned team) are visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing sorting logic for proximity and capability definitions."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially decomposes one assignment workflow into sequential steps."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing team status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Live tracking is essential for the coordinator."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on situational awareness."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Performance thresholds for 'live' and data entities for 'status' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Handling 'live' updates over patchy connectivity adds hidden complexity."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Temporal",
+              "Scope"
+            ],
+            "ambiguity_explanation": "Performance thresholds for 'live' updates and the specific data entities comprising a 'status update' are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC 2 and 3 overlap significantly with the outcome of AC 1."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Testing 'live' requires missing latency thresholds."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Status updates are visibly reflected in the view."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Ignores offline scenarios and patchy connectivity constraints."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC 3 is just a specific status case of the general update in AC 1."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on monitoring incident progress."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Monitoring progress provides situational awareness."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need to track incidents across districts."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The specific 'progress states' and data entities are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the lifecycle states of an incident."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The specific 'progress states' and data entities involved in an incident's lifecycle are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs cover distinct conditions (updates, review, multi-district)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test state transitions without defined progress states."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Progress state changes are visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing definition of valid states and transition rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct aspects of the view."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on the escalation action."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 4,
+              "issue": "Escalation is a valid feature for high-risk situations."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need for immediate attention."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The system actions triggered by an escalation are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Escalation workflows (notifications, SLAs) are completely undefined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The system actions triggered by an escalation (e.g., routing logic, notifications) are completely undefined beyond a visual flag."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC 2 and 3 are just visibility checks of the flag set in AC 1."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable only as a basic flag toggle, not as a true escalation."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The escalation flag is visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual system behavior of an escalation beyond a visual flag."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragments a single flag toggle into multiple visibility checks."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on the manual override action."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Manual override provides necessary control for the coordinator."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need to intervene in automated suggestions."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "State transitions for the previously assigned team are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Handling the state of overridden teams adds unknown complexity."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The routing logic and state transitions for the previously assigned team when an override occurs are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC 2 and 3 merely check the persistence and visibility of AC 1."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable as a basic assignment change."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The override is visible in the details."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Misses the impact on the previously assigned team's status."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Decomposes a single override action into persistence checks."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on recording an update."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Recording updates is a core feature."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need to keep progress current."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Fails to define conflict resolution logic or offline sync mechanisms."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Offline sync and conflict resolution are highly complex and undefined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Action"
+            ],
+            "ambiguity_explanation": "The story mentions patchy connectivity but fails to define conflict resolution logic, data entities, or offline sync mechanisms."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs cover submission, viewing, and sorting."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable as a standard online form, but not for the patchy connectivity requirement."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Updates are visible in the history."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "Completely ignores the 'patchy connectivity' and conflict resolution aspects mentioned."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC 2 and 3 are basic visibility and sorting checks of AC 1."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on identifying duplicate deployments."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Preventing duplicates saves resources."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses a specific pain point of duplicate dispatches."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "The condition 'duplicate deployment risk' is slightly vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Severe AC fragmentation makes the true scope difficult to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Condition"
+            ],
+            "ambiguity_explanation": "The condition 'duplicate deployment risk' is slightly vague but contextually implies assigning a second team."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 1,
+              "issue": "All three ACs describe the exact same behavior of showing the existing assignment."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "The warning visibility is testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The existing assignment is clearly indicated."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not specify if the system blocks the assignment or just warns."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "Highly fragmented; rewrites the exact same scenario three times."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing incidents by district."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "District grouping aids coordination."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses multi-district coordination needs."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "District boundaries are assumed to be predefined data entities."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Filtering and grouping by a standard property is easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "District boundaries are assumed to be predefined data entities, though not explicitly detailed."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover distinct behaviors: grouping, filtering, and updating."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Grouping and filtering are objectively testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The grouped and filtered views are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the grouping and filtering behavior."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct, non-overlapping conditions."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on reviewing partner agency involvement."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Cross-agency coordination is a key goal."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need for visibility into partner involvement."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Integration targets and data entities defining a 'partner agency' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Lack of defined integration targets makes data retrieval complexity unknown."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The integration targets and data entities defining a 'partner agency' and their involvement are completely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs cover distinct states: single, multiple, and none."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Visibility of associated agencies is testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Partner agencies are visibly displayed."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Covers the display states but misses how agencies are associated."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct data states."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 7's standard online submission conflicts with the patchy connectivity constraint and the live view expectations in Stories 3 and 4."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant overlap between Story 2 and 8 regarding assignment logic; Story 3 and 4 overlap heavily on live view concepts."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow the exact same syntactic template consistently."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: assignments, overrides, and duplicate checks all rely on a shared, undefined state machine."
+        },
+        "complete": {
+          "score": 2,
+          "issue": "Major functional areas missing: field team interface, conflict resolution for updates, and severity definitions as noted in ambiguity triggers."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,10 @@
+experiment_id,scenario_id,topology_id,replicate_id,prompt_tokens,completion_tokens,total_tokens,latency_ms,run_file
+smoke_all_topos,S01_hospital_discharge_coordination,T0,R01,898,6340,7238,47820,runs\smoke_all_topos\S01_hospital_discharge_coordination\T0\R01.json
+smoke_all_topos,S01_hospital_discharge_coordination,T1,R01,21139,31099,52238,234209,runs\smoke_all_topos\S01_hospital_discharge_coordination\T1\R01.json
+smoke_all_topos,S01_hospital_discharge_coordination,T2,R01,59972,49960,109932,339751,runs\smoke_all_topos\S01_hospital_discharge_coordination\T2\R01.json
+smoke_all_topos,S01_hospital_discharge_coordination,T3,R01,33993,48988,82981,316522,runs\smoke_all_topos\S01_hospital_discharge_coordination\T3\R01.json
+smoke_all_topos,S01_hospital_discharge_coordination,T4,R01,30651,31656,62307,249083,runs\smoke_all_topos\S01_hospital_discharge_coordination\T4\R01.json
+smoke_all_topos,S01_hospital_discharge_coordination,T5,R01,58239,49099,107338,354084,runs\smoke_all_topos\S01_hospital_discharge_coordination\T5\R01.json
+smoke_all_topos,S01_hospital_discharge_coordination,T6,R01,96033,111767,207800,798655,runs\smoke_all_topos\S01_hospital_discharge_coordination\T6\R01.json
+smoke_all_topos,S01_hospital_discharge_coordination,T7,R01,11395,20881,32276,144950,runs\smoke_all_topos\S01_hospital_discharge_coordination\T7\R01.json
+smoke_all_topos,S01_hospital_discharge_coordination,T8,R01,8746,15934,24680,116063,runs\smoke_all_topos\S01_hospital_discharge_coordination\T8\R01.json

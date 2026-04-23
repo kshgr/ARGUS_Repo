@@ -1,0 +1,5 @@
+experiment_id: final_experiment_run
+scenario_id: S18_cold_chain_monitoring
+topology_id: T7
+replicate_id: R01
+generator_model: gpt-5.4-mini

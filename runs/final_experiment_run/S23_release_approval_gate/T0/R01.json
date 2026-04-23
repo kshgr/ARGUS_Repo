@@ -1,0 +1,1278 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S23_release_approval_gate",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:28:22.229639+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S23_release_approval_gate",
+    "problem": {
+      "title": "Software Release Approval Gate",
+      "problem_statement": "A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.",
+      "constraints": [
+        "evidence comes from multiple tools",
+        "release urgency pressures review discipline",
+        "some changes are low risk while others are sensitive",
+        "approvals must be traceable"
+      ],
+      "stakeholder_notes": [
+        "release managers",
+        "engineering leads",
+        "QA",
+        "security reviewers",
+        "change advisory stakeholders"
+      ],
+      "extra": {
+        "industry": "Enterprise SaaS and IT",
+        "difficulty": "high",
+        "problem_type": [
+          "release governance",
+          "compliance",
+          "workflow"
+        ],
+        "system_context": "The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning.",
+        "success_metrics": [
+          "faster release decisions",
+          "better auditability",
+          "fewer incomplete releases",
+          "lower coordination overhead"
+        ],
+        "ambiguity_triggers": [
+          "what constitutes release-ready",
+          "which checks are mandatory versus advisory",
+          "when emergency changes bypass standard flow"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P23",
+      "name": "Marta Silva",
+      "description": "DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.",
+      "goals": [
+        "enable safe delivery",
+        "clarify readiness evidence",
+        "speed up approvals",
+        "reduce surprises"
+      ],
+      "constraints": [
+        "many tool integrations",
+        "release pressure",
+        "mixed risk levels"
+      ],
+      "domain_context": {
+        "role": "DevOps Release Manager",
+        "decision_style": "control-oriented and evidence-based",
+        "technical_level": "high",
+        "biases": [
+          "prefers explicit gate criteria",
+          "is skeptical of manual sign-off chasing"
+        ],
+        "pain_points": [
+          "scattered evidence",
+          "unclear approval status",
+          "last-minute surprises"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a DevOps Release Manager, I want to see consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready.",
+      "acceptance_criteria": [
+        "Given a release has evidence from multiple tools, When I open the release readiness view, Then I see the evidence consolidated in one place.",
+        "Given a release has testing evidence, When I review the readiness view, Then the testing evidence is visible with its source tool identified.",
+        "Given a release has compliance check evidence, When I review the readiness view, Then the compliance evidence is visible with its source tool identified.",
+        "Given evidence is missing from one of the connected tools, When I review the readiness view, Then the missing source is shown as not available."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to see release approval status in one view so that I can quickly identify what is still pending.",
+      "acceptance_criteria": [
+        "Given a release has pending approvals, When I open the approval status view, Then I can see which approvals are pending.",
+        "Given a release has completed approvals, When I open the approval status view, Then I can see which approvals are completed.",
+        "Given an approval decision is recorded, When I refresh the release view, Then the approval status reflects the recorded decision.",
+        "Given a release has no recorded approval activity, When I open the approval status view, Then the release is shown as not yet approved."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want mandatory and advisory release checks to be clearly distinguished so that I can focus on the checks that block release readiness.",
+      "acceptance_criteria": [
+        "Given a release includes checks, When I view the release checklist, Then each check is labeled as mandatory or advisory.",
+        "Given a mandatory check is not completed, When I review release readiness, Then the release is shown as not ready.",
+        "Given an advisory check is not completed, When I review release readiness, Then the advisory check is shown without blocking the release on its own.",
+        "Given all mandatory checks are completed, When I review release readiness, Then the release readiness status reflects that mandatory checks are satisfied."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want release readiness to reflect testing, security review, change approval, and rollback planning so that I can make a complete release decision.",
+      "acceptance_criteria": [
+        "Given a release has testing evidence, security review evidence, change approval evidence, and rollback planning evidence, When I review release readiness, Then all four areas are represented in the readiness view.",
+        "Given one of the four readiness areas is missing, When I review release readiness, Then the missing area is clearly shown.",
+        "Given all four readiness areas are present, When I review release readiness, Then the release is shown as ready based on those areas.",
+        "Given a readiness area is updated, When I return to the release view, Then the updated status is visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want traceable approval records so that I can audit who approved a release and when.",
+      "acceptance_criteria": [
+        "Given an approval is submitted, When the approval is saved, Then the approver identity is recorded.",
+        "Given an approval is submitted, When the approval is saved, Then the approval timestamp is recorded.",
+        "Given I open the approval history for a release, When the history loads, Then I can see each recorded approval decision.",
+        "Given approval history exists, When I review it, Then the history shows which release each approval belongs to."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want to see incomplete release requirements before approval so that I can prevent incomplete releases from moving forward.",
+      "acceptance_criteria": [
+        "Given a release is missing a required check, When I open the approval view, Then the missing requirement is shown.",
+        "Given a release is missing a required approval, When I open the approval view, Then the missing approval is shown.",
+        "Given a release is missing a required readiness item, When I attempt to proceed with approval, Then the release is still marked incomplete.",
+        "Given all required items are present, When I open the approval view, Then no required items are shown as missing."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want low-risk and sensitive changes to be treated differently so that I can apply the appropriate review discipline.",
+      "acceptance_criteria": [
+        "Given a release is classified as low risk, When I review the gate requirements, Then the low-risk classification is visible.",
+        "Given a release is classified as sensitive, When I review the gate requirements, Then the sensitive classification is visible.",
+        "Given a release classification changes, When I reopen the release record, Then the updated classification is shown.",
+        "Given a release classification is visible, When I review the release, Then I can use that classification to understand the expected review path."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want evidence from multiple tools linked to each release so that I can verify readiness without chasing separate systems.",
+      "acceptance_criteria": [
+        "Given a release has linked evidence, When I open the release record, Then I can access the linked evidence from the record.",
+        "Given evidence comes from different tools, When I view the release evidence, Then each item shows which tool produced it.",
+        "Given a linked evidence item is unavailable, When I open the release record, Then the unavailable item is indicated.",
+        "Given a release has no linked evidence, When I open the release record, Then the evidence section shows no linked items."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want an emergency release path to be clearly identified so that I can distinguish it from the standard approval flow.",
+      "acceptance_criteria": [
+        "Given a release is marked as an emergency change, When I open the release record, Then the emergency designation is visible.",
+        "Given a release is not marked as an emergency change, When I open the release record, Then the standard flow designation is visible.",
+        "Given an emergency release is reviewed, When I view the approval flow, Then the flow is shown as different from the standard approval flow.",
+        "Given a release designation changes, When I refresh the record, Then the current designation is displayed."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a DevOps Release Manager, I want the release gate to show the current readiness status of each check so that I can reduce last-minute surprises.",
+      "acceptance_criteria": [
+        "Given a release has multiple checks, When I open the gate view, Then each check has a current status.",
+        "Given a check status changes, When I return to the gate view, Then the updated status is displayed.",
+        "Given a check has not been run, When I open the gate view, Then the check is shown as not run.",
+        "Given all checks are completed, When I open the gate view, Then the overall gate status is visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S23_release_approval_gate",
+        "problem": {
+          "title": "Software Release Approval Gate",
+          "problem_statement": "A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.",
+          "constraints": [
+            "evidence comes from multiple tools",
+            "release urgency pressures review discipline",
+            "some changes are low risk while others are sensitive",
+            "approvals must be traceable"
+          ],
+          "stakeholder_notes": [
+            "release managers",
+            "engineering leads",
+            "QA",
+            "security reviewers",
+            "change advisory stakeholders"
+          ],
+          "success_metrics": [
+            "faster release decisions",
+            "better auditability",
+            "fewer incomplete releases",
+            "lower coordination overhead"
+          ],
+          "ambiguity_triggers": [
+            "what constitutes release-ready",
+            "which checks are mandatory versus advisory",
+            "when emergency changes bypass standard flow"
+          ],
+          "industry": "Enterprise SaaS and IT",
+          "difficulty": "high",
+          "problem_type": [
+            "release governance",
+            "compliance",
+            "workflow"
+          ],
+          "system_context": "The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning."
+        },
+        "persona": {
+          "name": "Marta Silva",
+          "description": "DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.",
+          "role": "DevOps Release Manager",
+          "goals": [
+            "enable safe delivery",
+            "clarify readiness evidence",
+            "speed up approvals",
+            "reduce surprises"
+          ],
+          "constraints": [
+            "many tool integrations",
+            "release pressure",
+            "mixed risk levels"
+          ],
+          "pain_points": [
+            "scattered evidence",
+            "unclear approval status",
+            "last-minute surprises"
+          ],
+          "decision_style": "control-oriented and evidence-based",
+          "biases": [
+            "prefers explicit gate criteria",
+            "is skeptical of manual sign-off chasing"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S23_release_approval_gate\",\n  \"problem\": {\n    \"title\": \"Software Release Approval Gate\",\n    \"problem_statement\": \"A software organization wants a release gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.\",\n    \"constraints\": [\n      \"evidence comes from multiple tools\",\n      \"release urgency pressures review discipline\",\n      \"some changes are low risk while others are sensitive\",\n      \"approvals must be traceable\"\n    ],\n    \"stakeholder_notes\": [\n      \"release managers\",\n      \"engineering leads\",\n      \"QA\",\n      \"security reviewers\",\n      \"change advisory stakeholders\"\n    ],\n    \"success_metrics\": [\n      \"faster release decisions\",\n      \"better auditability\",\n      \"fewer incomplete releases\",\n      \"lower coordination overhead\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what constitutes release-ready\",\n      \"which checks are mandatory versus advisory\",\n      \"when emergency changes bypass standard flow\"\n    ],\n    \"industry\": \"Enterprise SaaS and IT\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"release governance\",\n      \"compliance\",\n      \"workflow\"\n    ],\n    \"system_context\": \"The organization ships updates frequently but must ensure readiness across testing, security review, change approval, and rollback planning.\"\n  },\n  \"persona\": {\n    \"name\": \"Marta Silva\",\n    \"description\": \"DevOps release manager coordinating release processes across engineering and governance teams in a high-change environment.\",\n    \"role\": \"DevOps Release Manager\",\n    \"goals\": [\n      \"enable safe delivery\",\n      \"clarify readiness evidence\",\n      \"speed up approvals\",\n      \"reduce surprises\"\n    ],\n    \"constraints\": [\n      \"many tool integrations\",\n      \"release pressure\",\n      \"mixed risk levels\"\n    ],\n    \"pain_points\": [\n      \"scattered evidence\",\n      \"unclear approval status\",\n      \"last-minute surprises\"\n    ],\n    \"decision_style\": \"control-oriented and evidence-based\",\n    \"biases\": [\n      \"prefers explicit gate criteria\",\n      \"is skeptical of manual sign-off chasing\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready.\",\n      \"acceptance_criteria\": [\n        \"Given a release has evidence from multiple tools, When I open the release readiness view, Then I see the evidence consolidated in one place.\",\n        \"Given a release has testing evidence, When I review the readiness view, Then the testing evidence is visible with its source tool identified.\",\n        \"Given a release has compliance check evidence, When I review the readiness view, Then the compliance evidence is visible with its source tool identified.\",\n        \"Given evidence is missing from one of the connected tools, When I review the readiness view, Then the missing source is shown as not available.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see release approval status in one view so that I can quickly identify what is still pending.\",\n      \"acceptance_criteria\": [\n        \"Given a release has pending approvals, When I open the approval status view, Then I can see which approvals are pending.\",\n        \"Given a release has completed approvals, When I open the approval status view, Then I can see which approvals are completed.\",\n        \"Given an approval decision is recorded, When I refresh the release view, Then the approval status reflects the recorded decision.\",\n        \"Given a release has no recorded approval activity, When I open the approval status view, Then the release is shown as not yet approved.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want mandatory and advisory release checks to be clearly distinguished so that I can focus on the checks that block release readiness.\",\n      \"acceptance_criteria\": [\n        \"Given a release includes checks, When I view the release checklist, Then each check is labeled as mandatory or advisory.\",\n        \"Given a mandatory check is not completed, When I review release readiness, Then the release is shown as not ready.\",\n        \"Given an advisory check is not completed, When I review release readiness, Then the advisory check is shown without blocking the release on its own.\",\n        \"Given all mandatory checks are completed, When I review release readiness, Then the release readiness status reflects that mandatory checks are satisfied.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want release readiness to reflect testing, security review, change approval, and rollback planning so that I can make a complete release decision.\",\n      \"acceptance_criteria\": [\n        \"Given a release has testing evidence, security review evidence, change approval evidence, and rollback planning evidence, When I review release readiness, Then all four areas are represented in the readiness view.\",\n        \"Given one of the four readiness areas is missing, When I review release readiness, Then the missing area is clearly shown.\",\n        \"Given all four readiness areas are present, When I review release readiness, Then the release is shown as ready based on those areas.\",\n        \"Given a readiness area is updated, When I return to the release view, Then the updated status is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want traceable approval records so that I can audit who approved a release and when.\",\n      \"acceptance_criteria\": [\n        \"Given an approval is submitted, When the approval is saved, Then the approver identity is recorded.\",\n        \"Given an approval is submitted, When the approval is saved, Then the approval timestamp is recorded.\",\n        \"Given I open the approval history for a release, When the history loads, Then I can see each recorded approval decision.\",\n        \"Given approval history exists, When I review it, Then the history shows which release each approval belongs to.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see incomplete release requirements before approval so that I can prevent incomplete releases from moving forward.\",\n      \"acceptance_criteria\": [\n        \"Given a release is missing a required check, When I open the approval view, Then the missing requirement is shown.\",\n        \"Given a release is missing a required approval, When I open the approval view, Then the missing approval is shown.\",\n        \"Given a release is missing a required readiness item, When I attempt to proceed with approval, Then the release is still marked incomplete.\",\n        \"Given all required items are present, When I open the approval view, Then no required items are shown as missing.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want low-risk and sensitive changes to be treated differently so that I can apply the appropriate review discipline.\",\n      \"acceptance_criteria\": [\n        \"Given a release is classified as low risk, When I review the gate requirements, Then the low-risk classification is visible.\",\n        \"Given a release is classified as sensitive, When I review the gate requirements, Then the sensitive classification is visible.\",\n        \"Given a release classification changes, When I reopen the release record, Then the updated classification is shown.\",\n        \"Given a release classification is visible, When I review the release, Then I can use that classification to understand the expected review path.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want evidence from multiple tools linked to each release so that I can verify readiness without chasing separate systems.\",\n      \"acceptance_criteria\": [\n        \"Given a release has linked evidence, When I open the release record, Then I can access the linked evidence from the record.\",\n        \"Given evidence comes from different tools, When I view the release evidence, Then each item shows which tool produced it.\",\n        \"Given a linked evidence item is unavailable, When I open the release record, Then the unavailable item is indicated.\",\n        \"Given a release has no linked evidence, When I open the release record, Then the evidence section shows no linked items.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want an emergency release path to be clearly identified so that I can distinguish it from the standard approval flow.\",\n      \"acceptance_criteria\": [\n        \"Given a release is marked as an emergency change, When I open the release record, Then the emergency designation is visible.\",\n        \"Given a release is not marked as an emergency change, When I open the release record, Then the standard flow designation is visible.\",\n        \"Given an emergency release is reviewed, When I view the approval flow, Then the flow is shown as different from the standard approval flow.\",\n        \"Given a release designation changes, When I refresh the record, Then the current designation is displayed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want the release gate to show the current readiness status of each check so that I can reduce last-minute surprises.\",\n      \"acceptance_criteria\": [\n        \"Given a release has multiple checks, When I open the gate view, Then each check has a current status.\",\n        \"Given a check status changes, When I return to the gate view, Then the updated status is displayed.\",\n        \"Given a check has not been run, When I open the gate view, Then the check is shown as not run.\",\n        \"Given all checks are completed, When I open the gate view, Then the overall gate status is visible.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready.\",\n      \"acceptance_criteria\": [\n        \"Given a release has evidence from multiple tools, When I open the release readiness view, Then I see the evidence consolidated in one place.\",\n        \"Given a release has testing evidence, When I review the readiness view, Then the testing evidence is visible with its source tool identified.\",\n        \"Given a release has compliance check evidence, When I review the readiness view, Then the compliance evidence is visible with its source tool identified.\",\n        \"Given evidence is missing from one of the connected tools, When I review the readiness view, Then the missing source is shown as not available.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see release approval status in one view so that I can quickly identify what is still pending.\",\n      \"acceptance_criteria\": [\n        \"Given a release has pending approvals, When I open the approval status view, Then I can see which approvals are pending.\",\n        \"Given a release has completed approvals, When I open the approval status view, Then I can see which approvals are completed.\",\n        \"Given an approval decision is recorded, When I refresh the release view, Then the approval status reflects the recorded decision.\",\n        \"Given a release has no recorded approval activity, When I open the approval status view, Then the release is shown as not yet approved.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want mandatory and advisory release checks to be clearly distinguished so that I can focus on the checks that block release readiness.\",\n      \"acceptance_criteria\": [\n        \"Given a release includes checks, When I view the release checklist, Then each check is labeled as mandatory or advisory.\",\n        \"Given a mandatory check is not completed, When I review release readiness, Then the release is shown as not ready.\",\n        \"Given an advisory check is not completed, When I review release readiness, Then the advisory check is shown without blocking the release on its own.\",\n        \"Given all mandatory checks are completed, When I review release readiness, Then the release readiness status reflects that mandatory checks are satisfied.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want release readiness to reflect testing, security review, change approval, and rollback planning so that I can make a complete release decision.\",\n      \"acceptance_criteria\": [\n        \"Given a release has testing evidence, security review evidence, change approval evidence, and rollback planning evidence, When I review release readiness, Then all four areas are represented in the readiness view.\",\n        \"Given one of the four readiness areas is missing, When I review release readiness, Then the missing area is clearly shown.\",\n        \"Given all four readiness areas are present, When I review release readiness, Then the release is shown as ready based on those areas.\",\n        \"Given a readiness area is updated, When I return to the release view, Then the updated status is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want traceable approval records so that I can audit who approved a release and when.\",\n      \"acceptance_criteria\": [\n        \"Given an approval is submitted, When the approval is saved, Then the approver identity is recorded.\",\n        \"Given an approval is submitted, When the approval is saved, Then the approval timestamp is recorded.\",\n        \"Given I open the approval history for a release, When the history loads, Then I can see each recorded approval decision.\",\n        \"Given approval history exists, When I review it, Then the history shows which release each approval belongs to.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see incomplete release requirements before approval so that I can prevent incomplete releases from moving forward.\",\n      \"acceptance_criteria\": [\n        \"Given a release is missing a required check, When I open the approval view, Then the missing requirement is shown.\",\n        \"Given a release is missing a required approval, When I open the approval view, Then the missing approval is shown.\",\n        \"Given a release is missing a required readiness item, When I attempt to proceed with approval, Then the release is still marked incomplete.\",\n        \"Given all required items are present, When I open the approval view, Then no required items are shown as missing.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want low-risk and sensitive changes to be treated differently so that I can apply the appropriate review discipline.\",\n      \"acceptance_criteria\": [\n        \"Given a release is classified as low risk, When I review the gate requirements, Then the low-risk classification is visible.\",\n        \"Given a release is classified as sensitive, When I review the gate requirements, Then the sensitive classification is visible.\",\n        \"Given a release classification changes, When I reopen the release record, Then the updated classification is shown.\",\n        \"Given a release classification is visible, When I review the release, Then I can use that classification to understand the expected review path.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want evidence from multiple tools linked to each release so that I can verify readiness without chasing separate systems.\",\n      \"acceptance_criteria\": [\n        \"Given a release has linked evidence, When I open the release record, Then I can access the linked evidence from the record.\",\n        \"Given evidence comes from different tools, When I view the release evidence, Then each item shows which tool produced it.\",\n        \"Given a linked evidence item is unavailable, When I open the release record, Then the unavailable item is indicated.\",\n        \"Given a release has no linked evidence, When I open the release record, Then the evidence section shows no linked items.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want an emergency release path to be clearly identified so that I can distinguish it from the standard approval flow.\",\n      \"acceptance_criteria\": [\n        \"Given a release is marked as an emergency change, When I open the release record, Then the emergency designation is visible.\",\n        \"Given a release is not marked as an emergency change, When I open the release record, Then the standard flow designation is visible.\",\n        \"Given an emergency release is reviewed, When I view the approval flow, Then the flow is shown as different from the standard approval flow.\",\n        \"Given a release designation changes, When I refresh the record, Then the current designation is displayed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want the release gate to show the current readiness status of each check so that I can reduce last-minute surprises.\",\n      \"acceptance_criteria\": [\n        \"Given a release has multiple checks, When I open the gate view, Then each check has a current status.\",\n        \"Given a check status changes, When I return to the gate view, Then the updated status is displayed.\",\n        \"Given a check has not been run, When I open the gate view, Then the check is shown as not run.\",\n        \"Given all checks are completed, When I open the gate view, Then the overall gate status is visible.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see consolidated release readiness evidence from testing and compliance checks so that I can assess whether a release is ready.\",\n      \"acceptance_criteria\": [\n        \"Given a release has evidence from multiple tools, When I open the release readiness view, Then I see the evidence consolidated in one place.\",\n        \"Given a release has testing evidence, When I review the readiness view, Then the testing evidence is visible with its source tool identified.\",\n        \"Given a release has compliance check evidence, When I review the readiness view, Then the compliance evidence is visible with its source tool identified.\",\n        \"Given evidence is missing from one of the connected tools, When I review the readiness view, Then the missing source is shown as not available.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a DevOps Release Manager, I want to see release approval status in one view so that I c",
+      "usage": {
+        "prompt_tokens": 889,
+        "completion_tokens": 1549,
+        "total_tokens": 2438
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6432,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 889,
+    "completion_tokens": 1549,
+    "total_tokens": 2438,
+    "latency_ms": 6432
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "The terms 'evidence' and 'multiple tools' lack boundaries, leading to divergent integration implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "The condition for a release to be 'approved' versus 'pending' is ambiguous without a defined approval policy.",
+        "overall": 3
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "The condition that makes a check mandatory or advisory is undefined, leaving the business logic ambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "referential"
+        ],
+        "rationale": "The scope of what satisfies each of the four readiness areas is undefined, leading to divergent interpretations of 'ready'.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement for recording identity and timestamp for audits is clear and unambiguous.",
+        "overall": 4
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The terminology shifts between checks, approvals, and readiness items without clear definitions of how they relate.",
+        "overall": 3
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 1
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 1,
+          "ac_observability": 3,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "condition"
+        ],
+        "rationale": "The system action ('treated differently') is unspecified, meaning developers have no idea what logic to implement.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "action"
+        ],
+        "rationale": "The scope of tools and the action of 'linking' are undefined, leading to unpredictable implementation effort.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "scope"
+        ],
+        "rationale": "The phrase 'distinguish it from the standard approval flow' leaves it ambiguous whether the system alters routing logic or merely changes UI text.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The term 'check' is used interchangeably with 'evidence' and 'readiness item' across the set, causing referential ambiguity.",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 4.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Slightly bundles testing and compliance checks, but acceptable as a single consolidated view."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for assessing release readiness."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than the technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Undefined scope for 'multiple tools' and 'evidence'. It is unclear what data constitutes evidence."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing which tools to integrate and the data models for the evidence."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "The terms 'evidence' and 'multiple tools' lack boundaries, leading to divergent integration implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC2 and AC3 are not independent; they are just specific data types of the general rule in AC1."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing 'consolidated in one place' is subjective without a defined layout or data schema."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visibility of evidence and source tool is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to define what happens if tools return conflicting evidence or timeout."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially fragments the display of evidence by type (testing vs compliance) across multiple ACs."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing approval status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the pain point of unclear approval status."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the problem without dictating UI design."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "It is unclear who the approvers are and how many approvals are required for a status to be 'completed'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on the approval workflow and required roles before accurate estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "The condition for a release to be 'approved' versus 'pending' is ambiguous without a defined approval policy."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 represent the same behavioral condition (displaying status) split by enum state."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Status display is testable, though the definition of 'completed' needs policy context."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The UI state changes are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not cover partial approvals or rejected states."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragments the display of a single list into separate ACs for pending and completed items."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on distinguishing check types."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for prioritizing release blockers."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user needs."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Does not define how a check is determined to be mandatory versus advisory."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation depends on where the mandatory/advisory configuration is stored and managed."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "The condition that makes a check mandatory or advisory is undefined, leaving the business logic ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs represent distinct logical outcomes for different check types."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Blocking vs non-blocking behavior is highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Readiness status changes are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the primary states, though ignores what happens if an advisory check fails critically."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Appropriately separates the distinct blocking behaviors of the two check types."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles four distinct and complex domains (testing, security, change approval, rollback) into one story."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI or technical specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Aligns with the goal of comprehensive release decisions."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The definition of 'rollback planning evidence' and 'security review evidence' is highly vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Too large and undefined to estimate; requires integrating four separate functional areas."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "referential"
+            ],
+            "ambiguity_explanation": "The scope of what satisfies each of the four readiness areas is undefined, leading to divergent interpretations of 'ready'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 overlap significantly in defining the 'ready' state."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'rollback planning evidence' without a measurable definition."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Missing areas and updated statuses are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the validation rules for any of the four areas."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Groups the four areas together but splits the presence/absence into basic logical inverses."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on approval traceability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports the auditability success metric."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the audit problem."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear intent and scope."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Easily estimable, though assumes the approval submission mechanism exists."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement for recording identity and timestamp for audits is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1 and AC2 are not independent behaviors; they are just two data fields saved in the same transaction."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Identity and timestamp recording are highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "History view provides clear observability."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers basic audit needs, though misses recording the specific decision (approve vs reject)."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially fragments the saving of a single audit record into multiple ACs based on data fields."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on preventing incomplete approvals."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Prevents premature releases, aligning with goals."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user workflow."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The distinction between 'required check', 'required approval', and 'readiness item' is vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on the data model unifying checks, approvals, and readiness items."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The terminology shifts between checks, approvals, and readiness items without clear definitions of how they relate."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1, AC2, and AC3 test the exact same validation logic applied to slightly different entity names."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Blocking the approval is testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Missing items are observable in the UI."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not specify if the user is hard-blocked or just warned."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragments the concept of 'missing requirements' into three separate ACs for checks, approvals, and items."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on risk classification."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of mixed risk levels."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business rule."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Treated differently' and 'appropriate review discipline' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 1,
+              "issue": "Impossible to estimate without knowing how the workflow actually changes based on risk."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "condition"
+            ],
+            "ambiguity_explanation": "The system action ('treated differently') is unspecified, meaning developers have no idea what logic to implement."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 are the same behavior split by enum value."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "AC4 ('understand the expected review path') is a subjective user feeling, not a testable system state."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Labels are observable, but the actual workflow difference is not defined."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "Completely fails to define the actual workflow differences between low-risk and sensitive changes."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragments the display of a classification label into multiple ACs."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on linking evidence."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Reduces manual chasing of evidence."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user problem."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Scope of 'multiple tools' and how evidence is 'linked' (API, manual URL, webhook?) is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the integration targets and linking mechanism."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "action"
+            ],
+            "ambiguity_explanation": "The scope of tools and the action of 'linking' are undefined, leading to unpredictable implementation effort."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 overlap in describing the viewing of linked evidence."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testable only if the linking mechanism is defined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Linked items and unavailable states are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not define how links are created or validated."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Moderate fragmentation between accessing evidence and seeing its source."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on emergency release identification."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the ambiguity trigger regarding emergency bypasses."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on workflow visibility."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "It is unclear if the system actually enforces a different flow or just applies a visual label."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Estimation is impossible without knowing the rules of the emergency flow."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "scope"
+            ],
+            "ambiguity_explanation": "The phrase 'distinguish it from the standard approval flow' leaves it ambiguous whether the system alters routing logic or merely changes UI text."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 are the same behavior split by boolean state."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "AC3 ('flow is shown as different') lacks measurable or specific observable criteria."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Designations are observable, but the flow difference is vague."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define what the emergency flow actually entails or bypasses."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragments the display of a status label into multiple ACs."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing check statuses."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps reduce last-minute surprises."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user visibility."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The definition of a 'check' overlaps ambiguously with 'evidence' and 'requirements' from previous stories."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimable, but complicated by overlap with other readiness view stories."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'check' is used interchangeably with 'evidence' and 'readiness item' across the set, causing referential ambiguity."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 overlap in describing the display of status."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Status display is testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Statuses are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not define the possible states of a check (e.g., failed, passed, error)."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Moderate fragmentation between showing a status and showing a 'not run' status."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 4,
+          "issue": "No direct contradictions, but overlapping terminology creates friction."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant duplication. Story 1 and Story 8 both cover viewing linked evidence from multiple tools. Stories 1, 4, and 10 all describe viewing readiness/checks."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard Connextra template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies. Viewing approvals (Story 2) depends on submitting them (Story 5). Viewing checks (Story 10) depends on defining them (Story 3)."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist. The set describes viewing data but lacks stories for configuring policies, integrating tools, or actually executing an approval."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

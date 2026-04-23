@@ -1,0 +1,1276 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S20_renewable_credit_tracking",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:19:03.905958+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S20_renewable_credit_tracking",
+    "problem": {
+      "title": "Renewable Energy Credit Tracking System",
+      "problem_statement": "A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.",
+      "constraints": [
+        "data comes from multiple suppliers",
+        "reporting periods vary",
+        "double-counting must be avoided",
+        "auditability matters for claims"
+      ],
+      "stakeholder_notes": [
+        "sustainability analysts",
+        "finance teams",
+        "facility managers",
+        "executive reporting stakeholders"
+      ],
+      "extra": {
+        "industry": "Energy and Utilities",
+        "difficulty": "medium",
+        "problem_type": [
+          "tracking",
+          "reporting",
+          "sustainability accounting"
+        ],
+        "system_context": "The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting.",
+        "success_metrics": [
+          "faster sustainability reporting",
+          "better traceability",
+          "lower reconciliation effort",
+          "reduced reporting errors"
+        ],
+        "ambiguity_triggers": [
+          "how credits should be allocated",
+          "what evidence is enough for claims",
+          "how partial-period matching should work"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P20",
+      "name": "Nora Fitzgerald",
+      "description": "Sustainability analyst managing data and reporting for enterprise energy claims and commitments.",
+      "goals": [
+        "improve accuracy",
+        "strengthen auditability",
+        "speed up reporting",
+        "reduce spreadsheet reconciliation"
+      ],
+      "constraints": [
+        "messy supplier data",
+        "tight reporting deadlines",
+        "cross-functional dependencies"
+      ],
+      "domain_context": {
+        "role": "Sustainability Analyst",
+        "decision_style": "methodical and traceability-focused",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers clear lineage of every figure",
+          "dislikes manual spreadsheet consolidation"
+        ],
+        "pain_points": [
+          "manual reconciliation",
+          "uncertain provenance",
+          "difficulty defending numbers"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers so that I can track all purchased credits in one place.",
+      "acceptance_criteria": [
+        "Given supplier credit details are provided, When I create a credit record, Then the system stores the supplier as the source of the credit.",
+        "Given a credit record has been created, When I view the record, Then I can see the credit's supplier, facility, and quantity fields.",
+        "Given multiple suppliers provide credit records, When I save them, Then the system keeps each supplier's records distinct."
+      ],
+      "nfrs": [
+        "The system shall preserve supplier attribution for each recorded credit."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to link renewable energy credits to specific facilities so that I can understand which sites the credits support.",
+      "acceptance_criteria": [
+        "Given a credit record is being created or edited, When I select a facility, Then the credit is associated with that facility.",
+        "Given a credit is linked to a facility, When I view the credit, Then the facility name is displayed with the record.",
+        "Given a credit is already linked to one facility, When I change the facility and save, Then the updated facility is stored for that credit."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can use them in the correct sustainability reports.",
+      "acceptance_criteria": [
+        "Given a credit record is being created or edited, When I assign a reporting period, Then the credit is stored with that reporting period.",
+        "Given credits are filtered by reporting period, When I select a period, Then only credits assigned to that period are shown.",
+        "Given a credit has a reporting period assigned, When I view the record, Then the reporting period is visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to match renewable energy credits to consumption records so that I can show how credits support energy usage claims.",
+      "acceptance_criteria": [
+        "Given a credit and a consumption record are available, When I create a match, Then the system links the credit to the consumption record.",
+        "Given a credit is linked to a consumption record, When I view either record, Then the linked counterpart is visible.",
+        "Given a match exists, When I remove the match, Then the link between the credit and consumption record is no longer shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want the system to prevent double-counting of renewable energy credits so that I do not use the same credit more than once in claims or reports.",
+      "acceptance_criteria": [
+        "Given a credit is already allocated to a claim or reporting period, When I try to allocate the same credit again in a conflicting way, Then the system blocks the duplicate allocation.",
+        "Given a duplicate allocation is blocked, When I view the result, Then the system shows that the credit is already in use.",
+        "Given a credit has been used in one allocation, When I search for available credits, Then that credit is not shown as available for the same use."
+      ],
+      "nfrs": [
+        "The system shall enforce credit uniqueness across claims and reporting usage to avoid double-counting."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to view the lineage of each renewable energy credit so that I can defend reported numbers with traceable evidence.",
+      "acceptance_criteria": [
+        "Given a credit record exists, When I open its details, Then I can see its supplier, facility, reporting period, and linked consumption records.",
+        "Given a credit has been modified over time, When I view its history, Then I can see prior recorded values and the time of each change.",
+        "Given a credit is linked to another record, When I inspect the credit, Then the linked record is identifiable from the credit view."
+      ],
+      "nfrs": [
+        "The system shall retain an auditable history of changes to credit records."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support auditability.",
+      "acceptance_criteria": [
+        "Given a credit claim is being created or edited, When I add supporting evidence, Then the evidence is stored with the claim.",
+        "Given a claim has attached evidence, When I open the claim, Then the attached evidence is visible.",
+        "Given a claim exists without evidence, When I view the claim, Then the claim is shown without attached evidence."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to reconcile supplier credit records against internal records so that I can reduce manual spreadsheet work.",
+      "acceptance_criteria": [
+        "Given supplier credit records and internal credit records are available, When I run reconciliation, Then the system identifies matched and unmatched records.",
+        "Given reconciliation results are displayed, When I review them, Then I can see which records require manual follow-up.",
+        "Given a supplier record matches an internal record, When reconciliation is complete, Then the match is shown in the results."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to generate a sustainability report for a selected reporting period so that I can deliver reporting outputs on time.",
+      "acceptance_criteria": [
+        "Given credits are assigned to a reporting period, When I generate a report for that period, Then the report includes the credits assigned to that period.",
+        "Given a report is generated, When I open it, Then I can see the reporting period used to produce it.",
+        "Given no credits are assigned to the selected reporting period, When I generate the report, Then the report shows no credits for that period."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Sustainability Analyst, I want to filter renewable energy credits by facility, supplier, and reporting period so that I can quickly find the records I need.",
+      "acceptance_criteria": [
+        "Given credits exist for multiple facilities and suppliers, When I apply a facility filter, Then only credits for that facility are shown.",
+        "Given credits exist for multiple suppliers, When I apply a supplier filter, Then only credits from that supplier are shown.",
+        "Given credits are assigned to different reporting periods, When I apply a reporting period filter, Then only credits for that period are shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S20_renewable_credit_tracking",
+        "problem": {
+          "title": "Renewable Energy Credit Tracking System",
+          "problem_statement": "A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.",
+          "constraints": [
+            "data comes from multiple suppliers",
+            "reporting periods vary",
+            "double-counting must be avoided",
+            "auditability matters for claims"
+          ],
+          "stakeholder_notes": [
+            "sustainability analysts",
+            "finance teams",
+            "facility managers",
+            "executive reporting stakeholders"
+          ],
+          "success_metrics": [
+            "faster sustainability reporting",
+            "better traceability",
+            "lower reconciliation effort",
+            "reduced reporting errors"
+          ],
+          "ambiguity_triggers": [
+            "how credits should be allocated",
+            "what evidence is enough for claims",
+            "how partial-period matching should work"
+          ],
+          "industry": "Energy and Utilities",
+          "difficulty": "medium",
+          "problem_type": [
+            "tracking",
+            "reporting",
+            "sustainability accounting"
+          ],
+          "system_context": "The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting."
+        },
+        "persona": {
+          "name": "Nora Fitzgerald",
+          "description": "Sustainability analyst managing data and reporting for enterprise energy claims and commitments.",
+          "role": "Sustainability Analyst",
+          "goals": [
+            "improve accuracy",
+            "strengthen auditability",
+            "speed up reporting",
+            "reduce spreadsheet reconciliation"
+          ],
+          "constraints": [
+            "messy supplier data",
+            "tight reporting deadlines",
+            "cross-functional dependencies"
+          ],
+          "pain_points": [
+            "manual reconciliation",
+            "uncertain provenance",
+            "difficulty defending numbers"
+          ],
+          "decision_style": "methodical and traceability-focused",
+          "biases": [
+            "prefers clear lineage of every figure",
+            "dislikes manual spreadsheet consolidation"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S20_renewable_credit_tracking\",\n  \"problem\": {\n    \"title\": \"Renewable Energy Credit Tracking System\",\n    \"problem_statement\": \"A multi-site enterprise wants a system that tracks renewable energy credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.\",\n    \"constraints\": [\n      \"data comes from multiple suppliers\",\n      \"reporting periods vary\",\n      \"double-counting must be avoided\",\n      \"auditability matters for claims\"\n    ],\n    \"stakeholder_notes\": [\n      \"sustainability analysts\",\n      \"finance teams\",\n      \"facility managers\",\n      \"executive reporting stakeholders\"\n    ],\n    \"success_metrics\": [\n      \"faster sustainability reporting\",\n      \"better traceability\",\n      \"lower reconciliation effort\",\n      \"reduced reporting errors\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how credits should be allocated\",\n      \"what evidence is enough for claims\",\n      \"how partial-period matching should work\"\n    ],\n    \"industry\": \"Energy and Utilities\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"tracking\",\n      \"reporting\",\n      \"sustainability accounting\"\n    ],\n    \"system_context\": \"The enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting.\"\n  },\n  \"persona\": {\n    \"name\": \"Nora Fitzgerald\",\n    \"description\": \"Sustainability analyst managing data and reporting for enterprise energy claims and commitments.\",\n    \"role\": \"Sustainability Analyst\",\n    \"goals\": [\n      \"improve accuracy\",\n      \"strengthen auditability\",\n      \"speed up reporting\",\n      \"reduce spreadsheet reconciliation\"\n    ],\n    \"constraints\": [\n      \"messy supplier data\",\n      \"tight reporting deadlines\",\n      \"cross-functional dependencies\"\n    ],\n    \"pain_points\": [\n      \"manual reconciliation\",\n      \"uncertain provenance\",\n      \"difficulty defending numbers\"\n    ],\n    \"decision_style\": \"methodical and traceability-focused\",\n    \"biases\": [\n      \"prefers clear lineage of every figure\",\n      \"dislikes manual spreadsheet consolidation\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers so that I can track all purchased credits in one place.\",\n      \"acceptance_criteria\": [\n        \"Given supplier credit details are provided, When I create a credit record, Then the system stores the supplier as the source of the credit.\",\n        \"Given a credit record has been created, When I view the record, Then I can see the credit's supplier, facility, and quantity fields.\",\n        \"Given multiple suppliers provide credit records, When I save them, Then the system keeps each supplier's records distinct.\"\n      ],\n      \"nfrs\": [\n        \"The system shall preserve supplier attribution for each recorded credit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to link renewable energy credits to specific facilities so that I can understand which sites the credits support.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record is being created or edited, When I select a facility, Then the credit is associated with that facility.\",\n        \"Given a credit is linked to a facility, When I view the credit, Then the facility name is displayed with the record.\",\n        \"Given a credit is already linked to one facility, When I change the facility and save, Then the updated facility is stored for that credit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can use them in the correct sustainability reports.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record is being created or edited, When I assign a reporting period, Then the credit is stored with that reporting period.\",\n        \"Given credits are filtered by reporting period, When I select a period, Then only credits assigned to that period are shown.\",\n        \"Given a credit has a reporting period assigned, When I view the record, Then the reporting period is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to match renewable energy credits to consumption records so that I can show how credits support energy usage claims.\",\n      \"acceptance_criteria\": [\n        \"Given a credit and a consumption record are available, When I create a match, Then the system links the credit to the consumption record.\",\n        \"Given a credit is linked to a consumption record, When I view either record, Then the linked counterpart is visible.\",\n        \"Given a match exists, When I remove the match, Then the link between the credit and consumption record is no longer shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want the system to prevent double-counting of renewable energy credits so that I do not use the same credit more than once in claims or reports.\",\n      \"acceptance_criteria\": [\n        \"Given a credit is already allocated to a claim or reporting period, When I try to allocate the same credit again in a conflicting way, Then the system blocks the duplicate allocation.\",\n        \"Given a duplicate allocation is blocked, When I view the result, Then the system shows that the credit is already in use.\",\n        \"Given a credit has been used in one allocation, When I search for available credits, Then that credit is not shown as available for the same use.\"\n      ],\n      \"nfrs\": [\n        \"The system shall enforce credit uniqueness across claims and reporting usage to avoid double-counting.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to view the lineage of each renewable energy credit so that I can defend reported numbers with traceable evidence.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record exists, When I open its details, Then I can see its supplier, facility, reporting period, and linked consumption records.\",\n        \"Given a credit has been modified over time, When I view its history, Then I can see prior recorded values and the time of each change.\",\n        \"Given a credit is linked to another record, When I inspect the credit, Then the linked record is identifiable from the credit view.\"\n      ],\n      \"nfrs\": [\n        \"The system shall retain an auditable history of changes to credit records.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support auditability.\",\n      \"acceptance_criteria\": [\n        \"Given a credit claim is being created or edited, When I add supporting evidence, Then the evidence is stored with the claim.\",\n        \"Given a claim has attached evidence, When I open the claim, Then the attached evidence is visible.\",\n        \"Given a claim exists without evidence, When I view the claim, Then the claim is shown without attached evidence.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to reconcile supplier credit records against internal records so that I can reduce manual spreadsheet work.\",\n      \"acceptance_criteria\": [\n        \"Given supplier credit records and internal credit records are available, When I run reconciliation, Then the system identifies matched and unmatched records.\",\n        \"Given reconciliation results are displayed, When I review them, Then I can see which records require manual follow-up.\",\n        \"Given a supplier record matches an internal record, When reconciliation is complete, Then the match is shown in the results.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to generate a sustainability report for a selected reporting period so that I can deliver reporting outputs on time.\",\n      \"acceptance_criteria\": [\n        \"Given credits are assigned to a reporting period, When I generate a report for that period, Then the report includes the credits assigned to that period.\",\n        \"Given a report is generated, When I open it, Then I can see the reporting period used to produce it.\",\n        \"Given no credits are assigned to the selected reporting period, When I generate the report, Then the report shows no credits for that period.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to filter renewable energy credits by facility, supplier, and reporting period so that I can quickly find the records I need.\",\n      \"acceptance_criteria\": [\n        \"Given credits exist for multiple facilities and suppliers, When I apply a facility filter, Then only credits for that facility are shown.\",\n        \"Given credits exist for multiple suppliers, When I apply a supplier filter, Then only credits from that supplier are shown.\",\n        \"Given credits are assigned to different reporting periods, When I apply a reporting period filter, Then only credits for that period are shown.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers so that I can track all purchased credits in one place.\",\n      \"acceptance_criteria\": [\n        \"Given supplier credit details are provided, When I create a credit record, Then the system stores the supplier as the source of the credit.\",\n        \"Given a credit record has been created, When I view the record, Then I can see the credit's supplier, facility, and quantity fields.\",\n        \"Given multiple suppliers provide credit records, When I save them, Then the system keeps each supplier's records distinct.\"\n      ],\n      \"nfrs\": [\n        \"The system shall preserve supplier attribution for each recorded credit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to link renewable energy credits to specific facilities so that I can understand which sites the credits support.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record is being created or edited, When I select a facility, Then the credit is associated with that facility.\",\n        \"Given a credit is linked to a facility, When I view the credit, Then the facility name is displayed with the record.\",\n        \"Given a credit is already linked to one facility, When I change the facility and save, Then the updated facility is stored for that credit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to associate renewable energy credits with reporting periods so that I can use them in the correct sustainability reports.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record is being created or edited, When I assign a reporting period, Then the credit is stored with that reporting period.\",\n        \"Given credits are filtered by reporting period, When I select a period, Then only credits assigned to that period are shown.\",\n        \"Given a credit has a reporting period assigned, When I view the record, Then the reporting period is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to match renewable energy credits to consumption records so that I can show how credits support energy usage claims.\",\n      \"acceptance_criteria\": [\n        \"Given a credit and a consumption record are available, When I create a match, Then the system links the credit to the consumption record.\",\n        \"Given a credit is linked to a consumption record, When I view either record, Then the linked counterpart is visible.\",\n        \"Given a match exists, When I remove the match, Then the link between the credit and consumption record is no longer shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want the system to prevent double-counting of renewable energy credits so that I do not use the same credit more than once in claims or reports.\",\n      \"acceptance_criteria\": [\n        \"Given a credit is already allocated to a claim or reporting period, When I try to allocate the same credit again in a conflicting way, Then the system blocks the duplicate allocation.\",\n        \"Given a duplicate allocation is blocked, When I view the result, Then the system shows that the credit is already in use.\",\n        \"Given a credit has been used in one allocation, When I search for available credits, Then that credit is not shown as available for the same use.\"\n      ],\n      \"nfrs\": [\n        \"The system shall enforce credit uniqueness across claims and reporting usage to avoid double-counting.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to view the lineage of each renewable energy credit so that I can defend reported numbers with traceable evidence.\",\n      \"acceptance_criteria\": [\n        \"Given a credit record exists, When I open its details, Then I can see its supplier, facility, reporting period, and linked consumption records.\",\n        \"Given a credit has been modified over time, When I view its history, Then I can see prior recorded values and the time of each change.\",\n        \"Given a credit is linked to another record, When I inspect the credit, Then the linked record is identifiable from the credit view.\"\n      ],\n      \"nfrs\": [\n        \"The system shall retain an auditable history of changes to credit records.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to attach evidence to renewable energy credit claims so that I can support auditability.\",\n      \"acceptance_criteria\": [\n        \"Given a credit claim is being created or edited, When I add supporting evidence, Then the evidence is stored with the claim.\",\n        \"Given a claim has attached evidence, When I open the claim, Then the attached evidence is visible.\",\n        \"Given a claim exists without evidence, When I view the claim, Then the claim is shown without attached evidence.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to reconcile supplier credit records against internal records so that I can reduce manual spreadsheet work.\",\n      \"acceptance_criteria\": [\n        \"Given supplier credit records and internal credit records are available, When I run reconciliation, Then the system identifies matched and unmatched records.\",\n        \"Given reconciliation results are displayed, When I review them, Then I can see which records require manual follow-up.\",\n        \"Given a supplier record matches an internal record, When reconciliation is complete, Then the match is shown in the results.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to generate a sustainability report for a selected reporting period so that I can deliver reporting outputs on time.\",\n      \"acceptance_criteria\": [\n        \"Given credits are assigned to a reporting period, When I generate a report for that period, Then the report includes the credits assigned to that period.\",\n        \"Given a report is generated, When I open it, Then I can see the reporting period used to produce it.\",\n        \"Given no credits are assigned to the selected reporting period, When I generate the report, Then the report shows no credits for that period.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to filter renewable energy credits by facility, supplier, and reporting period so that I can quickly find the records I need.\",\n      \"acceptance_criteria\": [\n        \"Given credits exist for multiple facilities and suppliers, When I apply a facility filter, Then only credits for that facility are shown.\",\n        \"Given credits exist for multiple suppliers, When I apply a supplier filter, Then only credits from that supplier are shown.\",\n        \"Given credits are assigned to different reporting periods, When I apply a reporting period filter, Then only credits for that period are shown.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to record renewable energy credits from multiple suppliers so that I can track all purchased credits in one place.\",\n      \"acceptance_criteria\": [\n        \"Given supplier credit details are provided, When I create a credit record, Then the system stores the supplier as the source of the credit.\",\n        \"Given a credit record has been created, When I view the record, Then I can see the credit's supplier, facility, and quantity fields.\",\n        \"Given multiple suppliers provide credit records, When I save them, Then the system keeps each supplier's records distinct.\"\n      ],\n      \"nfrs\": [\n        \"The system shall preserve supplier attribution for each recorded credit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Sustainability Analyst, I want to link renewable energy credits to specific facilities so that I can understand which sites the credits support.\",\n      \"acceptance_criteria\": [\n        \"Gi",
+      "usage": {
+        "prompt_tokens": 884,
+        "completion_tokens": 1393,
+        "total_tokens": 2277
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5723,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 884,
+    "completion_tokens": 1393,
+    "total_tokens": 2277,
+    "latency_ms": 5723
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "The term 'credit record' lacks a defined data structure, and 'multiple suppliers' does not specify if different data formats must be handled.",
+        "overall": 3
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "quantitative"
+        ],
+        "rationale": "It is slightly unclear if a credit is linked 1:1 with a facility or if its quantity can be distributed across multiple facilities.",
+        "overall": 4
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "temporal",
+          "quantitative"
+        ],
+        "rationale": "The definition of a reporting period is vague, and it is unclear how credits spanning multiple periods or partial periods are handled.",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The criteria for a 'match' are undefined. It is unclear if units must align, if partial matching is allowed, or what constitutes a consumption record.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "The condition 'conflicting way' is vague. It does not specify if this means exceeding the total credit quantity or strictly preventing any reuse regardless of quantity.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "The scope of 'history' and 'prior recorded values' is slightly broad, implying a full audit log without specifying retention or detail level.",
+        "overall": 4
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "The term 'evidence' is undefined. It could mean file uploads (PDFs, images), hyperlinks, or text notes, leading to divergent implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "condition"
+        ],
+        "rationale": "The action of 'reconcile' lacks defined conditions. It is unclear what fields must match, what tolerances exist, or how discrepancies are handled.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "The term 'sustainability report' is too broad. It does not specify if this is a raw data export, an aggregated dashboard, or a formatted PDF.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The filtering criteria are explicitly stated and map directly to previously defined attributes.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 3.0,
+      "mean_conflict_free": 4.0,
+      "mean_unique": 5.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single action: recording credits."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for tracking purchased credits."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than system design."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The structure of a 'credit record' and how 'multiple suppliers' provide data is not fully defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires definition of the data model and required fields for credit records before estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "The term 'credit record' lacks a defined data structure, and 'multiple suppliers' does not specify if different data formats must be handled."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs are mostly independent, though viewing depends on creation."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot objectively test without knowing what 'supplier credit details' entail."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "System stores and displays specific fields clearly."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing validation rules and required fields for record creation."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Standard CRUD operations are separated logically."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on linking credits to facilities."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports the goal of understanding site support."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem without dictating the UI."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding whether a credit can be split across multiple facilities."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, though splitting rules need minor clarification."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "quantitative"
+            ],
+            "ambiguity_explanation": "It is slightly unclear if a credit is linked 1:1 with a facility or if its quantity can be distributed across multiple facilities."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs represent distinct testable states."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Easily testable, assuming 1:1 linking."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Facility name display is a clear observable outcome."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not address partial allocations or splitting credits across facilities."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template perfectly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on assigning reporting periods."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for sustainability reporting."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Fails to define how partial-period matching works, which is a known ambiguity trigger."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation is difficult without knowing how to handle credits spanning multiple periods."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "temporal",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The definition of a reporting period is vague, and it is unclear how credits spanning multiple periods or partial periods are handled."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs cover assignment, filtering, and viewing independently."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable for basic 1:1 period assignment."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visibility of the reporting period is clear."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely misses the partial-period matching constraint mentioned in the problem statement."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct behaviors."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on matching credits to consumption."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports energy usage claims."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user goal."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Matching logic, units, and consumption record definitions are entirely missing."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the rules and constraints for matching credits to consumption."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The criteria for a 'match' are undefined. It is unclear if units must align, if partial matching is allowed, or what constitutes a consumption record."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs cover creation, viewing, and removal independently."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test a match without defined matching rules and unit conversions."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The link visibility is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing validation of units, quantities, and dates during matching."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Behaviors are logically separated."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on preventing double-counting."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Critical for system integrity and auditability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses a specific business constraint."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The phrase 'conflicting way' is highly subjective and undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot implement double-counting prevention without defining what constitutes a conflict, especially with partial allocations."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The condition 'conflicting way' is vague. It does not specify if this means exceeding the total credit quantity or strictly preventing any reuse regardless of quantity."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs represent distinct scenarios (blocking, viewing, searching)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "A tester cannot objectively determine what a 'conflicting way' is without business rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "System blocking and messaging are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define rules for partial allocations versus full allocations."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing credit lineage."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI or database specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports the goal of defending reported numbers."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for traceable evidence."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Lineage is mostly clear, though 'modified over time' implies an unspecified audit trail mechanism."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Estimable, though the depth of the history log needs minor clarification."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "The scope of 'history' and 'prior recorded values' is slightly broad, implying a full audit log without specifying retention or detail level."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs cover details, history, and linked records independently."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable based on the fields listed."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visibility of prior values and linked records is clear."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the concept of lineage for this context."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct aspects of lineage."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on attaching evidence to claims."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports the core constraint of auditability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The format, size, and nature of 'evidence' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate storage or upload mechanisms without knowing what 'evidence' entails."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "The term 'evidence' is undefined. It could mean file uploads (PDFs, images), hyperlinks, or text notes, leading to divergent implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 is independent, but AC2 and AC3 are closely related."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test adding evidence without knowing the supported formats or mechanisms."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visibility of evidence is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing file types, size limits, and validation for evidence."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC2 and AC3 artificially split the presence and absence of evidence into separate criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on the reconciliation process."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the pain point of manual spreadsheet reconciliation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user goal."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Reconciliation logic and matching criteria are a black box."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without defined rules for how supplier records match internal records."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "condition"
+            ],
+            "ambiguity_explanation": "The action of 'reconcile' lacks defined conditions. It is unclear what fields must match, what tolerances exist, or how discrepancies are handled."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs cover running, reviewing, and viewing matches."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "No objective rules defined for what constitutes a matched vs unmatched record."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Identification of matched/unmatched records is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing matching criteria, data tolerances, and error handling workflows."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct steps in the reconciliation workflow."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on generating a sustainability report."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports executive reporting stakeholders."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on delivering reporting outputs."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The contents, format, and aggregations of the 'sustainability report' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate report generation without knowing the required data points and layout."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "The term 'sustainability report' is too broad. It does not specify if this is a raw data export, an aggregated dashboard, or a formatted PDF."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs cover generation with and without data."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot verify the correctness of the report without knowing its expected structure and calculations."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Report generation and content visibility are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing report structure, export formats, and aggregation rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are logically separated."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Combines multiple filter types, but they belong to a single search/filter capability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI specifics included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for finding records quickly."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Filtering criteria are explicitly stated and map directly to previously defined attributes."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Highly estimable as standard list filtering."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The filtering criteria are explicitly stated and map directly to previously defined attributes."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each filter is tested independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Highly testable with clear inputs and outputs."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Filtered lists are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Does not explicitly mention combining filters, but adequately covers individual filters."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct filter applications."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 4,
+          "issue": "No explicit contradictions, though lack of clarity on partial allocations could cause integration issues later."
+        },
+        "unique": {
+          "score": 5,
+          "issue": "Each story covers a distinct functional area without duplication."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow the standard Connextra template consistently."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: linking, matching, reconciling, and reporting all depend on the creation of credit records in Story 1."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist, specifically regarding how to handle messy supplier data and partial-period matching, which were noted as constraints."
+        },
+        "set_overall_score": 3
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

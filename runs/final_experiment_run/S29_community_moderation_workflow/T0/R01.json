@@ -1,0 +1,1280 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S29_community_moderation_workflow",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:49:18.635215+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S29_community_moderation_workflow",
+    "problem": {
+      "title": "Community Content Moderation Workflow",
+      "problem_statement": "A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.",
+      "constraints": [
+        "context affects interpretation heavily",
+        "false positives can frustrate users",
+        "harmful content may spread quickly",
+        "policies evolve over time"
+      ],
+      "stakeholder_notes": [
+        "moderators",
+        "policy team",
+        "users",
+        "trust and safety leadership"
+      ],
+      "extra": {
+        "industry": "Consumer Apps",
+        "difficulty": "high",
+        "problem_type": [
+          "moderation",
+          "triage",
+          "policy enforcement"
+        ],
+        "system_context": "The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure.",
+        "success_metrics": [
+          "faster harmful content review",
+          "better triage precision",
+          "more consistent policy application",
+          "lower moderator overload"
+        ],
+        "ambiguity_triggers": [
+          "what content should be auto-flagged",
+          "how severity should be ranked",
+          "when contextual ambiguity requires escalation"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P29",
+      "name": "Aarav Menon",
+      "description": "Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.",
+      "goals": [
+        "protect user safety",
+        "maintain consistency",
+        "improve review efficiency",
+        "handle edge cases clearly"
+      ],
+      "constraints": [
+        "high queue volumes",
+        "emotional toll",
+        "policy ambiguity in edge cases"
+      ],
+      "domain_context": {
+        "role": "Online Community Moderator",
+        "decision_style": "policy-guided and context-sensitive",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers transparent escalation rules",
+          "is wary of simplistic keyword flagging"
+        ],
+        "pain_points": [
+          "backlog growth",
+          "unclear edge-case handling",
+          "inconsistent outcomes"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As an online community moderator, I want content to be flagged when it matches moderation policy signals so that risky posts, comments, and reports enter review quickly.",
+      "acceptance_criteria": [
+        "Given a post, comment, or report contains policy signals, when it is processed, then it is marked as flagged for moderation review.",
+        "Given content does not match any policy signals, when it is processed, then it is not flagged automatically.",
+        "Given content is flagged, when it appears in the moderation queue, then the flag reason is visible to the moderator.",
+        "Given a report is received, when it is processed, then it is eligible to be flagged using the same moderation policy signals as posts and comments."
+      ],
+      "nfrs": [
+        "The flagging behavior must support high-volume content processing."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want flagged items to be prioritized by severity so that I can review the most harmful content first.",
+      "acceptance_criteria": [
+        "Given multiple flagged items are in the review queue, when the queue is displayed, then the items are ordered by severity.",
+        "Given two flagged items have different severity levels, when the moderator views the queue, then the higher severity item appears ahead of the lower severity item.",
+        "Given a flagged item's severity changes, when the queue refreshes, then the item's position updates according to the new severity.",
+        "Given a flagged item has no severity value, when the queue is displayed, then it is not placed ahead of items with defined higher severity."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want contextual signals to be visible on each flagged item so that I can interpret policy edge cases accurately.",
+      "acceptance_criteria": [
+        "Given a flagged item is opened, when the moderator views its details, then the relevant context used for moderation is displayed.",
+        "Given a flagged item includes surrounding conversation, when the moderator opens it, then the surrounding conversation is available in the review view.",
+        "Given a flagged item includes report information, when the moderator opens it, then the report details are visible in the review view.",
+        "Given a flagged item is reviewed, when context is present, then the moderator can see the context before making a moderation decision."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want edge-case content to be escalated for policy team review so that ambiguous cases are handled consistently.",
+      "acceptance_criteria": [
+        "Given a flagged item is contextually ambiguous, when it is reviewed, then it can be escalated for policy team review.",
+        "Given an item is escalated, when the queue is updated, then the item is marked as escalated.",
+        "Given an escalated item is assigned to policy team review, when the moderator returns to the queue, then the item remains distinguishable from unresolved standard reviews.",
+        "Given a non-ambiguous flagged item is reviewed, when no escalation is needed, then it is not marked as escalated."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want moderation decisions to reference the applicable policy so that I can apply rules consistently.",
+      "acceptance_criteria": [
+        "Given a flagged item is opened, when the moderator reviews it, then the applicable policy reference is visible.",
+        "Given a moderator makes a decision on a flagged item, when the decision is saved, then the selected policy reference is associated with that decision.",
+        "Given the same policy reference applies to multiple items, when they are reviewed, then the reference displayed for each item is consistent.",
+        "Given a decision is recorded, when the item is reopened later, then the previously applied policy reference is still visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want to distinguish auto-flagged items from manually reported items so that I can review them with the right level of caution.",
+      "acceptance_criteria": [
+        "Given an item is flagged automatically, when it appears in the queue, then it is labeled as auto-flagged.",
+        "Given an item is created from a user report, when it appears in the queue, then it is labeled as reported.",
+        "Given an item is both auto-flagged and reported, when it appears in the queue, then both sources are visible.",
+        "Given a moderator opens a queue item, when the item source is displayed, then the source label is part of the item details."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want reviewed items to be marked with the decision outcome so that I can track what has already been handled.",
+      "acceptance_criteria": [
+        "Given a flagged item has been reviewed, when the queue is refreshed, then the item shows its decision outcome.",
+        "Given a moderator completes a review decision, when the decision is saved, then the item moves out of the unreviewed state.",
+        "Given a reviewed item is reopened, when the moderator views it again, then the prior decision outcome is visible.",
+        "Given multiple items are reviewed, when the queue is filtered by review state, then reviewed and unreviewed items are distinguishable."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want the moderation queue to show only items that still need attention so that I can reduce backlog noise.",
+      "acceptance_criteria": [
+        "Given an item has been fully reviewed, when the queue is displayed, then it is not presented as needing attention.",
+        "Given an item is still awaiting review, when the queue is displayed, then it is presented as needing attention.",
+        "Given a moderator completes a review, when the queue updates, then the item is removed from the pending review set.",
+        "Given the queue contains reviewed and unreviewed items, when the moderator opens the review list, then the pending items are distinguishable from completed items."
+      ],
+      "nfrs": [
+        "The queue view should support lower moderator overload in high-volume operations."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with evolving rules.",
+      "acceptance_criteria": [
+        "Given a policy has been updated, when a flagged item is reviewed afterward, then the updated policy reference is available.",
+        "Given a moderation decision is made after a policy update, when the decision is saved, then it uses the currently applicable policy reference.",
+        "Given an item was reviewed before a policy update, when the moderator opens the item later, then the earlier decision remains recorded with its original policy reference.",
+        "Given a policy update exists, when the moderator reviews a new flagged item, then the updated policy is applied in the review view."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want harmful content to remain clearly identifiable during review so that I can minimize exposure while working through the queue.",
+      "acceptance_criteria": [
+        "Given a flagged item is identified as harmful, when it is shown in the moderation queue, then it is clearly marked as harmful content.",
+        "Given a harmful item is opened, when the moderator views it, then the harmful label remains visible in the review view.",
+        "Given multiple items are in the queue, when one is harmful content, then it is distinguishable from non-harmful items.",
+        "Given a harmful item is reviewed, when the moderator completes the review, then the item retains its harmful designation in the review history."
+      ],
+      "nfrs": [
+        "The review experience should help minimize harmful exposure for moderators."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S29_community_moderation_workflow",
+        "problem": {
+          "title": "Community Content Moderation Workflow",
+          "problem_statement": "A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.",
+          "constraints": [
+            "context affects interpretation heavily",
+            "false positives can frustrate users",
+            "harmful content may spread quickly",
+            "policies evolve over time"
+          ],
+          "stakeholder_notes": [
+            "moderators",
+            "policy team",
+            "users",
+            "trust and safety leadership"
+          ],
+          "success_metrics": [
+            "faster harmful content review",
+            "better triage precision",
+            "more consistent policy application",
+            "lower moderator overload"
+          ],
+          "ambiguity_triggers": [
+            "what content should be auto-flagged",
+            "how severity should be ranked",
+            "when contextual ambiguity requires escalation"
+          ],
+          "industry": "Consumer Apps",
+          "difficulty": "high",
+          "problem_type": [
+            "moderation",
+            "triage",
+            "policy enforcement"
+          ],
+          "system_context": "The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure."
+        },
+        "persona": {
+          "name": "Aarav Menon",
+          "description": "Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.",
+          "role": "Online Community Moderator",
+          "goals": [
+            "protect user safety",
+            "maintain consistency",
+            "improve review efficiency",
+            "handle edge cases clearly"
+          ],
+          "constraints": [
+            "high queue volumes",
+            "emotional toll",
+            "policy ambiguity in edge cases"
+          ],
+          "pain_points": [
+            "backlog growth",
+            "unclear edge-case handling",
+            "inconsistent outcomes"
+          ],
+          "decision_style": "policy-guided and context-sensitive",
+          "biases": [
+            "prefers transparent escalation rules",
+            "is wary of simplistic keyword flagging"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S29_community_moderation_workflow\",\n  \"problem\": {\n    \"title\": \"Community Content Moderation Workflow\",\n    \"problem_statement\": \"A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.\",\n    \"constraints\": [\n      \"context affects interpretation heavily\",\n      \"false positives can frustrate users\",\n      \"harmful content may spread quickly\",\n      \"policies evolve over time\"\n    ],\n    \"stakeholder_notes\": [\n      \"moderators\",\n      \"policy team\",\n      \"users\",\n      \"trust and safety leadership\"\n    ],\n    \"success_metrics\": [\n      \"faster harmful content review\",\n      \"better triage precision\",\n      \"more consistent policy application\",\n      \"lower moderator overload\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what content should be auto-flagged\",\n      \"how severity should be ranked\",\n      \"when contextual ambiguity requires escalation\"\n    ],\n    \"industry\": \"Consumer Apps\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"moderation\",\n      \"triage\",\n      \"policy enforcement\"\n    ],\n    \"system_context\": \"The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure.\"\n  },\n  \"persona\": {\n    \"name\": \"Aarav Menon\",\n    \"description\": \"Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.\",\n    \"role\": \"Online Community Moderator\",\n    \"goals\": [\n      \"protect user safety\",\n      \"maintain consistency\",\n      \"improve review efficiency\",\n      \"handle edge cases clearly\"\n    ],\n    \"constraints\": [\n      \"high queue volumes\",\n      \"emotional toll\",\n      \"policy ambiguity in edge cases\"\n    ],\n    \"pain_points\": [\n      \"backlog growth\",\n      \"unclear edge-case handling\",\n      \"inconsistent outcomes\"\n    ],\n    \"decision_style\": \"policy-guided and context-sensitive\",\n    \"biases\": [\n      \"prefers transparent escalation rules\",\n      \"is wary of simplistic keyword flagging\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches moderation policy signals so that risky posts, comments, and reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report contains policy signals, when it is processed, then it is marked as flagged for moderation review.\",\"Given content does not match any policy signals, when it is processed, then it is not flagged automatically.\",\"Given content is flagged, when it appears in the moderation queue, then the flag reason is visible to the moderator.\",\"Given a report is received, when it is processed, then it is eligible to be flagged using the same moderation policy signals as posts and comments.\"],\"nfrs\":[\"The flagging behavior must support high-volume content processing.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that I can review the most harmful content first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the review queue, when the queue is displayed, then the items are ordered by severity.\",\"Given two flagged items have different severity levels, when the moderator views the queue, then the higher severity item appears ahead of the lower severity item.\",\"Given a flagged item's severity changes, when the queue refreshes, then the item's position updates according to the new severity.\",\"Given a flagged item has no severity value, when the queue is displayed, then it is not placed ahead of items with defined higher severity.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want contextual signals to be visible on each flagged item so that I can interpret policy edge cases accurately.\",\"acceptance_criteria\":[\"Given a flagged item is opened, when the moderator views its details, then the relevant context used for moderation is displayed.\",\"Given a flagged item includes surrounding conversation, when the moderator opens it, then the surrounding conversation is available in the review view.\",\"Given a flagged item includes report information, when the moderator opens it, then the report details are visible in the review view.\",\"Given a flagged item is reviewed, when context is present, then the moderator can see the context before making a moderation decision.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want edge-case content to be escalated for policy team review so that ambiguous cases are handled consistently.\",\"acceptance_criteria\":[\"Given a flagged item is contextually ambiguous, when it is reviewed, then it can be escalated for policy team review.\",\"Given an item is escalated, when the queue is updated, then the item is marked as escalated.\",\"Given an escalated item is assigned to policy team review, when the moderator returns to the queue, then the item remains distinguishable from unresolved standard reviews.\",\"Given a non-ambiguous flagged item is reviewed, when no escalation is needed, then it is not marked as escalated.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want moderation decisions to reference the applicable policy so that I can apply rules consistently.\",\"acceptance_criteria\":[\"Given a flagged item is opened, when the moderator reviews it, then the applicable policy reference is visible.\",\"Given a moderator makes a decision on a flagged item, when the decision is saved, then the selected policy reference is associated with that decision.\",\"Given the same policy reference applies to multiple items, when they are reviewed, then the reference displayed for each item is consistent.\",\"Given a decision is recorded, when the item is reopened later, then the previously applied policy reference is still visible.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to distinguish auto-flagged items from manually reported items so that I can review them with the right level of caution.\",\"acceptance_criteria\":[\"Given an item is flagged automatically, when it appears in the queue, then it is labeled as auto-flagged.\",\"Given an item is created from a user report, when it appears in the queue, then it is labeled as reported.\",\"Given an item is both auto-flagged and reported, when it appears in the queue, then both sources are visible.\",\"Given a moderator opens a queue item, when the item source is displayed, then the source label is part of the item details.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want reviewed items to be marked with the decision outcome so that I can track what has already been handled.\",\"acceptance_criteria\":[\"Given a flagged item has been reviewed, when the queue is refreshed, then the item shows its decision outcome.\",\"Given a moderator completes a review decision, when the decision is saved, then the item moves out of the unreviewed state.\",\"Given a reviewed item is reopened, when the moderator views it again, then the prior decision outcome is visible.\",\"Given multiple items are reviewed, when the queue is filtered by review state, then reviewed and unreviewed items are distinguishable.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want the moderation queue to show only items that still need attention so that I can reduce backlog noise.\",\"acceptance_criteria\":[\"Given an item has been fully reviewed, when the queue is displayed, then it is not presented as needing attention.\",\"Given an item is still awaiting review, when the queue is displayed, then it is presented as needing attention.\",\"Given a moderator completes a review, when the queue updates, then the item is removed from the pending review set.\",\"Given the queue contains reviewed and unreviewed items, when the moderator opens the review list, then the pending items are distinguishable from completed items.\"],\"nfrs\":[\"The queue view should support lower moderator overload in high-volume operations.\"]},{\"user_story\":\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with evolving rules.\",\"acceptance_criteria\":[\"Given a policy has been updated, when a flagged item is reviewed afterward, then the updated policy reference is available.\",\"Given a moderation decision is made after a policy update, when the decision is saved, then it uses the currently applicable policy reference.\",\"Given an item was reviewed before a policy update, when the moderator opens the item later, then the earlier decision remains recorded with its original policy reference.\",\"Given a policy update exists, when the moderator reviews a new flagged item, then the updated policy is applied in the review view.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want harmful content to remain clearly identifiable during review so that I can minimize exposure while working through the queue.\",\"acceptance_criteria\":[\"Given a flagged item is identified as harmful, when it is shown in the moderation queue, then it is clearly marked as harmful content.\",\"Given a harmful item is opened, when the moderator views it, then the harmful label remains visible in the review view.\",\"Given multiple items are in the queue, when one is harmful content, then it is distinguishable from non-harmful items.\",\"Given a harmful item is reviewed, when the moderator completes the review, then the item retains its harmful designation in the review history.\"],\"nfrs\":[\"The review experience should help minimize harmful exposure for moderators.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches moderation policy signals so that risky posts, comments, and reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report contains policy signals, when it is processed, then it is marked as flagged for moderation review.\",\"Given content does not match any policy signals, when it is processed, then it is not flagged automatically.\",\"Given content is flagged, when it appears in the moderation queue, then the flag reason is visible to the moderator.\",\"Given a report is received, when it is processed, then it is eligible to be flagged using the same moderation policy signals as posts and comments.\"],\"nfrs\":[\"The flagging behavior must support high-volume content processing.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that I can review the most harmful content first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the review queue, when the queue is displayed, then the items are ordered by severity.\",\"Given two flagged items have different severity levels, when the moderator views the queue, then the higher severity item appears ahead of the lower severity item.\",\"Given a flagged item's severity changes, when the queue refreshes, then the item's position updates according to the new severity.\",\"Given a flagged item has no severity value, when the queue is displayed, then it is not placed ahead of items with defined higher severity.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want contextual signals to be visible on each flagged item so that I can interpret policy edge cases accurately.\",\"acceptance_criteria\":[\"Given a flagged item is opened, when the moderator views its details, then the relevant context used for moderation is displayed.\",\"Given a flagged item includes surrounding conversation, when the moderator opens it, then the surrounding conversation is available in the review view.\",\"Given a flagged item includes report information, when the moderator opens it, then the report details are visible in the review view.\",\"Given a flagged item is reviewed, when context is present, then the moderator can see the context before making a moderation decision.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want edge-case content to be escalated for policy team review so that ambiguous cases are handled consistently.\",\"acceptance_criteria\":[\"Given a flagged item is contextually ambiguous, when it is reviewed, then it can be escalated for policy team review.\",\"Given an item is escalated, when the queue is updated, then the item is marked as escalated.\",\"Given an escalated item is assigned to policy team review, when the moderator returns to the queue, then the item remains distinguishable from unresolved standard reviews.\",\"Given a non-ambiguous flagged item is reviewed, when no escalation is needed, then it is not marked as escalated.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want moderation decisions to reference the applicable policy so that I can apply rules consistently.\",\"acceptance_criteria\":[\"Given a flagged item is opened, when the moderator reviews it, then the applicable policy reference is visible.\",\"Given a moderator makes a decision on a flagged item, when the decision is saved, then the selected policy reference is associated with that decision.\",\"Given the same policy reference applies to multiple items, when they are reviewed, then the reference displayed for each item is consistent.\",\"Given a decision is recorded, when the item is reopened later, then the previously applied policy reference is still visible.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to distinguish auto-flagged items from manually reported items so that I can review them with the right level of caution.\",\"acceptance_criteria\":[\"Given an item is flagged automatically, when it appears in the queue, then it is labeled as auto-flagged.\",\"Given an item is created from a user report, when it appears in the queue, then it is labeled as reported.\",\"Given an item is both auto-flagged and reported, when it appears in the queue, then both sources are visible.\",\"Given a moderator opens a queue item, when the item source is displayed, then the source label is part of the item details.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want reviewed items to be marked with the decision outcome so that I can track what has already been handled.\",\"acceptance_criteria\":[\"Given a flagged item has been reviewed, when the queue is refreshed, then the item shows its decision outcome.\",\"Given a moderator completes a review decision, when the decision is saved, then the item moves out of the unreviewed state.\",\"Given a reviewed item is reopened, when the moderator views it again, then the prior decision outcome is visible.\",\"Given multiple items are reviewed, when the queue is filtered by review state, then reviewed and unreviewed items are distinguishable.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want the moderation queue to show only items that still need attention so that I can reduce backlog noise.\",\"acceptance_criteria\":[\"Given an item has been fully reviewed, when the queue is displayed, then it is not presented as needing attention.\",\"Given an item is still awaiting review, when the queue is displayed, then it is presented as needing attention.\",\"Given a moderator completes a review, when the queue updates, then the item is removed from the pending review set.\",\"Given the queue contains reviewed and unreviewed items, when the moderator opens the review list, then the pending items are distinguishable from completed items.\"],\"nfrs\":[\"The queue view should support lower moderator overload in high-volume operations.\"]},{\"user_story\":\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with evolving rules.\",\"acceptance_criteria\":[\"Given a policy has been updated, when a flagged item is reviewed afterward, then the updated policy reference is available.\",\"Given a moderation decision is made after a policy update, when the decision is saved, then it uses the currently applicable policy reference.\",\"Given an item was reviewed before a policy update, when the moderator opens the item later, then the earlier decision remains recorded with its original policy reference.\",\"Given a policy update exists, when the moderator reviews a new flagged item, then the updated policy is applied in the review view.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want harmful content to remain clearly identifiable during review so that I can minimize exposure while working through the queue.\",\"acceptance_criteria\":[\"Given a flagged item is identified as harmful, when it is shown in the moderation queue, then it is clearly marked as harmful content.\",\"Given a harmful item is opened, when the moderator views it, then the harmful label remains visible in the review view.\",\"Given multiple items are in the queue, when one is harmful content, then it is distinguishable from non-harmful items.\",\"Given a harmful item is reviewed, when the moderator completes the review, then the item retains its harmful designation in the review history.\"],\"nfrs\":[\"The review experience should help minimize harmful exposure for moderators.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches moderation policy signals so that risky posts, comments, and reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report contains policy signals, when it is processed, then it is marked as flagged for moderation review.\",\"Given content does not match any policy signals, when it is processed, then it is not flagged automatically.\",\"Given content is flagged, when it appears in the moderation queue, then the flag reason is visible to the moderator.\",\"Given a report is received, when it is processed, then it is eligible to be flagged using the same moderation policy signals as posts and comments.\"],\"nfrs\":[\"The flagging behavior must support high-volume content processing.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that I can review the most harmful content first.\",\"acceptance_criteria\":[\"Given m",
+      "usage": {
+        "prompt_tokens": 895,
+        "completion_tokens": 1470,
+        "total_tokens": 2365
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5920,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 895,
+    "completion_tokens": 1470,
+    "total_tokens": 2365,
+    "latency_ms": 5920
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "The term 'policy signals' is referentially ambiguous, and the condition for flagging is undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "quantitative"
+        ],
+        "rationale": "The term 'severity' lacks a defined quantitative scale or referential logic.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "The scope and exact data entities comprising 'contextual signals' are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "The condition 'contextually ambiguous' is subjective and lacks clear criteria.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor referential ambiguity on the source system for 'applicable policy'.",
+        "overall": 4
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "Clear and unambiguous distinction between auto-flagged and reported items.",
+        "overall": 5
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The specific options for 'decision outcome' are not defined.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "Minor scope ambiguity on what constitutes 'needing attention'.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "temporal"
+        ],
+        "rationale": "Referential and temporal ambiguity regarding how policy versions are tracked over time.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "The condition and definition for 'harmful content' are entirely undefined.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Flags multiple content types (posts, comments, reports), but acceptable as a single flagging capability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative or implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for moderation triage."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than system design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Policy signals' is an undefined core domain boundary."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the integration targets or logic for policy signals."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "The term 'policy signals' is referentially ambiguous, and the condition for flagging is undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC4 slightly overlaps with AC1 regarding reports."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Policy signals' cannot be objectively tested without a clear definition."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Flag reason is visibly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definition of what constitutes a signal."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are mostly distinct."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on prioritizing by severity."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear value in reviewing harmful content first."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Severity' calculation logic is an undefined domain boundary."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Severity assignment is a hidden dependency, and ACs are fragmented."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The term 'severity' lacks a defined quantitative scale or referential logic."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1 and AC2 represent the exact same sorting condition."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test sorting accurately without knowing how severity is assigned."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Queue ordering is highly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing criteria on how severity is determined."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "The sorting scenario is artificially split across multiple lines."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on displaying context."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps moderators interpret edge cases."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of context visibility."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Contextual signals' and 'relevant context' are undefined data entities."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Scope of context is undefined, and ACs are fragmented."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "The scope and exact data entities comprising 'contextual signals' are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC4 overlap significantly in intent."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Relevant context' is subjective and not objectively testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Context display is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to define all types of context."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Different types of context are artificially split into separate ACs."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on escalation."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides a clear path for edge cases."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need for consistent handling."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Contextually ambiguous' relies on subjective interpretation."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Relies on manual moderator judgment, making scope slightly unclear."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "The condition 'contextually ambiguous' is subjective and lacks clear criteria."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct states of escalation."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Subjective condition makes objective pass/fail difficult for testers."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Escalation markers are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the escalation workflow adequately."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on referencing policies."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensures consistent rule application."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding where 'applicable policy' is sourced from."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, assuming a policy list exists."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor referential ambiguity on the source system for 'applicable policy'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Easily testable if policies are provided."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Policy references are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the association of policies to decisions."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on distinguishing item sources."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps moderators apply the right level of caution."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear distinction between auto-flagged and reported."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Highly estimable UI labeling task."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "Clear and unambiguous distinction between auto-flagged and reported items."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion tests a distinct source combination."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Highly testable with clear inputs and outputs."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Labels are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers all source permutations."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and necessary."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on marking decision outcomes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Allows tracking of handled items."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Decision outcome' is slightly vague regarding available options."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Estimable, though specific outcomes need definition."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The specific options for 'decision outcome' are not defined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different aspects of outcome visibility."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once outcomes are defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Outcomes are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the lifecycle of a decision outcome."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on filtering the queue."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Reduces backlog noise effectively."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor scope ambiguity on what constitutes 'needing attention'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Estimability is penalized due to severe AC fragmentation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "Minor scope ambiguity on what constitutes 'needing attention'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1, AC2, and AC3 are essentially the same rule stated differently."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable filtering logic."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Queue visibility is clear."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the filtering requirement."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Highly fragmented ACs describing the exact same filtering behavior."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on policy updates."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensures decisions align with evolving rules."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Policy updates' implies a versioning system that is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Depends heavily on an undefined policy management system."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "temporal"
+            ],
+            "ambiguity_explanation": "Referential and temporal ambiguity regarding how policy versions are tracked over time."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different temporal states of policy updates."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable if a versioning system exists."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Policy versions are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers historical and current policy application."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are distinct."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on identifying harmful content."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps minimize exposure to harmful content."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Harmful content' is an undefined domain boundary."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Undefined criteria for 'harmful' and fragmented ACs."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "The condition and definition for 'harmful content' are entirely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1, AC2, and AC3 repeat the exact same visibility requirement."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test without knowing what makes content harmful."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Harmful markers are visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definition of harmful content."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Visibility requirement is artificially split across multiple lines."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 10's 'harmful content' and Story 2's 'severity' overlap and may conflict in prioritization logic."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 7 and 8 overlap significantly on queue filtering and state management."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow a consistent template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies on policy management, severity calculation, and the flagging engine."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist, such as policy management, severity rules, and signal definitions."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

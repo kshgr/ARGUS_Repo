@@ -1,0 +1,1465 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S22_it_service_desk_prioritization",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T17:37:42.836747+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S22_it_service_desk_prioritization",
+    "problem": {
+      "title": "Enterprise IT Service Desk Prioritization",
+      "problem_statement": "An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.",
+      "constraints": [
+        "ticket descriptions are inconsistent",
+        "business impact may be unclear at submission time",
+        "multiple teams own overlapping areas",
+        "SLA breaches damage trust"
+      ],
+      "stakeholder_notes": [
+        "service desk agents",
+        "resolver teams",
+        "employees",
+        "ITSM managers"
+      ],
+      "extra": {
+        "industry": "Enterprise SaaS and IT",
+        "difficulty": "medium",
+        "problem_type": [
+          "ticket routing",
+          "prioritization",
+          "SLA management"
+        ],
+        "system_context": "The service desk supports employees across business units and receives incidents and requests through email, chat, and forms.",
+        "success_metrics": [
+          "faster first response",
+          "better routing accuracy",
+          "fewer SLA breaches",
+          "higher employee satisfaction"
+        ],
+        "ambiguity_triggers": [
+          "how urgency and impact combine",
+          "whether users can self-set priority",
+          "how ownership conflicts should be handled"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P22",
+      "name": "Samir Kapoor",
+      "description": "ITSM process owner responsible for incident and request management across a global enterprise support environment.",
+      "goals": [
+        "improve routing accuracy",
+        "protect SLA health",
+        "clarify ownership",
+        "reduce ticket bounce"
+      ],
+      "constraints": [
+        "varied intake channels",
+        "incomplete tickets",
+        "distributed support teams"
+      ],
+      "domain_context": {
+        "role": "ITSM Process Owner",
+        "decision_style": "process-heavy and efficiency-minded",
+        "technical_level": "high",
+        "biases": [
+          "prefers strong categorization standards",
+          "wants measurable prioritization logic"
+        ],
+        "pain_points": [
+          "misrouted tickets",
+          "subjective priority setting",
+          "slow reassignment chains"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.",
+      "acceptance_criteria": [
+        "Given a new ticket is submitted through email, chat, or a form, when the ticket is processed, then the ticket is assigned a ticket category.",
+        "Given a ticket description is inconsistent, when the classifier processes the ticket, then the ticket still has a category value recorded.",
+        "Given a ticket has already been classified, when a service desk agent views the ticket, then the assigned category is displayed on the ticket.",
+        "Given a ticket is updated with new details, when the updated ticket is reprocessed, then the category is updated to reflect the new information."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.",
+      "acceptance_criteria": [
+        "Given a ticket has an urgency value and a business impact value, when priority is calculated, then the ticket is assigned a priority.",
+        "Given a ticket is submitted and business impact is unclear, when the ticket is processed, then the ticket can still be prioritized using the available information.",
+        "Given two tickets have different urgency and business impact values, when priority is calculated, then the resulting priorities follow the configured prioritization logic.",
+        "Given a ticket priority is displayed to a service desk agent, when the agent opens the ticket, then the urgency and business impact values used for prioritization are visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.",
+      "acceptance_criteria": [
+        "Given a ticket has a category, when routing runs, then the ticket is assigned to a resolver group.",
+        "Given a ticket is submitted through any supported intake channel, when routing runs, then the routing outcome is available on the ticket.",
+        "Given a ticket is assigned to a resolver group, when a resolver team opens the ticket queue, then the ticket appears in that resolver group's queue.",
+        "Given a ticket is reclassified, when routing runs again, then the assigned resolver group can change to match the updated classification."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a service desk agent, I want the system to flag overlapping resolver group ownership on a ticket so that I can identify routing conflicts quickly.",
+      "acceptance_criteria": [
+        "Given a ticket matches more than one resolver group ownership area, when routing is attempted, then the ticket is flagged as having overlapping ownership.",
+        "Given a ticket is flagged as having overlapping ownership, when a service desk agent opens the ticket, then the conflicting ownership is visible.",
+        "Given a ticket has overlapping ownership, when the ticket is routed, then the ticket remains available for an ownership decision before final assignment.",
+        "Given overlapping ownership is resolved, when the ticket is rerouted, then the ticket is assigned to one resolver group."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.",
+      "acceptance_criteria": [
+        "Given a ticket is submitted without clear business impact, when the ticket is processed, then the ticket is marked as having unclear business impact.",
+        "Given a ticket is marked as having unclear business impact, when a service desk agent views the ticket, then the impact status is visible.",
+        "Given a ticket with unclear business impact is later updated, when business impact becomes clear, then the unclear status can be removed.",
+        "Given a ticket has unclear business impact, when prioritization runs, then the ticket still receives a priority outcome."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.",
+      "acceptance_criteria": [
+        "Given a ticket is assigned to a resolver group, when the assignment is made, then the routing decision is stored with the ticket.",
+        "Given a ticket is reassigned, when the reassignment occurs, then the previous and new resolver group assignments are retained in the ticket history.",
+        "Given a ticket is viewed by an ITSM manager, when the history is opened, then the routing changes are visible.",
+        "Given a ticket is routed incorrectly and then corrected, when the ticket history is reviewed, then the misroute and correction are both traceable."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.",
+      "acceptance_criteria": [
+        "Given a ticket has been prioritized, when the ticket is opened, then the priority is displayed.",
+        "Given a ticket has been routed, when the ticket is opened, then the assigned resolver group is displayed.",
+        "Given a ticket has not yet been prioritized, when the ticket is opened, then the ticket shows that prioritization is pending.",
+        "Given a ticket has not yet been routed, when the ticket is opened, then the ticket shows that routing is pending."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.",
+      "acceptance_criteria": [
+        "Given a ticket is approaching its SLA due time, when the ticket is evaluated, then the ticket shows an SLA risk indicator.",
+        "Given a ticket already has an SLA breach, when the ticket is viewed, then the breach status is visible.",
+        "Given a ticket's priority changes, when SLA risk is recalculated, then the SLA risk indicator can change.",
+        "Given a service desk agent opens a ticket with SLA risk, when the ticket is displayed, then the SLA risk is visible on the ticket."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want the system to determine ticket priority rather than allowing end users to set it so that prioritization stays consistent.",
+      "acceptance_criteria": [
+        "Given an employee submits a ticket, when the ticket is created, then the system determines the priority from the prioritization logic.",
+        "Given a ticket is created, when the employee views the submitted ticket, then the priority shown matches the system-assigned priority.",
+        "Given a ticket is processed by the service desk, when the priority is reviewed, then it can be changed only through the prioritization logic and not by arbitrary user entry.",
+        "Given a ticket is submitted through email, chat, or a form, when priority is assigned, then the same prioritization logic is used for each intake channel."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.",
+      "acceptance_criteria": [
+        "Given an employee submits a ticket by email, when the ticket is created, then the ticket enters the service desk queue.",
+        "Given an employee submits a ticket by chat, when the ticket is created, then the ticket enters the service desk queue.",
+        "Given an employee submits a ticket through a form, when the ticket is created, then the ticket enters the service desk queue."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S22_it_service_desk_prioritization",
+        "problem": {
+          "title": "Enterprise IT Service Desk Prioritization",
+          "problem_statement": "An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.",
+          "constraints": [
+            "ticket descriptions are inconsistent",
+            "business impact may be unclear at submission time",
+            "multiple teams own overlapping areas",
+            "SLA breaches damage trust"
+          ],
+          "stakeholder_notes": [
+            "service desk agents",
+            "resolver teams",
+            "employees",
+            "ITSM managers"
+          ],
+          "success_metrics": [
+            "faster first response",
+            "better routing accuracy",
+            "fewer SLA breaches",
+            "higher employee satisfaction"
+          ],
+          "ambiguity_triggers": [
+            "how urgency and impact combine",
+            "whether users can self-set priority",
+            "how ownership conflicts should be handled"
+          ],
+          "industry": "Enterprise SaaS and IT",
+          "difficulty": "medium",
+          "problem_type": [
+            "ticket routing",
+            "prioritization",
+            "SLA management"
+          ],
+          "system_context": "The service desk supports employees across business units and receives incidents and requests through email, chat, and forms."
+        },
+        "persona": {
+          "name": "Samir Kapoor",
+          "description": "ITSM process owner responsible for incident and request management across a global enterprise support environment.",
+          "role": "ITSM Process Owner",
+          "goals": [
+            "improve routing accuracy",
+            "protect SLA health",
+            "clarify ownership",
+            "reduce ticket bounce"
+          ],
+          "constraints": [
+            "varied intake channels",
+            "incomplete tickets",
+            "distributed support teams"
+          ],
+          "pain_points": [
+            "misrouted tickets",
+            "subjective priority setting",
+            "slow reassignment chains"
+          ],
+          "decision_style": "process-heavy and efficiency-minded",
+          "biases": [
+            "prefers strong categorization standards",
+            "wants measurable prioritization logic"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S22_it_service_desk_prioritization\",\n  \"problem\": {\n    \"title\": \"Enterprise IT Service Desk Prioritization\",\n    \"problem_statement\": \"An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.\",\n    \"constraints\": [\n      \"ticket descriptions are inconsistent\",\n      \"business impact may be unclear at submission time\",\n      \"multiple teams own overlapping areas\",\n      \"SLA breaches damage trust\"\n    ],\n    \"stakeholder_notes\": [\n      \"service desk agents\",\n      \"resolver teams\",\n      \"employees\",\n      \"ITSM managers\"\n    ],\n    \"success_metrics\": [\n      \"faster first response\",\n      \"better routing accuracy\",\n      \"fewer SLA breaches\",\n      \"higher employee satisfaction\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how urgency and impact combine\",\n      \"whether users can self-set priority\",\n      \"how ownership conflicts should be handled\"\n    ],\n    \"industry\": \"Enterprise SaaS and IT\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"ticket routing\",\n      \"prioritization\",\n      \"SLA management\"\n    ],\n    \"system_context\": \"The service desk supports employees across business units and receives incidents and requests through email, chat, and forms.\"\n  },\n  \"persona\": {\n    \"name\": \"Samir Kapoor\",\n    \"description\": \"ITSM process owner responsible for incident and request management across a global enterprise support environment.\",\n    \"role\": \"ITSM Process Owner\",\n    \"goals\": [\n      \"improve routing accuracy\",\n      \"protect SLA health\",\n      \"clarify ownership\",\n      \"reduce ticket bounce\"\n    ],\n    \"constraints\": [\n      \"varied intake channels\",\n      \"incomplete tickets\",\n      \"distributed support teams\"\n    ],\n    \"pain_points\": [\n      \"misrouted tickets\",\n      \"subjective priority setting\",\n      \"slow reassignment chains\"\n    ],\n    \"decision_style\": \"process-heavy and efficiency-minded\",\n    \"biases\": [\n      \"prefers strong categorization standards\",\n      \"wants measurable prioritization logic\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, When the ticket is processed, Then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, When the classifier processes the ticket, Then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, When the ticket is viewed by a service desk agent, Then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, When the updated ticket is reprocessed, Then the category can be updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business impact value, When priority is calculated, Then the ticket is assigned a priority.\",\"Given a ticket is submitted and business impact is unclear, When the ticket is processed, Then the ticket can still be prioritized using the available information.\",\"Given two tickets have different urgency and business impact values, When priority is calculated, Then the resulting priorities are ordered according to the configured prioritization logic.\",\"Given a ticket priority is displayed to a service desk agent, When the agent opens the ticket, Then the urgency and business impact values used for prioritization are visible.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\",\"acceptance_criteria\":[\"Given a ticket has a category, When routing runs, Then the ticket is assigned to a resolver group.\",\"Given a ticket is submitted through any supported intake channel, When routing runs, Then the routing outcome is available on the ticket.\",\"Given a ticket is assigned to a resolver group, When a resolver team opens the ticket queue, Then the ticket appears in that resolver group's queue.\",\"Given a ticket is reclassified, When routing runs again, Then the assigned resolver group can change to match the updated classification.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want to see when a ticket has overlapping ownership so that I can resolve routing conflicts quickly.\",\"acceptance_criteria\":[\"Given a ticket matches more than one resolver group ownership area, When routing is attempted, Then the ticket is flagged as having overlapping ownership.\",\"Given a ticket is flagged as having overlapping ownership, When a service desk agent opens the ticket, Then the conflicting ownership is visible.\",\"Given a ticket has overlapping ownership, When the ticket is routed, Then the ticket remains available for an ownership decision before final assignment.\",\"Given overlapping ownership is resolved, When the ticket is rerouted, Then the ticket is assigned to one resolver group.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\",\"acceptance_criteria\":[\"Given a ticket is submitted without clear business impact, When the ticket is processed, Then the ticket is marked as having unclear business impact.\",\"Given a ticket is marked as having unclear business impact, When a service desk agent views the ticket, Then the impact status is visible.\",\"Given a ticket with unclear business impact is later updated, When business impact becomes clear, Then the unclear status can be removed.\",\"Given a ticket has unclear business impact, When prioritization runs, Then the ticket still receives a priority outcome.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\",\"acceptance_criteria\":[\"Given a ticket is assigned to a resolver group, When the assignment is made, Then the routing decision is stored with the ticket.\",\"Given a ticket is reassigned, When the reassignment occurs, Then the previous and new resolver group assignments are retained in the ticket history.\",\"Given a ticket is viewed by an ITSM manager, When the history is opened, Then the routing changes are visible.\",\"Given a ticket is routed incorrectly and then corrected, When the ticket history is reviewed, Then the misroute and correction are both traceable.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\",\"acceptance_criteria\":[\"Given a ticket has been prioritized, When the ticket is opened, Then the priority is displayed.\",\"Given a ticket has been routed, When the ticket is opened, Then the assigned resolver group is displayed.\",\"Given a ticket has not yet been prioritized, When the ticket is opened, Then the ticket shows that prioritization is pending.\",\"Given a ticket has not yet been routed, When the ticket is opened, Then the ticket shows that routing is pending.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\",\"acceptance_criteria\":[\"Given a ticket is approaching its SLA due time, When the ticket is evaluated, Then the ticket shows an SLA risk indicator.\",\"Given a ticket already has an SLA breach, When the ticket is viewed, Then the breach status is visible.\",\"Given a ticket's priority changes, When SLA risk is recalculated, Then the SLA risk indicator can change.\",\"Given a service desk agent opens a ticket with SLA risk, When the ticket is displayed, Then the SLA risk is visible on the ticket.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to allow priority to be derived rather than manually set by end users so that prioritization stays consistent.\",\"acceptance_criteria\":[\"Given an employee submits a ticket, When the ticket is created, Then the system determines the priority from the prioritization logic.\",\"Given a ticket is created, When the employee views the submitted ticket, Then the priority shown matches the system-assigned priority.\",\"Given a ticket is processed by the service desk, When the priority is reviewed, Then it can be changed only through the prioritization logic and not by arbitrary user entry.\",\"Given a ticket is submitted through email, chat, or a form, When priority is assigned, Then the same prioritization logic is used for each intake channel.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\",\"acceptance_criteria\":[\"Given an employee submits a ticket by email, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given an employee submits a ticket by chat, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given an employee submits a ticket through a form, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given a ticket is submitted through any supported intake channel, When it is processed, Then it can be classified, prioritized, and routed.\"],\"nfrs\":[]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, When the ticket is processed, Then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, When the classifier processes the ticket, Then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, When the ticket is viewed by a service desk agent, Then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, When the updated ticket is reprocessed, Then the category can be updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business impact value, When priority is calculated, Then the ticket is assigned a priority.\",\"Given a ticket is submitted and business impact is unclear, When the ticket is processed, Then the ticket can still be prioritized using the available information.\",\"Given two tickets have different urgency and business impact values, When priority is calculated, Then the resulting priorities are ordered according to the configured prioritization logic.\",\"Given a ticket priority is displayed to a service desk agent, When the agent opens the ticket, Then the urgency and business impact values used for prioritization are visible.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\",\"acceptance_criteria\":[\"Given a ticket has a category, When routing runs, Then the ticket is assigned to a resolver group.\",\"Given a ticket is submitted through any supported intake channel, When routing runs, Then the routing outcome is available on the ticket.\",\"Given a ticket is assigned to a resolver group, When a resolver team opens the ticket queue, Then the ticket appears in that resolver group's queue.\",\"Given a ticket is reclassified, When routing runs again, Then the assigned resolver group can change to match the updated classification.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want to see when a ticket has overlapping ownership so that I can resolve routing conflicts quickly.\",\"acceptance_criteria\":[\"Given a ticket matches more than one resolver group ownership area, When routing is attempted, Then the ticket is flagged as having overlapping ownership.\",\"Given a ticket is flagged as having overlapping ownership, When a service desk agent opens the ticket, Then the conflicting ownership is visible.\",\"Given a ticket has overlapping ownership, When the ticket is routed, Then the ticket remains available for an ownership decision before final assignment.\",\"Given overlapping ownership is resolved, When the ticket is rerouted, Then the ticket is assigned to one resolver group.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\",\"acceptance_criteria\":[\"Given a ticket is submitted without clear business impact, When the ticket is processed, Then the ticket is marked as having unclear business impact.\",\"Given a ticket is marked as having unclear business impact, When a service desk agent views the ticket, Then the impact status is visible.\",\"Given a ticket with unclear business impact is later updated, When business impact becomes clear, Then the unclear status can be removed.\",\"Given a ticket has unclear business impact, When prioritization runs, Then the ticket still receives a priority outcome.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\",\"acceptance_criteria\":[\"Given a ticket is assigned to a resolver group, When the assignment is made, Then the routing decision is stored with the ticket.\",\"Given a ticket is reassigned, When the reassignment occurs, Then the previous and new resolver group assignments are retained in the ticket history.\",\"Given a ticket is viewed by an ITSM manager, When the history is opened, Then the routing changes are visible.\",\"Given a ticket is routed incorrectly and then corrected, When the ticket history is reviewed, Then the misroute and correction are both traceable.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\",\"acceptance_criteria\":[\"Given a ticket has been prioritized, When the ticket is opened, Then the priority is displayed.\",\"Given a ticket has been routed, When the ticket is opened, Then the assigned resolver group is displayed.\",\"Given a ticket has not yet been prioritized, When the ticket is opened, Then the ticket shows that prioritization is pending.\",\"Given a ticket has not yet been routed, When the ticket is opened, Then the ticket shows that routing is pending.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\",\"acceptance_criteria\":[\"Given a ticket is approaching its SLA due time, When the ticket is evaluated, Then the ticket shows an SLA risk indicator.\",\"Given a ticket already has an SLA breach, When the ticket is viewed, Then the breach status is visible.\",\"Given a ticket's priority changes, When SLA risk is recalculated, Then the SLA risk indicator can change.\",\"Given a service desk agent opens a ticket with SLA risk, When the ticket is displayed, Then the SLA risk is visible on the ticket.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to allow priority to be derived rather than manually set by end users so that prioritization stays consistent.\",\"acceptance_criteria\":[\"Given an employee submits a ticket, When the ticket is created, Then the system determines the priority from the prioritization logic.\",\"Given a ticket is created, When the employee views the submitted ticket, Then the priority shown matches the system-assigned priority.\",\"Given a ticket is processed by the service desk, When the priority is reviewed, Then it can be changed only through the prioritization logic and not by arbitrary user entry.\",\"Given a ticket is submitted through email, chat, or a form, When priority is assigned, Then the same prioritization logic is used for each intake channel.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\",\"acceptance_criteria\":[\"Given an employee submits a ticket by email, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given an employee submits a ticket by chat, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given an employee submits a ticket through a form, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given a ticket is submitted through any supported intake channel, When it is processed, Then it can be classified, prioritized, and routed.\"],\"nfrs\":[]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, When the ticket is processed, Then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, When the classifier processes the ticket, Then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, When the ticket is viewed by a service desk agent, Then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, When the updated ticket is reprocessed, Then the category can be updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and",
+      "usage": {
+        "prompt_tokens": 898,
+        "completion_tokens": 1473,
+        "total_tokens": 2371
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6186,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S22_it_service_desk_prioritization",
+        "problem": {
+          "title": "Enterprise IT Service Desk Prioritization",
+          "problem_statement": "An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.",
+          "constraints": [
+            "ticket descriptions are inconsistent",
+            "business impact may be unclear at submission time",
+            "multiple teams own overlapping areas",
+            "SLA breaches damage trust"
+          ],
+          "stakeholder_notes": [
+            "service desk agents",
+            "resolver teams",
+            "employees",
+            "ITSM managers"
+          ],
+          "success_metrics": [
+            "faster first response",
+            "better routing accuracy",
+            "fewer SLA breaches",
+            "higher employee satisfaction"
+          ],
+          "ambiguity_triggers": [
+            "how urgency and impact combine",
+            "whether users can self-set priority",
+            "how ownership conflicts should be handled"
+          ],
+          "industry": "Enterprise SaaS and IT",
+          "difficulty": "medium",
+          "problem_type": [
+            "ticket routing",
+            "prioritization",
+            "SLA management"
+          ],
+          "system_context": "The service desk supports employees across business units and receives incidents and requests through email, chat, and forms."
+        },
+        "persona": {
+          "name": "Samir Kapoor",
+          "description": "ITSM process owner responsible for incident and request management across a global enterprise support environment.",
+          "role": "ITSM Process Owner",
+          "goals": [
+            "improve routing accuracy",
+            "protect SLA health",
+            "clarify ownership",
+            "reduce ticket bounce"
+          ],
+          "constraints": [
+            "varied intake channels",
+            "incomplete tickets",
+            "distributed support teams"
+          ],
+          "pain_points": [
+            "misrouted tickets",
+            "subjective priority setting",
+            "slow reassignment chains"
+          ],
+          "decision_style": "process-heavy and efficiency-minded",
+          "biases": [
+            "prefers strong categorization standards",
+            "wants measurable prioritization logic"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, When the ticket is processed, Then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, When the classifier processes the ticket, Then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, When the ticket is viewed by a service desk agent, Then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, When the updated ticket is reprocessed, Then the category can be updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business impact value, When priority is calculated, Then the ticket is assigned a priority.\",\"Given a ticket is submitted and business impact is unclear, When the ticket is processed, Then the ticket can still be prioritized using the available information.\",\"Given two tickets have different urgency and business impact values, When priority is calculated, Then the resulting priorities are ordered according to the configured prioritization logic.\",\"Given a ticket priority is displayed to a service desk agent, When the agent opens the ticket, Then the urgency and business impact values used for prioritization are visible.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\",\"acceptance_criteria\":[\"Given a ticket has a category, When routing runs, Then the ticket is assigned to a resolver group.\",\"Given a ticket is submitted through any supported intake channel, When routing runs, Then the routing outcome is available on the ticket.\",\"Given a ticket is assigned to a resolver group, When a resolver team opens the ticket queue, Then the ticket appears in that resolver group's queue.\",\"Given a ticket is reclassified, When routing runs again, Then the assigned resolver group can change to match the updated classification.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want to see when a ticket has overlapping ownership so that I can resolve routing conflicts quickly.\",\"acceptance_criteria\":[\"Given a ticket matches more than one resolver group ownership area, When routing is attempted, Then the ticket is flagged as having overlapping ownership.\",\"Given a ticket is flagged as having overlapping ownership, When a service desk agent opens the ticket, Then the conflicting ownership is visible.\",\"Given a ticket has overlapping ownership, When the ticket is routed, Then the ticket remains available for an ownership decision before final assignment.\",\"Given overlapping ownership is resolved, When the ticket is rerouted, Then the ticket is assigned to one resolver group.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\",\"acceptance_criteria\":[\"Given a ticket is submitted without clear business impact, When the ticket is processed, Then the ticket is marked as having unclear business impact.\",\"Given a ticket is marked as having unclear business impact, When a service desk agent views the ticket, Then the impact status is visible.\",\"Given a ticket with unclear business impact is later updated, When business impact becomes clear, Then the unclear status can be removed.\",\"Given a ticket has unclear business impact, When prioritization runs, Then the ticket still receives a priority outcome.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\",\"acceptance_criteria\":[\"Given a ticket is assigned to a resolver group, When the assignment is made, Then the routing decision is stored with the ticket.\",\"Given a ticket is reassigned, When the reassignment occurs, Then the previous and new resolver group assignments are retained in the ticket history.\",\"Given a ticket is viewed by an ITSM manager, When the history is opened, Then the routing changes are visible.\",\"Given a ticket is routed incorrectly and then corrected, When the ticket history is reviewed, Then the misroute and correction are both traceable.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\",\"acceptance_criteria\":[\"Given a ticket has been prioritized, When the ticket is opened, Then the priority is displayed.\",\"Given a ticket has been routed, When the ticket is opened, Then the assigned resolver group is displayed.\",\"Given a ticket has not yet been prioritized, When the ticket is opened, Then the ticket shows that prioritization is pending.\",\"Given a ticket has not yet been routed, When the ticket is opened, Then the ticket shows that routing is pending.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\",\"acceptance_criteria\":[\"Given a ticket is approaching its SLA due time, When the ticket is evaluated, Then the ticket shows an SLA risk indicator.\",\"Given a ticket already has an SLA breach, When the ticket is viewed, Then the breach status is visible.\",\"Given a ticket's priority changes, When SLA risk is recalculated, Then the SLA risk indicator can change.\",\"Given a service desk agent opens a ticket with SLA risk, When the ticket is displayed, Then the SLA risk is visible on the ticket.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to allow priority to be derived rather than manually set by end users so that prioritization stays consistent.\",\"acceptance_criteria\":[\"Given an employee submits a ticket, When the ticket is created, Then the system determines the priority from the prioritization logic.\",\"Given a ticket is created, When the employee views the submitted ticket, Then the priority shown matches the system-assigned priority.\",\"Given a ticket is processed by the service desk, When the priority is reviewed, Then it can be changed only through the prioritization logic and not by arbitrary user entry.\",\"Given a ticket is submitted through email, chat, or a form, When priority is assigned, Then the same prioritization logic is used for each intake channel.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\",\"acceptance_criteria\":[\"Given an employee submits a ticket by email, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given an employee submits a ticket by chat, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given an employee submits a ticket through a form, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given a ticket is submitted through any supported intake channel, When it is processed, Then it can be classified, prioritized, and routed.\"],\"nfrs\":[]}]}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S22_it_service_desk_prioritization\",\n  \"problem\": {\n    \"title\": \"Enterprise IT Service Desk Prioritization\",\n    \"problem_statement\": \"An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.\",\n    \"constraints\": [\n      \"ticket descriptions are inconsistent\",\n      \"business impact may be unclear at submission time\",\n      \"multiple teams own overlapping areas\",\n      \"SLA breaches damage trust\"\n    ],\n    \"stakeholder_notes\": [\n      \"service desk agents\",\n      \"resolver teams\",\n      \"employees\",\n      \"ITSM managers\"\n    ],\n    \"success_metrics\": [\n      \"faster first response\",\n      \"better routing accuracy\",\n      \"fewer SLA breaches\",\n      \"higher employee satisfaction\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how urgency and impact combine\",\n      \"whether users can self-set priority\",\n      \"how ownership conflicts should be handled\"\n    ],\n    \"industry\": \"Enterprise SaaS and IT\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"ticket routing\",\n      \"prioritization\",\n      \"SLA management\"\n    ],\n    \"system_context\": \"The service desk supports employees across business units and receives incidents and requests through email, chat, and forms.\"\n  },\n  \"persona\": {\n    \"name\": \"Samir Kapoor\",\n    \"description\": \"ITSM process owner responsible for incident and request management across a global enterprise support environment.\",\n    \"role\": \"ITSM Process Owner\",\n    \"goals\": [\n      \"improve routing accuracy\",\n      \"protect SLA health\",\n      \"clarify ownership\",\n      \"reduce ticket bounce\"\n    ],\n    \"constraints\": [\n      \"varied intake channels\",\n      \"incomplete tickets\",\n      \"distributed support teams\"\n    ],\n    \"pain_points\": [\n      \"misrouted tickets\",\n      \"subjective priority setting\",\n      \"slow reassignment chains\"\n    ],\n    \"decision_style\": \"process-heavy and efficiency-minded\",\n    \"biases\": [\n      \"prefers strong categorization standards\",\n      \"wants measurable prioritization logic\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a new ticket is submitted through email, chat, or a form, When the ticket is processed, Then the ticket is assigned a ticket category.\\\",\\\"Given a ticket description is inconsistent, When the classifier processes the ticket, Then the ticket still has a category value recorded.\\\",\\\"Given a ticket has already been classified, When the ticket is viewed by a service desk agent, Then the assigned category is displayed on the ticket.\\\",\\\"Given a ticket is updated with new details, When the updated ticket is reprocessed, Then the category can be updated to reflect the new information.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket has an urgency value and a business impact value, When priority is calculated, Then the ticket is assigned a priority.\\\",\\\"Given a ticket is submitted and business impact is unclear, When the ticket is processed, Then the ticket can still be prioritized using the available information.\\\",\\\"Given two tickets have different urgency and business impact values, When priority is calculated, Then the resulting priorities are ordered according to the configured prioritization logic.\\\",\\\"Given a ticket priority is displayed to a service desk agent, When the agent opens the ticket, Then the urgency and business impact values used for prioritization are visible.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket has a category, When routing runs, Then the ticket is assigned to a resolver group.\\\",\\\"Given a ticket is submitted through any supported intake channel, When routing runs, Then the routing outcome is available on the ticket.\\\",\\\"Given a ticket is assigned to a resolver group, When a resolver team opens the ticket queue, Then the ticket appears in that resolver group's queue.\\\",\\\"Given a ticket is reclassified, When routing runs again, Then the assigned resolver group can change to match the updated classification.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a service desk agent, I want to see when a ticket has overlapping ownership so that I can resolve routing conflicts quickly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket matches more than one resolver group ownership area, When routing is attempted, Then the ticket is flagged as having overlapping ownership.\\\",\\\"Given a ticket is flagged as having overlapping ownership, When a service desk agent opens the ticket, Then the conflicting ownership is visible.\\\",\\\"Given a ticket has overlapping ownership, When the ticket is routed, Then the ticket remains available for an ownership decision before final assignment.\\\",\\\"Given overlapping ownership is resolved, When the ticket is rerouted, Then the ticket is assigned to one resolver group.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket is submitted without clear business impact, When the ticket is processed, Then the ticket is marked as having unclear business impact.\\\",\\\"Given a ticket is marked as having unclear business impact, When a service desk agent views the ticket, Then the impact status is visible.\\\",\\\"Given a ticket with unclear business impact is later updated, When business impact becomes clear, Then the unclear status can be removed.\\\",\\\"Given a ticket has unclear business impact, When prioritization runs, Then the ticket still receives a priority outcome.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket is assigned to a resolver group, When the assignment is made, Then the routing decision is stored with the ticket.\\\",\\\"Given a ticket is reassigned, When the reassignment occurs, Then the previous and new resolver group assignments are retained in the ticket history.\\\",\\\"Given a ticket is viewed by an ITSM manager, When the history is opened, Then the routing changes are visible.\\\",\\\"Given a ticket is routed incorrectly and then corrected, When the ticket history is reviewed, Then the misroute and correction are both traceable.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket has been prioritized, When the ticket is opened, Then the priority is displayed.\\\",\\\"Given a ticket has been routed, When the ticket is opened, Then the assigned resolver group is displayed.\\\",\\\"Given a ticket has not yet been prioritized, When the ticket is opened, Then the ticket shows that prioritization is pending.\\\",\\\"Given a ticket has not yet been routed, When the ticket is opened, Then the ticket shows that routing is pending.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket is approaching its SLA due time, When the ticket is evaluated, Then the ticket shows an SLA risk indicator.\\\",\\\"Given a ticket already has an SLA breach, When the ticket is viewed, Then the breach status is visible.\\\",\\\"Given a ticket's priority changes, When SLA risk is recalculated, Then the SLA risk indicator can change.\\\",\\\"Given a service desk agent opens a ticket with SLA risk, When the ticket is displayed, Then the SLA risk is visible on the ticket.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want the system to allow priority to be derived rather than manually set by end users so that prioritization stays consistent.\\\",\\\"acceptance_criteria\\\":[\\\"Given an employee submits a ticket, When the ticket is created, Then the system determines the priority from the prioritization logic.\\\",\\\"Given a ticket is created, When the employee views the submitted ticket, Then the priority shown matches the system-assigned priority.\\\",\\\"Given a ticket is processed by the service desk, When the priority is reviewed, Then it can be changed only through the prioritization logic and not by arbitrary user entry.\\\",\\\"Given a ticket is submitted through email, chat, or a form, When priority is assigned, Then the same prioritization logic is used for each intake channel.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\\\",\\\"acceptance_criteria\\\":[\\\"Given an employee submits a ticket by email, When the ticket is created, Then the ticket enters the service desk queue.\\\",\\\"Given an employee submits a ticket by chat, When the ticket is created, Then the ticket enters the service desk queue.\\\",\\\"Given an employee submits a ticket through a form, When the ticket is created, Then the ticket enters the service desk queue.\\\",\\\"Given a ticket is submitted through any supported intake channel, When it is processed, Then it can be classified, prioritized, and routed.\\\"],\\\"nfrs\\\":[]}]}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, when the ticket is processed, then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, when the classifier processes the ticket, then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, when a service desk agent views the ticket, then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, when the updated ticket is reprocessed, then the category is updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business impact value, when priority is calculated, then the ticket is assigned a priority.\",\"Given a ticket is submitted and business impact is unclear, when the ticket is processed, then the ticket can still be prioritized using the available information.\",\"Given two tickets have different urgency and business impact values, when priority is calculated, then the resulting priorities follow the configured prioritization logic.\",\"Given a ticket priority is displayed to a service desk agent, when the agent opens the ticket, then the urgency and business impact values used for prioritization are visible.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\",\"acceptance_criteria\":[\"Given a ticket has a category, when routing runs, then the ticket is assigned to a resolver group.\",\"Given a ticket is submitted through any supported intake channel, when routing runs, then the routing outcome is available on the ticket.\",\"Given a ticket is assigned to a resolver group, when a resolver team opens the ticket queue, then the ticket appears in that resolver group's queue.\",\"Given a ticket is reclassified, when routing runs again, then the assigned resolver group can change to match the updated classification.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the system to flag overlapping resolver group ownership on a ticket so that I can identify routing conflicts quickly.\",\"acceptance_criteria\":[\"Given a ticket matches more than one resolver group ownership area, when routing is attempted, then the ticket is flagged as having overlapping ownership.\",\"Given a ticket is flagged as having overlapping ownership, when a service desk agent opens the ticket, then the conflicting ownership is visible.\",\"Given a ticket has overlapping ownership, when the ticket is routed, then the ticket remains available for an ownership decision before final assignment.\",\"Given overlapping ownership is resolved, when the ticket is rerouted, then the ticket is assigned to one resolver group.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\",\"acceptance_criteria\":[\"Given a ticket is submitted without clear business impact, when the ticket is processed, then the ticket is marked as having unclear business impact.\",\"Given a ticket is marked as having unclear business impact, when a service desk agent views the ticket, then the impact status is visible.\",\"Given a ticket with unclear business impact is later updated, when business impact becomes clear, then the unclear status can be removed.\",\"Given a ticket has unclear business impact, when prioritization runs, then the ticket still receives a priority outcome.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\",\"acceptance_criteria\":[\"Given a ticket is assigned to a resolver group, when the assignment is made, then the routing decision is stored with the ticket.\",\"Given a ticket is reassigned, when the reassignment occurs, then the previous and new resolver group assignments are retained in the ticket history.\",\"Given a ticket is viewed by an ITSM manager, when the history is opened, then the routing changes are visible.\",\"Given a ticket is routed incorrectly and then corrected, when the ticket history is reviewed, then the misroute and correction are both traceable.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\",\"acceptance_criteria\":[\"Given a ticket has been prioritized, when the ticket is opened, then the priority is displayed.\",\"Given a ticket has been routed, when the ticket is opened, then the assigned resolver group is displayed.\",\"Given a ticket has not yet been prioritized, when the ticket is opened, then the ticket shows that prioritization is pending.\",\"Given a ticket has not yet been routed, when the ticket is opened, then the ticket shows that routing is pending.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\",\"acceptance_criteria\":[\"Given a ticket is approaching its SLA due time, when the ticket is evaluated, then the ticket shows an SLA risk indicator.\",\"Given a ticket already has an SLA breach, when the ticket is viewed, then the breach status is visible.\",\"Given a ticket's priority changes, when SLA risk is recalculated, then the SLA risk indicator can change.\",\"Given a service desk agent opens a ticket with SLA risk, when the ticket is displayed, then the SLA risk is visible on the ticket.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to determine ticket priority rather than allowing end users to set it so that prioritization stays consistent.\",\"acceptance_criteria\":[\"Given an employee submits a ticket, when the ticket is created, then the system determines the priority from the prioritization logic.\",\"Given a ticket is created, when the employee views the submitted ticket, then the priority shown matches the system-assigned priority.\",\"Given a ticket is processed by the service desk, when the priority is reviewed, then it can be changed only through the prioritization logic and not by arbitrary user entry.\",\"Given a ticket is submitted through email, chat, or a form, when priority is assigned, then the same prioritization logic is used for each intake channel.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\",\"acceptance_criteria\":[\"Given an employee submits a ticket by email, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket by chat, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket through a form, when the ticket is created, then the ticket enters the service desk queue.\"],\"nfrs\":[]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, when the ticket is processed, then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, when the classifier processes the ticket, then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, when a service desk agent views the ticket, then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, when the updated ticket is reprocessed, then the category is updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business impact value, when priority is calculated, then the ticket is assigned a priority.\",\"Given a ticket is submitted and business impact is unclear, when the ticket is processed, then the ticket can still be prioritized using the available information.\",\"Given two tickets have different urgency and business impact values, when priority is calculated, then the resulting priorities follow the configured prioritization logic.\",\"Given a ticket priority is displayed to a service desk agent, when the agent opens the ticket, then the urgency and business impact values used for prioritization are visible.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\",\"acceptance_criteria\":[\"Given a ticket has a category, when routing runs, then the ticket is assigned to a resolver group.\",\"Given a ticket is submitted through any supported intake channel, when routing runs, then the routing outcome is available on the ticket.\",\"Given a ticket is assigned to a resolver group, when a resolver team opens the ticket queue, then the ticket appears in that resolver group's queue.\",\"Given a ticket is reclassified, when routing runs again, then the assigned resolver group can change to match the updated classification.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the system to flag overlapping resolver group ownership on a ticket so that I can identify routing conflicts quickly.\",\"acceptance_criteria\":[\"Given a ticket matches more than one resolver group ownership area, when routing is attempted, then the ticket is flagged as having overlapping ownership.\",\"Given a ticket is flagged as having overlapping ownership, when a service desk agent opens the ticket, then the conflicting ownership is visible.\",\"Given a ticket has overlapping ownership, when the ticket is routed, then the ticket remains available for an ownership decision before final assignment.\",\"Given overlapping ownership is resolved, when the ticket is rerouted, then the ticket is assigned to one resolver group.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\",\"acceptance_criteria\":[\"Given a ticket is submitted without clear business impact, when the ticket is processed, then the ticket is marked as having unclear business impact.\",\"Given a ticket is marked as having unclear business impact, when a service desk agent views the ticket, then the impact status is visible.\",\"Given a ticket with unclear business impact is later updated, when business impact becomes clear, then the unclear status can be removed.\",\"Given a ticket has unclear business impact, when prioritization runs, then the ticket still receives a priority outcome.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\",\"acceptance_criteria\":[\"Given a ticket is assigned to a resolver group, when the assignment is made, then the routing decision is stored with the ticket.\",\"Given a ticket is reassigned, when the reassignment occurs, then the previous and new resolver group assignments are retained in the ticket history.\",\"Given a ticket is viewed by an ITSM manager, when the history is opened, then the routing changes are visible.\",\"Given a ticket is routed incorrectly and then corrected, when the ticket history is reviewed, then the misroute and correction are both traceable.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\",\"acceptance_criteria\":[\"Given a ticket has been prioritized, when the ticket is opened, then the priority is displayed.\",\"Given a ticket has been routed, when the ticket is opened, then the assigned resolver group is displayed.\",\"Given a ticket has not yet been prioritized, when the ticket is opened, then the ticket shows that prioritization is pending.\",\"Given a ticket has not yet been routed, when the ticket is opened, then the ticket shows that routing is pending.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\",\"acceptance_criteria\":[\"Given a ticket is approaching its SLA due time, when the ticket is evaluated, then the ticket shows an SLA risk indicator.\",\"Given a ticket already has an SLA breach, when the ticket is viewed, then the breach status is visible.\",\"Given a ticket's priority changes, when SLA risk is recalculated, then the SLA risk indicator can change.\",\"Given a service desk agent opens a ticket with SLA risk, when the ticket is displayed, then the SLA risk is visible on the ticket.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to determine ticket priority rather than allowing end users to set it so that prioritization stays consistent.\",\"acceptance_criteria\":[\"Given an employee submits a ticket, when the ticket is created, then the system determines the priority from the prioritization logic.\",\"Given a ticket is created, when the employee views the submitted ticket, then the priority shown matches the system-assigned priority.\",\"Given a ticket is processed by the service desk, when the priority is reviewed, then it can be changed only through the prioritization logic and not by arbitrary user entry.\",\"Given a ticket is submitted through email, chat, or a form, when priority is assigned, then the same prioritization logic is used for each intake channel.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\",\"acceptance_criteria\":[\"Given an employee submits a ticket by email, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket by chat, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket through a form, when the ticket is created, then the ticket enters the service desk queue.\"],\"nfrs\":[]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, when the ticket is processed, then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, when the classifier processes the ticket, then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, when a service desk agent views the ticket, then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, when the updated ticket is reprocessed, then the category is updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business",
+      "usage": {
+        "prompt_tokens": 2486,
+        "completion_tokens": 1442,
+        "total_tokens": 3928
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4266,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S22_it_service_desk_prioritization",
+        "problem": {
+          "title": "Enterprise IT Service Desk Prioritization",
+          "problem_statement": "An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.",
+          "constraints": [
+            "ticket descriptions are inconsistent",
+            "business impact may be unclear at submission time",
+            "multiple teams own overlapping areas",
+            "SLA breaches damage trust"
+          ],
+          "stakeholder_notes": [
+            "service desk agents",
+            "resolver teams",
+            "employees",
+            "ITSM managers"
+          ],
+          "success_metrics": [
+            "faster first response",
+            "better routing accuracy",
+            "fewer SLA breaches",
+            "higher employee satisfaction"
+          ],
+          "ambiguity_triggers": [
+            "how urgency and impact combine",
+            "whether users can self-set priority",
+            "how ownership conflicts should be handled"
+          ],
+          "industry": "Enterprise SaaS and IT",
+          "difficulty": "medium",
+          "problem_type": [
+            "ticket routing",
+            "prioritization",
+            "SLA management"
+          ],
+          "system_context": "The service desk supports employees across business units and receives incidents and requests through email, chat, and forms."
+        },
+        "persona": {
+          "name": "Samir Kapoor",
+          "description": "ITSM process owner responsible for incident and request management across a global enterprise support environment.",
+          "role": "ITSM Process Owner",
+          "goals": [
+            "improve routing accuracy",
+            "protect SLA health",
+            "clarify ownership",
+            "reduce ticket bounce"
+          ],
+          "constraints": [
+            "varied intake channels",
+            "incomplete tickets",
+            "distributed support teams"
+          ],
+          "pain_points": [
+            "misrouted tickets",
+            "subjective priority setting",
+            "slow reassignment chains"
+          ],
+          "decision_style": "process-heavy and efficiency-minded",
+          "biases": [
+            "prefers strong categorization standards",
+            "wants measurable prioritization logic"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, When the ticket is processed, Then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, When the classifier processes the ticket, Then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, When the ticket is viewed by a service desk agent, Then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, When the updated ticket is reprocessed, Then the category can be updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business impact value, When priority is calculated, Then the ticket is assigned a priority.\",\"Given a ticket is submitted and business impact is unclear, When the ticket is processed, Then the ticket can still be prioritized using the available information.\",\"Given two tickets have different urgency and business impact values, When priority is calculated, Then the resulting priorities are ordered according to the configured prioritization logic.\",\"Given a ticket priority is displayed to a service desk agent, When the agent opens the ticket, Then the urgency and business impact values used for prioritization are visible.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\",\"acceptance_criteria\":[\"Given a ticket has a category, When routing runs, Then the ticket is assigned to a resolver group.\",\"Given a ticket is submitted through any supported intake channel, When routing runs, Then the routing outcome is available on the ticket.\",\"Given a ticket is assigned to a resolver group, When a resolver team opens the ticket queue, Then the ticket appears in that resolver group's queue.\",\"Given a ticket is reclassified, When routing runs again, Then the assigned resolver group can change to match the updated classification.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want to see when a ticket has overlapping ownership so that I can resolve routing conflicts quickly.\",\"acceptance_criteria\":[\"Given a ticket matches more than one resolver group ownership area, When routing is attempted, Then the ticket is flagged as having overlapping ownership.\",\"Given a ticket is flagged as having overlapping ownership, When a service desk agent opens the ticket, Then the conflicting ownership is visible.\",\"Given a ticket has overlapping ownership, When the ticket is routed, Then the ticket remains available for an ownership decision before final assignment.\",\"Given overlapping ownership is resolved, When the ticket is rerouted, Then the ticket is assigned to one resolver group.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\",\"acceptance_criteria\":[\"Given a ticket is submitted without clear business impact, When the ticket is processed, Then the ticket is marked as having unclear business impact.\",\"Given a ticket is marked as having unclear business impact, When a service desk agent views the ticket, Then the impact status is visible.\",\"Given a ticket with unclear business impact is later updated, When business impact becomes clear, Then the unclear status can be removed.\",\"Given a ticket has unclear business impact, When prioritization runs, Then the ticket still receives a priority outcome.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\",\"acceptance_criteria\":[\"Given a ticket is assigned to a resolver group, When the assignment is made, Then the routing decision is stored with the ticket.\",\"Given a ticket is reassigned, When the reassignment occurs, Then the previous and new resolver group assignments are retained in the ticket history.\",\"Given a ticket is viewed by an ITSM manager, When the history is opened, Then the routing changes are visible.\",\"Given a ticket is routed incorrectly and then corrected, When the ticket history is reviewed, Then the misroute and correction are both traceable.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\",\"acceptance_criteria\":[\"Given a ticket has been prioritized, When the ticket is opened, Then the priority is displayed.\",\"Given a ticket has been routed, When the ticket is opened, Then the assigned resolver group is displayed.\",\"Given a ticket has not yet been prioritized, When the ticket is opened, Then the ticket shows that prioritization is pending.\",\"Given a ticket has not yet been routed, When the ticket is opened, Then the ticket shows that routing is pending.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\",\"acceptance_criteria\":[\"Given a ticket is approaching its SLA due time, When the ticket is evaluated, Then the ticket shows an SLA risk indicator.\",\"Given a ticket already has an SLA breach, When the ticket is viewed, Then the breach status is visible.\",\"Given a ticket's priority changes, When SLA risk is recalculated, Then the SLA risk indicator can change.\",\"Given a service desk agent opens a ticket with SLA risk, When the ticket is displayed, Then the SLA risk is visible on the ticket.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to allow priority to be derived rather than manually set by end users so that prioritization stays consistent.\",\"acceptance_criteria\":[\"Given an employee submits a ticket, When the ticket is created, Then the system determines the priority from the prioritization logic.\",\"Given a ticket is created, When the employee views the submitted ticket, Then the priority shown matches the system-assigned priority.\",\"Given a ticket is processed by the service desk, When the priority is reviewed, Then it can be changed only through the prioritization logic and not by arbitrary user entry.\",\"Given a ticket is submitted through email, chat, or a form, When priority is assigned, Then the same prioritization logic is used for each intake channel.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\",\"acceptance_criteria\":[\"Given an employee submits a ticket by email, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given an employee submits a ticket by chat, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given an employee submits a ticket through a form, When the ticket is created, Then the ticket enters the service desk queue.\",\"Given a ticket is submitted through any supported intake channel, When it is processed, Then it can be classified, prioritized, and routed.\"],\"nfrs\":[]}]}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, when the ticket is processed, then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, when the classifier processes the ticket, then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, when a service desk agent views the ticket, then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, when the updated ticket is reprocessed, then the category is updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business impact value, when priority is calculated, then the ticket is assigned a priority.\",\"Given a ticket is submitted and business impact is unclear, when the ticket is processed, then the ticket can still be prioritized using the available information.\",\"Given two tickets have different urgency and business impact values, when priority is calculated, then the resulting priorities follow the configured prioritization logic.\",\"Given a ticket priority is displayed to a service desk agent, when the agent opens the ticket, then the urgency and business impact values used for prioritization are visible.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\",\"acceptance_criteria\":[\"Given a ticket has a category, when routing runs, then the ticket is assigned to a resolver group.\",\"Given a ticket is submitted through any supported intake channel, when routing runs, then the routing outcome is available on the ticket.\",\"Given a ticket is assigned to a resolver group, when a resolver team opens the ticket queue, then the ticket appears in that resolver group's queue.\",\"Given a ticket is reclassified, when routing runs again, then the assigned resolver group can change to match the updated classification.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the system to flag overlapping resolver group ownership on a ticket so that I can identify routing conflicts quickly.\",\"acceptance_criteria\":[\"Given a ticket matches more than one resolver group ownership area, when routing is attempted, then the ticket is flagged as having overlapping ownership.\",\"Given a ticket is flagged as having overlapping ownership, when a service desk agent opens the ticket, then the conflicting ownership is visible.\",\"Given a ticket has overlapping ownership, when the ticket is routed, then the ticket remains available for an ownership decision before final assignment.\",\"Given overlapping ownership is resolved, when the ticket is rerouted, then the ticket is assigned to one resolver group.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\",\"acceptance_criteria\":[\"Given a ticket is submitted without clear business impact, when the ticket is processed, then the ticket is marked as having unclear business impact.\",\"Given a ticket is marked as having unclear business impact, when a service desk agent views the ticket, then the impact status is visible.\",\"Given a ticket with unclear business impact is later updated, when business impact becomes clear, then the unclear status can be removed.\",\"Given a ticket has unclear business impact, when prioritization runs, then the ticket still receives a priority outcome.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\",\"acceptance_criteria\":[\"Given a ticket is assigned to a resolver group, when the assignment is made, then the routing decision is stored with the ticket.\",\"Given a ticket is reassigned, when the reassignment occurs, then the previous and new resolver group assignments are retained in the ticket history.\",\"Given a ticket is viewed by an ITSM manager, when the history is opened, then the routing changes are visible.\",\"Given a ticket is routed incorrectly and then corrected, when the ticket history is reviewed, then the misroute and correction are both traceable.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\",\"acceptance_criteria\":[\"Given a ticket has been prioritized, when the ticket is opened, then the priority is displayed.\",\"Given a ticket has been routed, when the ticket is opened, then the assigned resolver group is displayed.\",\"Given a ticket has not yet been prioritized, when the ticket is opened, then the ticket shows that prioritization is pending.\",\"Given a ticket has not yet been routed, when the ticket is opened, then the ticket shows that routing is pending.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\",\"acceptance_criteria\":[\"Given a ticket is approaching its SLA due time, when the ticket is evaluated, then the ticket shows an SLA risk indicator.\",\"Given a ticket already has an SLA breach, when the ticket is viewed, then the breach status is visible.\",\"Given a ticket's priority changes, when SLA risk is recalculated, then the SLA risk indicator can change.\",\"Given a service desk agent opens a ticket with SLA risk, when the ticket is displayed, then the SLA risk is visible on the ticket.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to determine ticket priority rather than allowing end users to set it so that prioritization stays consistent.\",\"acceptance_criteria\":[\"Given an employee submits a ticket, when the ticket is created, then the system determines the priority from the prioritization logic.\",\"Given a ticket is created, when the employee views the submitted ticket, then the priority shown matches the system-assigned priority.\",\"Given a ticket is processed by the service desk, when the priority is reviewed, then it can be changed only through the prioritization logic and not by arbitrary user entry.\",\"Given a ticket is submitted through email, chat, or a form, when priority is assigned, then the same prioritization logic is used for each intake channel.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\",\"acceptance_criteria\":[\"Given an employee submits a ticket by email, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket by chat, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket through a form, when the ticket is created, then the ticket enters the service desk queue.\"],\"nfrs\":[]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S22_it_service_desk_prioritization\",\n  \"problem\": {\n    \"title\": \"Enterprise IT Service Desk Prioritization\",\n    \"problem_statement\": \"An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.\",\n    \"constraints\": [\n      \"ticket descriptions are inconsistent\",\n      \"business impact may be unclear at submission time\",\n      \"multiple teams own overlapping areas\",\n      \"SLA breaches damage trust\"\n    ],\n    \"stakeholder_notes\": [\n      \"service desk agents\",\n      \"resolver teams\",\n      \"employees\",\n      \"ITSM managers\"\n    ],\n    \"success_metrics\": [\n      \"faster first response\",\n      \"better routing accuracy\",\n      \"fewer SLA breaches\",\n      \"higher employee satisfaction\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how urgency and impact combine\",\n      \"whether users can self-set priority\",\n      \"how ownership conflicts should be handled\"\n    ],\n    \"industry\": \"Enterprise SaaS and IT\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"ticket routing\",\n      \"prioritization\",\n      \"SLA management\"\n    ],\n    \"system_context\": \"The service desk supports employees across business units and receives incidents and requests through email, chat, and forms.\"\n  },\n  \"persona\": {\n    \"name\": \"Samir Kapoor\",\n    \"description\": \"ITSM process owner responsible for incident and request management across a global enterprise support environment.\",\n    \"role\": \"ITSM Process Owner\",\n    \"goals\": [\n      \"improve routing accuracy\",\n      \"protect SLA health\",\n      \"clarify ownership\",\n      \"reduce ticket bounce\"\n    ],\n    \"constraints\": [\n      \"varied intake channels\",\n      \"incomplete tickets\",\n      \"distributed support teams\"\n    ],\n    \"pain_points\": [\n      \"misrouted tickets\",\n      \"subjective priority setting\",\n      \"slow reassignment chains\"\n    ],\n    \"decision_style\": \"process-heavy and efficiency-minded\",\n    \"biases\": [\n      \"prefers strong categorization standards\",\n      \"wants measurable prioritization logic\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a new ticket is submitted through email, chat, or a form, When the ticket is processed, Then the ticket is assigned a ticket category.\\\",\\\"Given a ticket description is inconsistent, When the classifier processes the ticket, Then the ticket still has a category value recorded.\\\",\\\"Given a ticket has already been classified, When the ticket is viewed by a service desk agent, Then the assigned category is displayed on the ticket.\\\",\\\"Given a ticket is updated with new details, When the updated ticket is reprocessed, Then the category can be updated to reflect the new information.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket has an urgency value and a business impact value, When priority is calculated, Then the ticket is assigned a priority.\\\",\\\"Given a ticket is submitted and business impact is unclear, When the ticket is processed, Then the ticket can still be prioritized using the available information.\\\",\\\"Given two tickets have different urgency and business impact values, When priority is calculated, Then the resulting priorities are ordered according to the configured prioritization logic.\\\",\\\"Given a ticket priority is displayed to a service desk agent, When the agent opens the ticket, Then the urgency and business impact values used for prioritization are visible.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket has a category, When routing runs, Then the ticket is assigned to a resolver group.\\\",\\\"Given a ticket is submitted through any supported intake channel, When routing runs, Then the routing outcome is available on the ticket.\\\",\\\"Given a ticket is assigned to a resolver group, When a resolver team opens the ticket queue, Then the ticket appears in that resolver group's queue.\\\",\\\"Given a ticket is reclassified, When routing runs again, Then the assigned resolver group can change to match the updated classification.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a service desk agent, I want to see when a ticket has overlapping ownership so that I can resolve routing conflicts quickly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket matches more than one resolver group ownership area, When routing is attempted, Then the ticket is flagged as having overlapping ownership.\\\",\\\"Given a ticket is flagged as having overlapping ownership, When a service desk agent opens the ticket, Then the conflicting ownership is visible.\\\",\\\"Given a ticket has overlapping ownership, When the ticket is routed, Then the ticket remains available for an ownership decision before final assignment.\\\",\\\"Given overlapping ownership is resolved, When the ticket is rerouted, Then the ticket is assigned to one resolver group.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket is submitted without clear business impact, When the ticket is processed, Then the ticket is marked as having unclear business impact.\\\",\\\"Given a ticket is marked as having unclear business impact, When a service desk agent views the ticket, Then the impact status is visible.\\\",\\\"Given a ticket with unclear business impact is later updated, When business impact becomes clear, Then the unclear status can be removed.\\\",\\\"Given a ticket has unclear business impact, When prioritization runs, Then the ticket still receives a priority outcome.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket is assigned to a resolver group, When the assignment is made, Then the routing decision is stored with the ticket.\\\",\\\"Given a ticket is reassigned, When the reassignment occurs, Then the previous and new resolver group assignments are retained in the ticket history.\\\",\\\"Given a ticket is viewed by an ITSM manager, When the history is opened, Then the routing changes are visible.\\\",\\\"Given a ticket is routed incorrectly and then corrected, When the ticket history is reviewed, Then the misroute and correction are both traceable.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket has been prioritized, When the ticket is opened, Then the priority is displayed.\\\",\\\"Given a ticket has been routed, When the ticket is opened, Then the assigned resolver group is displayed.\\\",\\\"Given a ticket has not yet been prioritized, When the ticket is opened, Then the ticket shows that prioritization is pending.\\\",\\\"Given a ticket has not yet been routed, When the ticket is opened, Then the ticket shows that routing is pending.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket is approaching its SLA due time, When the ticket is evaluated, Then the ticket shows an SLA risk indicator.\\\",\\\"Given a ticket already has an SLA breach, When the ticket is viewed, Then the breach status is visible.\\\",\\\"Given a ticket's priority changes, When SLA risk is recalculated, Then the SLA risk indicator can change.\\\",\\\"Given a service desk agent opens a ticket with SLA risk, When the ticket is displayed, Then the SLA risk is visible on the ticket.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want the system to allow priority to be derived rather than manually set by end users so that prioritization stays consistent.\\\",\\\"acceptance_criteria\\\":[\\\"Given an employee submits a ticket, When the ticket is created, Then the system determines the priority from the prioritization logic.\\\",\\\"Given a ticket is created, When the employee views the submitted ticket, Then the priority shown matches the system-assigned priority.\\\",\\\"Given a ticket is processed by the service desk, When the priority is reviewed, Then it can be changed only through the prioritization logic and not by arbitrary user entry.\\\",\\\"Given a ticket is submitted through email, chat, or a form, When priority is assigned, Then the same prioritization logic is used for each intake channel.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\\\",\\\"acceptance_criteria\\\":[\\\"Given an employee submits a ticket by email, When the ticket is created, Then the ticket enters the service desk queue.\\\",\\\"Given an employee submits a ticket by chat, When the ticket is created, Then the ticket enters the service desk queue.\\\",\\\"Given an employee submits a ticket through a form, When the ticket is created, Then the ticket enters the service desk queue.\\\",\\\"Given a ticket is submitted through any supported intake channel, When it is processed, Then it can be classified, prioritized, and routed.\\\"],\\\"nfrs\\\":[]}]}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a new ticket is submitted through email, chat, or a form, when the ticket is processed, then the ticket is assigned a ticket category.\\\",\\\"Given a ticket description is inconsistent, when the classifier processes the ticket, then the ticket still has a category value recorded.\\\",\\\"Given a ticket has already been classified, when a service desk agent views the ticket, then the assigned category is displayed on the ticket.\\\",\\\"Given a ticket is updated with new details, when the updated ticket is reprocessed, then the category is updated to reflect the new information.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket has an urgency value and a business impact value, when priority is calculated, then the ticket is assigned a priority.\\\",\\\"Given a ticket is submitted and business impact is unclear, when the ticket is processed, then the ticket can still be prioritized using the available information.\\\",\\\"Given two tickets have different urgency and business impact values, when priority is calculated, then the resulting priorities follow the configured prioritization logic.\\\",\\\"Given a ticket priority is displayed to a service desk agent, when the agent opens the ticket, then the urgency and business impact values used for prioritization are visible.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket has a category, when routing runs, then the ticket is assigned to a resolver group.\\\",\\\"Given a ticket is submitted through any supported intake channel, when routing runs, then the routing outcome is available on the ticket.\\\",\\\"Given a ticket is assigned to a resolver group, when a resolver team opens the ticket queue, then the ticket appears in that resolver group's queue.\\\",\\\"Given a ticket is reclassified, when routing runs again, then the assigned resolver group can change to match the updated classification.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a service desk agent, I want the system to flag overlapping resolver group ownership on a ticket so that I can identify routing conflicts quickly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket matches more than one resolver group ownership area, when routing is attempted, then the ticket is flagged as having overlapping ownership.\\\",\\\"Given a ticket is flagged as having overlapping ownership, when a service desk agent opens the ticket, then the conflicting ownership is visible.\\\",\\\"Given a ticket has overlapping ownership, when the ticket is routed, then the ticket remains available for an ownership decision before final assignment.\\\",\\\"Given overlapping ownership is resolved, when the ticket is rerouted, then the ticket is assigned to one resolver group.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket is submitted without clear business impact, when the ticket is processed, then the ticket is marked as having unclear business impact.\\\",\\\"Given a ticket is marked as having unclear business impact, when a service desk agent views the ticket, then the impact status is visible.\\\",\\\"Given a ticket with unclear business impact is later updated, when business impact becomes clear, then the unclear status can be removed.\\\",\\\"Given a ticket has unclear business impact, when prioritization runs, then the ticket still receives a priority outcome.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket is assigned to a resolver group, when the assignment is made, then the routing decision is stored with the ticket.\\\",\\\"Given a ticket is reassigned, when the reassignment occurs, then the previous and new resolver group assignments are retained in the ticket history.\\\",\\\"Given a ticket is viewed by an ITSM manager, when the history is opened, then the routing changes are visible.\\\",\\\"Given a ticket is routed incorrectly and then corrected, when the ticket history is reviewed, then the misroute and correction are both traceable.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket has been prioritized, when the ticket is opened, then the priority is displayed.\\\",\\\"Given a ticket has been routed, when the ticket is opened, then the assigned resolver group is displayed.\\\",\\\"Given a ticket has not yet been prioritized, when the ticket is opened, then the ticket shows that prioritization is pending.\\\",\\\"Given a ticket has not yet been routed, when the ticket is opened, then the ticket shows that routing is pending.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\\\",\\\"acceptance_criteria\\\":[\\\"Given a ticket is approaching its SLA due time, when the ticket is evaluated, then the ticket shows an SLA risk indicator.\\\",\\\"Given a ticket already has an SLA breach, when the ticket is viewed, then the breach status is visible.\\\",\\\"Given a ticket's priority changes, when SLA risk is recalculated, then the SLA risk indicator can change.\\\",\\\"Given a service desk agent opens a ticket with SLA risk, when the ticket is displayed, then the SLA risk is visible on the ticket.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want the system to determine ticket priority rather than allowing end users to set it so that prioritization stays consistent.\\\",\\\"acceptance_criteria\\\":[\\\"Given an employee submits a ticket, when the ticket is created, then the system determines the priority from the prioritization logic.\\\",\\\"Given a ticket is created, when the employee views the submitted ticket, then the priority shown matches the system-assigned priority.\\\",\\\"Given a ticket is processed by the service desk, when the priority is reviewed, then it can be changed only through the prioritization logic and not by arbitrary user entry.\\\",\\\"Given a ticket is submitted through email, chat, or a form, when priority is assigned, then the same prioritization logic is used for each intake channel.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\\\",\\\"acceptance_criteria\\\":[\\\"Given an employee submits a ticket by email, when the ticket is created, then the ticket enters the service desk queue.\\\",\\\"Given an employee submits a ticket by chat, when the ticket is created, then the ticket enters the service desk queue.\\\",\\\"Given an employee submits a ticket through a form, when the ticket is created, then the ticket enters the service desk queue.\\\"],\\\"nfrs\\\":[]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, when the ticket is processed, then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, when the classifier processes the ticket, then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, when a service desk agent views the ticket, then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, when the updated ticket is reprocessed, then the category is updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business impact value, when priority is calculated, then the ticket is assigned a priority.\",\"Given a ticket is submitted and business impact is unclear, when the ticket is processed, then the ticket can still be prioritized using the available information.\",\"Given two tickets have different urgency and business impact values, when priority is calculated, then the resulting priorities follow the configured prioritization logic.\",\"Given a ticket priority is displayed to a service desk agent, when the agent opens the ticket, then the urgency and business impact values used for prioritization are visible.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\",\"acceptance_criteria\":[\"Given a ticket has a category, when routing runs, then the ticket is assigned to a resolver group.\",\"Given a ticket is submitted through any supported intake channel, when routing runs, then the routing outcome is available on the ticket.\",\"Given a ticket is assigned to a resolver group, when a resolver team opens the ticket queue, then the ticket appears in that resolver group's queue.\",\"Given a ticket is reclassified, when routing runs again, then the assigned resolver group can change to match the updated classification.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the system to flag overlapping resolver group ownership on a ticket so that I can identify routing conflicts quickly.\",\"acceptance_criteria\":[\"Given a ticket matches more than one resolver group ownership area, when routing is attempted, then the ticket is flagged as having overlapping ownership.\",\"Given a ticket is flagged as having overlapping ownership, when a service desk agent opens the ticket, then the conflicting ownership is visible.\",\"Given a ticket has overlapping ownership, when the ticket is routed, then the ticket remains available for an ownership decision before final assignment.\",\"Given overlapping ownership is resolved, when the ticket is rerouted, then the ticket is assigned to one resolver group.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\",\"acceptance_criteria\":[\"Given a ticket is submitted without clear business impact, when the ticket is processed, then the ticket is marked as having unclear business impact.\",\"Given a ticket is marked as having unclear business impact, when a service desk agent views the ticket, then the impact status is visible.\",\"Given a ticket with unclear business impact is later updated, when business impact becomes clear, then the unclear status can be removed.\",\"Given a ticket has unclear business impact, when prioritization runs, then the ticket still receives a priority outcome.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\",\"acceptance_criteria\":[\"Given a ticket is assigned to a resolver group, when the assignment is made, then the routing decision is stored with the ticket.\",\"Given a ticket is reassigned, when the reassignment occurs, then the previous and new resolver group assignments are retained in the ticket history.\",\"Given a ticket is viewed by an ITSM manager, when the history is opened, then the routing changes are visible.\",\"Given a ticket is routed incorrectly and then corrected, when the ticket history is reviewed, then the misroute and correction are both traceable.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\",\"acceptance_criteria\":[\"Given a ticket has been prioritized, when the ticket is opened, then the priority is displayed.\",\"Given a ticket has been routed, when the ticket is opened, then the assigned resolver group is displayed.\",\"Given a ticket has not yet been prioritized, when the ticket is opened, then the ticket shows that prioritization is pending.\",\"Given a ticket has not yet been routed, when the ticket is opened, then the ticket shows that routing is pending.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\",\"acceptance_criteria\":[\"Given a ticket is approaching its SLA due time, when the ticket is evaluated, then the ticket shows an SLA risk indicator.\",\"Given a ticket already has an SLA breach, when the ticket is viewed, then the breach status is visible.\",\"Given a ticket's priority changes, when SLA risk is recalculated, then the SLA risk indicator can change.\",\"Given a service desk agent opens a ticket with SLA risk, when the ticket is displayed, then the SLA risk is visible on the ticket.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to determine ticket priority rather than allowing end users to set it so that prioritization stays consistent.\",\"acceptance_criteria\":[\"Given an employee submits a ticket, when the ticket is created, then the system determines the priority from the prioritization logic.\",\"Given a ticket is created, when the employee views the submitted ticket, then the priority shown matches the system-assigned priority.\",\"Given a ticket is processed by the service desk, when the priority is reviewed, then it can be changed only through the prioritization logic and not by arbitrary user entry.\",\"Given a ticket is submitted through email, chat, or a form, when priority is assigned, then the same prioritization logic is used for each intake channel.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\",\"acceptance_criteria\":[\"Given an employee submits a ticket by email, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket by chat, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket through a form, when the ticket is created, then the ticket enters the service desk queue.\"],\"nfrs\":[]}],\"aggregation_rationale\":[{\"story_id\":\"1\",\"chosen_from\":[\"candidate_A_story_1\",\"candidate_B_story_1\"],\"why\":\"Kept the clearest atomic story for ticket classification; both candidates express the same capability with only wording differences.\"},{\"story_id\":\"2\",\"chosen_from\":[\"candidate_A_story_2\",\"candidate_B_story_2\"],\"why\":\"Selected the prioritization story because it directly addresses urgency and business impact with testable criteria and minimal overlap with other stories.\"},{\"story_id\":\"3\",\"chosen_from\":[\"candidate_A_story_3\",\"candidate_B_story_3\"],\"why\":\"This is the strongest routing story and cleanly separates assignment to resolver groups from prioritization and classification.\"},{\"story_id\":\"4\",\"chosen_from\":[\"candidate_A_story_4\",\"candidate_B_story_4\"],\"why\":\"The overlap-handling story is distinct and testable, covering ownership conflicts without duplicating routing or history concerns.\"},{\"story_id\":\"5\",\"chosen_from\":[\"candidate_A_story_5\",\"candidate_B_story_5\"],\"why\":\"Kept the unclear-business-impact story because it directly reflects the stated constraint and remains independently testable.\"},{\"story_id\":\"6\",\"chosen_from\":[\"candidate_A_story_6\",\"candidate_B_story_6\"],\"why\":\"Retained the routing history story for traceability and SLA/routing analysis; it is separate from live routing behavior.\"},{\"story_id\":\"7\",\"chosen_from\":[\"candidate_A_story_7\",\"candidate_B_story_7\"],\"why\":\"Chose the ticket visibility story because it improves operational usability without overlapping with the underlying processing logic.\"},{\"story_id\":\"8\",\"chosen_from\":[\"candidate_A_story_8\",\"candidate_B_story_8\"],\"why\":\"Selected the SLA risk visibility story as a distinct operational requirement tied to breach prevention and trust protection.\"},{\"story_id\":\"9\",\"chosen_from\":[\"candidate_A_story_9\",\"candidate_B_story_9\"],\"why\":\"Kept the system-derived priority story to standardize priority setting and avoid self-set priorities, which is central to the scenario.\"},{\"story_id\":\"10\",\"chosen_from\":[\"candidate_A_story_10\",\"candidate_B_story_10\"],\"why\":\"Kept the multi-channel intake story because it establishes supported submission paths without overlapping the downstream processing stories.\"}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, when the ticket is processed, then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, when the classifier processes the ticket, then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, when a service desk agent views the ticket, then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, when the updated ticket is reprocessed, then the category is updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business impact value, when priority is calculated, then the ticket is assigned a priority.\",\"Given a ticket is submitted and business impact is unclear, when the ticket is processed, then the ticket can still be prioritized using the available information.\",\"Given two tickets have different urgency and business impact values, when priority is calculated, then the resulting priorities follow the configured prioritization logic.\",\"Given a ticket priority is displayed to a service desk agent, when the agent opens the ticket, then the urgency and business impact values used for prioritization are visible.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want tickets to be routed to the appropriate resolver group so that tickets reach the right team without manual triage.\",\"acceptance_criteria\":[\"Given a ticket has a category, when routing runs, then the ticket is assigned to a resolver group.\",\"Given a ticket is submitted through any supported intake channel, when routing runs, then the routing outcome is available on the ticket.\",\"Given a ticket is assigned to a resolver group, when a resolver team opens the ticket queue, then the ticket appears in that resolver group's queue.\",\"Given a ticket is reclassified, when routing runs again, then the assigned resolver group can change to match the updated classification.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the system to flag overlapping resolver group ownership on a ticket so that I can identify routing conflicts quickly.\",\"acceptance_criteria\":[\"Given a ticket matches more than one resolver group ownership area, when routing is attempted, then the ticket is flagged as having overlapping ownership.\",\"Given a ticket is flagged as having overlapping ownership, when a service desk agent opens the ticket, then the conflicting ownership is visible.\",\"Given a ticket has overlapping ownership, when the ticket is routed, then the ticket remains available for an ownership decision before final assignment.\",\"Given overlapping ownership is resolved, when the ticket is rerouted, then the ticket is assigned to one resolver group.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets with unclear business impact to remain identifiable so that they can be reviewed without blocking intake.\",\"acceptance_criteria\":[\"Given a ticket is submitted without clear business impact, when the ticket is processed, then the ticket is marked as having unclear business impact.\",\"Given a ticket is marked as having unclear business impact, when a service desk agent views the ticket, then the impact status is visible.\",\"Given a ticket with unclear business impact is later updated, when business impact becomes clear, then the unclear status can be removed.\",\"Given a ticket has unclear business impact, when prioritization runs, then the ticket still receives a priority outcome.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to record ticket routing decisions so that misroutes can be analyzed and reduced.\",\"acceptance_criteria\":[\"Given a ticket is assigned to a resolver group, when the assignment is made, then the routing decision is stored with the ticket.\",\"Given a ticket is reassigned, when the reassignment occurs, then the previous and new resolver group assignments are retained in the ticket history.\",\"Given a ticket is viewed by an ITSM manager, when the history is opened, then the routing changes are visible.\",\"Given a ticket is routed incorrectly and then corrected, when the ticket history is reviewed, then the misroute and correction are both traceable.\"],\"nfrs\":[]},{\"user_story\":\"As a service desk agent, I want the ticket priority and routing outcome to be visible on the ticket so that I can handle it according to its assigned status.\",\"acceptance_criteria\":[\"Given a ticket has been prioritized, when the ticket is opened, then the priority is displayed.\",\"Given a ticket has been routed, when the ticket is opened, then the assigned resolver group is displayed.\",\"Given a ticket has not yet been prioritized, when the ticket is opened, then the ticket shows that prioritization is pending.\",\"Given a ticket has not yet been routed, when the ticket is opened, then the ticket shows that routing is pending.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want SLA breach risk to be visible on tickets so that urgent follow-up can be applied before trust is damaged.\",\"acceptance_criteria\":[\"Given a ticket is approaching its SLA due time, when the ticket is evaluated, then the ticket shows an SLA risk indicator.\",\"Given a ticket already has an SLA breach, when the ticket is viewed, then the breach status is visible.\",\"Given a ticket's priority changes, when SLA risk is recalculated, then the SLA risk indicator can change.\",\"Given a service desk agent opens a ticket with SLA risk, when the ticket is displayed, then the SLA risk is visible on the ticket.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want the system to determine ticket priority rather than allowing end users to set it so that prioritization stays consistent.\",\"acceptance_criteria\":[\"Given an employee submits a ticket, when the ticket is created, then the system determines the priority from the prioritization logic.\",\"Given a ticket is created, when the employee views the submitted ticket, then the priority shown matches the system-assigned priority.\",\"Given a ticket is processed by the service desk, when the priority is reviewed, then it can be changed only through the prioritization logic and not by arbitrary user entry.\",\"Given a ticket is submitted through email, chat, or a form, when priority is assigned, then the same prioritization logic is used for each intake channel.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to support multiple intake channels so that employees can submit incidents and requests through their preferred channel.\",\"acceptance_criteria\":[\"Given an employee submits a ticket by email, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket by chat, when the ticket is created, then the ticket enters the service desk queue.\",\"Given an employee submits a ticket through a form, when the ticket is created, then the ticket enters the service desk queue.\"],\"nfrs\":[]}],\"aggregation_rationale\":[{\"story_id\":\"1\",\"chosen_from\":[\"candidate_A_story_1\",\"candidate_B_story_1\"],\"why\":\"Kept the clearest atomic story for ticket classification; both candidates express the same capability with only wording differences.\"},{\"story_id\":\"2\",\"chosen_from\":[\"candidate_A_story_2\",\"candidate_B_story_2\"],\"why\":\"Selected the prioritization story because it directly addresses urgency and business impact with testable criteria and minimal overlap with other stories.\"},{\"story_id\":\"3\",\"chosen_from\":[\"candidate_A_story_3\",\"candidate_B_story_3\"],\"why\":\"This is the strongest routing story and cleanly separates assignment to resolver groups from prioritization and classification.\"},{\"story_id\":\"4\",\"chosen_from\":[\"candidate_A_story_4\",\"candidate_B_story_4\"],\"why\":\"The overlap-handling story is distinct and testable, covering ownership conflicts without duplicating routing or history concerns.\"},{\"story_id\":\"5\",\"chosen_from\":[\"candidate_A_story_5\",\"candidate_B_story_5\"],\"why\":\"Kept the unclear-business-impact story because it directly reflects the stated constraint and remains independently testable.\"},{\"story_id\":\"6\",\"chosen_from\":[\"candidate_A_story_6\",\"candidate_B_story_6\"],\"why\":\"Retained the routing history story for traceability and SLA/routing analysis; it is separate from live routing behavior.\"},{\"story_id\":\"7\",\"chosen_from\":[\"candidate_A_story_7\",\"candidate_B_story_7\"],\"why\":\"Chose the ticket visibility story because it improves operational usability without overlapping with the underlying processing logic.\"},{\"story_id\":\"8\",\"chosen_from\":[\"candidate_A_story_8\",\"candidate_B_story_8\"],\"why\":\"Selected the SLA risk visibility story as a distinct operational requirement tied to breach prevention and trust protection.\"},{\"story_id\":\"9\",\"chosen_from\":[\"candidate_A_story_9\",\"candidate_B_story_9\"],\"why\":\"Kept the system-derived priority story to standardize priority setting and avoid self-set priorities, which is central to the scenario.\"},{\"story_id\":\"10\",\"chosen_from\":[\"candidate_A_story_10\",\"candidate_B_story_10\"],\"why\":\"Kept the multi-channel intake story because it establishes supported submission paths without overlapping the downstream processing stories.\"}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As an ITSM process owner, I want incoming tickets to be classified into a ticket category so that they can be routed consistently.\",\"acceptance_criteria\":[\"Given a new ticket is submitted through email, chat, or a form, when the ticket is processed, then the ticket is assigned a ticket category.\",\"Given a ticket description is inconsistent, when the classifier processes the ticket, then the ticket still has a category value recorded.\",\"Given a ticket has already been classified, when a service desk agent views the ticket, then the assigned category is displayed on the ticket.\",\"Given a ticket is updated with new details, when the updated ticket is reprocessed, then the category is updated to reflect the new information.\"],\"nfrs\":[]},{\"user_story\":\"As an ITSM process owner, I want tickets to be prioritized using urgency and business impact so that higher-risk tickets are handled first.\",\"acceptance_criteria\":[\"Given a ticket has an urgency value and a business",
+      "usage": {
+        "prompt_tokens": 3976,
+        "completion_tokens": 1902,
+        "total_tokens": 5878
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6182,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 7360,
+    "completion_tokens": 4817,
+    "total_tokens": 12177,
+    "latency_ms": 16634
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Condition",
+          "Referential"
+        ],
+        "rationale": "It is unclear how the system classifies tickets, what the specific categories are, and what constitutes an 'inconsistent' description.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition"
+        ],
+        "rationale": "The specific values for urgency and impact, and the logic for combining them into a priority, are missing.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Action"
+        ],
+        "rationale": "It is unclear what constitutes an 'appropriate' resolver group and how the system determines this mapping.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Condition",
+          "Scope"
+        ],
+        "rationale": "It is unclear how the system identifies that a ticket matches multiple ownership areas.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Condition"
+        ],
+        "rationale": "The exact condition that marks a ticket's impact as 'unclear' is not defined.",
+        "overall": 3
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Minor ambiguity regarding exactly what metadata is stored alongside the routing decision.",
+        "overall": 4
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement to display specific fields and their pending states is clear and unambiguous.",
+        "overall": 5
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition"
+        ],
+        "rationale": "The quantitative threshold for 'approaching' an SLA breach and the underlying SLA calculation rules are missing.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "Relies on 'prioritization logic' which is an external, undefined reference.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope",
+          "Action"
+        ],
+        "rationale": "The scope of integrating three different channels is massive, and the action of how data maps from these channels to a ticket is undefined.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard role-means-rationale template perfectly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on the single feature of ticket classification."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details or extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Classification is a valid feature that provides clear value for consistent routing."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for classification without dictating the technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The classification logic, the list of categories, and how inconsistent descriptions are handled are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the classification rules or mechanism (e.g., manual rules vs. machine learning)."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Condition",
+              "Referential"
+            ],
+            "ambiguity_explanation": "It is unclear how the system classifies tickets, what the specific categories are, and what constitutes an 'inconsistent' description."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion tests a different aspect of the classification lifecycle."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test classification accuracy or the handling of 'inconsistent' descriptions without defined measurable rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The assigned category is visible on the ticket."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual classification mapping or rules required to build the feature."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct behaviors and states, not fragmented steps."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses entirely on calculating ticket priority."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Prioritization based on urgency and impact is a standard and valuable ITSM feature."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the need for prioritization without specifying the algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The prioritization matrix (how urgency and impact combine) is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without the specific prioritization logic and matrix values."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The specific values for urgency and impact, and the logic for combining them into a priority, are missing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover different prioritization scenarios."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test if priorities follow 'configured logic' when the logic is undefined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Priority and its inputs are visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the measurable matrix or rules for prioritization."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on routing tickets to resolver groups."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Automated routing provides clear value by reducing manual triage."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the routing outcome rather than the technical routing engine."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The routing logic and the mapping between categories and resolver groups are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the complexity of the routing rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Action"
+            ],
+            "ambiguity_explanation": "It is unclear what constitutes an 'appropriate' resolver group and how the system determines this mapping."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria are mostly independent, though AC2 and AC3 both deal with routing visibility."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot verify correct routing without the underlying mapping rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Routing outcomes and queue placements are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Lacks the actual routing conditions and mapping definitions."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct routing lifecycle events."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on flagging overlapping ownership."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Flagging conflicts prevents misrouting and lost tickets."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the problem of overlapping ownership without dictating the UI."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The definition of 'overlapping resolver group ownership' and how it is detected is vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on how ownership areas are defined and evaluated before estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Scope"
+            ],
+            "ambiguity_explanation": "It is unclear how the system identifies that a ticket matches multiple ownership areas."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover detection, visibility, holding state, and resolution."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing requires a clear definition of what triggers an ownership overlap."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Flags and conflicting ownership are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the lifecycle of the conflict, but misses the detection logic."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct states."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on handling unclear business impact."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Allows intake to proceed even when information is incomplete."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to identify these tickets."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "It is not specified how 'unclear business impact' is determined (e.g., a specific field value or missing data)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs minor clarification on the trigger condition for 'unclear'."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Condition"
+            ],
+            "ambiguity_explanation": "The exact condition that marks a ticket's impact as 'unclear' is not defined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover marking, visibility, removal, and prioritization impact."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Mostly testable, but depends on defining 'unclear'."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status is visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the feature well, though lacks the exact trigger definition."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Distinct behaviors."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on recording routing history."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Audit trails for routing are valuable for process improvement."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for traceability."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Generally clear, though the exact data points retained in history could be more specific."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Easily estimable as a standard history/audit log feature."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Minor ambiguity regarding exactly what metadata is stored alongside the routing decision."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC3 and AC4 overlap slightly in viewing the history."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "History recording is objectively verifiable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "History is visible to managers."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Adequately covers the recording and viewing of routing decisions."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation between viewing history and viewing misroutes."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Combines visibility of priority and routing, but acceptable as a general ticket status UI update."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Agents need to see ticket status to act appropriately."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on visibility needs."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and straightforward."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Simple UI data binding task."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement to display specific fields and their pending states is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion covers a different field or state."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily verifiable by checking the UI."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Explicitly defines observable UI elements."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers both populated and pending states for both fields."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Distinct conditions for different fields."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on SLA risk visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "SLA risk indicators are crucial for ITSM."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to prevent breaches."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The thresholds for 'approaching its SLA due time' and the SLA rules themselves are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the SLA calculation logic and thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The quantitative threshold for 'approaching' an SLA breach and the underlying SLA calculation rules are missing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC4 overlap slightly regarding visibility."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'approaching' without a defined measurable threshold."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Risk indicators are visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the measurable thresholds and SLA definitions."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria cover different SLA states."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on system-driven priority assignment."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Enforcing system-calculated priority prevents user manipulation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on consistency and control."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, but relies heavily on the undefined logic from another story."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation depends on the complexity of the prioritization logic defined elsewhere."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "Relies on 'prioritization logic' which is an external, undefined reference."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover creation, viewing, restriction, and channel consistency."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing requires the prioritization logic to be defined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "System assignment and restrictions are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the restriction well, assuming logic exists."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Distinct behaviors."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles multiple external integrations (email, chat, forms) into a single story."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Omnichannel support is valuable for users."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user submission preferences."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Integration targets, data mapping, and API details for email, chat, and forms are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Integrating three distinct channels requires separate technical efforts and cannot be estimated as one unit without details."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Action"
+            ],
+            "ambiguity_explanation": "The scope of integrating three different channels is massive, and the action of how data maps from these channels to a ticket is undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each channel is a separate condition."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Can test if a ticket is created, but lacks data validation."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Ticket entering the queue is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing data mapping and error handling for the integrations."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "The criteria list entirely separate external integrations (email, chat, forms) that should be distinct user stories rather than fragmented criteria of a single story."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Minor friction: Story 9 restricts users from setting priority, but Story 5 implies business impact might be unclear at submission, suggesting users are involved in providing these inputs."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant overlap: Story 7 duplicates the visibility requirements already specified in the acceptance criteria of Stories 1, 2, and 3."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard role-means-rationale template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: Story 3 relies on categories from Story 1; Story 9 relies on priority logic from Story 2; Story 8 relies on priority from Story 2."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist: the actual classification rules, prioritization matrix, routing logic, and SLA thresholds are entirely missing from the set."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

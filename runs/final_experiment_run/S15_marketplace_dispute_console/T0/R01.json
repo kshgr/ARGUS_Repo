@@ -1,0 +1,1274 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S15_marketplace_dispute_console",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:04:50.008989+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S15_marketplace_dispute_console",
+    "problem": {
+      "title": "Marketplace Buyer-Seller Dispute Console",
+      "problem_statement": "A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.",
+      "constraints": [
+        "evidence may be partial or contradictory",
+        "response times affect user trust",
+        "policy rules vary by category and region",
+        "high-value cases need stronger oversight"
+      ],
+      "stakeholder_notes": [
+        "trust and safety agents",
+        "buyers",
+        "sellers",
+        "legal and policy teams"
+      ],
+      "extra": {
+        "industry": "E-commerce",
+        "difficulty": "high",
+        "problem_type": [
+          "case management",
+          "evidence workflow",
+          "trust and safety"
+        ],
+        "system_context": "The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements.",
+        "success_metrics": [
+          "faster dispute resolution",
+          "better decision consistency",
+          "higher user trust",
+          "clear audit history"
+        ],
+        "ambiguity_triggers": [
+          "what evidence is sufficient",
+          "how high-value disputes differ from standard ones",
+          "when policy suggestions should be overridden"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P15",
+      "name": "Tara Singh",
+      "description": "Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.",
+      "goals": [
+        "increase consistency",
+        "support fair outcomes",
+        "improve traceability",
+        "reduce slow escalations"
+      ],
+      "constraints": [
+        "high ticket volume",
+        "policy complexity",
+        "cross-border variations"
+      ],
+      "domain_context": {
+        "role": "Trust and Safety Manager",
+        "decision_style": "evidence-led and fairness-sensitive",
+        "technical_level": "moderate",
+        "biases": [
+          "wants strong evidence organization",
+          "prefers nuanced escalation for edge cases"
+        ],
+        "pain_points": [
+          "messy case evidence",
+          "inconsistent decisions",
+          "slow escalations"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Trust and Safety Manager, I want to view dispute cases in a prioritized queue so that I can address the most urgent cases first.",
+      "acceptance_criteria": [
+        "Given multiple open dispute cases When the queue is displayed Then the cases are shown in a prioritized order",
+        "Given a case has a high-value status When the queue is displayed Then the case is visually distinguishable from standard cases",
+        "Given a case is selected in the queue When I open it Then I can access the case details from the queue item"
+      ],
+      "nfrs": [
+        "The queue should load quickly enough to support high ticket volume"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to view all evidence attached to a dispute case in one place so that I can assess the case efficiently.",
+      "acceptance_criteria": [
+        "Given a dispute case with attached evidence When I open the case Then all available evidence is displayed in a single case view",
+        "Given evidence items are present When the case view loads Then each item shows its source or type if available",
+        "Given evidence is missing for a case When I open the case Then the absence of evidence is visible in the case view"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to mark evidence as partial or contradictory so that I can reflect uncertainty in the case record.",
+      "acceptance_criteria": [
+        "Given a case contains incomplete evidence When I label an evidence item as partial Then the case record stores that status",
+        "Given a case contains conflicting evidence When I label an evidence item as contradictory Then the case record stores that status",
+        "Given evidence has been labeled partial or contradictory When the case view is reopened Then the label remains visible"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want policy guidance to vary by dispute category and region so that I can apply the right rules to each case.",
+      "acceptance_criteria": [
+        "Given a dispute case is assigned a category and region When policy guidance is displayed Then the guidance matches that category and region",
+        "Given a case category changes When policy guidance is refreshed Then the guidance updates accordingly",
+        "Given a case region changes When policy guidance is refreshed Then the guidance updates accordingly"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to escalate high-value disputes for stronger oversight so that important cases receive additional review.",
+      "acceptance_criteria": [
+        "Given a dispute case is marked as high-value When the case is opened Then escalation controls are available",
+        "Given a high-value case is escalated When the escalation is submitted Then the case status changes to escalated",
+        "Given a case is not marked high-value When the case is opened Then the high-value escalation controls are not shown"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to record my dispute decision with a clear outcome so that the case history shows how the case was resolved.",
+      "acceptance_criteria": [
+        "Given a dispute case is open When I submit a decision Then the case is assigned a recorded outcome",
+        "Given a decision has been saved When I reopen the case Then the outcome is visible in the case history",
+        "Given a decision is submitted When the action completes Then the case status changes to reflect the recorded decision"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to add notes to a dispute case so that I can explain the reasoning behind my decision.",
+      "acceptance_criteria": [
+        "Given an open dispute case When I save a note Then the note is added to the case history",
+        "Given multiple notes exist in a case When I review the history Then the notes are shown in the order they were added",
+        "Given a note has been saved When the case is reopened Then the note remains attached to the case"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to see the full audit history of a dispute case so that I can trace how the case was handled.",
+      "acceptance_criteria": [
+        "Given a dispute case exists When I open the audit history Then I can see recorded case actions",
+        "Given a case action is taken When the audit history is viewed Then the action appears as a historical entry",
+        "Given the audit history is displayed When I review it Then the entries show the sequence of recorded actions"
+      ],
+      "nfrs": [
+        "Audit history should be preserved for traceability"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to see case details needed for buyer-seller disputes so that I can evaluate non-delivery, damaged items, misrepresentation, and refund disagreements.",
+      "acceptance_criteria": [
+        "Given a dispute case is opened When the case details are displayed Then the dispute type is visible",
+        "Given a dispute case concerns non-delivery, damaged items, misrepresentation, or refund disagreement When the case is opened Then the relevant dispute category is shown",
+        "Given a case has a buyer and seller When the case details are displayed Then both parties are identified"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to track case status changes so that I can monitor dispute progress and reduce slow escalations.",
+      "acceptance_criteria": [
+        "Given a dispute case changes state When the update is saved Then the new case status is visible in the case record",
+        "Given a case status changes When I review the case Then the current status is displayed",
+        "Given a case has not changed status When I open it Then the last recorded status remains available"
+      ],
+      "nfrs": [
+        "Status updates should be available quickly enough to support timely dispute handling"
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S15_marketplace_dispute_console",
+        "problem": {
+          "title": "Marketplace Buyer-Seller Dispute Console",
+          "problem_statement": "A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.",
+          "constraints": [
+            "evidence may be partial or contradictory",
+            "response times affect user trust",
+            "policy rules vary by category and region",
+            "high-value cases need stronger oversight"
+          ],
+          "stakeholder_notes": [
+            "trust and safety agents",
+            "buyers",
+            "sellers",
+            "legal and policy teams"
+          ],
+          "success_metrics": [
+            "faster dispute resolution",
+            "better decision consistency",
+            "higher user trust",
+            "clear audit history"
+          ],
+          "ambiguity_triggers": [
+            "what evidence is sufficient",
+            "how high-value disputes differ from standard ones",
+            "when policy suggestions should be overridden"
+          ],
+          "industry": "E-commerce",
+          "difficulty": "high",
+          "problem_type": [
+            "case management",
+            "evidence workflow",
+            "trust and safety"
+          ],
+          "system_context": "The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements."
+        },
+        "persona": {
+          "name": "Tara Singh",
+          "description": "Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.",
+          "role": "Trust and Safety Manager",
+          "goals": [
+            "increase consistency",
+            "support fair outcomes",
+            "improve traceability",
+            "reduce slow escalations"
+          ],
+          "constraints": [
+            "high ticket volume",
+            "policy complexity",
+            "cross-border variations"
+          ],
+          "pain_points": [
+            "messy case evidence",
+            "inconsistent decisions",
+            "slow escalations"
+          ],
+          "decision_style": "evidence-led and fairness-sensitive",
+          "biases": [
+            "wants strong evidence organization",
+            "prefers nuanced escalation for edge cases"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S15_marketplace_dispute_console\",\n  \"problem\": {\n    \"title\": \"Marketplace Buyer-Seller Dispute Console\",\n    \"problem_statement\": \"A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.\",\n    \"constraints\": [\n      \"evidence may be partial or contradictory\",\n      \"response times affect user trust\",\n      \"policy rules vary by category and region\",\n      \"high-value cases need stronger oversight\"\n    ],\n    \"stakeholder_notes\": [\n      \"trust and safety agents\",\n      \"buyers\",\n      \"sellers\",\n      \"legal and policy teams\"\n    ],\n    \"success_metrics\": [\n      \"faster dispute resolution\",\n      \"better decision consistency\",\n      \"higher user trust\",\n      \"clear audit history\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what evidence is sufficient\",\n      \"how high-value disputes differ from standard ones\",\n      \"when policy suggestions should be overridden\"\n    ],\n    \"industry\": \"E-commerce\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"case management\",\n      \"evidence workflow\",\n      \"trust and safety\"\n    ],\n    \"system_context\": \"The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements.\"\n  },\n  \"persona\": {\n    \"name\": \"Tara Singh\",\n    \"description\": \"Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.\",\n    \"role\": \"Trust and Safety Manager\",\n    \"goals\": [\n      \"increase consistency\",\n      \"support fair outcomes\",\n      \"improve traceability\",\n      \"reduce slow escalations\"\n    ],\n    \"constraints\": [\n      \"high ticket volume\",\n      \"policy complexity\",\n      \"cross-border variations\"\n    ],\n    \"pain_points\": [\n      \"messy case evidence\",\n      \"inconsistent decisions\",\n      \"slow escalations\"\n    ],\n    \"decision_style\": \"evidence-led and fairness-sensitive\",\n    \"biases\": [\n      \"wants strong evidence organization\",\n      \"prefers nuanced escalation for edge cases\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a prioritized queue so that I can address the most urgent cases first.\",\"acceptance_criteria\":[\"Given multiple open dispute cases When the queue is displayed Then the cases are shown in a prioritized order\",\"Given a case has a high-value status When the queue is displayed Then the case is visually distinguishable from standard cases\",\"Given a case is selected in the queue When I open it Then I can access the case details from the queue item\"],\"nfrs\":[\"The queue should load quickly enough to support high ticket volume\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to view all evidence attached to a dispute case in one place so that I can assess the case efficiently.\",\"acceptance_criteria\":[\"Given a dispute case with attached evidence When I open the case Then all available evidence is displayed in a single case view\",\"Given evidence items are present When the case view loads Then each item shows its source or type if available\",\"Given evidence is missing for a case When I open the case Then the absence of evidence is visible in the case view\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to mark evidence as partial or contradictory so that I can reflect uncertainty in the case record.\",\"acceptance_criteria\":[\"Given a case contains incomplete evidence When I label an evidence item as partial Then the case record stores that status\",\"Given a case contains conflicting evidence When I label an evidence item as contradictory Then the case record stores that status\",\"Given evidence has been labeled partial or contradictory When the case view is reopened Then the label remains visible\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want policy guidance to vary by dispute category and region so that I can apply the right rules to each case.\",\"acceptance_criteria\":[\"Given a dispute case is assigned a category and region When policy guidance is displayed Then the guidance matches that category and region\",\"Given a case category changes When policy guidance is refreshed Then the guidance updates accordingly\",\"Given a case region changes When policy guidance is refreshed Then the guidance updates accordingly\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to escalate high-value disputes for stronger oversight so that important cases receive additional review.\",\"acceptance_criteria\":[\"Given a dispute case is marked as high-value When the case is opened Then escalation controls are available\",\"Given a high-value case is escalated When the escalation is submitted Then the case status changes to escalated\",\"Given a case is not marked high-value When the case is opened Then the high-value escalation controls are not shown\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to record my dispute decision with a clear outcome so that the case history shows how the case was resolved.\",\"acceptance_criteria\":[\"Given a dispute case is open When I submit a decision Then the case is assigned a recorded outcome\",\"Given a decision has been saved When I reopen the case Then the outcome is visible in the case history\",\"Given a decision is submitted When the action completes Then the case status changes to reflect the recorded decision\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to add notes to a dispute case so that I can explain the reasoning behind my decision.\",\"acceptance_criteria\":[\"Given an open dispute case When I save a note Then the note is added to the case history\",\"Given multiple notes exist in a case When I review the history Then the notes are shown in the order they were added\",\"Given a note has been saved When the case is reopened Then the note remains attached to the case\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to see the full audit history of a dispute case so that I can trace how the case was handled.\",\"acceptance_criteria\":[\"Given a dispute case exists When I open the audit history Then I can see recorded case actions\",\"Given a case action is taken When the audit history is viewed Then the action appears as a historical entry\",\"Given the audit history is displayed When I review it Then the entries show the sequence of recorded actions\"],\"nfrs\":[\"Audit history should be preserved for traceability\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to see case details needed for buyer-seller disputes so that I can evaluate non-delivery, damaged items, misrepresentation, and refund disagreements.\",\"acceptance_criteria\":[\"Given a dispute case is opened When the case details are displayed Then the dispute type is visible\",\"Given a dispute case concerns non-delivery, damaged items, misrepresentation, or refund disagreement When the case is opened Then the relevant dispute category is shown\",\"Given a case has a buyer and seller When the case details are displayed Then both parties are identified\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to track case status changes so that I can monitor dispute progress and reduce slow escalations.\",\"acceptance_criteria\":[\"Given a dispute case changes state When the update is saved Then the new case status is visible in the case record\",\"Given a case status changes When I review the case Then the current status is displayed\",\"Given a case has not changed status When I open it Then the last recorded status remains available\"],\"nfrs\":[\"Status updates should be available quickly enough to support timely dispute handling\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a prioritized queue so that I can address the most urgent cases first.\",\"acceptance_criteria\":[\"Given multiple open dispute cases When the queue is displayed Then the cases are shown in a prioritized order\",\"Given a case has a high-value status When the queue is displayed Then the case is visually distinguishable from standard cases\",\"Given a case is selected in the queue When I open it Then I can access the case details from the queue item\"],\"nfrs\":[\"The queue should load quickly enough to support high ticket volume\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to view all evidence attached to a dispute case in one place so that I can assess the case efficiently.\",\"acceptance_criteria\":[\"Given a dispute case with attached evidence When I open the case Then all available evidence is displayed in a single case view\",\"Given evidence items are present When the case view loads Then each item shows its source or type if available\",\"Given evidence is missing for a case When I open the case Then the absence of evidence is visible in the case view\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to mark evidence as partial or contradictory so that I can reflect uncertainty in the case record.\",\"acceptance_criteria\":[\"Given a case contains incomplete evidence When I label an evidence item as partial Then the case record stores that status\",\"Given a case contains conflicting evidence When I label an evidence item as contradictory Then the case record stores that status\",\"Given evidence has been labeled partial or contradictory When the case view is reopened Then the label remains visible\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want policy guidance to vary by dispute category and region so that I can apply the right rules to each case.\",\"acceptance_criteria\":[\"Given a dispute case is assigned a category and region When policy guidance is displayed Then the guidance matches that category and region\",\"Given a case category changes When policy guidance is refreshed Then the guidance updates accordingly\",\"Given a case region changes When policy guidance is refreshed Then the guidance updates accordingly\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to escalate high-value disputes for stronger oversight so that important cases receive additional review.\",\"acceptance_criteria\":[\"Given a dispute case is marked as high-value When the case is opened Then escalation controls are available\",\"Given a high-value case is escalated When the escalation is submitted Then the case status changes to escalated\",\"Given a case is not marked high-value When the case is opened Then the high-value escalation controls are not shown\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to record my dispute decision with a clear outcome so that the case history shows how the case was resolved.\",\"acceptance_criteria\":[\"Given a dispute case is open When I submit a decision Then the case is assigned a recorded outcome\",\"Given a decision has been saved When I reopen the case Then the outcome is visible in the case history\",\"Given a decision is submitted When the action completes Then the case status changes to reflect the recorded decision\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to add notes to a dispute case so that I can explain the reasoning behind my decision.\",\"acceptance_criteria\":[\"Given an open dispute case When I save a note Then the note is added to the case history\",\"Given multiple notes exist in a case When I review the history Then the notes are shown in the order they were added\",\"Given a note has been saved When the case is reopened Then the note remains attached to the case\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to see the full audit history of a dispute case so that I can trace how the case was handled.\",\"acceptance_criteria\":[\"Given a dispute case exists When I open the audit history Then I can see recorded case actions\",\"Given a case action is taken When the audit history is viewed Then the action appears as a historical entry\",\"Given the audit history is displayed When I review it Then the entries show the sequence of recorded actions\"],\"nfrs\":[\"Audit history should be preserved for traceability\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to see case details needed for buyer-seller disputes so that I can evaluate non-delivery, damaged items, misrepresentation, and refund disagreements.\",\"acceptance_criteria\":[\"Given a dispute case is opened When the case details are displayed Then the dispute type is visible\",\"Given a dispute case concerns non-delivery, damaged items, misrepresentation, or refund disagreement When the case is opened Then the relevant dispute category is shown\",\"Given a case has a buyer and seller When the case details are displayed Then both parties are identified\"],\"nfrs\":[]},{\"user_story\":\"As a Trust and Safety Manager, I want to track case status changes so that I can monitor dispute progress and reduce slow escalations.\",\"acceptance_criteria\":[\"Given a dispute case changes state When the update is saved Then the new case status is visible in the case record\",\"Given a case status changes When I review the case Then the current status is displayed\",\"Given a case has not changed status When I open it Then the last recorded status remains available\"],\"nfrs\":[\"Status updates should be available quickly enough to support timely dispute handling\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a prioritized queue so that I can address the most urgent cases first.\",\"acceptance_criteria\":[\"Given multiple open dispute cases When the queue is displayed Then the cases are shown in a prioritized order\",\"Given a case has a high-value status When the queue is displayed Then the case is visually distinguishable from standard cases\",\"Given a case is selected in the queue When I open it Then I can access the case details from the queue item\"],\"nfrs\":[\"The queue should load quickly enough to support high ticket volume\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to view all evidence attached to a dispute case in one place so that I can assess the case efficiently.\",\"acceptance_criteria\":[\"Given a dispute case with attached evidence When I open the case Then all available evidence is displayed in a single case view\",\"Given evidence items are present When the case view loads Then each item",
+      "usage": {
+        "prompt_tokens": 895,
+        "completion_tokens": 1113,
+        "total_tokens": 2008
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4325,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 895,
+    "completion_tokens": 1113,
+    "total_tokens": 2008,
+    "latency_ms": 4325
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition",
+          "Referential"
+        ],
+        "rationale": "The terms 'prioritized order', 'urgent', and 'high-value status' lack specific thresholds or logical definitions, leading to divergent implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The phrase 'all evidence' is ambiguous regarding what data types, file formats, or external sources are included.",
+        "overall": 3
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Action"
+        ],
+        "rationale": "The action of marking evidence as 'contradictory' leaves minor ambiguity about whether it requires linking to the conflicting item.",
+        "overall": 4
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Scope"
+        ],
+        "rationale": "The terms 'policy guidance', 'category', and 'region' lack defined boundaries, data sources, and mapping logic.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Action",
+          "Referential"
+        ],
+        "rationale": "It is unclear what quantitative threshold defines 'high-value', what the 'escalate' action technically does, and who provides 'stronger oversight'.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The scope of a 'clear outcome' is ambiguous as the specific decision options (e.g., refund, deny) are not listed.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement to add and view notes is universally understood and lacks ambiguity.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "It is unclear what specific 'recorded case actions' are tracked (e.g., views, edits, status changes) and what data points are logged.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope",
+          "Referential"
+        ],
+        "rationale": "The phrase 'case details needed' is highly ambiguous as it does not specify the required data entities (e.g., tracking numbers, chat logs, transaction amounts).",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Action",
+          "Temporal"
+        ],
+        "rationale": "The rationale mentions reducing 'slow escalations', implying temporal tracking or SLAs, but the action only mentions tracking status changes, creating a disconnect.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: a prioritized queue."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for managing urgent cases."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than technical design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Prioritization logic, 'urgent', and 'high-value status' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined prioritization rules and thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The terms 'prioritized order', 'urgent', and 'high-value status' lack specific thresholds or logical definitions, leading to divergent implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC3 is a separate navigation action, but AC1 and AC2 are closely related to queue display."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test prioritization without defined rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visual distinction is observable, but specific styling is omitted."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual prioritization rules and high-value definitions."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing evidence."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Consolidating evidence provides clear user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem without dictating the UI layout."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The scope of 'all evidence' and supported formats are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation depends heavily on the types and sources of evidence to be aggregated."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The phrase 'all evidence' is ambiguous regarding what data types, file formats, or external sources are included."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC tests a distinct state (present, missing, source)."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, though 'all available evidence' depends on system limits."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Display of evidence and missing states are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not specify supported evidence types or formats."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially split."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Bundles two specific labels (partial, contradictory), but they belong to the same tagging action."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Reflecting uncertainty is highly valuable for dispute resolution."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though how a 'contradictory' label links to opposing evidence is slightly vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Easily estimable as a tagging feature."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Action"
+            ],
+            "ambiguity_explanation": "The action of marking evidence as 'contradictory' leaves minor ambiguity about whether it requires linking to the conflicting item."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 test different labels but the same underlying tagging behavior."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Labeling and persistence are easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Labels are visibly stored and displayed."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the basic tagging, but misses how contradictions are linked."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC1 and AC2 fragment the single feature of applying a status label."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on dynamic policy guidance."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensures correct rules are applied based on context."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business rule requirement."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The source of policy guidance and the mapping logic for categories/regions are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the integration target or data structure for policies."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The terms 'policy guidance', 'category', and 'region' lack defined boundaries, data sources, and mapping logic."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 and AC3 are just different triggers for the same refresh action."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test without the policy mapping matrix."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Guidance updates are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing fallback behavior if no guidance exists for a region/category."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially splits the dynamic update behavior into multiple criteria based on the trigger."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single escalation action."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides necessary oversight for important cases."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the workflow need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The threshold for 'high-value' and the routing logic for 'escalate' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined routing logic and value thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Action",
+              "Referential"
+            ],
+            "ambiguity_explanation": "It is unclear what quantitative threshold defines 'high-value', what the 'escalate' action technically does, and who provides 'stronger oversight'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Tests presence, absence, and submission of escalation independently."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Status change is testable, but routing is undefined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Controls and status changes are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing routing destinations, notifications, and high-value definitions."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct logical conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on recording a decision."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes UI specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Essential for case resolution."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business outcome."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The possible decision outcomes are not defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Penalized due to highly fragmented, sequential acceptance criteria."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The scope of a 'clear outcome' is ambiguous as the specific decision options (e.g., refund, deny) are not listed."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1, AC2, and AC3 are sequential parts of saving and viewing a decision."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Saving a decision is testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Outcome and status changes are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual decision options available."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Highly fragmented; splits saving, viewing, and status updating of a single action."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on adding notes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides necessary context for decisions."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and straightforward."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Standard, easily estimable feature."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement to add and view notes is universally understood and lacks ambiguity."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 both test the persistence of a saved note."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Adding and viewing notes is fully testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Notes and their order are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers basic note-taking, though misses editing/deleting."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Fragments the persistence check across multiple criteria."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing the audit history."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Essential for traceability and trust."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for traceability."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The scope of events included in the 'full audit history' is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Penalized due to highly fragmented acceptance criteria describing a single list view."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "It is unclear what specific 'recorded case actions' are tracked (e.g., views, edits, status changes) and what data points are logged."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "All three ACs essentially describe viewing a sequential list of actions."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Vague on exactly which actions must be logged."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Audit entries are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing definitions of what data points constitute an audit entry (e.g., timestamp, user)."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially decomposes the display of a single audit list into multiple redundant criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Groups viewing details for multiple dispute types, but they represent one core capability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes UI specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Necessary for evaluating disputes."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the evaluation need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The specific data entities required for 'case details' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining the core data entities to be displayed."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The phrase 'case details needed' is highly ambiguous as it does not specify the required data entities (e.g., tracking numbers, chat logs, transaction amounts)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Tests dispute type, category, and party identification separately."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testable, but 'case details' is too broad to verify completely."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Details are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Misses the actual data entities needed to evaluate the dispute."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor overlap, but generally distinct conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on tracking status changes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps monitor progress."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on reducing slow escalations."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Tracking status changes is vague regarding SLA timers versus just viewing current status."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Penalized due to extremely fragmented acceptance criteria."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Action",
+              "Temporal"
+            ],
+            "ambiguity_explanation": "The rationale mentions reducing 'slow escalations', implying temporal tracking or SLAs, but the action only mentions tracking status changes, creating a disconnect."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1, AC2, and AC3 all redundantly describe displaying the current status."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Status display is easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status is clearly visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Misses the 'tracking' aspect implied by the rationale, such as time-in-status or SLA warnings."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "Extremely fragmented; splits the basic display of a status field into three separate criteria."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Overlap between case history, audit history, and status tracking creates potential conflicts in data presentation and storage."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant overlap between S6, S7, S8, and S10 regarding the logging and display of historical case data."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow the standard user story template consistently."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Most stories have strong hidden dependencies on the case creation and case view functionalities (S1/S9)."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Missing critical functionalities such as evidence submission, communication with parties, and SLA definitions."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

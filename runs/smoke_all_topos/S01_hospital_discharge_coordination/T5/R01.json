@@ -1,0 +1,868 @@
+{
+  "run_id": {
+    "experiment_id": "smoke_all_topos",
+    "scenario_id": "S01_hospital_discharge_coordination",
+    "topology_id": "T5",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-16T17:52:32.200296+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S01_hospital_discharge_coordination",
+    "problem": {
+      "title": "Hospital Discharge Coordination Platform",
+      "problem_statement": "A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.",
+      "constraints": [
+        "insurance approval may be required before release",
+        "some patients need medication reconciliation and transport booking",
+        "documentation must be preserved for audits",
+        "bed-pressure can conflict with readiness checks"
+      ],
+      "stakeholder_notes": [
+        "discharge coordinators",
+        "attending physicians",
+        "nurses",
+        "insurance case managers",
+        "pharmacy staff",
+        "home-care agencies",
+        "patients and families"
+      ],
+      "extra": {
+        "industry": "Healthcare",
+        "difficulty": "high",
+        "problem_type": [
+          "workflow automation",
+          "compliance",
+          "multi-stakeholder coordination"
+        ],
+        "system_context": "A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers.",
+        "success_metrics": [
+          "reduce discharge delay",
+          "increase documentation completeness",
+          "reduce readmission risk",
+          "reduce manual coordination effort"
+        ],
+        "ambiguity_triggers": [
+          "what qualifies as discharge ready",
+          "who can mark approval complete",
+          "how urgent cases should be prioritized when documentation is incomplete"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P01",
+      "name": "Elena Petrova",
+      "description": "Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.",
+      "goals": [
+        "ensure timely discharge",
+        "maintain patient safety",
+        "meet compliance obligations",
+        "reduce avoidable bed occupancy"
+      ],
+      "constraints": [
+        "limited staff time",
+        "frequent last-minute clinical changes",
+        "high administrative load",
+        "strong audit expectations"
+      ],
+      "domain_context": {
+        "role": "Senior Discharge Coordinator",
+        "decision_style": "process-driven and escalation-oriented",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers structured workflows",
+          "trus ts documented approvals over verbal confirmation"
+        ],
+        "pain_points": [
+          "chasing approvals across teams",
+          "unclear ownership",
+          "poor visibility into bottlenecks"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Senior Discharge Coordinator I want a single view that shows discharge readiness status for all patients so that I can identify bottlenecks and prioritize tasks.",
+      "acceptance_criteria": [
+        "Given the dashboard loads, When I filter by unit and date, Then I see a list of patients with fields: patient name, bed, readiness status, required approvals, and next action.",
+        "Given a staff member updates readiness or an approval, When the status changes, Then the dashboard auto-refreshes within 30 seconds to reflect the new status.",
+        "Given a patient has a blocked task, Then the row is highlighted in red and shows the blocking reason.",
+        "Given bed occupancy is high, Then urgent cases appear at the top of the list."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator I want to route approval tasks to the correct owner and track ownership so that approvals progress efficiently.",
+      "acceptance_criteria": [
+        "Given a task requiring approval is created, When assigned to a specific owner, Then the owner receives a notification and the task status shows 'Pending'.",
+        "Given the owner marks approval complete, Then the task advances to the next step and the next owner is notified.",
+        "Given an approval is overdue, Then the system escalates to the assigned supervisor after the defined SLA and logs the escalation.",
+        "Given there are multiple potential owners for a task, Then the system displays the current owner and an alternative owner if the current is unavailable."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator I want to automatically capture and preserve discharge documentation for audits so that records remain complete and auditable.",
+      "acceptance_criteria": [
+        "Given discharge-related documents are created or updated, When saved, Then an audit trail entry is created with timestamp, user, and action.",
+        "Given a document is edited, Then a version history is maintained and previous versions are retrievable.",
+        "Given an auditor requests data, Then the system can export all discharge documents with their metadata.",
+        "Given regulations change, Then the system flags changes to required fields and prompts user to update."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator I want to enforce medication reconciliation and transport booking prerequisites for eligible patients so that safety and logistics are addressed before discharge.",
+      "acceptance_criteria": [
+        "Given patient requires med rec and transport, When discharge date is confirmed, Then the system prompts completion of med rec and transport booking as prerequisites for readiness.",
+        "Given med rec is missing, Then discharge cannot progress and the system blocks until med rec is completed.",
+        "Given transport booking is incomplete, Then reminders are sent to the transport team with a deadline.",
+        "Given med rec completed and transport booked, Then the discharge readiness status advances to Ready for Release."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator I want alerts when bed occupancy may delay discharge readiness so that scheduling can be adjusted proactively.",
+      "acceptance_criteria": [
+        "Given bed occupancy exceeds the configured threshold, When a patient is marked ready for discharge, Then alerts are sent to the discharge coordinator and unit manager.",
+        "Given there is a conflict between bed availability and a high-priority discharge, Then the system prompts for justification and allows override with supervisor approval.",
+        "Given a potential delay is detected, Then the system proposes alternatives (e.g., early discharge, post-acute care) and documents a plan.",
+        "Given bed pressure resolves, Then alerts about the pressure are cleared."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator I want to capture delay reasons with timestamps and optionally department so that delay analysis and audits are improved.",
+      "acceptance_criteria": [
+        "Given a discharge delay occurs, When the delay is recorded, Then the system stores the root cause category, department, and timestamp.",
+        "Given multiple delays occur, Then a daily delay summary report is generated showing counts per cause and per unit.",
+        "Given an audit request, Then the system can export delay narratives with patient identifiers and timestamps.",
+        "Given data indicates a process pattern, Then the system surfaces trend insights for process improvement."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator I want a real-time stakeholder view to see outstanding approvals and ownership by stakeholder group so I can coordinate efficiently.",
+      "acceptance_criteria": [
+        "Given the user opens a stakeholder view, When selecting a stakeholder (physician, nurse, pharmacy, insurance), Then the dashboard displays outstanding approvals, current ownership, and SLA indicators for that stakeholder.",
+        "Given bottlenecks exist in a stakeholder group, Then the dashboard highlights affected patients and shows estimated time to clearance.",
+        "Given a stakeholder misses SLA, Then the system auto-escalates and notifies the supervisor."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator I want standardized discharge checklists generated based on discharge type and patient condition, aligned with policy and regulatory requirements.",
+      "acceptance_criteria": [
+        "Given discharge type and patient condition, When starting discharge, Then the system generates a standardized checklist with required items aligned to policy and regulatory requirements.",
+        "Given checklist items are completed, Then the system marks items as completed with timestamp and user.",
+        "Given hospital policy updates, Then the checklist template updates automatically for future discharges.",
+        "Given an audit is requested, Then the system exports the checklist and evidence for each item."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator I want escalation rules to trigger automatically when approvals lag beyond defined SLAs so that delays are managed.",
+      "acceptance_criteria": [
+        "Given an approval is overdue, When the SLA is exceeded, Then system escalates to the next level and notifies the appropriate user.",
+        "Given escalation occurs, Then an escalation record is created capturing initiator, recipient, and timestamp.",
+        "Given the case is resolved, Then the escalation is closed and the case status updated."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator I want integration with external systems (insurance portal, pharmacy, transport) to push tasks and pull status so information stays up-to-date.",
+      "acceptance_criteria": [
+        "Given an external system task needs update, When the platform pushes the task to the insurance portal, pharmacy, or transport system, Then internal status is updated based on the external feedback.",
+        "Given external system reports failure or delay, Then the platform logs the error and notifies the user.",
+        "Given patient data changes, Then the integration synchronizes the relevant fields with external systems while ensuring data security and audit trails.",
+        "Given regulatory or consent constraints, Then data exchange adheres to policy and maintains an exportable audit trail."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator I want a single view that shows discharge readiness status for all patients so that I can identify bottlenecks and prioritize tasks.\",\n      \"acceptance_criteria\": [\n        \"Given the dashboard loads, When I filter by unit and date, Then I see a list of patients with fields: patient name, bed, readiness status, required approvals, and next action.\",\n        \"Given a staff member updates readiness or an approval, When the status changes, Then the dashboard auto-refreshes within 30 seconds to reflect the new status.\",\n        \"Given a patient has a blocked task, Then the row is highlighted in red and shows the blocking reason.\",\n        \"Given bed occupancy is high, Then urgent cases appear at the top of the list.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator I want to route approval tasks to the correct owner and track ownership so that approvals are cleared efficiently.\",\n     ",
+      "usage": {
+        "prompt_tokens": 898,
+        "completion_tokens": 5039,
+        "total_tokens": 5937
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 38740,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "critic_p1",
+      "agent": "critic",
+      "role": "critic",
+      "output_preview": "{\n  \"story_critiques\": [\n    {\n      \"story_id\": \"1\",\n      \"clarity_gaps\": [\n        \"Definition of 'discharge readiness status' and what states mean is not provided.\",\n        \"Scope is unclear: refers to 'all patients' in a large hospital without unit/ward boundaries or data-source constraints.\",\n        \"Criteria for a task being 'blocked' and how the 'blocking reason' is captured or entered is not specified.\",\n        \"It is unclear who can/should update readiness and approvals.\"\n      ],\n      \"ambiguity\": {\n        \"types_detected\": [\"scope\", \"referential\", \"condition\", \"temporal\"],\n        \"evidence\": [\n          \"\\\"a single view that shows discharge readiness status for all patients\\\"\",\n          \"\\\"blocked task\\\" and \\\"blocking reason\\\"\",\n          \"\\\"urgent cases appear at the top of the list\\\"\",\n          \"\\\"When I filter by unit and date\\\"\"\n        ],\n        \"explanation\": \"Key rules about readiness, blocking conditions, prioritization criteria, and ownership are not defi",
+      "usage": {
+        "prompt_tokens": 2692,
+        "completion_tokens": 9483,
+        "total_tokens": 12175
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 66842,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "refiner_p1",
+      "agent": "refiner",
+      "role": "refiner",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator I want a single dashboard view showing discharge readiness status for each patient so that I can identify bottlenecks and prioritize tasks.\",\n      \"acceptance_criteria\": [\n        \"Given the dashboard loads, When I filter by unit and date, Then I see a list of patients with fields: patient name, bed, readiness_status, required_approvals, and next_action.\",\n        \"Given a readiness status or an approval is updated by an authorized user, Then the dashboard auto-refreshes within 30 seconds to reflect the new status.\",\n        \"Given a patient has an active blocking condition, Then the corresponding row is highlighted in red and shows the blocking reason.\",\n        \"Given bed occupancy is high, Then urgent cases appear at the top of the list according to hospital policy.\"\n      ],\n      \"nfrs\": [],\n      \"ambiguity_flags\": [\n        \"scope ambiguity: readiness status definition for 'all patients' is not provid",
+      "usage": {
+        "prompt_tokens": 6637,
+        "completion_tokens": 6213,
+        "total_tokens": 12850
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 41141,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 4,
+      "label": "agg_p1",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator I want a single dashboard view showing discharge readiness status for each patient so that I can identify bottlenecks and prioritize tasks.\",\n      \"acceptance_criteria\": [\n        \"Given the dashboard loads, When I filter by unit and date, Then I see a list of patients with fields: patient name, bed, readiness_status, required_approvals, and next_action.\",\n        \"Given a readiness status or an approval is updated by an authorized user, Then the dashboard auto-refreshes within 30 seconds to reflect the new status.\",\n        \"Given a patient has an active blocking condition, Then the corresponding row is highlighted in red and shows the blocking reason.\",\n        \"Given bed occupancy is high, Then urgent cases appear at the top of the list according to hospital policy.\"\n      ],\n      \"nfrs\": [],\n      \"ambiguity_flags\": [\n        \"scope ambiguity: readiness status definition for 'all patients' is not provid",
+      "usage": {
+        "prompt_tokens": 9898,
+        "completion_tokens": 5471,
+        "total_tokens": 15369
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 41044,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 5,
+      "label": "critic_p2",
+      "agent": "critic",
+      "role": "critic",
+      "output_preview": "{\n  \"story_critiques\": [\n    {\n      \"story_id\": \"1\",\n      \"clarity_gaps\": [\n        \"Ambiguity around what constitutes 'discharge readiness' for each patient (no explicit readiness criteria).\",\n        \"Undefined who can update readiness_status and how ownership/authorization is granted for readiness updates.\"\n      ],\n      \"ambiguity\": {\n        \"types_detected\": [\"scope\", \"referential\"],\n        \"evidence\": [\n          \"what qualifies as discharge ready\",\n          \"ownership/authorization of readiness updates is not defined\"\n        ],\n        \"explanation\": \"The story references readiness status and who can update it, but there is no explicit definition of readiness criteria or responsible actors for updates.\"\n      },\n      \"scope_boundaries\": [\n        \"No definition of which patients/units are included when displaying readiness; wording suggests 'all patients' but scope is not specified.\"\n      ],\n      \"atomicity\": [\n        \"Atomic: focuses on a single dashboard capability ",
+      "usage": {
+        "prompt_tokens": 6474,
+        "completion_tokens": 5410,
+        "total_tokens": 11884
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 40208,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 6,
+      "label": "refiner_p2",
+      "agent": "refiner",
+      "role": "refiner",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator I want a single dashboard view showing discharge readiness status for each patient, where readiness is based on a defined readiness policy and can be updated only by authorized users, so that I can identify bottlenecks and prioritize tasks.\",\n      \"acceptance_criteria\": [\n        \"Given the dashboard loads with unit and date filters, When I view it, Then each patient row shows fields: patient name, bed, readiness_status, required_approvals, and next_action.\",\n        \"Given a readiness_status or approval is updated by an authorized user, Then the dashboard auto-refreshes within 30 seconds to reflect the new status.\",\n        \"Given a patient has an active blocking condition, Then the corresponding row is highlighted red and shows the blocking reason.\",\n        \"Given an unauthorized user attempts to update readiness_status, Then the update is rejected and an audit event is recorded.\"\n      ],\n      \"nfrs\": [",
+      "usage": {
+        "prompt_tokens": 9942,
+        "completion_tokens": 9618,
+        "total_tokens": 19560
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 67907,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 7,
+      "label": "agg_p2",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator I want a single view that shows discharge readiness status for all patients so that I can identify bottlenecks and prioritize tasks.\",\n      \"acceptance_criteria\": [\n        \"Given the dashboard loads, When I filter by unit and date, Then I see a list of patients with fields: patient name, bed, readiness status, required approvals, and next action.\",\n        \"Given a staff member updates readiness or an approval, When the status changes, Then the dashboard auto-refreshes within 30 seconds to reflect the new status.\",\n        \"Given a patient has a blocked task, Then the row is highlighted in red and shows the blocking reason.\",\n        \"Given bed occupancy is high, Then urgent cases appear at the top of the list.\"\n      ],\n      \"nfrs\": [],\n      \"ambiguity_flags\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator I want to route approval tasks to the correct owner and track ownership so ",
+      "usage": {
+        "prompt_tokens": 15990,
+        "completion_tokens": 6183,
+        "total_tokens": 22173
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 45155,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 8,
+      "label": "moderator",
+      "agent": "moderator",
+      "role": "moderator",
+      "output_preview": "{'raw': '{\\n  \"status\": \"PASS\",\\n  \"violations\": [],\\n  \"summary\": {\\n    \"num_stories_seen\": 10,\\n    \"num_stories_expected\": 10,\\n    \"vague_terms_found\": [\"real-time\"],\\n    \"ac_fragmentation_detected\": false,\\n    \"scope_creep_detected\": false\\n  }\\n}', 'decision': 'PASS', 'feedback': '{\\n  \"status\": \"PASS\",\\n  \"violations\": [],\\n  \"summary\": {\\n    \"num_stories_seen\": 10,\\n    \"num_stories_expected\": 10,\\n    \"vague_terms_found\": [\"real-time\"],\\n    \"ac_fragmentation_detected\": false,\\n    \"scope_creep_detected\": false\\n  }\\n}'}",
+      "usage": {
+        "prompt_tokens": 5708,
+        "completion_tokens": 1682,
+        "total_tokens": 7390
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 13047,
+      "meta": {
+        "decision": "PASS"
+      }
+    }
+  ],
+  "generator_model": "gpt-5-nano",
+  "usage": {
+    "prompt_tokens": 58239,
+    "completion_tokens": 49099,
+    "total_tokens": 107338,
+    "latency_ms": 354084
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "The story clearly states the role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "The story focuses on a single feature: a unified readiness dashboard."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "The story contains no unnecessary implementation details or extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "The feature provides clear value for identifying bottlenecks."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to prioritize tasks rather than dictating technical design."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Terms like 'high bed occupancy' and 'urgent cases' lack clear quantitative thresholds or conditions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "The story is grammatically complete and well-structured."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation requires defining the specific thresholds for occupancy and urgency."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "'High bed occupancy' lacks a measurable threshold (quantitative). 'Urgent cases' lacks a clear definition or condition for what qualifies as urgent (condition)."
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "2",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are explicitly stated."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Routing and tracking are closely related but represent slightly distinct actions within the workflow."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details are included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Routing approvals to correct owners provides tangible efficiency value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the problem of approval progression without dictating the routing algorithm."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "References to 'the defined SLA' and an owner being 'unavailable' are not specified."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct and complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on SLA definitions and availability logic before accurate estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "'The defined SLA' is referenced but not specified (referential). The condition for an owner being 'unavailable' is not defined (condition)."
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "3",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Combines multiple distinct features: audit trails, version history, data exporting, and regulatory change detection."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Free of unnecessary narrative."
+            },
+            "conceptually_sound": {
+              "score": 4,
+              "issue": "Automatic detection of regulatory changes is conceptually flawed without defining an external integration."
+            },
+            "problem_oriented": {
+              "score": 4,
+              "issue": "Slightly solution-oriented by dictating 'automatically capture'."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The mechanism for how the system detects that 'regulations change' is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Automatic regulatory change detection is unestimable as described."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "condition"
+            ],
+            "ambiguity_explanation": "AC4 states 'Given regulations change, Then the system flags changes' which implies the system magically knows about external legal changes without specifying the mechanism or integration (action/condition ambiguity)."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Enforces two different types of prerequisites (med rec and transport), though they act as a single readiness gate."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses patient safety and logistics."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business rule of prerequisites rather than system design."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Criteria for 'eligible patients' and the specific timeframe for 'a deadline' are missing."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs specific rules for eligibility and deadlines to be estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "'Eligible patients' lacks a clear condition for eligibility. 'A deadline' lacks a specific timeframe or quantitative measure."
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Combines alerting, override workflows, and complex AI-like alternative proposals into one story."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary UI or technical details."
+            },
+            "conceptually_sound": {
+              "score": 4,
+              "issue": "Proposing clinical alternatives automatically is a massive leap in system capability that may not be feasible."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on proactive scheduling adjustments."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The logic for how the system 'proposes alternatives' is highly ambiguous and undefined in scope."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "The scope of proposing clinical/logistical alternatives automatically is undefined and unestimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "scope",
+              "condition"
+            ],
+            "ambiguity_explanation": "'System proposes alternatives' is highly ambiguous in action and scope, implying complex decision-support logic without defining boundaries. 'High-priority discharge' lacks a clear condition."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Combines delay capture, daily reporting, audit exports, and trend insight generation."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative."
+            },
+            "conceptually_sound": {
+              "score": 4,
+              "issue": "Surfacing trend insights is a vague concept that may not provide immediate actionable value without definition."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on improving delay analysis."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Phrases like 'data indicates a process pattern' and 'surfaces trend insights' are extremely vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Trend insight generation lacks clear boundaries, logic, or outputs, making it unestimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "scope",
+              "condition"
+            ],
+            "ambiguity_explanation": "'Surfaces trend insights' and 'data indicates a process pattern' are extremely vague, lacking specific conditions, actions, or scope for what constitutes a pattern or insight."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Combines a dashboard view, predictive clearance time calculation, and auto-escalation workflows."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for stakeholder coordination."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of coordinating efficiently."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The calculation for 'estimated time to clearance' requires undefined predictive logic."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Predictive clearance time calculation is unestimable without defined formulas or data sources."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "'Estimated time to clearance' implies predictive calculation without defining the formula or data sources (action/quantitative). 'Bottlenecks exist' is not quantitatively defined."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Combines checklist generation, completion tracking, auto-updating templates, and exporting."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative."
+            },
+            "conceptually_sound": {
+              "score": 4,
+              "issue": "Auto-updating templates based on external policy updates is conceptually unrealistic without a defined integration."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on alignment with policy and regulatory requirements."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The mechanism for how the system knows 'hospital policy updates' to automatically update templates is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Auto-updating from external policy documents is unestimable as described."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "scope"
+            ],
+            "ambiguity_explanation": "'Checklist template updates automatically' when 'hospital policy updates' implies the system can interpret external policy changes without specifying a mechanism or integration (action/scope)."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on the escalation rules workflow."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for managing delays."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business rule of escalation."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Terms like 'defined SLAs', 'next level', and 'appropriate user' refer to undefined configurations."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires configuration details for SLAs and the escalation hierarchy to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "'Defined SLAs', 'next level', and 'appropriate user' refer to external configurations or hierarchies that are not defined in the story (referential)."
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Contains multiple external integrations (insurance portal, pharmacy, transport)."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Integration is necessary for keeping information up-to-date across systems."
+            },
+            "problem_oriented": {
+              "score": 4,
+              "issue": "Slightly solution-oriented by dictating 'push tasks and pull status'."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Core domain boundaries are undefined: integration targets, data entities ('relevant fields'), and consent constraints."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Undefined integration boundaries and data entities make estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "referential"
+            ],
+            "ambiguity_explanation": "Integration targets (APIs, protocols) and data entities ('relevant fields') are completely undefined. 'Regulatory or consent constraints' are referenced but not specified."
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Stories 2, 7, and 9 have overlapping and potentially conflicting escalation rules (e.g., escalating to 'assigned supervisor' vs 'next level')."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant overlap in SLA tracking and escalation across Stories 2, 7, and 9. Audit exports are duplicated across Stories 3, 6, and 8."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow a consistent template and structure for both the user story and acceptance criteria."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist: Story 7 depends on Story 2's routing; Story 9 depends on Story 2's SLAs; Story 10 depends on tasks created in Story 4."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "The set covers most workflows but misses the definition of 'discharge ready' criteria, which is a core ambiguity trigger in the problem statement."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,1240 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S14_dynamic_pricing_assistant",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:59:00.051565+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S14_dynamic_pricing_assistant",
+    "problem": {
+      "title": "Dynamic Pricing Assistant for Online Retail",
+      "problem_statement": "An online retailer wants a pricing assistant that recommends changes based on demand and stock conditions while avoiding erratic or brand-damaging behavior.",
+      "constraints": [
+        "brand perception matters",
+        "frequent price swings can confuse customers",
+        "inventory depletion risk varies by category",
+        "promo calendars influence demand"
+      ],
+      "stakeholder_notes": [
+        "pricing analysts",
+        "merchandising team",
+        "marketing team",
+        "finance"
+      ],
+      "extra": {
+        "industry": "E-commerce",
+        "difficulty": "medium",
+        "problem_type": [
+          "pricing optimization",
+          "forecasting",
+          "decision support"
+        ],
+        "system_context": "The retailer adjusts prices based on inventory, promotions, seasonality, and competitor behavior across thousands of SKUs.",
+        "success_metrics": [
+          "higher margin",
+          "better sell-through",
+          "improved inventory balance",
+          "fewer pricing errors"
+        ],
+        "ambiguity_triggers": [
+          "what price movement frequency is acceptable",
+          "how strongly competitor pricing should influence decisions",
+          "when recommendations should require approval"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P14",
+      "name": "Oliver Grant",
+      "description": "Revenue optimization lead responsible for pricing strategy across a large fast-moving catalog.",
+      "goals": [
+        "protect margin",
+        "improve stock efficiency",
+        "maintain pricing consistency",
+        "reduce spreadsheet work"
+      ],
+      "constraints": [
+        "large SKU count",
+        "cross-team dependencies",
+        "competitive pressure"
+      ],
+      "domain_context": {
+        "role": "Revenue Optimization Lead",
+        "decision_style": "commercial and analytical",
+        "technical_level": "high",
+        "biases": [
+          "prefers recommendation systems over auto-execution",
+          "dislikes extreme volatility"
+        ],
+        "pain_points": [
+          "manual spreadsheet pricing",
+          "slow reaction to stock changes",
+          "inconsistent override decisions"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Revenue Optimization Lead, I want price recommendations to reflect current demand and stock conditions so that I can protect margin and improve stock efficiency.",
+      "acceptance_criteria": [
+        "Given a SKU with current demand and stock condition inputs available When the assistant generates a recommendation Then the recommendation includes a proposed price change for that SKU.",
+        "Given updated demand or stock condition inputs for a SKU When the assistant recalculates the recommendation Then the recommendation changes only based on the updated inputs.",
+        "Given a SKU with no demand or stock condition inputs When the assistant is asked for a recommendation Then it returns that the recommendation cannot be generated from the available inputs."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Revenue Optimization Lead, I want the assistant to factor promo calendars into price recommendations so that pricing aligns with expected demand shifts.",
+      "acceptance_criteria": [
+        "Given a SKU linked to an upcoming promotion in the promo calendar When the assistant generates a recommendation Then the recommendation accounts for the promotion.",
+        "Given two identical SKUs where only one is linked to a promo calendar event When the assistant generates recommendations Then the recommended prices are not the same if the promotion influences demand.",
+        "Given no promo calendar information is available for a SKU When the assistant generates a recommendation Then the recommendation is produced without claiming promo alignment."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Revenue Optimization Lead, I want the assistant to consider inventory depletion risk by category so that pricing decisions reflect category-specific stock sensitivity.",
+      "acceptance_criteria": [],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Revenue Optimization Lead, I want the assistant to flag recommendations that may create frequent price swings so that I can maintain pricing consistency.",
+      "acceptance_criteria": [],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Revenue Optimization Lead, I want the assistant to prioritize brand-safe recommendations so that pricing changes do not damage brand perception.",
+      "acceptance_criteria": [],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Revenue Optimization Lead, I want to review recommendations before they are applied so that I can control pricing decisions instead of relying on auto-execution.",
+      "acceptance_criteria": [],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Revenue Optimization Lead, I want the assistant to highlight recommendations that need approval so that I can focus on higher-risk pricing changes.",
+      "acceptance_criteria": [],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Revenue Optimization Lead, I want the assistant to support a large SKU catalog so that I can manage pricing across thousands of SKUs without spreadsheet work.",
+      "acceptance_criteria": [],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Revenue Optimization Lead, I want the assistant to incorporate competitor pricing information so that I can respond to competitive pressure in my pricing strategy.",
+      "acceptance_criteria": [],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Revenue Optimization Lead, I want the assistant to provide clear recommendation details so that I can make commercial and analytical decisions efficiently.",
+      "acceptance_criteria": [],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S14_dynamic_pricing_assistant",
+        "problem": {
+          "title": "Dynamic Pricing Assistant for Online Retail",
+          "problem_statement": "An online retailer wants a pricing assistant that recommends changes based on demand and stock conditions while avoiding erratic or brand-damaging behavior.",
+          "constraints": [
+            "brand perception matters",
+            "frequent price swings can confuse customers",
+            "inventory depletion risk varies by category",
+            "promo calendars influence demand"
+          ],
+          "stakeholder_notes": [
+            "pricing analysts",
+            "merchandising team",
+            "marketing team",
+            "finance"
+          ],
+          "success_metrics": [
+            "higher margin",
+            "better sell-through",
+            "improved inventory balance",
+            "fewer pricing errors"
+          ],
+          "ambiguity_triggers": [
+            "what price movement frequency is acceptable",
+            "how strongly competitor pricing should influence decisions",
+            "when recommendations should require approval"
+          ],
+          "industry": "E-commerce",
+          "difficulty": "medium",
+          "problem_type": [
+            "pricing optimization",
+            "forecasting",
+            "decision support"
+          ],
+          "system_context": "The retailer adjusts prices based on inventory, promotions, seasonality, and competitor behavior across thousands of SKUs."
+        },
+        "persona": {
+          "name": "Oliver Grant",
+          "description": "Revenue optimization lead responsible for pricing strategy across a large fast-moving catalog.",
+          "role": "Revenue Optimization Lead",
+          "goals": [
+            "protect margin",
+            "improve stock efficiency",
+            "maintain pricing consistency",
+            "reduce spreadsheet work"
+          ],
+          "constraints": [
+            "large SKU count",
+            "cross-team dependencies",
+            "competitive pressure"
+          ],
+          "pain_points": [
+            "manual spreadsheet pricing",
+            "slow reaction to stock changes",
+            "inconsistent override decisions"
+          ],
+          "decision_style": "commercial and analytical",
+          "biases": [
+            "prefers recommendation systems over auto-execution",
+            "dislikes extreme volatility"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S14_dynamic_pricing_assistant\",\n  \"problem\": {\n    \"title\": \"Dynamic Pricing Assistant for Online Retail\",\n    \"problem_statement\": \"An online retailer wants a pricing assistant that recommends changes based on demand and stock conditions while avoiding erratic or brand-damaging behavior.\",\n    \"constraints\": [\n      \"brand perception matters\",\n      \"frequent price swings can confuse customers\",\n      \"inventory depletion risk varies by category\",\n      \"promo calendars influence demand\"\n    ],\n    \"stakeholder_notes\": [\n      \"pricing analysts\",\n      \"merchandising team\",\n      \"marketing team\",\n      \"finance\"\n    ],\n    \"success_metrics\": [\n      \"higher margin\",\n      \"better sell-through\",\n      \"improved inventory balance\",\n      \"fewer pricing errors\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what price movement frequency is acceptable\",\n      \"how strongly competitor pricing should influence decisions\",\n      \"when recommendations should require approval\"\n    ],\n    \"industry\": \"E-commerce\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"pricing optimization\",\n      \"forecasting\",\n      \"decision support\"\n    ],\n    \"system_context\": \"The retailer adjusts prices based on inventory, promotions, seasonality, and competitor behavior across thousands of SKUs.\"\n  },\n  \"persona\": {\n    \"name\": \"Oliver Grant\",\n    \"description\": \"Revenue optimization lead responsible for pricing strategy across a large fast-moving catalog.\",\n    \"role\": \"Revenue Optimization Lead\",\n    \"goals\": [\n      \"protect margin\",\n      \"improve stock efficiency\",\n      \"maintain pricing consistency\",\n      \"reduce spreadsheet work\"\n    ],\n    \"constraints\": [\n      \"large SKU count\",\n      \"cross-team dependencies\",\n      \"competitive pressure\"\n    ],\n    \"pain_points\": [\n      \"manual spreadsheet pricing\",\n      \"slow reaction to stock changes\",\n      \"inconsistent override decisions\"\n    ],\n    \"decision_style\": \"commercial and analytical\",\n    \"biases\": [\n      \"prefers recommendation systems over auto-execution\",\n      \"dislikes extreme volatility\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want price recommendations to reflect current demand and stock conditions so that I can protect margin and improve stock efficiency.\",\n      \"acceptance_criteria\": [\n        \"Given a SKU with current demand and stock condition inputs available When the assistant generates a recommendation Then the recommendation includes a proposed price change for that SKU.\",\n        \"Given updated demand or stock condition inputs for a SKU When the assistant recalculates the recommendation Then the recommendation changes only based on the updated inputs.\",\n        \"Given a SKU with no demand or stock condition inputs When the assistant is asked for a recommendation Then it returns that the recommendation cannot be generated from the available inputs.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to factor promo calendars into price recommendations so that pricing aligns with expected demand shifts.\",\n      \"acceptance_criteria\": [\n        \"Given a SKU linked to an upcoming promotion in the promo calendar When the assistant generates a recommendation Then the recommendation accounts for the promotion.\",\n        \"Given two identical SKUs where only one is linked to a promo calendar event When the assistant generates recommendations Then the recommended prices are not the same if the promotion influences demand.\",\n        \"Given no promo calendar information is available for a SKU When the assistant generates a recommendation Then the recommendation is produced without claiming promo alignment.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to consider inventory depletion risk by category so that pricing decisions reflect category-specific stock sensitivity.\",\n      \"acceptance criteria\": [\n        \"Given a SKU assigned to a category with inventory depletion risk information When the assistant generates a recommendation Then the recommendation uses the category-specific depletion risk.\",\n        \"Given two SKUs with the same stock level but different category depletion risk When the assistant generates recommendations Then the recommendations can differ by category.\",\n        \"Given a SKU without a category depletion risk definition When the assistant generates a recommendation Then the assistant does not apply category-specific depletion logic.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to flag recommendations that may create frequent price swings so that I can maintain pricing consistency.\",\n      \"acceptance criteria\": [\n        \"Given a new recommendation that differs from the prior price for the same SKU When the assistant evaluates the change Then it flags whether the change contributes to price swing risk.\",\n        \"Given consecutive recommendations for the same SKU When the proposed prices change repeatedly Then the assistant surfaces the repeated movement to the user.\",\n        \"Given a stable recommendation for a SKU When the assistant evaluates it Then it does not flag price swing risk.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to prioritize brand-safe recommendations so that pricing changes do not damage brand perception.\",\n      \"acceptance criteria\": [\n        \"Given a recommendation that would result in an extreme price change When the assistant evaluates it Then it flags the recommendation for brand review.\",\n        \"Given a recommendation that stays within the current pricing pattern When the assistant evaluates it Then it is not flagged for brand review on the basis of volatility alone.\",\n        \"Given a flagged recommendation When the assistant displays it Then the flag is visible before the recommendation is approved or applied.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want to review recommendations before they are applied so that I can control pricing decisions instead of relying on auto-execution.\",\n      \"acceptance criteria\": [\n        \"Given a generated price recommendation When the assistant presents it Then the recommendation is shown for review rather than applied automatically.\",\n        \"Given a recommendation awaiting review When I approve it Then the price is marked as approved for application.\",\n        \"Given a recommendation awaiting review When I do not approve it Then the current price remains unchanged.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to highlight recommendations that need approval so that I can focus on higher-risk pricing changes.\",\n      \"acceptance criteria\": [\n        \"Given a recommendation that meets the approval requirement When the assistant presents it Then the recommendation is marked as requiring approval.\",\n        \"Given a recommendation that does not meet the approval requirement When the assistant presents it Then the recommendation is not marked as requiring approval.\",\n        \"Given a list of recommendations When the assistant displays them Then approval-required recommendations are distinguishable from other recommendations.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to support a large SKU catalog so that I can manage pricing across thousands of SKUs without spreadsheet work.\",\n      \"acceptance criteria\": [\n        \"Given multiple SKUs in the catalog When the assistant generates recommendations Then it produces recommendations for each requested SKU.\",\n        \"Given a SKU list containing many items When the assistant processes the list Then it returns results without requiring manual spreadsheet steps.\",\n        \"Given a SKU request that is outside the requested set When the assistant runs Then it does not generate recommendations for unrequested SKUs.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to incorporate competitor pricing information so that I can respond to competitive pressure in my pricing strategy.\",\n      \"acceptance criteria\": [\n        \"Given competitor pricing information is available for a SKU When the assistant generates a recommendation Then the recommendation reflects that competitor pricing input.\",\n        \"Given two otherwise similar SKUs where only one has competitor pricing information When the assistant generates recommendations Then the recommendations can differ based on competitor pricing.\",\n        \"Given no competitor pricing information is available When the assistant generates a recommendation Then it still returns a recommendation without referencing competitor pricing.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to provide clear recommendation details so that I can make commercial and analytical decisions efficiently.\",\n      \"acceptance criteria\": [\n        \"Given a price recommendation is generated When the assistant presents it Then it includes the SKU and proposed price change.\",\n        \"Given a recommendation is generated When the assistant presents it Then it includes the key inputs used to produce the recommendation that are available in the scenario context.\",\n        \"Given multiple recommendations are generated When they are displayed Then each recommendation is distinguishable from the others.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want price recommendations to reflect current demand and stock conditions so that I can protect margin and improve stock efficiency.\",\n      \"acceptance_criteria\": [\n        \"Given a SKU with current demand and stock condition inputs available When the assistant generates a recommendation Then the recommendation includes a proposed price change for that SKU.\",\n        \"Given updated demand or stock condition inputs for a SKU When the assistant recalculates the recommendation Then the recommendation changes only based on the updated inputs.\",\n        \"Given a SKU with no demand or stock condition inputs When the assistant is asked for a recommendation Then it returns that the recommendation cannot be generated from the available inputs.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to factor promo calendars into price recommendations so that pricing aligns with expected demand shifts.\",\n      \"acceptance_criteria\": [\n        \"Given a SKU linked to an upcoming promotion in the promo calendar When the assistant generates a recommendation Then the recommendation accounts for the promotion.\",\n        \"Given two identical SKUs where only one is linked to a promo calendar event When the assistant generates recommendations Then the recommended prices are not the same if the promotion influences demand.\",\n        \"Given no promo calendar information is available for a SKU When the assistant generates a recommendation Then the recommendation is produced without claiming promo alignment.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to consider inventory depletion risk by category so that pricing decisions reflect category-specific stock sensitivity.\",\n      \"acceptance criteria\": [\n        \"Given a SKU assigned to a category with inventory depletion risk information When the assistant generates a recommendation Then the recommendation uses the category-specific depletion risk.\",\n        \"Given two SKUs with the same stock level but different category depletion risk When the assistant generates recommendations Then the recommendations can differ by category.\",\n        \"Given a SKU without a category depletion risk definition When the assistant generates a recommendation Then the assistant does not apply category-specific depletion logic.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to flag recommendations that may create frequent price swings so that I can maintain pricing consistency.\",\n      \"acceptance criteria\": [\n        \"Given a new recommendation that differs from the prior price for the same SKU When the assistant evaluates the change Then it flags whether the change contributes to price swing risk.\",\n        \"Given consecutive recommendations for the same SKU When the proposed prices change repeatedly Then the assistant surfaces the repeated movement to the user.\",\n        \"Given a stable recommendation for a SKU When the assistant evaluates it Then it does not flag price swing risk.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to prioritize brand-safe recommendations so that pricing changes do not damage brand perception.\",\n      \"acceptance criteria\": [\n        \"Given a recommendation that would result in an extreme price change When the assistant evaluates it Then it flags the recommendation for brand review.\",\n        \"Given a recommendation that stays within the current pricing pattern When the assistant evaluates it Then it is not flagged for brand review on the basis of volatility alone.\",\n        \"Given a flagged recommendation When the assistant displays it Then the flag is visible before the recommendation is approved or applied.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want to review recommendations before they are applied so that I can control pricing decisions instead of relying on auto-execution.\",\n      \"acceptance criteria\": [\n        \"Given a generated price recommendation When the assistant presents it Then the recommendation is shown for review rather than applied automatically.\",\n        \"Given a recommendation awaiting review When I approve it Then the price is marked as approved for application.\",\n        \"Given a recommendation awaiting review When I do not approve it Then the current price remains unchanged.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to highlight recommendations that need approval so that I can focus on higher-risk pricing changes.\",\n      \"acceptance criteria\": [\n        \"Given a recommendation that meets the approval requirement When the assistant presents it Then the recommendation is marked as requiring approval.\",\n        \"Given a recommendation that does not meet the approval requirement When the assistant presents it Then the recommendation is not marked as requiring approval.\",\n        \"Given a list of recommendations When the assistant displays them Then approval-required recommendations are distinguishable from other recommendations.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to support a large SKU catalog so that I can manage pricing across thousands of SKUs without spreadsheet work.\",\n      \"acceptance criteria\": [\n        \"Given multiple SKUs in the catalog When the assistant generates recommendations Then it produces recommendations for each requested SKU.\",\n        \"Given a SKU list containing many items When the assistant processes the list Then it returns results without requiring manual spreadsheet steps.\",\n        \"Given a SKU request that is outside the requested set When the assistant runs Then it does not generate recommendations for unrequested SKUs.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to incorporate competitor pricing information so that I can respond to competitive pressure in my pricing strategy.\",\n      \"acceptance criteria\": [\n        \"Given competitor pricing information is available for a SKU When the assistant generates a recommendation Then the recommendation reflects that competitor pricing input.\",\n        \"Given two otherwise similar SKUs where only one has competitor pricing information When the assistant generates recommendations Then the recommendations can differ based on competitor pricing.\",\n        \"Given no competitor pricing information is available When the assistant generates a recommendation Then it still returns a recommendation without referencing competitor pricing.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to provide clear recommendation details so that I can make commercial and analytical decisions efficiently.\",\n      \"acceptance criteria\": [\n        \"Given a price recommendation is generated When the assistant presents it Then it includes the SKU and proposed price change.\",\n        \"Given a recommendation is generated When the assistant presents it Then it includes the key inputs used to produce the recommendation that are available in the scenario context.\",\n        \"Given multiple recommendations are generated When they are displayed Then each recommendation is distinguishable from the others.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want price recommendations to reflect current demand and stock conditions so that I can protect margin and improve stock efficiency.\",\n      \"acceptance_criteria\": [\n        \"Given a SKU with current demand and stock condition inputs available When the assistant generates a recommendation Then the recommendation includes a proposed price change for that SKU.\",\n        \"Given updated demand or stock condition inputs for a SKU When the assistant recalculates the recommendation Then the recommendation changes only based on the updated inputs.\",\n        \"Given a SKU with no demand or stock condition inputs When the assistant is asked for a recommendation Then it returns that the recommendation cannot be generated from the available inputs.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Revenue Optimization Lead, I want the assistant to factor promo calendars into price recommendations so that pricing aligns with",
+      "usage": {
+        "prompt_tokens": 877,
+        "completion_tokens": 1295,
+        "total_tokens": 2172
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5863,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 877,
+    "completion_tokens": 1295,
+    "total_tokens": 2172,
+    "latency_ms": 5863
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "quantitative"
+        ],
+        "rationale": "'Current demand' and 'stock conditions' are referentially vague and lack quantitative definitions for how they impact pricing.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "quantitative"
+        ],
+        "rationale": "The action 'factor' is vague, and there are no quantitative rules defining how much a promotion should alter the recommended price.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 1,
+          "ac_testability": 1,
+          "ac_observability": 1,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "scope"
+        ],
+        "rationale": "Lacks quantitative thresholds for 'depletion risk' and the scope of 'category-specific sensitivity' is undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 1,
+          "ac_testability": 1,
+          "ac_observability": 1,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "temporal"
+        ],
+        "rationale": "The term 'frequent' is a temporal ambiguity, and 'price swings' is a quantitative ambiguity (what percentage change constitutes a swing?).",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 1,
+          "full_sentence": 5,
+          "estimable": 1
+        },
+        "acceptance_criteria": {
+          "ac_independence": 1,
+          "ac_testability": 1,
+          "ac_observability": 1,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 1,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "The concept of 'brand-safe' is referentially ambiguous and lacks any defined conditions or rules for the system to evaluate.",
+        "overall": 1
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 1,
+          "ac_testability": 1,
+          "ac_observability": 1,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "The scope of the 'review' action is undefined, leaving it unclear whether this requires a complex dashboard or a simple list.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 1,
+          "ac_testability": 1,
+          "ac_observability": 1,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "The conditions that trigger a 'need approval' state and the quantitative definition of 'higher-risk' are missing.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 3,
+          "problem_oriented": 4,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 1,
+          "ac_testability": 1,
+          "ac_observability": 1,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative"
+        ],
+        "rationale": "The exact quantitative scale (e.g., 10,000 vs 500,000 SKUs) and expected processing times are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 1,
+          "ac_testability": 1,
+          "ac_observability": 1,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "scope"
+        ],
+        "rationale": "The action 'incorporate' is vague regarding the actual mathematical operation, and the scope of which competitors to monitor is undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 1,
+          "ac_testability": 1,
+          "ac_observability": 1,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The phrase 'clear recommendation details' is referentially ambiguous as it does not specify which data points must be displayed.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 3.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Combines demand and stock conditions, but they logically belong to a single recommendation calculation."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details and unnecessary narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature that provides real business value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need rather than technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'current demand' and 'stock conditions' lack specific metrics, data sources, or thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Algorithm complexity and data integration targets are undefined, making it hard to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "'Current demand' and 'stock conditions' are referentially vague and lack quantitative definitions for how they impact pricing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "The criteria represent distinct scenarios (available inputs, updated inputs, missing inputs)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "The phrase 'changes only based on updated inputs' is not objectively testable without knowing the exact mathematical algorithm."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "The system outputs a proposed price, but the internal logic state and weighting are not observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual mathematical or logical relationship between demand/stock and the resulting price."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "The criteria are not artificially fragmented and cover basic edge cases."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on integrating promo calendars into recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical implementation details are present."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by aligning pricing with marketing efforts."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the business problem without dictating the system design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The phrase 'factor promo calendars' does not specify the logical or mathematical impact on the price."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Integration targets for the promo calendar and the specific pricing logic are undefined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The action 'factor' is vague, and there are no quantitative rules defining how much a promotion should alter the recommended price."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Tests distinct scenarios (promo linked, comparison, no promo)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Accounts for the promotion' is vague and lacks measurable expected outcomes."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Price difference is observable, but the exact promo impact value is not explicitly verifiable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing specific rules on how much a promotion should alter the price."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct testable conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single pricing factor (inventory depletion risk)."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Free of implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a valid business constraint regarding stock sensitivity."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Inventory depletion risk' and 'category-specific stock sensitivity' are undefined concepts lacking thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing how depletion risk is calculated or categorized."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "scope"
+            ],
+            "ambiguity_explanation": "Lacks quantitative thresholds for 'depletion risk' and the scope of 'category-specific sensitivity' is undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_observability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: flagging frequent price swings."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical jargon or UI specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses a stated constraint to avoid confusing customers."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem without defining the flagging mechanism."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Frequent price swings' lacks temporal and quantitative definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the logic required without defined thresholds for frequency and swing magnitude."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "temporal"
+            ],
+            "ambiguity_explanation": "The term 'frequent' is a temporal ambiguity, and 'price swings' is a quantitative ambiguity (what percentage change constitutes a swing?)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_observability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on brand safety prioritization."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint that brand perception matters."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business goal."
+            },
+            "unambiguous": {
+              "score": 1,
+              "issue": "'Brand-safe recommendations' and 'damage brand perception' are highly subjective and completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 1,
+              "issue": "Impossible to estimate without knowing what constitutes a brand-safe price."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 1,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "The concept of 'brand-safe' is referentially ambiguous and lacks any defined conditions or rules for the system to evaluate."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_observability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            }
+          },
+          "overall_story_score": 1
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on the review workflow."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Does not specify the UI design for the review process."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Aligns with the persona's bias against auto-execution."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for control."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The mechanism for 'review' (UI, dashboard, email) and the data entities involved are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the UI/UX scope and integration points for the review process."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "The scope of the 'review' action is undefined, leaving it unclear whether this requires a complex dashboard or a simple list."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_observability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on highlighting specific recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps the user manage a large catalog efficiently."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of identifying risk."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'need approval' and 'higher-risk' lack specific condition thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the logic required to determine what constitutes 'higher-risk'."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The conditions that trigger a 'need approval' state and the quantitative definition of 'higher-risk' are missing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_observability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on system scale."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes technical architecture details."
+            },
+            "conceptually_sound": {
+              "score": 3,
+              "issue": "This is a non-functional requirement (scalability/performance) disguised as a user story."
+            },
+            "problem_oriented": {
+              "score": 4,
+              "issue": "Addresses the problem of scale, but borders on system constraints."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Large SKU catalog' and 'thousands of SKUs' are imprecise for performance engineering."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate database or processing needs without exact volume and performance thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The exact quantitative scale (e.g., 10,000 vs 500,000 SKUs) and expected processing times are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_observability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on competitor pricing integration."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of competitive pressure."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Incorporate competitor pricing information' does not define the pricing strategy (e.g., match, undercut)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing which competitors to track and what the specific pricing rules are."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "scope"
+            ],
+            "ambiguity_explanation": "The action 'incorporate' is vague regarding the actual mathematical operation, and the scope of which competitors to monitor is undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_observability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on the display of recommendation details."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes UI design specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports the persona's analytical decision style."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for information."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The specific 'recommendation details' (data entities) are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the UI or data retrieval effort without knowing what details are required."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The phrase 'clear recommendation details' is referentially ambiguous as it does not specify which data points must be displayed."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_observability": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "No acceptance criteria provided."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Multiple competing pricing factors (demand, promo, brand-safety, competitor) are introduced without a defined resolution hierarchy, likely leading to algorithmic conflicts."
+        },
+        "unique": {
+          "score": 3,
+          "issue": "Stories 6 and 7 overlap significantly around the review and approval workflow capabilities."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "The pricing algorithm stories (1, 2, 3, 4, 5, 9) cannot be implemented independently as they all modify the same core recommendation engine logic."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Lacks stories for actual price execution/publishing to the storefront, and user role management for approvals."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

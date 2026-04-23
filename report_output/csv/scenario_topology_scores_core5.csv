@@ -1,0 +1,271 @@
+scenario_id,topology_id,mean_score,median_score,std_score,stories_count,topology_label,topology_order
+S01_hospital_discharge_coordination,T0,4.0600000000000005,4.2,0.42216373863966833,10,Baseline,0
+S01_hospital_discharge_coordination,T1,3.88,4.0,0.4341018825626589,10,Sparse,1
+S01_hospital_discharge_coordination,T2,4.22,4.2,0.40496913462633183,10,Circle,2
+S01_hospital_discharge_coordination,T3,4.08,4.2,0.41311822359545786,10,Fully Connected,3
+S01_hospital_discharge_coordination,T4,4.0200000000000005,3.9,0.2740640638812597,10,Sparse w Moderator,4
+S01_hospital_discharge_coordination,T5,3.94,3.8,0.23190036174568127,10,Circle w Moderator,5
+S01_hospital_discharge_coordination,T6,3.7399999999999998,3.8,0.13498971154211054,10,Fully Connected w Moderator,6
+S01_hospital_discharge_coordination,T7,3.84,3.8,0.12649110640673533,10,Critic Only,7
+S01_hospital_discharge_coordination,T8,4.1,4.2,0.19436506316151025,10,Refiner Only,8
+S02_telemedicine_intake_triage,T0,4.1,3.9,0.3681787005729086,10,Baseline,0
+S02_telemedicine_intake_triage,T1,4.08,3.8,0.46380072349136225,10,Sparse,1
+S02_telemedicine_intake_triage,T2,3.9200000000000004,3.8,0.19321835661585937,10,Circle,2
+S02_telemedicine_intake_triage,T3,3.84,3.8,0.12649110640673528,10,Fully Connected,3
+S02_telemedicine_intake_triage,T4,4.0200000000000005,3.8,0.3583914681524163,10,Sparse w Moderator,4
+S02_telemedicine_intake_triage,T5,4.1,4.0,0.49216076867444647,10,Circle w Moderator,5
+S02_telemedicine_intake_triage,T6,4.220000000000001,4.2,0.426354052141853,10,Fully Connected w Moderator,6
+S02_telemedicine_intake_triage,T7,3.8600000000000003,3.8,0.2988868236194653,10,Critic Only,7
+S02_telemedicine_intake_triage,T8,4.06,4.0,0.4427188724235731,10,Refiner Only,8
+S03_medication_inventory_tracker,T0,4.24,4.2,0.5796550698475776,10,Baseline,0
+S03_medication_inventory_tracker,T1,4.18,4.2,0.4467164151400254,10,Sparse,1
+S03_medication_inventory_tracker,T2,4.24,3.8,0.5719362823873924,10,Circle,2
+S03_medication_inventory_tracker,T3,4.26,4.0,0.533749837366616,10,Fully Connected,3
+S03_medication_inventory_tracker,T4,4.32,4.2,0.6268084945889683,10,Sparse w Moderator,4
+S03_medication_inventory_tracker,T5,4.24,3.8,0.5796550698475776,10,Circle w Moderator,5
+S03_medication_inventory_tracker,T6,4.38,4.4,0.5533734925185902,10,Fully Connected w Moderator,6
+S03_medication_inventory_tracker,T7,4.18,4.0,0.4263540521418528,10,Critic Only,7
+S03_medication_inventory_tracker,T8,4.18,3.9,0.5769652406245018,10,Refiner Only,8
+S04_sme_loan_underwriting_workbench,T0,3.9799999999999995,3.8,0.3326659986633238,10,Baseline,0
+S04_sme_loan_underwriting_workbench,T1,3.7199999999999998,3.8,0.4022160834399561,10,Sparse,1
+S04_sme_loan_underwriting_workbench,T2,3.9199999999999995,3.8,0.42373996218855203,10,Circle,2
+S04_sme_loan_underwriting_workbench,T3,4.0600000000000005,3.8,0.49035134795822105,10,Fully Connected,3
+S04_sme_loan_underwriting_workbench,T4,3.78,3.8,0.34576806613039834,10,Sparse w Moderator,4
+S04_sme_loan_underwriting_workbench,T5,3.8600000000000003,3.8,0.5420127099780757,10,Circle w Moderator,5
+S04_sme_loan_underwriting_workbench,T6,4.2,4.0,0.5416025603090642,10,Fully Connected w Moderator,6
+S04_sme_loan_underwriting_workbench,T7,4.16,3.8,0.5872724145478732,10,Critic Only,7
+S04_sme_loan_underwriting_workbench,T8,4.04,3.8,0.3502380143083653,10,Refiner Only,8
+S05_realtime_fraud_dashboard,T0,3.88,3.8,0.25298221281347033,10,Baseline,0
+S05_realtime_fraud_dashboard,T1,3.9,3.8,0.2867441755680874,10,Sparse,1
+S05_realtime_fraud_dashboard,T2,3.8,3.8,0.09428090415820632,10,Circle,2
+S05_realtime_fraud_dashboard,T3,3.84,3.8,0.1264911064067353,10,Fully Connected,3
+S05_realtime_fraud_dashboard,T4,3.9199999999999995,3.8,0.500666222813829,10,Sparse w Moderator,4
+S05_realtime_fraud_dashboard,T5,4.04,3.8,0.4402019738458448,10,Circle w Moderator,5
+S05_realtime_fraud_dashboard,T6,4.24,4.2,0.36270588023294503,10,Fully Connected w Moderator,6
+S05_realtime_fraud_dashboard,T7,3.9200000000000004,3.8,0.19321835661585937,10,Critic Only,7
+S05_realtime_fraud_dashboard,T8,4.0200000000000005,3.8,0.3583914681524163,10,Refiner Only,8
+S06_budgeting_forecast_app,T0,4.04,3.8,0.38643671323171835,10,Baseline,0
+S06_budgeting_forecast_app,T1,4.279999999999999,4.0,0.5593647190240809,10,Sparse,1
+S06_budgeting_forecast_app,T2,3.9799999999999995,3.8,0.5692099788303084,10,Circle,2
+S06_budgeting_forecast_app,T3,3.78,3.8,0.39384147967311806,10,Fully Connected,3
+S06_budgeting_forecast_app,T4,4.16,4.0,0.4880801391392833,10,Sparse w Moderator,4
+S06_budgeting_forecast_app,T5,3.88,3.8,0.1686548085423137,10,Circle w Moderator,5
+S06_budgeting_forecast_app,T6,4.18,4.2,0.38239014399199966,10,Fully Connected w Moderator,6
+S06_budgeting_forecast_app,T7,3.84,3.8,0.4695151163109068,10,Critic Only,7
+S06_budgeting_forecast_app,T8,3.28,3.4,0.2529822128134704,10,Refiner Only,8
+S07_permit_application_portal,T0,4.0600000000000005,4.2,0.35339622081862865,10,Baseline,0
+S07_permit_application_portal,T1,3.9799999999999995,3.9,0.3938414796731179,10,Sparse,1
+S07_permit_application_portal,T2,4.26,4.300000000000001,0.452646538580479,10,Circle,2
+S07_permit_application_portal,T3,3.9,3.8,0.2538591035287969,10,Fully Connected,3
+S07_permit_application_portal,T4,4.38,4.5,0.4939635614091386,10,Sparse w Moderator,4
+S07_permit_application_portal,T5,4.0,3.9,0.4898979485566354,10,Circle w Moderator,5
+S07_permit_application_portal,T6,3.9799999999999995,3.9,0.2898275349237887,10,Fully Connected w Moderator,6
+S07_permit_application_portal,T7,3.9200000000000004,3.8,0.3293090409394258,10,Critic Only,7
+S07_permit_application_portal,T8,3.88,3.8,0.1686548085423137,10,Refiner Only,8
+S08_public_grants_allocation,T0,4.24,4.4,0.40879225911349026,10,Baseline,0
+S08_public_grants_allocation,T1,4.38,4.4,0.5370702416299421,10,Sparse,1
+S08_public_grants_allocation,T2,4.5600000000000005,4.6,0.4402019738458447,10,Circle,2
+S08_public_grants_allocation,T3,3.96,3.9000000000000004,0.5947922139518788,10,Fully Connected,3
+S08_public_grants_allocation,T4,4.26,4.4,0.5966573556070518,10,Sparse w Moderator,4
+S08_public_grants_allocation,T5,4.5600000000000005,4.699999999999999,0.46951511631090687,10,Circle w Moderator,5
+S08_public_grants_allocation,T6,4.4399999999999995,4.6,0.429987079909256,10,Fully Connected w Moderator,6
+S08_public_grants_allocation,T7,3.96,3.8,0.26331223544175364,10,Critic Only,7
+S08_public_grants_allocation,T8,4.12,4.1,0.30110906108363233,10,Refiner Only,8
+S09_emergency_response_coordination,T0,3.8600000000000003,3.8,0.3134042472944842,10,Baseline,0
+S09_emergency_response_coordination,T1,4.0,4.0,0.32659863237109044,10,Sparse,1
+S09_emergency_response_coordination,T2,3.9200000000000004,3.8,0.39101008796307146,10,Circle,2
+S09_emergency_response_coordination,T3,3.94,4.0,0.23190036174568116,10,Fully Connected,3
+S09_emergency_response_coordination,T4,3.84,3.8,0.29514591494904874,10,Sparse w Moderator,4
+S09_emergency_response_coordination,T5,4.12,4.0,0.5349974039397034,10,Circle w Moderator,5
+S09_emergency_response_coordination,T6,4.16,4.2,0.4195235392680607,10,Fully Connected w Moderator,6
+S09_emergency_response_coordination,T7,3.9799999999999995,3.8,0.3583914681524163,10,Critic Only,7
+S09_emergency_response_coordination,T8,4.14,4.0,0.45264653858047893,10,Refiner Only,8
+S10_adaptive_learning_engine,T0,4.14,4.1,0.3533962208186286,10,Baseline,0
+S10_adaptive_learning_engine,T1,4.04,3.8,0.33730961708462703,10,Sparse,1
+S10_adaptive_learning_engine,T2,3.96,4.0,0.4788875998951458,10,Circle,2
+S10_adaptive_learning_engine,T3,4.1,4.1,0.4642796092394706,10,Fully Connected,3
+S10_adaptive_learning_engine,T4,4.159999999999999,4.0,0.39777157040470124,10,Sparse w Moderator,4
+S10_adaptive_learning_engine,T5,4.04,3.8,0.33730961708462703,10,Circle w Moderator,5
+S10_adaptive_learning_engine,T6,4.0600000000000005,4.0,0.43256341860022207,10,Fully Connected w Moderator,6
+S10_adaptive_learning_engine,T7,4.0,3.8,0.28284271247461906,10,Critic Only,7
+S10_adaptive_learning_engine,T8,3.8600000000000003,3.8,0.3405877273185281,10,Refiner Only,8
+S11_exam_scheduling_optimizer,T0,4.34,4.4,0.4115013163202924,10,Baseline,0
+S11_exam_scheduling_optimizer,T1,4.26,4.4,0.7058485830702095,10,Sparse,1
+S11_exam_scheduling_optimizer,T2,4.36,4.5,0.6095535707019982,10,Circle,2
+S11_exam_scheduling_optimizer,T3,4.34,4.6,0.5581716183715861,10,Fully Connected,3
+S11_exam_scheduling_optimizer,T4,4.42,4.8,0.7330302403948511,10,Sparse w Moderator,4
+S11_exam_scheduling_optimizer,T5,4.3,4.5,0.6342099196813483,10,Circle w Moderator,5
+S11_exam_scheduling_optimizer,T6,4.5600000000000005,4.699999999999999,0.45995168828427585,10,Fully Connected w Moderator,6
+S11_exam_scheduling_optimizer,T7,4.3,4.2,0.5185449728701347,10,Critic Only,7
+S11_exam_scheduling_optimizer,T8,4.12,4.2,0.5006662228138289,10,Refiner Only,8
+S12_internship_matching_portal,T0,4.16,4.2,0.3502380143083652,10,Baseline,0
+S12_internship_matching_portal,T1,3.94,3.9,0.36575644598253876,10,Sparse,1
+S12_internship_matching_portal,T2,4.2,4.1,0.41096093353126495,10,Circle,2
+S12_internship_matching_portal,T3,4.279999999999999,4.300000000000001,0.37947331922020566,10,Fully Connected,3
+S12_internship_matching_portal,T4,4.54,4.8,0.581568759668384,10,Sparse w Moderator,4
+S12_internship_matching_portal,T5,4.16,4.2,0.38643671323171863,10,Circle w Moderator,5
+S12_internship_matching_portal,T6,4.12,4.2,0.26997942308422124,10,Fully Connected w Moderator,6
+S12_internship_matching_portal,T7,4.08,4.0,0.3794733192202056,10,Critic Only,7
+S12_internship_matching_portal,T8,3.8,3.8,0.0,10,Refiner Only,8
+S13_returns_management_workflow,T0,4.04,3.8,0.44020197384584453,10,Baseline,0
+S13_returns_management_workflow,T1,3.96,3.8,0.4195235392680606,10,Sparse,1
+S13_returns_management_workflow,T2,3.8600000000000003,3.8,0.35339622081862865,10,Circle,2
+S13_returns_management_workflow,T3,3.96,3.8,0.35023801430836515,10,Fully Connected,3
+S13_returns_management_workflow,T4,4.0600000000000005,4.0,0.4623610902506587,10,Sparse w Moderator,4
+S13_returns_management_workflow,T5,4.0200000000000005,4.0,0.5613475849338903,10,Circle w Moderator,5
+S13_returns_management_workflow,T6,3.94,3.8,0.2836272984824355,10,Fully Connected w Moderator,6
+S13_returns_management_workflow,T7,3.7399999999999998,3.8,0.0966091783079294,10,Critic Only,7
+S13_returns_management_workflow,T8,3.88,3.8,0.5349974039397034,10,Refiner Only,8
+S14_dynamic_pricing_assistant,T0,3.7,3.8,0.16996731711975943,10,Baseline,0
+S14_dynamic_pricing_assistant,T1,4.04,3.8,0.47888759989514584,10,Sparse,1
+S14_dynamic_pricing_assistant,T2,4.08,3.8,0.3794733192202054,10,Circle,2
+S14_dynamic_pricing_assistant,T3,4.02,3.8,0.3326659986633239,10,Fully Connected,3
+S14_dynamic_pricing_assistant,T4,3.96,3.8,0.26331223544175353,10,Sparse w Moderator,4
+S14_dynamic_pricing_assistant,T5,4.2,3.8,0.6733003292241385,10,Circle w Moderator,5
+S14_dynamic_pricing_assistant,T6,4.119999999999999,3.8,0.500666222813829,10,Fully Connected w Moderator,6
+S14_dynamic_pricing_assistant,T7,4.2,4.2,0.4216370213557839,10,Critic Only,7
+S14_dynamic_pricing_assistant,T8,4.0,3.8,0.38873012632301984,10,Refiner Only,8
+S15_marketplace_dispute_console,T0,4.0600000000000005,4.0,0.4005551702879947,10,Baseline,0
+S15_marketplace_dispute_console,T1,4.24,3.9,0.5399588461684426,10,Sparse,1
+S15_marketplace_dispute_console,T2,4.36,4.6,0.6518350166176168,10,Circle,2
+S15_marketplace_dispute_console,T3,4.0600000000000005,4.1,0.43256341860022224,10,Fully Connected,3
+S15_marketplace_dispute_console,T4,4.0600000000000005,3.9,0.3893013685508383,10,Sparse w Moderator,4
+S15_marketplace_dispute_console,T5,4.0600000000000005,4.2,0.3533962208186287,10,Circle w Moderator,5
+S15_marketplace_dispute_console,T6,4.18,4.0,0.4366539438350083,10,Fully Connected w Moderator,6
+S15_marketplace_dispute_console,T7,4.46,4.6,0.44271887242357294,10,Critic Only,7
+S15_marketplace_dispute_console,T8,4.5200000000000005,4.699999999999999,0.43410188256265936,10,Refiner Only,8
+S16_fleet_maintenance_planner,T0,4.24,4.2,0.4402019738458449,10,Baseline,0
+S16_fleet_maintenance_planner,T1,4.16,4.2,0.3502380143083654,10,Sparse,1
+S16_fleet_maintenance_planner,T2,4.220000000000001,4.0,0.5287301349039562,10,Circle,2
+S16_fleet_maintenance_planner,T3,4.159999999999999,3.8,0.4788875998951458,10,Fully Connected,3
+S16_fleet_maintenance_planner,T4,4.24,4.0,0.5059644256269407,10,Sparse w Moderator,4
+S16_fleet_maintenance_planner,T5,4.3,4.4,0.39157800414902455,10,Circle w Moderator,5
+S16_fleet_maintenance_planner,T6,4.2,4.2,0.421637021355784,10,Fully Connected w Moderator,6
+S16_fleet_maintenance_planner,T7,3.96,3.8,0.2796823595120404,10,Critic Only,7
+S16_fleet_maintenance_planner,T8,4.359999999999999,4.6,0.5059644256269409,10,Refiner Only,8
+S17_last_mile_route_planning,T0,3.94,3.8,0.4526465385804788,10,Baseline,0
+S17_last_mile_route_planning,T1,3.96,4.0,0.38643671323171846,10,Sparse,1
+S17_last_mile_route_planning,T2,3.94,3.8,0.25033311140691467,10,Circle,2
+S17_last_mile_route_planning,T3,3.9799999999999995,3.8,0.35839146815241624,10,Fully Connected,3
+S17_last_mile_route_planning,T4,4.3,4.300000000000001,0.5517648452415618,10,Sparse w Moderator,4
+S17_last_mile_route_planning,T5,4.2,4.2,0.5333333333333335,10,Circle w Moderator,5
+S17_last_mile_route_planning,T6,4.279999999999999,4.4,0.4442221666388715,10,Fully Connected w Moderator,6
+S17_last_mile_route_planning,T7,3.9799999999999995,3.8,0.30477678535099895,10,Critic Only,7
+S17_last_mile_route_planning,T8,3.8600000000000003,3.8,0.18973665961010283,10,Refiner Only,8
+S18_cold_chain_monitoring,T0,4.08,3.8,0.4131182235954577,10,Baseline,0
+S18_cold_chain_monitoring,T1,4.26,4.300000000000001,0.4903513479582211,10,Sparse,1
+S18_cold_chain_monitoring,T2,4.2,4.1,0.47140452079103173,10,Circle,2
+S18_cold_chain_monitoring,T3,4.1,4.0,0.3299831645537222,10,Fully Connected,3
+S18_cold_chain_monitoring,T4,4.16,4.1,0.33730961708462703,10,Sparse w Moderator,4
+S18_cold_chain_monitoring,T5,4.24,4.2,0.36270588023294514,10,Circle w Moderator,5
+S18_cold_chain_monitoring,T6,4.08,4.0,0.3293090409394259,10,Fully Connected w Moderator,6
+S18_cold_chain_monitoring,T7,4.04,3.8,0.3373096170846271,10,Critic Only,7
+S18_cold_chain_monitoring,T8,3.84,3.8,0.12649110640673528,10,Refiner Only,8
+S19_smart_grid_load_balancing,T0,3.78,3.8,0.06324555320336749,10,Baseline,0
+S19_smart_grid_load_balancing,T1,3.9799999999999995,3.8,0.27406406388125953,10,Sparse,1
+S19_smart_grid_load_balancing,T2,3.94,3.9,0.16465452046971307,10,Circle,2
+S19_smart_grid_load_balancing,T3,3.6799999999999997,3.8,0.2529822128134703,10,Fully Connected,3
+S19_smart_grid_load_balancing,T4,3.78,3.8,0.0632455532033675,10,Sparse w Moderator,4
+S19_smart_grid_load_balancing,T5,4.16,4.0,0.44020197384584475,10,Circle w Moderator,5
+S19_smart_grid_load_balancing,T6,3.78,3.8,0.30477678535099906,10,Fully Connected w Moderator,6
+S19_smart_grid_load_balancing,T7,3.8,3.8,0.16329931618554525,10,Critic Only,7
+S19_smart_grid_load_balancing,T8,3.9799999999999995,3.9,0.2898275349237887,10,Refiner Only,8
+S20_renewable_credit_tracking,T0,4.14,4.0,0.4005551702879947,10,Baseline,0
+S20_renewable_credit_tracking,T1,3.78,3.8,0.06324555320336751,10,Sparse,1
+S20_renewable_credit_tracking,T2,4.46,4.6,0.4427188724235731,10,Circle,2
+S20_renewable_credit_tracking,T3,3.9,3.8,0.2160246899469288,10,Fully Connected,3
+S20_renewable_credit_tracking,T4,3.9199999999999995,3.8,0.37947331922020555,10,Sparse w Moderator,4
+S20_renewable_credit_tracking,T5,4.5,4.6,0.4737556801183965,10,Circle w Moderator,5
+S20_renewable_credit_tracking,T6,4.220000000000001,4.2,0.3326659986633239,10,Fully Connected w Moderator,6
+S20_renewable_credit_tracking,T7,4.26,4.4,0.4812021982031623,10,Critic Only,7
+S20_renewable_credit_tracking,T8,3.9599999999999995,3.8,0.38643671323171824,10,Refiner Only,8
+S21_utility_outage_console,T0,3.9799999999999995,3.8,0.30477678535099895,10,Baseline,0
+S21_utility_outage_console,T1,4.42,4.4,0.5202563470700445,10,Sparse,1
+S21_utility_outage_console,T2,3.9,3.8,0.38005847503304574,10,Circle,2
+S21_utility_outage_console,T3,4.14,3.8,0.4623610902506587,10,Fully Connected,3
+S21_utility_outage_console,T4,4.2,4.300000000000001,0.3651483716701109,10,Sparse w Moderator,4
+S21_utility_outage_console,T5,4.24,4.2,0.45018514709691004,10,Circle w Moderator,5
+S21_utility_outage_console,T6,4.24,4.2,0.4880801391392833,10,Fully Connected w Moderator,6
+S21_utility_outage_console,T7,3.8200000000000003,3.8,0.27406406388125953,10,Critic Only,7
+S21_utility_outage_console,T8,4.1,4.0,0.5597618541248889,10,Refiner Only,8
+S22_it_service_desk_prioritization,T0,3.7600000000000002,3.8,0.5796550698475776,10,Baseline,0
+S22_it_service_desk_prioritization,T1,3.96,3.8,0.5059644256269407,10,Sparse,1
+S22_it_service_desk_prioritization,T2,4.18,4.0,0.5202563470700445,10,Circle,2
+S22_it_service_desk_prioritization,T3,4.04,3.8,0.5059644256269407,10,Fully Connected,3
+S22_it_service_desk_prioritization,T4,4.359999999999999,4.6,0.5481281277625191,10,Sparse w Moderator,4
+S22_it_service_desk_prioritization,T5,4.2,3.9,0.5249338582674542,10,Circle w Moderator,5
+S22_it_service_desk_prioritization,T6,4.24,4.1,0.587272414547873,10,Fully Connected w Moderator,6
+S22_it_service_desk_prioritization,T7,4.0600000000000005,3.8,0.5168279318217149,10,Critic Only,7
+S22_it_service_desk_prioritization,T8,4.0600000000000005,4.0,0.4718756898449703,10,Refiner Only,8
+S23_release_approval_gate,T0,3.96,4.0,0.4501851470969101,10,Baseline,0
+S23_release_approval_gate,T1,4.12,4.2,0.39101008796307146,10,Sparse,1
+S23_release_approval_gate,T2,3.94,4.1,0.42216373863966833,10,Circle,2
+S23_release_approval_gate,T3,4.0,4.2,0.5656854249492381,10,Fully Connected,3
+S23_release_approval_gate,T4,4.08,4.2,0.3155242550986463,10,Sparse w Moderator,4
+S23_release_approval_gate,T5,4.84,5.0,0.26331223544175336,10,Circle w Moderator,5
+S23_release_approval_gate,T6,4.0,4.0,0.31269438398822874,10,Fully Connected w Moderator,6
+S23_release_approval_gate,T7,4.04,3.8,0.33730961708462703,10,Critic Only,7
+S23_release_approval_gate,T8,4.24,4.2,0.27968235951204035,10,Refiner Only,8
+S24_asset_lifecycle_tracker,T0,4.12,3.8,0.551361950083609,10,Baseline,0
+S24_asset_lifecycle_tracker,T1,4.2,4.2,0.42163702135578385,10,Sparse,1
+S24_asset_lifecycle_tracker,T2,3.84,3.8,0.12649110640673528,10,Circle,2
+S24_asset_lifecycle_tracker,T3,3.9200000000000004,3.8,0.19321835661585934,10,Fully Connected,3
+S24_asset_lifecycle_tracker,T4,3.6199999999999997,3.8,0.2898275349237888,10,Sparse w Moderator,4
+S24_asset_lifecycle_tracker,T5,3.9200000000000004,3.8,0.3675746333890726,10,Circle w Moderator,5
+S24_asset_lifecycle_tracker,T6,3.88,3.8,0.4442221666388715,10,Fully Connected w Moderator,6
+S24_asset_lifecycle_tracker,T7,3.66,3.8,0.4115013163202923,10,Critic Only,7
+S24_asset_lifecycle_tracker,T8,3.96,4.1,0.4402019738458447,10,Refiner Only,8
+S25_irrigation_planning_assistant,T0,4.3,4.300000000000001,0.3162277660168377,10,Baseline,0
+S25_irrigation_planning_assistant,T1,3.54,3.6,0.23190036174568113,10,Sparse,1
+S25_irrigation_planning_assistant,T2,3.8600000000000003,3.8,0.18973665961010275,10,Circle,2
+S25_irrigation_planning_assistant,T3,4.0,4.0,0.4000000000000001,10,Fully Connected,3
+S25_irrigation_planning_assistant,T4,3.84,3.8,0.2951459149490487,10,Sparse w Moderator,4
+S25_irrigation_planning_assistant,T5,4.24,4.199999999999999,0.478887599895146,10,Circle w Moderator,5
+S25_irrigation_planning_assistant,T6,3.9,3.8,0.21602468994692892,10,Fully Connected w Moderator,6
+S25_irrigation_planning_assistant,T7,3.9200000000000004,3.8,0.19321835661585932,10,Critic Only,7
+S25_irrigation_planning_assistant,T8,3.6,3.8,0.39999999999999986,10,Refiner Only,8
+S26_crop_disease_detection_workflow,T0,3.9799999999999995,4.0,0.38239014399199966,10,Baseline,0
+S26_crop_disease_detection_workflow,T1,4.14,4.0,0.5420127099780758,10,Sparse,1
+S26_crop_disease_detection_workflow,T2,4.08,4.0,0.3675746333890725,10,Circle,2
+S26_crop_disease_detection_workflow,T3,3.78,3.8,0.06324555320336742,10,Fully Connected,3
+S26_crop_disease_detection_workflow,T4,4.0600000000000005,3.8,0.5337498373666157,10,Sparse w Moderator,4
+S26_crop_disease_detection_workflow,T5,4.14,4.0,0.46236109025065886,10,Circle w Moderator,5
+S26_crop_disease_detection_workflow,T6,4.14,4.0,0.4221637386396684,10,Fully Connected w Moderator,6
+S26_crop_disease_detection_workflow,T7,4.02,3.8,0.4661902329879222,10,Critic Only,7
+S26_crop_disease_detection_workflow,T8,4.08,3.8,0.543241300999023,10,Refiner Only,8
+S27_livestock_health_monitoring,T0,4.1,3.8,0.41365578819969506,10,Baseline,0
+S27_livestock_health_monitoring,T1,4.26,4.199999999999999,0.5501514942874068,10,Sparse,1
+S27_livestock_health_monitoring,T2,4.3,4.3,0.5517648452415619,10,Circle,2
+S27_livestock_health_monitoring,T3,4.0200000000000005,3.8,0.6957010852370434,10,Fully Connected,3
+S27_livestock_health_monitoring,T4,4.4799999999999995,4.5,0.43410188256265897,10,Sparse w Moderator,4
+S27_livestock_health_monitoring,T5,4.5,4.6,0.5270462766947299,10,Circle w Moderator,5
+S27_livestock_health_monitoring,T6,4.1,3.8,0.4346134936801764,10,Fully Connected w Moderator,6
+S27_livestock_health_monitoring,T7,4.22,3.8,0.5996295152471697,10,Critic Only,7
+S27_livestock_health_monitoring,T8,4.22,4.2,0.4661902329879221,10,Refiner Only,8
+S28_fitness_goal_tracking,T0,4.159999999999999,4.0,0.5146735750831675,10,Baseline,0
+S28_fitness_goal_tracking,T1,3.66,3.8,0.2674987019698516,10,Sparse,1
+S28_fitness_goal_tracking,T2,4.220000000000001,4.4,0.6425643072011461,10,Circle,2
+S28_fitness_goal_tracking,T3,4.04,4.0,0.4788875998951457,10,Fully Connected,3
+S28_fitness_goal_tracking,T4,4.04,4.3,0.6653319973266477,10,Sparse w Moderator,4
+S28_fitness_goal_tracking,T5,4.18,4.2,0.40496913462633194,10,Circle w Moderator,5
+S28_fitness_goal_tracking,T6,4.34,4.4,0.5168279318217148,10,Fully Connected w Moderator,6
+S28_fitness_goal_tracking,T7,4.12,4.0,0.4825856285561029,10,Critic Only,7
+S28_fitness_goal_tracking,T8,3.84,3.8,0.206559111797729,10,Refiner Only,8
+S29_community_moderation_workflow,T0,4.18,4.2,0.4467164151400253,10,Baseline,0
+S29_community_moderation_workflow,T1,4.0,3.8,0.410960933531265,10,Sparse,1
+S29_community_moderation_workflow,T2,4.119999999999999,3.8,0.5266244708835066,10,Circle,2
+S29_community_moderation_workflow,T3,4.36,4.300000000000001,0.5316640543300503,10,Fully Connected,3
+S29_community_moderation_workflow,T4,4.3,4.2,0.6616477747093069,10,Sparse w Moderator,4
+S29_community_moderation_workflow,T5,4.14,3.8,0.6113736809658866,10,Circle w Moderator,5
+S29_community_moderation_workflow,T6,4.14,4.0,0.6113736809658866,10,Fully Connected w Moderator,6
+S29_community_moderation_workflow,T7,4.16,3.8,0.5399588461684424,10,Critic Only,7
+S29_community_moderation_workflow,T8,4.119999999999999,4.0,0.45411696975803717,10,Refiner Only,8
+S30_habit_formation_engine,T0,4.14,3.9,0.589161362540952,10,Baseline,0
+S30_habit_formation_engine,T1,4.0,3.8,0.43204937989385733,10,Sparse,1
+S30_habit_formation_engine,T2,4.14,4.0,0.5420127099780759,10,Circle,2
+S30_habit_formation_engine,T3,4.319999999999999,4.199999999999999,0.5672545969648705,10,Fully Connected,3
+S30_habit_formation_engine,T4,4.14,3.8,0.5660781257427676,10,Sparse w Moderator,4
+S30_habit_formation_engine,T5,4.32,4.2,0.4638007234913622,10,Circle w Moderator,5
+S30_habit_formation_engine,T6,4.46,4.6,0.5660781257427674,10,Fully Connected w Moderator,6
+S30_habit_formation_engine,T7,4.26,4.0,0.533749837366616,10,Critic Only,7
+S30_habit_formation_engine,T8,4.54,4.8,0.5253570214625478,10,Refiner Only,8

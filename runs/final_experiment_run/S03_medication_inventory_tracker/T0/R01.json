@@ -1,0 +1,1274 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S03_medication_inventory_tracker",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:24:58.484318+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S03_medication_inventory_tracker",
+    "problem": {
+      "title": "Multi-Site Medication Inventory Tracker",
+      "problem_statement": "A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.",
+      "constraints": [
+        "controlled drugs have stricter handling rules",
+        "expiration dates must be tracked accurately",
+        "inter-site transfers require approval",
+        "emergency stock must be protected"
+      ],
+      "stakeholder_notes": [
+        "pharmacy managers",
+        "procurement staff",
+        "clinical teams",
+        "site administrators"
+      ],
+      "extra": {
+        "industry": "Healthcare",
+        "difficulty": "medium",
+        "problem_type": [
+          "inventory management",
+          "alerting",
+          "forecasting"
+        ],
+        "system_context": "The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls.",
+        "success_metrics": [
+          "reduce wastage from expiry",
+          "reduce stockouts",
+          "accelerate replenishment decisions",
+          "improve inter-site stock visibility"
+        ],
+        "ambiguity_triggers": [
+          "what threshold should trigger action",
+          "whether recommendations should be automatic or advisory",
+          "how emergency reserve stock is defined"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P03",
+      "name": "Marcus Doyle",
+      "description": "Pharmacy operations manager responsible for medication supply reliability across a regional care network.",
+      "goals": [
+        "protect availability of critical drugs",
+        "improve inventory accuracy",
+        "reduce waste",
+        "make replenishment more proactive"
+      ],
+      "constraints": [
+        "budget pressure",
+        "regulatory requirements",
+        "uneven demand patterns"
+      ],
+      "domain_context": {
+        "role": "Pharmacy Operations Manager",
+        "decision_style": "data-driven and compliance-conscious",
+        "technical_level": "high",
+        "biases": [
+          "prefers conservative reorder rules",
+          "dislikes black-box forecasting"
+        ],
+        "pain_points": [
+          "fragmented stock visibility",
+          "manual expiry tracking",
+          "late shortage discovery"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can understand availability in the regional care network.",
+      "acceptance_criteria": [
+        "Given multiple sites have recorded stock for the same medication, when I open the inventory view, then I see each site's stock level for that medication.",
+        "Given a site has no recorded stock for a medication, when I view the medication, then that site is shown as having zero stock or no stock on hand.",
+        "Given I am viewing the inventory by medication, when I switch between medications, then the stock levels update to match the selected medication.",
+        "Given stock levels are updated at a site, when I refresh the inventory view, then the updated stock level is displayed."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want to see medications that are soon to expire so that I can reduce wastage from expiry.",
+      "acceptance_criteria": [
+        "Given a medication lot has an expiration date recorded, when the expiry view is opened, then the lot is listed with its expiration date.",
+        "Given a medication lot is approaching expiration based on the system's configured rule, when the expiry view is opened, then the lot is highlighted as soon to expire.",
+        "Given a medication lot has already expired, when the expiry view is opened, then the lot is shown as expired.",
+        "Given expiration dates are updated for a medication lot, when I refresh the expiry view, then the new expiration date is displayed."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want to be alerted to shortage risks so that I can act before stockouts occur.",
+      "acceptance_criteria": [
+        "Given a medication's stock level is identified as at risk of shortage, when the system evaluates inventory, then the medication is marked as a shortage risk.",
+        "Given a medication is marked as a shortage risk, when I open the alert view, then I can see the affected medication and site.",
+        "Given stock is replenished above the shortage risk condition, when the inventory is re-evaluated, then the shortage risk mark is removed.",
+        "Given multiple medications are at shortage risk, when I open the alert view, then each affected medication is listed separately."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want recommendations for inter-site transfers so that I can balance stock across locations.",
+      "acceptance_criteria": [
+        "Given one site has surplus stock and another site has shortage risk for the same medication, when the recommendation view is opened, then a transfer recommendation is shown.",
+        "Given a transfer recommendation is shown, when I review it, then the source site, destination site, and medication are visible.",
+        "Given stock conditions change, when the recommendations are refreshed, then the transfer recommendation reflects the new stock situation.",
+        "Given no suitable source site exists for a medication, when the recommendation view is opened, then no transfer recommendation is shown for that medication."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want recommendations for reorder actions so that I can replenish medication stock proactively.",
+      "acceptance_criteria": [
+        "Given a medication's stock level indicates a replenishment need, when the recommendation view is opened, then a reorder recommendation is shown.",
+        "Given a reorder recommendation is shown, when I review it, then the medication and site are visible.",
+        "Given stock is restored to an acceptable level, when recommendations are refreshed, then the reorder recommendation is removed.",
+        "Given multiple medications require replenishment, when I open the recommendation view, then each reorder recommendation is listed separately."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want controlled drugs to be handled according to stricter rules so that compliance requirements are met.",
+      "acceptance_criteria": [
+        "Given a medication is classified as a controlled drug, when I view its inventory record, then the controlled drug classification is visible.",
+        "Given a medication is classified as a controlled drug, when I attempt to create a transfer recommendation, then the system applies the stricter handling rule for that medication.",
+        "Given a medication is classified as a controlled drug, when I review its stock activity, then the medication remains identifiable as subject to stricter handling.",
+        "Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not marked as a controlled drug."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want inter-site transfers to require approval so that stock moves follow site governance.",
+      "acceptance_criteria": [
+        "Given a transfer is proposed between two sites, when the transfer is submitted, then its status is set to pending approval.",
+        "Given a transfer is pending approval, when I view the transfer, then the source site, destination site, and medication are visible.",
+        "Given a transfer is pending approval, when approval is not yet granted, then the stock is not removed from the source site.",
+        "Given a transfer is approved, when the transfer is processed, then the stock movement is recorded for both sites."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want emergency stock to be protected so that critical reserves are not allocated away.",
+      "acceptance_criteria": [
+        "Given a medication has stock designated as emergency stock, when I view the inventory record, then the protected stock amount is visible.",
+        "Given a medication has protected emergency stock, when I create a transfer recommendation, then the protected amount is not included as available stock.",
+        "Given a medication has protected emergency stock, when I create a reorder recommendation, then the protected amount is preserved in the inventory view.",
+        "Given emergency stock protection is applied, when the inventory is refreshed, then the protected status remains associated with the medication."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want to review site-specific inventory visibility so that I can compare stock across pharmacies and treatment centers.",
+      "acceptance_criteria": [
+        "Given multiple site types have stock for a medication, when I view the medication inventory, then each site is identified by name.",
+        "Given I am viewing one site, when I switch to another site, then the inventory view updates to the selected site.",
+        "Given a site has stock for several medications, when I open the site view, then the medications and their stock levels are listed.",
+        "Given a medication is not stocked at a site, when I view that site, then the medication is shown as unavailable there."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Pharmacy Operations Manager, I want stock levels to be tracked accurately by location so that I can make replenishment decisions from reliable inventory records.",
+      "acceptance_criteria": [
+        "Given a stock adjustment is recorded at a site, when the inventory is refreshed, then the updated quantity is displayed for that site.",
+        "Given stock exists at more than one site for the same medication, when I view the inventory, then each site's quantity is shown separately.",
+        "Given a medication lot has an expiration date, when I view the inventory record, then the expiration date is displayed with the lot.",
+        "Given an inventory record is updated, when I reopen the record, then the latest saved quantity and expiration details are shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S03_medication_inventory_tracker",
+        "problem": {
+          "title": "Multi-Site Medication Inventory Tracker",
+          "problem_statement": "A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.",
+          "constraints": [
+            "controlled drugs have stricter handling rules",
+            "expiration dates must be tracked accurately",
+            "inter-site transfers require approval",
+            "emergency stock must be protected"
+          ],
+          "stakeholder_notes": [
+            "pharmacy managers",
+            "procurement staff",
+            "clinical teams",
+            "site administrators"
+          ],
+          "success_metrics": [
+            "reduce wastage from expiry",
+            "reduce stockouts",
+            "accelerate replenishment decisions",
+            "improve inter-site stock visibility"
+          ],
+          "ambiguity_triggers": [
+            "what threshold should trigger action",
+            "whether recommendations should be automatic or advisory",
+            "how emergency reserve stock is defined"
+          ],
+          "industry": "Healthcare",
+          "difficulty": "medium",
+          "problem_type": [
+            "inventory management",
+            "alerting",
+            "forecasting"
+          ],
+          "system_context": "The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls."
+        },
+        "persona": {
+          "name": "Marcus Doyle",
+          "description": "Pharmacy operations manager responsible for medication supply reliability across a regional care network.",
+          "role": "Pharmacy Operations Manager",
+          "goals": [
+            "protect availability of critical drugs",
+            "improve inventory accuracy",
+            "reduce waste",
+            "make replenishment more proactive"
+          ],
+          "constraints": [
+            "budget pressure",
+            "regulatory requirements",
+            "uneven demand patterns"
+          ],
+          "pain_points": [
+            "fragmented stock visibility",
+            "manual expiry tracking",
+            "late shortage discovery"
+          ],
+          "decision_style": "data-driven and compliance-conscious",
+          "biases": [
+            "prefers conservative reorder rules",
+            "dislikes black-box forecasting"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S03_medication_inventory_tracker\",\n  \"problem\": {\n    \"title\": \"Multi-Site Medication Inventory Tracker\",\n    \"problem_statement\": \"A hospital group wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.\",\n    \"constraints\": [\n      \"controlled drugs have stricter handling rules\",\n      \"expiration dates must be tracked accurately\",\n      \"inter-site transfers require approval\",\n      \"emergency stock must be protected\"\n    ],\n    \"stakeholder_notes\": [\n      \"pharmacy managers\",\n      \"procurement staff\",\n      \"clinical teams\",\n      \"site administrators\"\n    ],\n    \"success_metrics\": [\n      \"reduce wastage from expiry\",\n      \"reduce stockouts\",\n      \"accelerate replenishment decisions\",\n      \"improve inter-site stock visibility\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what threshold should trigger action\",\n      \"whether recommendations should be automatic or advisory\",\n      \"how emergency reserve stock is defined\"\n    ],\n    \"industry\": \"Healthcare\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"inventory management\",\n      \"alerting\",\n      \"forecasting\"\n    ],\n    \"system_context\": \"The group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls.\"\n  },\n  \"persona\": {\n    \"name\": \"Marcus Doyle\",\n    \"description\": \"Pharmacy operations manager responsible for medication supply reliability across a regional care network.\",\n    \"role\": \"Pharmacy Operations Manager\",\n    \"goals\": [\n      \"protect availability of critical drugs\",\n      \"improve inventory accuracy\",\n      \"reduce waste\",\n      \"make replenishment more proactive\"\n    ],\n    \"constraints\": [\n      \"budget pressure\",\n      \"regulatory requirements\",\n      \"uneven demand patterns\"\n    ],\n    \"pain_points\": [\n      \"fragmented stock visibility\",\n      \"manual expiry tracking\",\n      \"late shortage discovery\"\n    ],\n    \"decision_style\": \"data-driven and compliance-conscious\",\n    \"biases\": [\n      \"prefers conservative reorder rules\",\n      \"dislikes black-box forecasting\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can understand availability in the regional care network.\",\n      \"acceptance_criteria\": [\n        \"Given multiple sites have recorded stock for the same medication, when I open the inventory view, then I see each site's stock level for that medication.\",\n        \"Given a site has no recorded stock for a medication, when I view the medication, then that site is shown as having zero stock or no stock on hand.\",\n        \"Given I am viewing the inventory by medication, when I switch between medications, then the stock levels update to match the selected medication.\",\n        \"Given stock levels are updated at a site, when I refresh the inventory view, then the updated stock level is displayed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to see medications that are soon to expire so that I can reduce wastage from expiry.\",\n      \"acceptance_criteria\": [\n        \"Given a medication lot has an expiration date recorded, when the expiry view is opened, then the lot is listed with its expiration date.\",\n        \"Given a medication lot is approaching expiration based on the system's configured rule, when the expiry view is opened, then the lot is highlighted as soon to expire.\",\n        \"Given a medication lot has already expired, when the expiry view is opened, then the lot is shown as expired.\",\n        \"Given expiration dates are updated for a medication lot, when I refresh the expiry view, then the new expiration date is displayed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to be alerted to shortage risks so that I can act before stockouts occur.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level is identified as at risk of shortage, when the system evaluates inventory, then the medication is marked as a shortage risk.\",\n        \"Given a medication is marked as a shortage risk, when I open the alert view, then I can see the affected medication and site.\",\n        \"Given stock is replenished above the shortage risk condition, when the inventory is re-evaluated, then the shortage risk mark is removed.\",\n        \"Given multiple medications are at shortage risk, when I open the alert view, then each affected medication is listed separately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommendations for inter-site transfers so that I can balance stock across locations.\",\n      \"acceptance_criteria\": [\n        \"Given one site has surplus stock and another site has shortage risk for the same medication, when the recommendation view is opened, then a transfer recommendation is shown.\",\n        \"Given a transfer recommendation is shown, when I review it, then the source site, destination site, and medication are visible.\",\n        \"Given stock conditions change, when the recommendations are refreshed, then the transfer recommendation reflects the new stock situation.\",\n        \"Given no suitable source site exists for a medication, when the recommendation view is opened, then no transfer recommendation is shown for that medication.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommendations for reorder actions so that I can replenish medication stock proactively.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level indicates a replenishment need, when the recommendation view is opened, then a reorder recommendation is shown.\",\n        \"Given a reorder recommendation is shown, when I review it, then the medication and site are visible.\",\n        \"Given stock is restored to an acceptable level, when recommendations are refreshed, then the reorder recommendation is removed.\",\n        \"Given multiple medications require replenishment, when I open the recommendation view, then each reorder recommendation is listed separately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want controlled drugs to be handled according to stricter rules so that compliance requirements are met.\",\n      \"acceptance_criteria\": [\n        \"Given a medication is classified as a controlled drug, when I view its inventory record, then the controlled drug classification is visible.\",\n        \"Given a medication is classified as a controlled drug, when I attempt to create a transfer recommendation, then the system applies the stricter handling rule for that medication.\",\n        \"Given a medication is classified as a controlled drug, when I review its stock activity, then the medication remains identifiable as subject to stricter handling.\",\n        \"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not marked as a controlled drug.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want inter-site transfers to require approval so that stock moves follow site governance.\",\n      \"acceptance_criteria\": [\n        \"Given a transfer is proposed between two sites, when the transfer is submitted, then its status is set to pending approval.\",\n        \"Given a transfer is pending approval, when I view the transfer, then the source site, destination site, and medication are visible.\",\n        \"Given a transfer is pending approval, when approval is not yet granted, then the stock is not removed from the source site.\",\n        \"Given a transfer is approved, when the transfer is processed, then the stock movement is recorded for both sites.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want emergency stock to be protected so that critical reserves are not allocated away.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has stock designated as emergency stock, when I view the inventory record, then the protected stock amount is visible.\",\n        \"Given a medication has protected emergency stock, when I create a transfer recommendation, then the protected amount is not included as available stock.\",\n        \"Given a medication has protected emergency stock, when I create a reorder recommendation, then the protected amount is preserved in the inventory view.\",\n        \"Given emergency stock protection is applied, when the inventory is refreshed, then the protected status remains associated with the medication.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to review site-specific inventory visibility so that I can compare stock across pharmacies and treatment centers.\",\n      \"acceptance_criteria\": [\n        \"Given multiple site types have stock for a medication, when I view the medication inventory, then each site is identified by name.\",\n        \"Given I am viewing one site, when I switch to another site, then the inventory view updates to the selected site.\",\n        \"Given a site has stock for several medications, when I open the site view, then the medications and their stock levels are listed.\",\n        \"Given a medication is not stocked at a site, when I view that site, then the medication is shown as unavailable there.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want stock levels to be tracked accurately by location so that I can make replenishment decisions from reliable inventory records.\",\n      \"acceptance_criteria\": [\n        \"Given a stock adjustment is recorded at a site, when the inventory is refreshed, then the updated quantity is displayed for that site.\",\n        \"Given stock exists at more than one site for the same medication, when I view the inventory, then each site's quantity is shown separately.\",\n        \"Given a medication lot has an expiration date, when I view the inventory record, then the expiration date is displayed with the lot.\",\n        \"Given an inventory record is updated, when I reopen the record, then the latest saved quantity and expiration details are shown.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can understand availability in the regional care network.\",\n      \"acceptance_criteria\": [\n        \"Given multiple sites have recorded stock for the same medication, when I open the inventory view, then I see each site's stock level for that medication.\",\n        \"Given a site has no recorded stock for a medication, when I view the medication, then that site is shown as having zero stock or no stock on hand.\",\n        \"Given I am viewing the inventory by medication, when I switch between medications, then the stock levels update to match the selected medication.\",\n        \"Given stock levels are updated at a site, when I refresh the inventory view, then the updated stock level is displayed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to see medications that are soon to expire so that I can reduce wastage from expiry.\",\n      \"acceptance_criteria\": [\n        \"Given a medication lot has an expiration date recorded, when the expiry view is opened, then the lot is listed with its expiration date.\",\n        \"Given a medication lot is approaching expiration based on the system's configured rule, when the expiry view is opened, then the lot is highlighted as soon to expire.\",\n        \"Given a medication lot has already expired, when the expiry view is opened, then the lot is shown as expired.\",\n        \"Given expiration dates are updated for a medication lot, when I refresh the expiry view, then the new expiration date is displayed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to be alerted to shortage risks so that I can act before stockouts occur.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level is identified as at risk of shortage, when the system evaluates inventory, then the medication is marked as a shortage risk.\",\n        \"Given a medication is marked as a shortage risk, when I open the alert view, then I can see the affected medication and site.\",\n        \"Given stock is replenished above the shortage risk condition, when the inventory is re-evaluated, then the shortage risk mark is removed.\",\n        \"Given multiple medications are at shortage risk, when I open the alert view, then each affected medication is listed separately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommendations for inter-site transfers so that I can balance stock across locations.\",\n      \"acceptance_criteria\": [\n        \"Given one site has surplus stock and another site has shortage risk for the same medication, when the recommendation view is opened, then a transfer recommendation is shown.\",\n        \"Given a transfer recommendation is shown, when I review it, then the source site, destination site, and medication are visible.\",\n        \"Given stock conditions change, when the recommendations are refreshed, then the transfer recommendation reflects the new stock situation.\",\n        \"Given no suitable source site exists for a medication, when the recommendation view is opened, then no transfer recommendation is shown for that medication.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want recommendations for reorder actions so that I can replenish medication stock proactively.\",\n      \"acceptance_criteria\": [\n        \"Given a medication's stock level indicates a replenishment need, when the recommendation view is opened, then a reorder recommendation is shown.\",\n        \"Given a reorder recommendation is shown, when I review it, then the medication and site are visible.\",\n        \"Given stock is restored to an acceptable level, when recommendations are refreshed, then the reorder recommendation is removed.\",\n        \"Given multiple medications require replenishment, when I open the recommendation view, then each reorder recommendation is listed separately.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want controlled drugs to be handled according to stricter rules so that compliance requirements are met.\",\n      \"acceptance_criteria\": [\n        \"Given a medication is classified as a controlled drug, when I view its inventory record, then the controlled drug classification is visible.\",\n        \"Given a medication is classified as a controlled drug, when I attempt to create a transfer recommendation, then the system applies the stricter handling rule for that medication.\",\n        \"Given a medication is classified as a controlled drug, when I review its stock activity, then the medication remains identifiable as subject to stricter handling.\",\n        \"Given a medication is not classified as a controlled drug, when I view its inventory record, then it is not marked as a controlled drug.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want inter-site transfers to require approval so that stock moves follow site governance.\",\n      \"acceptance_criteria\": [\n        \"Given a transfer is proposed between two sites, when the transfer is submitted, then its status is set to pending approval.\",\n        \"Given a transfer is pending approval, when I view the transfer, then the source site, destination site, and medication are visible.\",\n        \"Given a transfer is pending approval, when approval is not yet granted, then the stock is not removed from the source site.\",\n        \"Given a transfer is approved, when the transfer is processed, then the stock movement is recorded for both sites.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want emergency stock to be protected so that critical reserves are not allocated away.\",\n      \"acceptance_criteria\": [\n        \"Given a medication has stock designated as emergency stock, when I view the inventory record, then the protected stock amount is visible.\",\n        \"Given a medication has protected emergency stock, when I create a transfer recommendation, then the protected amount is not included as available stock.\",\n        \"Given a medication has protected emergency stock, when I create a reorder recommendation, then the protected amount is preserved in the inventory view.\",\n        \"Given emergency stock protection is applied, when the inventory is refreshed, then the protected status remains associated with the medication.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to review site-specific inventory visibility so that I can compare stock across pharmacies and treatment centers.\",\n      \"acceptance_criteria\": [\n        \"Given multiple site types have stock for a medication, when I view the medication inventory, then each site is identified by name.\",\n        \"Given I am viewing one site, when I switch to another site, then the inventory view updates to the selected site.\",\n        \"Given a site has stock for several medications, when I open the site view, then the medications and their stock levels are listed.\",\n        \"Given a medication is not stocked at a site, when I view that site, then the medication is shown as unavailable there.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want stock levels to be tracked accurately by location so that I can make replenishment decisions from reliable inventory records.\",\n      \"acceptance_criteria\": [\n        \"Given a stock adjustment is recorded at a site, when the inventory is refreshed, then the updated quantity is displayed for that site.\",\n        \"Given stock exists at more than one site for the same medication, when I view the inventory, then each site's quantity is shown separately.\",\n        \"Given a medication lot has an expiration date, when I view the inventory record, then the expiration date is displayed with the lot.\",\n        \"Given an inventory record is updated, when I reopen the record, then the latest saved quantity and expiration details are shown.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to view stock levels by medication across all sites so that I can understand availability in the regional care network.\",\n      \"acceptance_criteria\": [\n        \"Given multiple sites have recorded stock for the same medication, when I open the inventory view, then I see each site's stock level for that medication.\",\n        \"Given a site has no recorded stock for a medication, when I view the medication, then that site is shown as having zero stock or no stock on hand.\",\n        \"Given I am viewing the inventory by medication, when I switch between medications, then the stock levels update to match the selected medication.\",\n        \"Given stock levels are updated at a site, when I refresh the inventory view, then the updated stock level is displayed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Pharmacy Operations Manager, I want to see medications that are soon to expire so that I can reduce wasta",
+      "usage": {
+        "prompt_tokens": 891,
+        "completion_tokens": 1574,
+        "total_tokens": 2465
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6557,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 891,
+    "completion_tokens": 1574,
+    "total_tokens": 2465,
+    "latency_ms": 6557
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement is clear with no multiple plausible interpretations.",
+        "overall": 5
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "quantitative",
+          "temporal"
+        ],
+        "rationale": "The phrase 'soon to expire' is subjective. Without a specific timeframe (e.g., 30 days, 60 days), developers cannot implement the trigger accurately.",
+        "overall": 3
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The condition for 'shortage risk' is undefined. It is unclear if this is based on a static minimum threshold, historical consumption rates, or predictive forecasting.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition",
+          "action"
+        ],
+        "rationale": "It is unclear how the system determines 'surplus', how it matches a surplus site to a shortage site (e.g., distance, cost), and what exact action triggers the recommendation.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The thresholds that trigger a 'replenishment need' and the definition of an 'acceptable level' are missing, leading to divergent implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 3,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "scope",
+          "condition"
+        ],
+        "rationale": "The phrase 'stricter rules' fails to define what the system must actually do. It is unclear if this means extra approval steps, restricted transfer locations, or specific documentation requirements.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "role"
+        ],
+        "rationale": "The story states transfers 'require approval' but does not specify which role (e.g., Site Administrator, Pharmacy Manager) is authorized to grant this approval.",
+        "overall": 3
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "It is unclear how a medication is 'designated as emergency stock'. Is it a fixed quantity, a percentage, or a manual flag?",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement is clear with no multiple plausible interpretations.",
+        "overall": 5
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement is clear with no multiple plausible interpretations.",
+        "overall": 5
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 3.0,
+      "mean_conflict_free": 4.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: viewing stock levels by medication."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for regional availability tracking."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need without dictating UI design."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Terms are clear and well-understood in context."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Scope is clear and easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement is clear with no multiple plausible interpretations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC represents a distinct testable state."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Conditions and expected outputs are objectively verifiable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "UI updates and displayed values are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers standard viewing, zero-stock, and refresh scenarios."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation of standard UI refresh behaviors, but acceptable."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on identifying soon-to-expire medications."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous technical details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the goal of reducing wastage."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of expiry tracking."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Soon to expire' lacks a defined temporal or quantitative threshold."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs definition of the expiry threshold to accurately estimate the highlighting logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "temporal"
+            ],
+            "ambiguity_explanation": "The phrase 'soon to expire' is subjective. Without a specific timeframe (e.g., 30 days, 60 days), developers cannot implement the trigger accurately."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover distinct states: recorded, approaching, expired."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot objectively test 'approaching expiration' without knowing the configured rule."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Highlights and labels are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Missing details on how the configured rule is set or defined."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Standard UI states are slightly fragmented across ACs."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on shortage risk alerts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Free of implementation specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides high value for proactive replenishment."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the pain point of late shortage discovery."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Shortage risks' lacks defined quantitative thresholds or conditions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the logic or algorithm for calculating shortage risks."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The condition for 'shortage risk' is undefined. It is unclear if this is based on a static minimum threshold, historical consumption rates, or predictive forecasting."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs represent distinct alert lifecycle events."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'identified as at risk' without defined thresholds."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Alert marks and lists are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Completely missing the definition of the risk condition."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor fragmentation of list display behaviors."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on inter-site transfer recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports balancing stock across locations."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for recommendations."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Surplus stock' and 'shortage risk' lack quantitative definitions; recommendation matching logic is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Complex recommendation engine logic is completely undefined, making estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition",
+              "action"
+            ],
+            "ambiguity_explanation": "It is unclear how the system determines 'surplus', how it matches a surplus site to a shortage site (e.g., distance, cost), and what exact action triggers the recommendation."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover distinct recommendation scenarios."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test recommendations without defined surplus/shortage thresholds and matching rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Recommendations and their details are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing logic for how source and destination sites are matched."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor fragmentation of view updates."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on reorder recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports proactive replenishment goals."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the need for reorder actions."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Replenishment need' and 'acceptable level' lack quantitative definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Reorder logic, quantities, and target levels are undefined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The thresholds that trigger a 'replenishment need' and the definition of an 'acceptable level' are missing, leading to divergent implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover distinct states of the recommendation lifecycle."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test without defined replenishment thresholds."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Recommendations are visible in the UI."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definition of reorder quantities and thresholds."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor fragmentation of list display behaviors."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "'Stricter rules' implies multiple distinct handling behaviors and constraints bundled together."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Does not dictate technical implementation."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses critical compliance constraints."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for compliance."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Stricter rules' is highly ambiguous; it does not specify what actions or constraints apply."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing what the stricter rules actually entail."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "scope",
+              "condition"
+            ],
+            "ambiguity_explanation": "The phrase 'stricter rules' fails to define what the system must actually do. It is unclear if this means extra approval steps, restricted transfer locations, or specific documentation requirements."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover classification visibility and rule application."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'applies the stricter handling rule' without knowing the rule."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "AC2 does not specify the observable outcome of the stricter rule."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails entirely to define the actual compliance rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor fragmentation of visibility states."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on the transfer approval workflow."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Enforces site governance constraints."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need for controlled stock movement."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Does not specify who has the authority to approve transfers."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Mostly clear, but missing the approver role and workflow specifics."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "role"
+            ],
+            "ambiguity_explanation": "The story states transfers 'require approval' but does not specify which role (e.g., Site Administrator, Pharmacy Manager) is authorized to grant this approval."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover distinct stages of the approval lifecycle."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot fully test the approval step without knowing who can perform it."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status changes and stock movements are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the actual approval action and authorized role."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation of the pending state."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on protecting emergency stock."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint to protect emergency stock."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to prevent critical reserves from being allocated."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Does not specify how emergency stock is designated or calculated."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs definition of how emergency stock levels are set to be fully estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "It is unclear how a medication is 'designated as emergency stock'. Is it a fixed quantity, a percentage, or a manual flag?"
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover visibility, transfer exclusion, and reorder preservation."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable if we assume the designation exists, but the designation mechanism is missing."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Protected amounts and exclusions are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing how emergency stock is defined or updated."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor fragmentation of protection behaviors across different views."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on site-specific inventory visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for comparing stock across locations."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and well-defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Scope is clear and easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement is clear with no multiple plausible interpretations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC represents a distinct testable state."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Conditions and expected outputs are objectively verifiable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "UI updates and displayed values are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers standard viewing, switching, and unavailable scenarios."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation of standard UI refresh behaviors."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on tracking stock levels accurately."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value for reliable inventory records."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and well-defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Scope is clear and easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement is clear with no multiple plausible interpretations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC represents a distinct testable state."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Conditions and expected outputs are objectively verifiable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "UI updates and displayed values are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers adjustments, multiple sites, and expiration dates."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation of standard UI refresh behaviors."
+            }
+          },
+          "overall_story_score": 5
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 4,
+          "issue": "No direct contradictions, but overlapping concepts between stories might cause minor friction during implementation."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 10 significantly overlaps with Story 1, Story 2, and Story 9 by repeating requirements for stock tracking, multiple sites, and expiration dates."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: Stories 4 and 5 depend on the undefined shortage risks in Story 3; Story 7 depends on transfers generated in Story 4."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist: missing configuration of thresholds, definition of emergency stock, classification of controlled drugs, and the approver role for transfers."
+        },
+        "set_overall_score": 3
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

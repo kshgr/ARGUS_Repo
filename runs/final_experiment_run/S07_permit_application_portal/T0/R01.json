@@ -1,0 +1,1294 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S07_permit_application_portal",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:36:40.149544+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S07_permit_application_portal",
+    "problem": {
+      "title": "Digital Permit Application Portal",
+      "problem_statement": "A municipal government wants a portal that digitizes permit submission, routes applications to the correct departments, tracks review status, and reduces applicant confusion about delays.",
+      "constraints": [
+        "different permit types have different review paths",
+        "applicants often submit incomplete documents",
+        "public transparency expectations are high",
+        "SLA targets differ by permit category"
+      ],
+      "stakeholder_notes": [
+        "licensing officers",
+        "planning reviewers",
+        "applicants",
+        "city administrators"
+      ],
+      "extra": {
+        "industry": "GovTech",
+        "difficulty": "medium",
+        "problem_type": [
+          "workflow routing",
+          "SLA tracking",
+          "transparency"
+        ],
+        "system_context": "The city processes permits for construction, events, signage, and other regulated activities through several internal departments.",
+        "success_metrics": [
+          "faster permit processing",
+          "fewer incomplete submissions",
+          "better applicant visibility",
+          "reduced manual coordination"
+        ],
+        "ambiguity_triggers": [
+          "what counts as complete submission",
+          "how status updates should be phrased publicly",
+          "who owns cross-department bottlenecks"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P07",
+      "name": "Helen Murphy",
+      "description": "Municipal licensing officer managing permit workflows and citizen queries in a busy local authority office.",
+      "goals": [
+        "improve consistency",
+        "increase traceability",
+        "communicate clearly",
+        "reduced avoidable delays"
+      ],
+      "constraints": [
+        "legacy departmental processes",
+        "seasonal surges",
+        "public accountability"
+      ],
+      "domain_context": {
+        "role": "Municipal Licensing Officer",
+        "decision_style": "procedural and service-minded",
+        "technical_level": "low to moderate",
+        "biases": [
+          "prefers standardized review steps",
+          "cautious about self-service without validation"
+        ],
+        "pain_points": [
+          "missing documents",
+          "repeated status calls",
+          "opaque internal handoffs"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Municipal Licensing Officer, I want the portal to require the correct documents for each permit type so that incomplete submissions are reduced.",
+      "acceptance_criteria": [
+        "Given a permit type is selected, when the applicant starts a submission, then the portal shows the document requirements for that permit type.",
+        "Given a required document is missing, when the applicant attempts to submit, then the portal prevents submission.",
+        "Given required documents are uploaded, when the applicant attempts to submit, then the portal allows submission to continue.",
+        "Given a permit type changes, when the applicant selects a different permit type, then the portal updates the required document list accordingly."
+      ],
+      "nfrs": [
+        "The document requirement display should be understandable to applicants with low technical familiarity."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Municipal Licensing Officer, I want applicants to submit permit applications through the portal so that permit intake is digitized.",
+      "acceptance_criteria": [
+        "Given an applicant is on the portal, when they complete the application form and provide the required documents, then they can submit the permit application online.",
+        "Given an application is submitted, when the submission completes, then the application is recorded in the portal.",
+        "Given a submitted application exists, when an officer opens it, then the application details are available for review.",
+        "Given a submission is in progress, when the applicant leaves and returns to the portal, then the entered application details remain available for continued completion."
+      ],
+      "nfrs": [
+        "Submitted applications should be stored with traceable submission records."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Municipal Licensing Officer, I want permit applications to be routed to the correct departments so that the right reviewers receive each application.",
+      "acceptance_criteria": [
+        "Given a permit type is selected, when the application is submitted, then the portal routes it to the correct department review path for that permit type.",
+        "Given a routed application is viewed, when an officer checks its status, then the assigned department is visible.",
+        "Given different permit types require different review paths, when an application is submitted, then the routing follows the applicable path for that permit type.",
+        "Given an application has been routed, when it reaches the assigned department queue, then it is available for that department to review."
+      ],
+      "nfrs": [
+        "Routing must support different review paths by permit type."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Municipal Licensing Officer, I want to see the current review status of each permit application so that I can answer applicant questions clearly.",
+      "acceptance_criteria": [
+        "Given an application has been submitted, when an officer opens the application record, then the current review status is displayed.",
+        "Given a review status changes, when the change is saved, then the updated status is visible in the application record.",
+        "Given an applicant asks about their application, when the officer checks the portal, then the officer can see the same current status shown in the record.",
+        "Given an application is not yet assigned for review, when the record is viewed, then the status reflects that it is awaiting the next step."
+      ],
+      "nfrs": [
+        "Status labels should be clear enough to support public accountability."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Municipal Licensing Officer, I want the portal to show applicants where their permit is in the review process so that they have better visibility into delays.",
+      "acceptance_criteria": [
+        "Given an application is submitted, when the applicant views its record, then the current review stage is displayed.",
+        "Given the application moves to a new department, when the status is updated, then the applicant can see the new stage in the portal.",
+        "Given an application is waiting on review, when the applicant checks the portal, then the portal shows that the application is still in progress.",
+        "Given a completed review step exists, when the applicant views the application, then the completed step is shown as finished."
+      ],
+      "nfrs": [
+        "Public status information should avoid exposing internal departmental details beyond the review stage."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Municipal Licensing Officer, I want permit categories to carry their own SLA targets so that review timing can be tracked correctly.",
+      "acceptance_criteria": [
+        "Given a permit category is selected, when the application is created, then the applicable SLA target for that category is associated with the application.",
+        "Given two permit categories have different SLA targets, when applications are created for each category, then each application shows its own target.",
+        "Given an application is viewed, when the SLA information is displayed, then the target associated with that permit category is visible.",
+        "Given the permit category changes before submission, when the change is saved, then the associated SLA target updates to match the new category."
+      ],
+      "nfrs": [
+        "SLA tracking must support differing targets by permit category."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Municipal Licensing Officer, I want to see whether an application is within or past its SLA target so that I can prioritize reviews.",
+      "acceptance_criteria": [
+        "Given an application has an SLA target, when the application is viewed, then its SLA status is displayed.",
+        "Given the application has not exceeded its target, when the SLA status is viewed, then it is shown as within target.",
+        "Given the application has exceeded its target, when the SLA status is viewed, then it is shown as past target.",
+        "Given the application status changes, when the record refreshes, then the SLA status reflects the current review timing."
+      ],
+      "nfrs": [
+        "SLA status should update in a timely manner after status changes."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Municipal Licensing Officer, I want to record review handoffs between departments so that internal coordination is traceable.",
+      "acceptance_criteria": [
+        "Given an application is moving to another department, when the handoff is saved, then the receiving department is recorded in the application history.",
+        "Given a handoff has occurred, when an officer views the application history, then the previous and current departments are visible.",
+        "Given a handoff is not yet completed, when the application is viewed, then the current department remains the active reviewer.",
+        "Given multiple handoffs occur, when the history is opened, then each handoff is listed in order."
+      ],
+      "nfrs": [
+        "Handoff history should preserve a traceable record for municipal accountability."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Municipal Licensing Officer, I want to view the application history so that I can trace what has happened to a permit request.",
+      "acceptance_criteria": [
+        "Given an application has review activity, when an officer opens its history, then the recorded events are visible.",
+        "Given a status change is saved, when the history is viewed, then the status change appears in the event list.",
+        "Given a department handoff is recorded, when the history is viewed, then the handoff appears in the event list.",
+        "Given no review activity has occurred, when the history is viewed, then the history shows only the submitted application record."
+      ],
+      "nfrs": [
+        "The application history should support traceability for internal review and public accountability."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Municipal Licensing Officer, I want the portal to display clear submission status messages so that applicants understand delays without repeated calls.",
+      "acceptance_criteria": [
+        "Given an application is awaiting review, when the applicant views the portal, then the status message explains that the application is still in progress.",
+        "Given an application is assigned to a department, when the applicant views the portal, then the status message reflects the current review stage.",
+        "Given a review step is completed, when the status is updated, then the applicant sees the updated message in the portal.",
+        "Given an application is delayed at a review step, when the status message is displayed, then the current delay state is visible to the applicant."
+      ],
+      "nfrs": [
+        "Public-facing status messages should be consistent and understandable."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S07_permit_application_portal",
+        "problem": {
+          "title": "Digital Permit Application Portal",
+          "problem_statement": "A municipal government wants a portal that digitizes permit submission, routes applications to the correct departments, tracks review status, and reduces applicant confusion about delays.",
+          "constraints": [
+            "different permit types have different review paths",
+            "applicants often submit incomplete documents",
+            "public transparency expectations are high",
+            "SLA targets differ by permit category"
+          ],
+          "stakeholder_notes": [
+            "licensing officers",
+            "planning reviewers",
+            "applicants",
+            "city administrators"
+          ],
+          "success_metrics": [
+            "faster permit processing",
+            "fewer incomplete submissions",
+            "better applicant visibility",
+            "reduced manual coordination"
+          ],
+          "ambiguity_triggers": [
+            "what counts as complete submission",
+            "how status updates should be phrased publicly",
+            "who owns cross-department bottlenecks"
+          ],
+          "industry": "GovTech",
+          "difficulty": "medium",
+          "problem_type": [
+            "workflow routing",
+            "SLA tracking",
+            "transparency"
+          ],
+          "system_context": "The city processes permits for construction, events, signage, and other regulated activities through several internal departments."
+        },
+        "persona": {
+          "name": "Helen Murphy",
+          "description": "Municipal licensing officer managing permit workflows and citizen queries in a busy local authority office.",
+          "role": "Municipal Licensing Officer",
+          "goals": [
+            "improve consistency",
+            "increase traceability",
+            "communicate clearly",
+            "reduced avoidable delays"
+          ],
+          "constraints": [
+            "legacy departmental processes",
+            "seasonal surges",
+            "public accountability"
+          ],
+          "pain_points": [
+            "missing documents",
+            "repeated status calls",
+            "opaque internal handoffs"
+          ],
+          "decision_style": "procedural and service-minded",
+          "biases": [
+            "prefers standardized review steps",
+            "cautious about self-service without validation"
+          ],
+          "technical_level": "low to moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S07_permit_application_portal\",\n  \"problem\": {\n    \"title\": \"Digital Permit Application Portal\",\n    \"problem_statement\": \"A municipal government wants a portal that digitizes permit submission, routes applications to the correct departments, tracks review status, and reduces applicant confusion about delays.\",\n    \"constraints\": [\n      \"different permit types have different review paths\",\n      \"applicants often submit incomplete documents\",\n      \"public transparency expectations are high\",\n      \"SLA targets differ by permit category\"\n    ],\n    \"stakeholder_notes\": [\n      \"licensing officers\",\n      \"planning reviewers\",\n      \"applicants\",\n      \"city administrators\"\n    ],\n    \"success_metrics\": [\n      \"faster permit processing\",\n      \"fewer incomplete submissions\",\n      \"better applicant visibility\",\n      \"reduced manual coordination\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what counts as complete submission\",\n      \"how status updates should be phrased publicly\",\n      \"who owns cross-department bottlenecks\"\n    ],\n    \"industry\": \"GovTech\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"workflow routing\",\n      \"SLA tracking\",\n      \"transparency\"\n    ],\n    \"system_context\": \"The city processes permits for construction, events, signage, and other regulated activities through several internal departments.\"\n  },\n  \"persona\": {\n    \"name\": \"Helen Murphy\",\n    \"description\": \"Municipal licensing officer managing permit workflows and citizen queries in a busy local authority office.\",\n    \"role\": \"Municipal Licensing Officer\",\n    \"goals\": [\n      \"improve consistency\",\n      \"increase traceability\",\n      \"communicate clearly\",\n      \"reduced avoidable delays\"\n    ],\n    \"constraints\": [\n      \"legacy departmental processes\",\n      \"seasonal surges\",\n      \"public accountability\"\n    ],\n    \"pain_points\": [\n      \"missing documents\",\n      \"repeated status calls\",\n      \"opaque internal handoffs\"\n    ],\n    \"decision_style\": \"procedural and service-minded\",\n    \"biases\": [\n      \"prefers standardized review steps\",\n      \"cautious about self-service without validation\"\n    ],\n    \"technical_level\": \"low to moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Municipal Licensing Officer, I want the portal to require the correct documents for each permit type so that incomplete submissions are reduced.\",\"acceptance_criteria\":[\"Given a permit type is selected, when the applicant starts a submission, then the portal shows the document requirements for that permit type.\",\"Given a required document is missing, when the applicant attempts to submit, then the portal prevents submission.\",\"Given required documents are uploaded, when the applicant attempts to submit, then the portal allows submission to continue.\",\"Given a permit type changes, when the applicant selects a different permit type, then the portal updates the required document list accordingly.\"],\"nfrs\":[\"The document requirement display should be understandable to applicants with low technical familiarity.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want applicants to submit permit applications through the portal so that permit intake is digitized.\",\"acceptance_criteria\":[\"Given an applicant is on the portal, when they complete the application form and provide the required documents, then they can submit the permit application online.\",\"Given an application is submitted, when the submission completes, then the application is recorded in the portal.\",\"Given a submitted application exists, when an officer opens it, then the application details are available for review.\",\"Given a submission is in progress, when the applicant leaves and returns to the portal, then the entered application details remain available for continued completion.\"],\"nfrs\":[\"Submitted applications should be stored with traceable submission records.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want permit applications to be routed to the correct departments so that the right reviewers receive each application.\",\"acceptance_criteria\":[\"Given a permit type is selected, when the application is submitted, then the portal routes it to the correct department review path for that permit type.\",\"Given a routed application is viewed, when an officer checks its status, then the assigned department is visible.\",\"Given different permit types require different review paths, when an application is submitted, then the routing follows the applicable path for that permit type.\",\"Given an application has been routed, when it reaches the assigned department queue, then it is available for that department to review.\"],\"nfrs\":[\"Routing must support different review paths by permit type.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want to see the current review status of each permit application so that I can answer applicant questions clearly.\",\"acceptance_criteria\":[\"Given an application has been submitted, when an officer opens the application record, then the current review status is displayed.\",\"Given a review status changes, when the change is saved, then the updated status is visible in the application record.\",\"Given an applicant asks about their application, when the officer checks the portal, then the officer can see the same current status shown in the record.\",\"Given an application is not yet assigned for review, when the record is viewed, then the status reflects that it is awaiting the next step.\"],\"nfrs\":[\"Status labels should be clear enough to support public accountability.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want the portal to show applicants where their permit is in the review process so that they have better visibility into delays.\",\"acceptance_criteria\":[\"Given an application is submitted, when the applicant views its record, then the current review stage is displayed.\",\"Given the application moves to a new department, when the status is updated, then the applicant can see the new stage in the portal.\",\"Given an application is waiting on review, when the applicant checks the portal, then the portal shows that the application is still in progress.\",\"Given a completed review step exists, when the applicant views the application, then the completed step is shown as finished.\"],\"nfrs\":[\"Public status information should avoid exposing internal departmental details beyond the review stage.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want permit categories to carry their own SLA targets so that review timing can be tracked correctly.\",\"acceptance_criteria\":[\"Given a permit category is selected, when the application is created, then the applicable SLA target for that category is associated with the application.\",\"Given two permit categories have different SLA targets, when applications are created for each category, then each application shows its own target.\",\"Given an application is viewed, when the SLA information is displayed, then the target associated with that permit category is visible.\",\"Given the permit category changes before submission, when the change is saved, then the associated SLA target updates to match the new category.\"],\"nfrs\":[\"SLA tracking must support differing targets by permit category.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want to see whether an application is within or past its SLA target so that I can prioritize reviews.\",\"acceptance_criteria\":[\"Given an application has an SLA target, when the application is viewed, then its SLA status is displayed.\",\"Given the application has not exceeded its target, when the SLA status is viewed, then it is shown as within target.\",\"Given the application has exceeded its target, when the SLA status is viewed, then it is shown as past target.\",\"Given the application status changes, when the record refreshes, then the SLA status reflects the current review timing.\"],\"nfrs\":[\"SLA status should update in a timely manner after status changes.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want to record review handoffs between departments so that internal coordination is traceable.\",\"acceptance_criteria\":[\"Given an application is moving to another department, when the handoff is saved, then the receiving department is recorded in the application history.\",\"Given a handoff has occurred, when an officer views the application history, then the previous and current departments are visible.\",\"Given a handoff is not yet completed, when the application is viewed, then the current department remains the active reviewer.\",\"Given multiple handoffs occur, when the history is opened, then each handoff is listed in order.\"],\"nfrs\":[\"Handoff history should preserve a traceable record for municipal accountability.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want to view the application history so that I can trace what has happened to a permit request.\",\"acceptance_criteria\":[\"Given an application has review activity, when an officer opens its history, then the recorded events are visible.\",\"Given a status change is saved, when the history is viewed, then the status change appears in the event list.\",\"Given a department handoff is recorded, when the history is viewed, then the handoff appears in the event list.\",\"Given no review activity has occurred, when the history is viewed, then the history shows only the submitted application record.\"],\"nfrs\":[\"The application history should support traceability for internal review and public accountability.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want the portal to display clear submission status messages so that applicants understand delays without repeated calls.\",\"acceptance_criteria\":[\"Given an application is awaiting review, when the applicant views the portal, then the status message explains that the application is still in progress.\",\"Given an application is assigned to a department, when the applicant views the portal, then the status message reflects the current review stage.\",\"Given a review step is completed, when the status is updated, then the applicant sees the updated message in the portal.\",\"Given an application is delayed at a review step, when the status message is displayed, then the current delay state is visible to the applicant.\"],\"nfrs\":[\"Public-facing status messages should be consistent and understandable.\" ]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Municipal Licensing Officer, I want the portal to require the correct documents for each permit type so that incomplete submissions are reduced.\",\"acceptance_criteria\":[\"Given a permit type is selected, when the applicant starts a submission, then the portal shows the document requirements for that permit type.\",\"Given a required document is missing, when the applicant attempts to submit, then the portal prevents submission.\",\"Given required documents are uploaded, when the applicant attempts to submit, then the portal allows submission to continue.\",\"Given a permit type changes, when the applicant selects a different permit type, then the portal updates the required document list accordingly.\"],\"nfrs\":[\"The document requirement display should be understandable to applicants with low technical familiarity.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want applicants to submit permit applications through the portal so that permit intake is digitized.\",\"acceptance_criteria\":[\"Given an applicant is on the portal, when they complete the application form and provide the required documents, then they can submit the permit application online.\",\"Given an application is submitted, when the submission completes, then the application is recorded in the portal.\",\"Given a submitted application exists, when an officer opens it, then the application details are available for review.\",\"Given a submission is in progress, when the applicant leaves and returns to the portal, then the entered application details remain available for continued completion.\"],\"nfrs\":[\"Submitted applications should be stored with traceable submission records.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want permit applications to be routed to the correct departments so that the right reviewers receive each application.\",\"acceptance_criteria\":[\"Given a permit type is selected, when the application is submitted, then the portal routes it to the correct department review path for that permit type.\",\"Given a routed application is viewed, when an officer checks its status, then the assigned department is visible.\",\"Given different permit types require different review paths, when an application is submitted, then the routing follows the applicable path for that permit type.\",\"Given an application has been routed, when it reaches the assigned department queue, then it is available for that department to review.\"],\"nfrs\":[\"Routing must support different review paths by permit type.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want to see the current review status of each permit application so that I can answer applicant questions clearly.\",\"acceptance_criteria\":[\"Given an application has been submitted, when an officer opens the application record, then the current review status is displayed.\",\"Given a review status changes, when the change is saved, then the updated status is visible in the application record.\",\"Given an applicant asks about their application, when the officer checks the portal, then the officer can see the same current status shown in the record.\",\"Given an application is not yet assigned for review, when the record is viewed, then the status reflects that it is awaiting the next step.\"],\"nfrs\":[\"Status labels should be clear enough to support public accountability.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want the portal to show applicants where their permit is in the review process so that they have better visibility into delays.\",\"acceptance_criteria\":[\"Given an application is submitted, when the applicant views its record, then the current review stage is displayed.\",\"Given the application moves to a new department, when the status is updated, then the applicant can see the new stage in the portal.\",\"Given an application is waiting on review, when the applicant checks the portal, then the portal shows that the application is still in progress.\",\"Given a completed review step exists, when the applicant views the application, then the completed step is shown as finished.\"],\"nfrs\":[\"Public status information should avoid exposing internal departmental details beyond the review stage.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want permit categories to carry their own SLA targets so that review timing can be tracked correctly.\",\"acceptance_criteria\":[\"Given a permit category is selected, when the application is created, then the applicable SLA target for that category is associated with the application.\",\"Given two permit categories have different SLA targets, when applications are created for each category, then each application shows its own target.\",\"Given an application is viewed, when the SLA information is displayed, then the target associated with that permit category is visible.\",\"Given the permit category changes before submission, when the change is saved, then the associated SLA target updates to match the new category.\"],\"nfrs\":[\"SLA tracking must support differing targets by permit category.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want to see whether an application is within or past its SLA target so that I can prioritize reviews.\",\"acceptance_criteria\":[\"Given an application has an SLA target, when the application is viewed, then its SLA status is displayed.\",\"Given the application has not exceeded its target, when the SLA status is viewed, then it is shown as within target.\",\"Given the application has exceeded its target, when the SLA status is viewed, then it is shown as past target.\",\"Given the application status changes, when the record refreshes, then the SLA status reflects the current review timing.\"],\"nfrs\":[\"SLA status should update in a timely manner after status changes.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want to record review handoffs between departments so that internal coordination is traceable.\",\"acceptance_criteria\":[\"Given an application is moving to another department, when the handoff is saved, then the receiving department is recorded in the application history.\",\"Given a handoff has occurred, when an officer views the application history, then the previous and current departments are visible.\",\"Given a handoff is not yet completed, when the application is viewed, then the current department remains the active reviewer.\",\"Given multiple handoffs occur, when the history is opened, then each handoff is listed in order.\"],\"nfrs\":[\"Handoff history should preserve a traceable record for municipal accountability.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want to view the application history so that I can trace what has happened to a permit request.\",\"acceptance_criteria\":[\"Given an application has review activity, when an officer opens its history, then the recorded events are visible.\",\"Given a status change is saved, when the history is viewed, then the status change appears in the event list.\",\"Given a department handoff is recorded, when the history is viewed, then the handoff appears in the event list.\",\"Given no review activity has occurred, when the history is viewed, then the history shows only the submitted application record.\"],\"nfrs\":[\"The application history should support traceability for internal review and public accountability.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want the portal to display clear submission status messages so that applicants understand delays without repeated calls.\",\"acceptance_criteria\":[\"Given an application is awaiting review, when the applicant views the portal, then the status message explains that the application is still in progress.\",\"Given an application is assigned to a department, when the applicant views the portal, then the status message reflects the current review stage.\",\"Given a review step is completed, when the status is updated, then the applicant sees the updated message in the portal.\",\"Given an application is delayed at a review step, when the status message is displayed, then the current delay state is visible to the applicant.\"],\"nfrs\":[\"Public-facing status messages should be consistent and understandable.\" ]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Municipal Licensing Officer, I want the portal to require the correct documents for each permit type so that incomplete submissions are reduced.\",\"acceptance_criteria\":[\"Given a permit type is selected, when the applicant starts a submission, then the portal shows the document requirements for that permit type.\",\"Given a required document is missing, when the applicant attempts to submit, then the portal prevents submission.\",\"Given required documents are uploaded, when the applicant attempts to submit, then the portal allows submission to continue.\",\"Given a permit type changes, when the applicant selects a different permit type, then the portal updates the required document list accordingly.\"],\"nfrs\":[\"The document requirement display should be understandable to applicants with low technical familiarity.\"]},{\"user_story\":\"As a Municipal Licensing Officer, I want applicants to submit permit applications through the portal so that permit intake is digiti",
+      "usage": {
+        "prompt_tokens": 898,
+        "completion_tokens": 1518,
+        "total_tokens": 2416
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6233,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 898,
+    "completion_tokens": 1518,
+    "total_tokens": 2416,
+    "latency_ms": 6233
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "The term 'correct documents' lacks a clear definition or reference to a specific configuration, leaving the condition for completeness ambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "The scope of the 'application form' and what constitutes a complete submission is undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "condition"
+        ],
+        "rationale": "The phrase 'routes it to the correct department review path' lacks any definition of the rules, conditions, or actions required to perform the routing.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The term 'review status' is referentially ambiguous as the specific statuses (e.g., pending, in review, approved) are not defined.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "It is unclear how 'review stage' differs from 'review status', leading to referential ambiguity.",
+        "overall": 3
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative"
+        ],
+        "rationale": "The quantitative measure of 'SLA targets' is completely missing, leaving the performance threshold undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "temporal",
+          "condition"
+        ],
+        "rationale": "It is entirely unclear how time is calculated against the SLA target (e.g., does it pause on weekends or when waiting for applicant input?).",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "The action of 'saving a handoff' is slightly ambiguous as it doesn't specify if this is manual or automatic.",
+        "overall": 4
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "The scope of 'review activity' is ambiguous; it is unclear if it includes document uploads, internal comments, or just status changes.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The content of 'clear submission status messages' is undefined and overlaps confusingly with the 'review stage' in Story 5.",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on requiring correct documents based on permit type."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by reducing incomplete submissions."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem without dictating the technical solution."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Correct documents' is referentially ambiguous; it is unclear how these are defined or validated."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs definition of document requirements per permit type to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "The term 'correct documents' lacks a clear definition or reference to a specific configuration, leaving the condition for completeness ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC represents a distinct testable condition."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, but relies on an undefined mechanism for checking if a document is 'missing'."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Clear observable outcomes (prevents/allows submission)."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not specify how documents are validated beyond mere presence (e.g., file type, size)."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Combines form completion, document upload, submission, and draft saving into one story."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Digitizing intake provides clear user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to submit applications."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Application form' has scope ambiguity regarding what fields are included."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Too large due to combining multiple lifecycle phases (drafting and submitting)."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "The scope of the 'application form' and what constitutes a complete submission is undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC4 introduces draft saving, which is a separate feature from submission."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Generally testable, though form validation rules are missing."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "System state changes are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing details on form validation and draft expiry."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct behaviors."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on routing applications."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensures applications reach the right reviewers."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the routing need without dictating the workflow engine."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Routing logic is a core domain boundary that is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined routing rules and department structures."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "condition"
+            ],
+            "ambiguity_explanation": "The phrase 'routes it to the correct department review path' lacks any definition of the rules, conditions, or actions required to perform the routing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 describe the exact same routing behavior."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot be objectively tested without knowing the specific routing rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Assigned department is visible, but the routing action itself is hidden."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely misses the configuration of routing rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC3 are repetitive statements of the same behavior."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing review status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value by enabling officers to answer queries."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for visibility."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Current review status' lacks a defined list of possible statuses."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs a defined state machine or status list to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'review status' is referentially ambiguous as the specific statuses (e.g., pending, in review, approved) are not defined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC3 is a narrative restatement of AC1 rather than an independent technical condition."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once statuses are defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status display is clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the display of status well, though lacks status definitions."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC3 artificially fragments the scenario by adding a real-world narrative to AC1."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on applicant visibility of review stage."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Reduces applicant confusion by providing visibility."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem of applicant visibility."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Review stage' is referentially ambiguous and overlaps confusingly with 'review status' in Story 4."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on how stages map to statuses."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "It is unclear how 'review stage' differs from 'review status', leading to referential ambiguity."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC2 and AC4 are specific instances of stage changes."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once stages are defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Stage display is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the display of stages adequately."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor fragmentation between showing current stage and completed steps."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on associating SLA targets with permit categories."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Enables tracking of review timing."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for SLA association."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'SLA targets' lacks unit and measurement definition (e.g., days, hours)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Performance thresholds are undefined, making it impossible to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The quantitative measure of 'SLA targets' is completely missing, leaving the performance threshold undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 describe the exact same behavior."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot fully test without knowing the data type/format of the SLA target."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "SLA target association is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Does not define how SLAs are configured or measured."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC2 artificially fragment the same association logic."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing SLA status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps officers prioritize reviews based on SLAs."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to see SLA status."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Calculation of SLA elapsed time (e.g., business hours, pausing) is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "SLA calculation rules are undefined, making estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "temporal",
+              "condition"
+            ],
+            "ambiguity_explanation": "It is entirely unclear how time is calculated against the SLA target (e.g., does it pause on weekends or when waiting for applicant input?)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Distinct conditions for within and past target."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test SLA status without defined calculation rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "SLA status display is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing all calculation rules, pausing logic, and business hour definitions."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably grouped."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on recording handoffs."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides traceability for internal coordination."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to record handoffs."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor action ambiguity regarding how a handoff is technically 'saved'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear scope, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "The action of 'saving a handoff' is slightly ambiguous as it doesn't specify if this is manual or automatic."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC represents a distinct testable condition."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Handoff records are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the recording of handoffs well."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing application history."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides traceability for permit requests."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to view history."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Review activity' has scope ambiguity regarding what specific events are tracked."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Scope is clear enough to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "The scope of 'review activity' is ambiguous; it is unclear if it includes document uploads, internal comments, or just status changes."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 and AC3 are just specific examples of AC1."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "History events are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the display of history well."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC2 and AC3 artificially fragment the definition of history events established in AC1."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on displaying status messages to applicants."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Reduces applicant calls by providing clear messages."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for clear communication."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Clear submission status messages' is referentially ambiguous and overlaps with Story 5."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs definition of the specific messages to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The content of 'clear submission status messages' is undefined and overlaps confusingly with the 'review stage' in Story 5."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Distinct conditions for different message states."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Terms like 'explains' and 'reflects' are subjective and hard to test objectively."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Messages are observable, but content is vague."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not define the actual messages or how they are configured."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably grouped."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Overlap between Story 5 and 10 creates potential conflicts in how applicant status is displayed and managed."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 5 and 10 overlap significantly in capability; Story 8 and 9 overlap heavily on history tracking."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow a consistent template and structure."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist (e.g., Story 7 depends on 6, Story 9 depends on 8, Story 3 depends on 2)."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Missing core functionality such as how departments actually review, approve, or reject applications, and how rules are configured."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

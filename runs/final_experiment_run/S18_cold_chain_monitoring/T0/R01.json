@@ -1,0 +1,1270 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S18_cold_chain_monitoring",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:12:22.038540+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S18_cold_chain_monitoring",
+    "problem": {
+      "title": "Cold Chain Shipment Monitoring Platform",
+      "problem_statement": "A cold-chain logistics operator wants a platform that monitors shipment conditions in near real time, alerts teams to excursions, and preserves logs for compliance review.",
+      "constraints": [
+        "sensor data may arrive late",
+        "temperature excursions have different severity levels",
+        "audit trails are mandatory",
+        "shipment context matters when deciding intervention"
+      ],
+      "stakeholder_notes": [
+        "compliance officers",
+        "operations teams",
+        "warehouse staff",
+        "customers"
+      ],
+      "extra": {
+        "industry": "Logistics",
+        "difficulty": "high",
+        "problem_type": [
+          "monitoring",
+          "alerts",
+          "compliance traceability"
+        ],
+        "system_context": "The operator transports pharmaceuticals and perishable goods requiring strict temperature controls and audit-ready shipment records.",
+        "success_metrics": [
+          "faster exception response",
+          "lower spoilage and loss",
+          "better compliance reporting",
+          "higher customer confidence"
+        ],
+        "ambiguity_triggers": [
+          "what excursion threshold is severe",
+          "when to trigger customer notification",
+          "how delayed readings should be interpreted"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P18",
+      "name": "Isabel Costa",
+      "description": "Supply chain compliance officer responsible for shipment traceability across regulated cold-chain operations.",
+      "goals": [
+        "preserve compliance traceability",
+        "respond to risks quickly",
+        "improve audit readiness",
+        "reduce spoilage events"
+      ],
+      "constraints": [
+        "mixed hardware reliability",
+        "strict customer standards",
+        "cross-border handling complexity"
+      ],
+      "domain_context": {
+        "role": "Supply Chain Compliance Officer",
+        "decision_style": "compliance-led and detail-focused",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers explicit thresholds and audit logs",
+          "is cautious about suppressing alerts"
+        ],
+        "pain_points": [
+          "unclear alert severity",
+          "fragmented records",
+          "late issue discovery"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want to see near real-time shipment temperature status so that I can detect cold-chain risks quickly.",
+      "acceptance_criteria": [
+        "Given a shipment with sensor readings available, when a new temperature reading arrives, then the shipment status is updated to reflect the latest reading.",
+        "Given a shipment dashboard is open, when the latest reading changes, then the displayed temperature status changes without requiring a manual refresh.",
+        "Given no new reading has arrived for a shipment, when the status is viewed, then the most recent received reading remains visible with its timestamp.",
+        "Given a shipment has multiple sensors, when readings are displayed, then the latest reading from each sensor is shown for that shipment."
+      ],
+      "nfrs": [
+        "The platform should support near real-time updates for shipment monitoring."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want temperature excursions to be classified by severity so that I can prioritize response correctly.",
+      "acceptance_criteria": [
+        "Given a temperature reading outside the configured acceptable range, when the reading is processed, then the excursion is labeled with a severity level.",
+        "Given an excursion is labeled, when the shipment details are viewed, then the severity level is visible alongside the excursion record.",
+        "Given two excursions with different severity levels, when they are listed together, then each excursion retains its own severity label.",
+        "Given a temperature reading returns to the acceptable range, when the excursion record is updated, then the original severity label remains preserved in the audit record."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want alerts to be generated when a shipment temperature excursion occurs so that I can respond to risks quickly.",
+      "acceptance_criteria": [
+        "Given a shipment temperature excursion is detected, when the excursion is classified, then an alert is created for the shipment.",
+        "Given an alert has been created, when an operations user views active alerts, then the alert is shown with the related shipment identifier.",
+        "Given a shipment has multiple excursions, when alerts are created, then each excursion produces a separate alert record.",
+        "Given an alert exists, when the shipment is reviewed, then the alert remains linked to the shipment history."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want shipment context to be included with alerts so that I can decide whether intervention is needed.",
+      "acceptance_criteria": [
+        "Given an excursion alert is generated, when the alert is opened, then the shipment context is displayed with it.",
+        "Given shipment context includes shipment type or handling context in the source record, when an alert is created, then that context is attached to the alert.",
+        "Given multiple shipments have alerts, when they are compared, then each alert shows the context for its own shipment.",
+        "Given an alert is reviewed, when the shipment context is missing from the source record, then the alert indicates that the context was not available."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want late sensor readings to be preserved with their original timestamps so that shipment history remains auditable.",
+      "acceptance_criteria": [
+        "Given a sensor reading arrives after its recorded event time, when the reading is ingested, then the original event timestamp is stored with the reading.",
+        "Given a late reading is ingested, when shipment history is viewed, then the reading appears in chronological order based on its event timestamp.",
+        "Given a late reading is ingested, when the audit trail is reviewed, then the ingestion time and the event timestamp are both visible.",
+        "Given multiple readings arrive out of order, when they are stored, then each reading retains its own original timestamp."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want a complete audit trail for shipment monitoring events so that I can support compliance review.",
+      "acceptance_criteria": [
+        "Given a shipment monitoring event occurs, when the event is recorded, then the audit trail stores the event type, timestamp, and shipment identifier.",
+        "Given an alert is created or updated, when the audit trail is reviewed, then the change is listed in the shipment history.",
+        "Given a sensor reading is received, when the audit trail is opened, then the reading receipt is recorded as an immutable entry.",
+        "Given a shipment record is searched for compliance review, when the audit trail is displayed, then all recorded monitoring events for that shipment are visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want to view shipment monitoring history in one place so that I can trace incidents without fragmented records.",
+      "acceptance_criteria": [
+        "Given a shipment has sensor readings, excursions, and alerts, when the shipment record is opened, then all three categories are visible in the same history view.",
+        "Given a shipment history view is displayed, when a user scrolls through it, then entries are ordered by time.",
+        "Given an alert is linked to a shipment excursion, when the history is viewed, then the alert and excursion are shown as related records.",
+        "Given a shipment has no recorded events, when the history view is opened, then an empty state is shown for that shipment."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want shipment records to retain compliance-relevant monitoring logs so that I can prepare audit-ready reports.",
+      "acceptance_criteria": [
+        "Given monitoring logs exist for a shipment, when the shipment record is accessed, then the logs are still available for review.",
+        "Given a shipment has completed transit, when its record is viewed later, then the monitoring logs remain attached to that shipment.",
+        "Given a compliance review is requested, when the shipment logs are opened, then the recorded temperature events and alerts are present.",
+        "Given logs are viewed by shipment, when the record is exported or displayed, then the shipment identifier is included with each log entry."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want to review alert severity before taking action so that I can focus on the most critical excursions first.",
+      "acceptance_criteria": [
+        "Given multiple alerts exist for a shipment, when the alert list is displayed, then each alert shows its severity level.",
+        "Given alerts have different severity levels, when they are sorted or reviewed, then the severity level remains visible for each alert.",
+        "Given an alert is opened, when its details are viewed, then the severity level is shown with the excursion information.",
+        "Given an alert has not yet been acknowledged, when it appears in the list, then its severity level is still visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Supply Chain Compliance Officer, I want delayed readings to be distinguishable from current readings so that I can interpret shipment status correctly.",
+      "acceptance_criteria": [
+        "Given a reading arrives after the time it was measured, when it is stored, then it is marked as delayed.",
+        "Given a delayed reading is shown in shipment history, when the record is viewed, then the delayed marker is visible.",
+        "Given a delayed reading and a current reading both exist for the same shipment, when the shipment status is displayed, then each reading retains its own timing information.",
+        "Given a delayed reading is reviewed in the audit trail, when the entry is opened, then both the measurement time and arrival time are visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S18_cold_chain_monitoring",
+        "problem": {
+          "title": "Cold Chain Shipment Monitoring Platform",
+          "problem_statement": "A cold-chain logistics operator wants a platform that monitors shipment conditions in near real time, alerts teams to excursions, and preserves logs for compliance review.",
+          "constraints": [
+            "sensor data may arrive late",
+            "temperature excursions have different severity levels",
+            "audit trails are mandatory",
+            "shipment context matters when deciding intervention"
+          ],
+          "stakeholder_notes": [
+            "compliance officers",
+            "operations teams",
+            "warehouse staff",
+            "customers"
+          ],
+          "success_metrics": [
+            "faster exception response",
+            "lower spoilage and loss",
+            "better compliance reporting",
+            "higher customer confidence"
+          ],
+          "ambiguity_triggers": [
+            "what excursion threshold is severe",
+            "when to trigger customer notification",
+            "how delayed readings should be interpreted"
+          ],
+          "industry": "Logistics",
+          "difficulty": "high",
+          "problem_type": [
+            "monitoring",
+            "alerts",
+            "compliance traceability"
+          ],
+          "system_context": "The operator transports pharmaceuticals and perishable goods requiring strict temperature controls and audit-ready shipment records."
+        },
+        "persona": {
+          "name": "Isabel Costa",
+          "description": "Supply chain compliance officer responsible for shipment traceability across regulated cold-chain operations.",
+          "role": "Supply Chain Compliance Officer",
+          "goals": [
+            "preserve compliance traceability",
+            "respond to risks quickly",
+            "improve audit readiness",
+            "reduce spoilage events"
+          ],
+          "constraints": [
+            "mixed hardware reliability",
+            "strict customer standards",
+            "cross-border handling complexity"
+          ],
+          "pain_points": [
+            "unclear alert severity",
+            "fragmented records",
+            "late issue discovery"
+          ],
+          "decision_style": "compliance-led and detail-focused",
+          "biases": [
+            "prefers explicit thresholds and audit logs",
+            "is cautious about suppressing alerts"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S18_cold_chain_monitoring\",\n  \"problem\": {\n    \"title\": \"Cold Chain Shipment Monitoring Platform\",\n    \"problem_statement\": \"A cold-chain logistics operator wants a platform that monitors shipment conditions in near real time, alerts teams to excursions, and preserves logs for compliance review.\",\n    \"constraints\": [\n      \"sensor data may arrive late\",\n      \"temperature excursions have different severity levels\",\n      \"audit trails are mandatory\",\n      \"shipment context matters when deciding intervention\"\n    ],\n    \"stakeholder_notes\": [\n      \"compliance officers\",\n      \"operations teams\",\n      \"warehouse staff\",\n      \"customers\"\n    ],\n    \"success_metrics\": [\n      \"faster exception response\",\n      \"lower spoilage and loss\",\n      \"better compliance reporting\",\n      \"higher customer confidence\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what excursion threshold is severe\",\n      \"when to trigger customer notification\",\n      \"how delayed readings should be interpreted\"\n    ],\n    \"industry\": \"Logistics\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"monitoring\",\n      \"alerts\",\n      \"compliance traceability\"\n    ],\n    \"system_context\": \"The operator transports pharmaceuticals and perishable goods requiring strict temperature controls and audit-ready shipment records.\"\n  },\n  \"persona\": {\n    \"name\": \"Isabel Costa\",\n    \"description\": \"Supply chain compliance officer responsible for shipment traceability across regulated cold-chain operations.\",\n    \"role\": \"Supply Chain Compliance Officer\",\n    \"goals\": [\n      \"preserve compliance traceability\",\n      \"respond to risks quickly\",\n      \"improve audit readiness\",\n      \"reduce spoilage events\"\n    ],\n    \"constraints\": [\n      \"mixed hardware reliability\",\n      \"strict customer standards\",\n      \"cross-border handling complexity\"\n    ],\n    \"pain_points\": [\n      \"unclear alert severity\",\n      \"fragmented records\",\n      \"late issue discovery\"\n    ],\n    \"decision_style\": \"compliance-led and detail-focused\",\n    \"biases\": [\n      \"prefers explicit thresholds and audit logs\",\n      \"is cautious about suppressing alerts\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want to see near real-time shipment temperature status so that I can detect cold-chain risks quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a shipment with sensor readings available, when a new temperature reading arrives, then the shipment status is updated to reflect the latest reading.\",\n        \"Given a shipment dashboard is open, when the latest reading changes, then the displayed temperature status changes without requiring a manual refresh.\",\n        \"Given no new reading has arrived for a shipment, when the status is viewed, then the most recent received reading remains visible with its timestamp.\",\n        \"Given a shipment has multiple sensors, when readings are displayed, then the latest reading from each sensor is shown for that shipment.\"\n      ],\n      \"nfrs\": [\n        \"The platform should support near real-time updates for shipment monitoring.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want temperature excursions to be classified by severity so that I can prioritize response correctly.\",\n      \"acceptance_criteria\": [\n        \"Given a temperature reading outside the configured acceptable range, when the reading is processed, then the excursion is labeled with a severity level.\",\n        \"Given an excursion is labeled, when the shipment details are viewed, then the severity level is visible alongside the excursion record.\",\n        \"Given two excursions with different severity levels, when they are listed together, then each excursion retains its own severity label.\",\n        \"Given a temperature reading returns to the acceptable range, when the excursion record is updated, then the original severity label remains preserved in the audit record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want alerts to be generated when a shipment temperature excursion occurs so that I can respond to risks quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a shipment temperature excursion is detected, when the excursion is classified, then an alert is created for the shipment.\",\n        \"Given an alert has been created, when an operations user views active alerts, then the alert is shown with the related shipment identifier.\",\n        \"Given a shipment has multiple excursions, when alerts are created, then each excursion produces a separate alert record.\",\n        \"Given an alert exists, when the shipment is reviewed, then the alert remains linked to the shipment history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want shipment context to be included with alerts so that I can decide whether intervention is needed.\",\n      \"acceptance_criteria\": [\n        \"Given an excursion alert is generated, when the alert is opened, then the shipment context is displayed with it.\",\n        \"Given shipment context includes shipment type or handling context in the source record, when an alert is created, then that context is attached to the alert.\",\n        \"Given multiple shipments have alerts, when they are compared, then each alert shows the context for its own shipment.\",\n        \"Given an alert is reviewed, when the shipment context is missing from the source record, then the alert indicates that the context was not available.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want late sensor readings to be preserved with their original timestamps so that shipment history remains auditable.\",\n      \"acceptance_criteria\": [\n        \"Given a sensor reading arrives after its recorded event time, when the reading is ingested, then the original event timestamp is stored with the reading.\",\n        \"Given a late reading is ingested, when shipment history is viewed, then the reading appears in chronological order based on its event timestamp.\",\n        \"Given a late reading is ingested, when the audit trail is reviewed, then the ingestion time and the event timestamp are both visible.\",\n        \"Given multiple readings arrive out of order, when they are stored, then each reading retains its own original timestamp.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want a complete audit trail for shipment monitoring events so that I can support compliance review.\",\n      \"acceptance_criteria\": [\n        \"Given a shipment monitoring event occurs, when the event is recorded, then the audit trail stores the event type, timestamp, and shipment identifier.\",\n        \"Given an alert is created or updated, when the audit trail is reviewed, then the change is listed in the shipment history.\",\n        \"Given a sensor reading is received, when the audit trail is opened, then the reading receipt is recorded as an immutable entry.\",\n        \"Given a shipment record is searched for compliance review, when the audit trail is displayed, then all recorded monitoring events for that shipment are visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want to view shipment monitoring history in one place so that I can trace incidents without fragmented records.\",\n      \"acceptance_criteria\": [\n        \"Given a shipment has sensor readings, excursions, and alerts, when the shipment record is opened, then all three categories are visible in the same history view.\",\n        \"Given a shipment history view is displayed, when a user scrolls through it, then entries are ordered by time.\",\n        \"Given an alert is linked to a shipment excursion, when the history is viewed, then the alert and excursion are shown as related records.\",\n        \"Given a shipment has no recorded events, when the history view is opened, then an empty state is shown for that shipment.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want shipment records to retain compliance-relevant monitoring logs so that I can prepare audit-ready reports.\",\n      \"acceptance_criteria\": [\n        \"Given monitoring logs exist for a shipment, when the shipment record is accessed, then the logs are still available for review.\",\n        \"Given a shipment has completed transit, when its record is viewed later, then the monitoring logs remain attached to that shipment.\",\n        \"Given a compliance review is requested, when the shipment logs are opened, then the recorded temperature events and alerts are present.\",\n        \"Given logs are viewed by shipment, when the record is exported or displayed, then the shipment identifier is included with each log entry.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want to review alert severity before taking action so that I can focus on the most critical excursions first.\",\n      \"acceptance_criteria\": [\n        \"Given multiple alerts exist for a shipment, when the alert list is displayed, then each alert shows its severity level.\",\n        \"Given alerts have different severity levels, when they are sorted or reviewed, then the severity level remains visible for each alert.\",\n        \"Given an alert is opened, when its details are viewed, then the severity level is shown with the excursion information.\",\n        \"Given an alert has not yet been acknowledged, when it appears in the list, then its severity level is still visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want delayed readings to be distinguishable from current readings so that I can interpret shipment status correctly.\",\n      \"acceptance_criteria\": [\n        \"Given a reading arrives after the time it was measured, when it is stored, then it is marked as delayed.\",\n        \"Given a delayed reading is shown in shipment history, when the record is viewed, then the delayed marker is visible.\",\n        \"Given a delayed reading and a current reading both exist for the same shipment, when the shipment status is displayed, then each reading retains its own timing information.\",\n        \"Given a delayed reading is reviewed in the audit trail, when the entry is opened, then both the measurement time and arrival time are visible.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want to see near real-time shipment temperature status so that I can detect cold-chain risks quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a shipment with sensor readings available, when a new temperature reading arrives, then the shipment status is updated to reflect the latest reading.\",\n        \"Given a shipment dashboard is open, when the latest reading changes, then the displayed temperature status changes without requiring a manual refresh.\",\n        \"Given no new reading has arrived for a shipment, when the status is viewed, then the most recent received reading remains visible with its timestamp.\",\n        \"Given a shipment has multiple sensors, when readings are displayed, then the latest reading from each sensor is shown for that shipment.\"\n      ],\n      \"nfrs\": [\n        \"The platform should support near real-time updates for shipment monitoring.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want temperature excursions to be classified by severity so that I can prioritize response correctly.\",\n      \"acceptance_criteria\": [\n        \"Given a temperature reading outside the configured acceptable range, when the reading is processed, then the excursion is labeled with a severity level.\",\n        \"Given an excursion is labeled, when the shipment details are viewed, then the severity level is visible alongside the excursion record.\",\n        \"Given two excursions with different severity levels, when they are listed together, then each excursion retains its own severity label.\",\n        \"Given a temperature reading returns to the acceptable range, when the excursion record is updated, then the original severity label remains preserved in the audit record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want alerts to be generated when a shipment temperature excursion occurs so that I can respond to risks quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a shipment temperature excursion is detected, when the excursion is classified, then an alert is created for the shipment.\",\n        \"Given an alert has been created, when an operations user views active alerts, then the alert is shown with the related shipment identifier.\",\n        \"Given a shipment has multiple excursions, when alerts are created, then each excursion produces a separate alert record.\",\n        \"Given an alert exists, when the shipment is reviewed, then the alert remains linked to the shipment history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want shipment context to be included with alerts so that I can decide whether intervention is needed.\",\n      \"acceptance_criteria\": [\n        \"Given an excursion alert is generated, when the alert is opened, then the shipment context is displayed with it.\",\n        \"Given shipment context includes shipment type or handling context in the source record, when an alert is created, then that context is attached to the alert.\",\n        \"Given multiple shipments have alerts, when they are compared, then each alert shows the context for its own shipment.\",\n        \"Given an alert is reviewed, when the shipment context is missing from the source record, then the alert indicates that the context was not available.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want late sensor readings to be preserved with their original timestamps so that shipment history remains auditable.\",\n      \"acceptance_criteria\": [\n        \"Given a sensor reading arrives after its recorded event time, when the reading is ingested, then the original event timestamp is stored with the reading.\",\n        \"Given a late reading is ingested, when shipment history is viewed, then the reading appears in chronological order based on its event timestamp.\",\n        \"Given a late reading is ingested, when the audit trail is reviewed, then the ingestion time and the event timestamp are both visible.\",\n        \"Given multiple readings arrive out of order, when they are stored, then each reading retains its own original timestamp.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want a complete audit trail for shipment monitoring events so that I can support compliance review.\",\n      \"acceptance_criteria\": [\n        \"Given a shipment monitoring event occurs, when the event is recorded, then the audit trail stores the event type, timestamp, and shipment identifier.\",\n        \"Given an alert is created or updated, when the audit trail is reviewed, then the change is listed in the shipment history.\",\n        \"Given a sensor reading is received, when the audit trail is opened, then the reading receipt is recorded as an immutable entry.\",\n        \"Given a shipment record is searched for compliance review, when the audit trail is displayed, then all recorded monitoring events for that shipment are visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want to view shipment monitoring history in one place so that I can trace incidents without fragmented records.\",\n      \"acceptance_criteria\": [\n        \"Given a shipment has sensor readings, excursions, and alerts, when the shipment record is opened, then all three categories are visible in the same history view.\",\n        \"Given a shipment history view is displayed, when a user scrolls through it, then entries are ordered by time.\",\n        \"Given an alert is linked to a shipment excursion, when the history is viewed, then the alert and excursion are shown as related records.\",\n        \"Given a shipment has no recorded events, when the history view is opened, then an empty state is shown for that shipment.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want shipment records to retain compliance-relevant monitoring logs so that I can prepare audit-ready reports.\",\n      \"acceptance_criteria\": [\n        \"Given monitoring logs exist for a shipment, when the shipment record is accessed, then the logs are still available for review.\",\n        \"Given a shipment has completed transit, when its record is viewed later, then the monitoring logs remain attached to that shipment.\",\n        \"Given a compliance review is requested, when the shipment logs are opened, then the recorded temperature events and alerts are present.\",\n        \"Given logs are viewed by shipment, when the record is exported or displayed, then the shipment identifier is included with each log entry.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want to review alert severity before taking action so that I can focus on the most critical excursions first.\",\n      \"acceptance_criteria\": [\n        \"Given multiple alerts exist for a shipment, when the alert list is displayed, then each alert shows its severity level.\",\n        \"Given alerts have different severity levels, when they are sorted or reviewed, then the severity level remains visible for each alert.\",\n        \"Given an alert is opened, when its details are viewed, then the severity level is shown with the excursion information.\",\n        \"Given an alert has not yet been acknowledged, when it appears in the list, then its severity level is still visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want delayed readings to be distinguishable from current readings so that I can interpret shipment status correctly.\",\n      \"acceptance_criteria\": [\n        \"Given a reading arrives after the time it was measured, when it is stored, then it is marked as delayed.\",\n        \"Given a delayed reading is shown in shipment history, when the record is viewed, then the delayed marker is visible.\",\n        \"Given a delayed reading and a current reading both exist for the same shipment, when the shipment status is displayed, then each reading retains its own timing information.\",\n        \"Given a delayed reading is reviewed in the audit trail, when the entry is opened, then both the measurement time and arrival time are visible.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Supply Chain Compliance Officer, I want to see near real-time shipment temperature status so that I can detect cold-chain risks quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a shipment with sensor readings available, when a new temperature reading arrives, then the shipment status is updated to reflect the latest reading.\",\n        \"Given a shipment dashboard is open, when the latest reading changes, then the displayed temperature status changes without requiring a manual refresh.\",\n        \"Given no new reading has arrived for a shipment, when the status is viewed, then the most recent received reading remains visible with its timestamp.\",\n        \"Given a shipment has multiple sensors, when readings are displayed, then the latest reading from each sensor is shown for that shipment.\"\n      ],\n      \"nfrs\": [\n        \"The platform should support near real-time updates for shipment monitoring.\"\n      ]\n    },\n    {\n      \"user_",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 1597,
+        "total_tokens": 2484
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6819,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 887,
+    "completion_tokens": 1597,
+    "total_tokens": 2484,
+    "latency_ms": 6819
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "temporal",
+          "quantitative"
+        ],
+        "rationale": "'Near real-time' is highly subjective and lacks a specific latency threshold, leading to divergent implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "The 'configured acceptable range' and 'severity level' lack specific definitions or calculation logic.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "scope"
+        ],
+        "rationale": "It is unclear how and where the alert is delivered (e.g., UI only, email, SMS), leaving the scope undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "'Shipment context' is a vague term that does not specify which data fields or entities must be included.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "temporal"
+        ],
+        "rationale": "Minor ambiguity on what time delta constitutes a 'late' reading versus standard network latency.",
+        "overall": 4
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "'Shipment monitoring events' is too broad and does not specify the exact data entities or actions to be logged.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The story and ACs clearly define the aggregation of readings, excursions, and alerts into a single chronological view.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "temporal"
+        ],
+        "rationale": "'Compliance-relevant' is subjective, and 'viewed later' lacks a specific temporal retention threshold (e.g., 7 years).",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement to display severity is clear, though it relies on undefined logic from another story.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement to mark readings as delayed is clear and unambiguous.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: viewing near real-time status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for detecting risks quickly."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need without dictating the technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Near real-time' lacks a measurable performance threshold."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without a defined latency SLA for data ingestion and UI updates."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "temporal",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "'Near real-time' is highly subjective and lacks a specific latency threshold, leading to divergent implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct condition."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'without requiring a manual refresh' without a defined latency threshold."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Expected UI state changes are visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing performance thresholds for data ingestion and UI updates."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: classifying excursions by severity."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for prioritizing responses."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of prioritization."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Severity level' and 'acceptable range' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the classification logic and thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "The 'configured acceptable range' and 'severity level' lack specific definitions or calculation logic."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Minor overlap between viewing severity in details vs. lists."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test severity assignment without defined rules and thresholds."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Severity labels are visibly displayed."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual severity mapping rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation in describing visibility across different views."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: generating alerts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for rapid response."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to be notified of risks."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Alert is generated' lacks integration targets and delivery mechanisms."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing if alerts are in-app, email, SMS, or external integrations."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "scope"
+            ],
+            "ambiguity_explanation": "It is unclear how and where the alert is delivered (e.g., UI only, email, SMS), leaving the scope undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct condition."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Can test record creation, but delivery mechanism is untestable as it is undefined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Alert visibility is defined for the UI, but external observability is unknown."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing alert delivery methods and notification channels."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: including context with alerts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for decision making."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for context."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Shipment context' is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the specific data entities that make up the context."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "'Shipment context' is a vague term that does not specify which data fields or entities must be included."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct condition."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot verify if the correct context is displayed without a definition of the required fields."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Context display is observable, but the exact data is unknown."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the exact data fields required for shipment context."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: preserving original timestamps for late readings."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for auditability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of out-of-order data."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, minor ambiguity on the exact time delta that defines 'late'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Scope is clear enough to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "temporal"
+            ],
+            "ambiguity_explanation": "Minor ambiguity on what time delta constitutes a 'late' reading versus standard network latency."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct condition."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, though 'late' needs a specific threshold during testing."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Timestamps are visibly preserved."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the core behavior well."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Slightly broad as it covers multiple types of monitoring events."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for compliance."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for an audit trail."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Shipment monitoring events' lacks clear boundaries on which events are included."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without an exhaustive list of event types to be audited."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "'Shipment monitoring events' is too broad and does not specify the exact data entities or actions to be logged."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct condition."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Can test the listed examples, but cannot test for completeness of all event types."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Audit trail entries are visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Does not exhaustively list all event types that require auditing."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: a unified history view."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for tracing incidents."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of fragmented records."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent and scope."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Scope is clear enough to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The story and ACs clearly define the aggregation of readings, excursions, and alerts into a single chronological view."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct condition."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable UI aggregation."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Unified view is highly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the necessary states including empty state."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: retaining logs."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for audit-ready reports."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for retention."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Compliance-relevant' and 'viewed later' lack specific definitions and retention timeframes."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the data retention policy and storage requirements."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "temporal"
+            ],
+            "ambiguity_explanation": "'Compliance-relevant' is subjective, and 'viewed later' lacks a specific temporal retention threshold (e.g., 7 years)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct condition."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test data retention without a defined timeframe."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Logs are observable, but retention duration is not."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing data retention policies and exact definitions of compliance logs."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: reviewing alert severity."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for focusing on critical excursions."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of prioritization."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though highly dependent on undefined logic from Story 2."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Simple UI addition, but highly dependent on Story 2."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement to display severity is clear, though it relies on undefined logic from another story."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "ACs are highly repetitive variations of showing severity in different views."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Visibility of severity is easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Severity levels are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the visibility aspect well."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially fragments the simple requirement of displaying severity across multiple list and detail views."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: distinguishing delayed readings."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for interpreting status correctly."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of misinterpreting late data."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent and scope."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Scope is clear enough to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement to mark readings as delayed is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Minor overlap in describing visibility across different views."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable UI markers."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Delayed markers are highly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the necessary states and views."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation in listing different views where the marker appears."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Significant overlap between stories (e.g., 5 and 10, 6 and 8) creates potential conflicts in implementation boundaries."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Clear duplication of capabilities: Story 9 repeats Story 2's severity visibility; Story 10 overlaps with Story 5's late reading handling; Stories 6, 7, and 8 overlap on history and auditing."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow a consistent template and structure."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: Story 9 depends on Story 2 for severity; Story 3 and 4 depend on Story 2 for excursions; Story 10 depends on Story 5."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist, such as alert resolution workflows, specific severity thresholds, and data retention policies."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

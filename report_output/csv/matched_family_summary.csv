@@ -1,0 +1,3 @@
+matched_family,mean_story_score_core5,mean_story_score_story_ac,median_story_score_core5,std_story_score_core5,stories_count,mean_unambiguous,mean_ambiguity_quality,mean_ambiguity_score_raw,mean_run_tokens,mean_latency_ms,mean_set_score
+Moderated Debate,4.150888888888889,4.107460317460317,4.0,0.4790021247045904,900,3.06,2.94,3.06,130988.6,141732.6222222222,3.12
+Non-moderated Debate,4.057333333333333,4.036904761904762,3.8,0.45407755875616845,900,2.8544444444444443,3.1433333333333335,2.8566666666666665,49657.85555555556,53955.322222222225,3.1044444444444443

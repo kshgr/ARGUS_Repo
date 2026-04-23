@@ -1,0 +1,1276 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S11_exam_scheduling_optimizer",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:48:04.152259+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S11_exam_scheduling_optimizer",
+    "problem": {
+      "title": "University Exam Scheduling Optimizer",
+      "problem_statement": "A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.",
+      "constraints": [
+        "students take modules across departments",
+        "room capacity and accessibility matter",
+        "certain exams require special setups",
+        "late changes create cascade effects"
+      ],
+      "stakeholder_notes": [
+        "academic operations",
+        "students",
+        "module coordinators",
+        "room scheduling staff"
+      ],
+      "extra": {
+        "industry": "EdTech",
+        "difficulty": "high",
+        "problem_type": [
+          "scheduling",
+          "conflict resolution",
+          "resource planning"
+        ],
+        "system_context": "The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues.",
+        "success_metrics": [
+          "fewer exam clashes",
+          "better room utilization",
+          "faster timetable creation",
+          "reduced manual rework"
+        ],
+        "ambiguity_triggers": [
+          "how near-clashes should be handled",
+          "what level of optimization is acceptable",
+          "who approves exception handling"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P11",
+      "name": "Liam O'Sullivan",
+      "description": "Academic operations manager coordinating semester timetables and exception handling across faculties.",
+      "goals": [
+        "avoid student clashes",
+        "keep timetables feasible",
+        "manage exceptions clearly",
+        "reduce rework"
+      ],
+      "constraints": [
+        "many moving parts",
+        "short turnaround windows",
+        "dependence on accurate enrollment data"
+      ],
+      "domain_context": {
+        "role": "Academic Operations Manager",
+        "decision_style": "constraint-aware and optimization-minded",
+        "technical_level": "high",
+        "biases": [
+          "prefers feasible schedules over fragile optima",
+          "values admin override capability"
+        ],
+        "pain_points": [
+          "hidden clashes",
+          "room bottlenecks",
+          "late instructor requests"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can start from a schedule that respects core constraints.",
+      "acceptance_criteria": [
+        "Given exam modules, cohorts, rooms, and exam dates are available When I request a timetable proposal Then the system returns a timetable with exams assigned to dates and rooms",
+        "Given the proposed timetable is generated When I review it Then each assigned exam has a room that is available for the scheduled time",
+        "Given room capacity and accessibility requirements are loaded When the timetable is generated Then each exam is assigned only to a room that satisfies its capacity and accessibility requirements",
+        "Given a module requires a special setup When the timetable is generated Then the assigned room is marked as supporting that special setup"
+      ],
+      "nfrs": [
+        "The timetable proposal should be generated in a way that supports rapid iteration for short turnaround windows"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to detect student exam clashes so that I can prevent students from being scheduled for overlapping exams.",
+      "acceptance_criteria": [
+        "Given student enrollment across modules is available When I validate a timetable Then the system identifies any student who has two exams at the same time",
+        "Given a clash is detected When I open the conflict details Then the system shows the modules and exam times involved",
+        "Given multiple students are affected When conflicts are listed Then the system groups clashes by exam pair or exam time rather than by individual student only",
+        "Given a timetable has no overlapping exams for any student When I validate it Then the system shows no student clash conflicts"
+      ],
+      "nfrs": [
+        "Conflict detection should support accurate enrollment data as a dependency for timetable validation"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to highlight room capacity and accessibility conflicts so that I can quickly identify infeasible room assignments.",
+      "acceptance_criteria": [
+        "Given a proposed exam timetable includes room assignments When I run conflict checks Then the system flags any exam assigned to a room with insufficient capacity",
+        "Given a proposed exam timetable includes room assignments When I run conflict checks Then the system flags any exam assigned to a room that does not meet accessibility requirements",
+        "Given a conflict is flagged When I inspect the issue Then the system shows the exam, the room, and the violated requirement",
+        "Given all room assignments satisfy capacity and accessibility requirements When I run conflict checks Then no room capacity or accessibility conflicts are shown"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to identify exam setup conflicts so that I can ensure exams with special requirements are placed in suitable rooms.",
+      "acceptance_criteria": [
+        "Given an exam requires a special setup When I review the timetable Then the system indicates whether the assigned room supports that setup",
+        "Given a special setup requirement is not met When the timetable is validated Then the system flags the exam as infeasible",
+        "Given multiple exams require special setups When I inspect conflicts Then the system lists each affected exam separately",
+        "Given an exam with a special setup is assigned to a suitable room When I validate the timetable Then the system does not flag a setup conflict"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to surface room bottlenecks in the timetable so that I can redistribute exams before finalizing the schedule.",
+      "acceptance_criteria": [
+        "Given the proposed timetable uses the same room for multiple exams When I review room utilization Then the system highlights rooms with overlapping or tightly packed assignments",
+        "Given a room is required by more exams than it can host in the schedule When I review the timetable Then the system marks that room as a bottleneck",
+        "Given room bottlenecks are highlighted When I inspect a bottleneck Then the system shows the exams competing for that room",
+        "Given room assignments are balanced across available rooms When I review room utilization Then no room bottleneck is highlighted"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want to adjust exam assignments manually so that I can resolve exceptions without rebuilding the entire timetable.",
+      "acceptance_criteria": [
+        "Given a generated timetable exists When I move an exam to a different valid slot Then the timetable reflects the new assignment",
+        "Given I move an exam that affects other assignments When I save the change Then the system updates the impacted conflicts or availability checks",
+        "Given a manual change would violate a validated constraint When I attempt to save it Then the system prevents the invalid assignment",
+        "Given a manual change is saved When I review the timetable Then the updated exam assignment is visible in the timetable"
+      ],
+      "nfrs": [
+        "The system should support reduced manual rework by allowing targeted timetable edits rather than full regeneration"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand downstream impacts before confirming them.",
+      "acceptance_criteria": [
+        "Given a timetable has been generated When I change an exam time or room Then the system shows the exams and room assignments affected by that change",
+        "Given a late change creates a new student clash When I inspect the impact Then the system lists the newly affected student clash",
+        "Given a late change creates a room conflict When I inspect the impact Then the system lists the affected room assignment",
+        "Given a proposed change has no downstream impact When I inspect the impact Then the system shows that no cascade effects were created"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to present exception handling cases clearly so that I can manage unusual scheduling situations efficiently.",
+      "acceptance_criteria": [
+        "Given an exam cannot be placed without breaking a constraint When the system identifies the exception Then it marks the exam as requiring exception handling",
+        "Given an exception handling case is shown When I open its details Then I can see the constraint that is blocking the placement",
+        "Given multiple exceptions exist When I review them Then the system lists them separately with their affected exams",
+        "Given an exception is resolved When I return to the timetable Then the exam is no longer marked as requiring exception handling"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to let me compare timetable options so that I can choose the most feasible schedule.",
+      "acceptance_criteria": [
+        "Given more than one timetable proposal exists When I compare them Then the system shows each proposal with its conflicts and resource usage indicators",
+        "Given one proposal has fewer exam clashes than another When I compare them Then the clash difference is visible",
+        "Given one proposal uses rooms more efficiently than another When I compare them Then room utilization differences are visible",
+        "Given I select a timetable proposal When I confirm my choice Then the selected proposal becomes the active timetable"
+      ],
+      "nfrs": [
+        "The comparison view should support a constraint-aware and optimization-minded decision style"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Academic Operations Manager, I want the system to flag hidden clashes across departments so that I can prevent conflicts involving students taking modules in different faculties.",
+      "acceptance_criteria": [
+        "Given students take modules across departments When I validate a timetable Then the system checks for clashes across all departments involved",
+        "Given a clash involves modules from different departments When conflicts are listed Then the system shows the departments associated with the conflicting exams",
+        "Given no cross-department clashes exist When I validate the timetable Then the system shows no hidden cross-department conflict",
+        "Given a cross-department clash is present When I inspect the conflict Then the system identifies the affected exams and the student overlap"
+      ],
+      "nfrs": [
+        "The validation must account for cross-department module enrollment relationships"
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S11_exam_scheduling_optimizer",
+        "problem": {
+          "title": "University Exam Scheduling Optimizer",
+          "problem_statement": "A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.",
+          "constraints": [
+            "students take modules across departments",
+            "room capacity and accessibility matter",
+            "certain exams require special setups",
+            "late changes create cascade effects"
+          ],
+          "stakeholder_notes": [
+            "academic operations",
+            "students",
+            "module coordinators",
+            "room scheduling staff"
+          ],
+          "success_metrics": [
+            "fewer exam clashes",
+            "better room utilization",
+            "faster timetable creation",
+            "reduced manual rework"
+          ],
+          "ambiguity_triggers": [
+            "how near-clashes should be handled",
+            "what level of optimization is acceptable",
+            "who approves exception handling"
+          ],
+          "industry": "EdTech",
+          "difficulty": "high",
+          "problem_type": [
+            "scheduling",
+            "conflict resolution",
+            "resource planning"
+          ],
+          "system_context": "The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues."
+        },
+        "persona": {
+          "name": "Liam O'Sullivan",
+          "description": "Academic operations manager coordinating semester timetables and exception handling across faculties.",
+          "role": "Academic Operations Manager",
+          "goals": [
+            "avoid student clashes",
+            "keep timetables feasible",
+            "manage exceptions clearly",
+            "reduce rework"
+          ],
+          "constraints": [
+            "many moving parts",
+            "short turnaround windows",
+            "dependence on accurate enrollment data"
+          ],
+          "pain_points": [
+            "hidden clashes",
+            "room bottlenecks",
+            "late instructor requests"
+          ],
+          "decision_style": "constraint-aware and optimization-minded",
+          "biases": [
+            "prefers feasible schedules over fragile optima",
+            "values admin override capability"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S11_exam_scheduling_optimizer\",\n  \"problem\": {\n    \"title\": \"University Exam Scheduling Optimizer\",\n    \"problem_statement\": \"A university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.\",\n    \"constraints\": [\n      \"students take modules across departments\",\n      \"room capacity and accessibility matter\",\n      \"certain exams require special setups\",\n      \"late changes create cascade effects\"\n    ],\n    \"stakeholder_notes\": [\n      \"academic operations\",\n      \"students\",\n      \"module coordinators\",\n      \"room scheduling staff\"\n    ],\n    \"success_metrics\": [\n      \"fewer exam clashes\",\n      \"better room utilization\",\n      \"faster timetable creation\",\n      \"reduced manual rework\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how near-clashes should be handled\",\n      \"what level of optimization is acceptable\",\n      \"who approves exception handling\"\n    ],\n    \"industry\": \"EdTech\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"scheduling\",\n      \"conflict resolution\",\n      \"resource planning\"\n    ],\n    \"system_context\": \"The university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues.\"\n  },\n  \"persona\": {\n    \"name\": \"Liam O'Sullivan\",\n    \"description\": \"Academic operations manager coordinating semester timetables and exception handling across faculties.\",\n    \"role\": \"Academic Operations Manager\",\n    \"goals\": [\n      \"avoid student clashes\",\n      \"keep timetables feasible\",\n      \"manage exceptions clearly\",\n      \"reduce rework\"\n    ],\n    \"constraints\": [\n      \"many moving parts\",\n      \"short turnaround windows\",\n      \"dependence on accurate enrollment data\"\n    ],\n    \"pain_points\": [\n      \"hidden clashes\",\n      \"room bottlenecks\",\n      \"late instructor requests\"\n    ],\n    \"decision_style\": \"constraint-aware and optimization-minded\",\n    \"biases\": [\n      \"prefers feasible schedules over fragile optima\",\n      \"values admin override capability\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can start from a schedule that respects core constraints.\",\"acceptance_criteria\":[\"Given exam modules, cohorts, rooms, and exam dates are available When I request a timetable proposal Then the system returns a timetable with exams assigned to dates and rooms\",\"Given the proposed timetable is generated When I review it Then each assigned exam has a room that is available for the scheduled time\",\"Given room capacity and accessibility requirements are loaded When the timetable is generated Then each exam is assigned only to a room that satisfies its capacity and accessibility requirements\",\"Given a module requires a special setup When the timetable is generated Then the assigned room is marked as supporting that special setup\"],\"nfrs\":[\"The timetable proposal should be generated in a way that supports rapid iteration for short turnaround windows\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to detect student exam clashes so that I can prevent students from being scheduled for overlapping exams.\",\"acceptance_criteria\":[\"Given student enrollment across modules is available When I validate a timetable Then the system identifies any student who has two exams at the same time\",\"Given a clash is detected When I open the conflict details Then the system shows the modules and exam times involved\",\"Given multiple students are affected When conflicts are listed Then the system groups clashes by exam pair or exam time rather than by individual student only\",\"Given a timetable has no overlapping exams for any student When I validate it Then the system shows no student clash conflicts\"],\"nfrs\":[\"Conflict detection should support accurate enrollment data as a dependency for timetable validation\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to highlight room capacity and accessibility conflicts so that I can quickly identify infeasible room assignments.\",\"acceptance_criteria\":[\"Given a proposed exam timetable includes room assignments When I run conflict checks Then the system flags any exam assigned to a room with insufficient capacity\",\"Given a proposed exam timetable includes room assignments When I run conflict checks Then the system flags any exam assigned to a room that does not meet accessibility requirements\",\"Given a conflict is flagged When I inspect the issue Then the system shows the exam, the room, and the violated requirement\",\"Given all room assignments satisfy capacity and accessibility requirements When I run conflict checks Then no room capacity or accessibility conflicts are shown\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to identify exam setup conflicts so that I can ensure exams with special requirements are placed in suitable rooms.\",\"acceptance_criteria\":[\"Given an exam requires a special setup When I review the timetable Then the system indicates whether the assigned room supports that setup\",\"Given a special setup requirement is not met When the timetable is validated Then the system flags the exam as infeasible\",\"Given multiple exams require special setups When I inspect conflicts Then the system lists each affected exam separately\",\"Given an exam with a special setup is assigned to a suitable room When I validate the timetable Then the system does not flag a setup conflict\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to surface room bottlenecks in the timetable so that I can redistribute exams before finalizing the schedule.\",\"acceptance_criteria\":[\"Given the proposed timetable uses the same room for multiple exams When I review room utilization Then the system highlights rooms with overlapping or tightly packed assignments\",\"Given a room is required by more exams than it can host in the schedule When I review the timetable Then the system marks that room as a bottleneck\",\"Given room bottlenecks are highlighted When I inspect a bottleneck Then the system shows the exams competing for that room\",\"Given room assignments are balanced across available rooms When I review room utilization Then no room bottleneck is highlighted\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to adjust exam assignments manually so that I can resolve exceptions without rebuilding the entire timetable.\",\"acceptance_criteria\":[\"Given a generated timetable exists When I move an exam to a different valid slot Then the timetable reflects the new assignment\",\"Given I move an exam that affects other assignments When I save the change Then the system updates the impacted conflicts or availability checks\",\"Given a manual change would violate a validated constraint When I attempt to save it Then the system prevents the invalid assignment\",\"Given a manual change is saved When I review the timetable Then the updated exam assignment is visible in the timetable\"],\"nfrs\":[\"The system should support reduced manual rework by allowing targeted timetable edits rather than full regeneration\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand downstream impacts before confirming them.\",\"acceptance_criteria\":[\"Given a timetable has been generated When I change an exam time or room Then the system shows the exams and room assignments affected by that change\",\"Given a late change creates a new student clash When I inspect the impact Then the system lists the newly affected student clash\",\"Given a late change creates a room conflict When I inspect the impact Then the system lists the affected room assignment\",\"Given a proposed change has no downstream impact When I inspect the impact Then the system shows that no cascade effects were created\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to present exception handling cases clearly so that I can manage unusual scheduling situations efficiently.\",\"acceptance_criteria\":[\"Given an exam cannot be placed without breaking a constraint When the system identifies the exception Then it marks the exam as requiring exception handling\",\"Given an exception handling case is shown When I open its details Then I can see the constraint that is blocking the placement\",\"Given multiple exceptions exist When I review them Then the system lists them separately with their affected exams\",\"Given an exception is resolved When I return to the timetable Then the exam is no longer marked as requiring exception handling\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to let me compare timetable options so that I can choose the most feasible schedule.\",\"acceptance_criteria\":[\"Given more than one timetable proposal exists When I compare them Then the system shows each proposal with its conflicts and resource usage indicators\",\"Given one proposal has fewer exam clashes than another When I compare them Then the clash difference is visible\",\"Given one proposal uses rooms more efficiently than another When I compare them Then room utilization differences are visible\",\"Given I select a timetable proposal When I confirm my choice Then the selected proposal becomes the active timetable\"],\"nfrs\":[\"The comparison view should support a constraint-aware and optimization-minded decision style\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag hidden clashes across departments so that I can prevent conflicts involving students taking modules in different faculties.\",\"acceptance_criteria\":[\"Given students take modules across departments When I validate a timetable Then the system checks for clashes across all departments involved\",\"Given a clash involves modules from different departments When conflicts are listed Then the system shows the departments associated with the conflicting exams\",\"Given no cross-department clashes exist When I validate the timetable Then the system shows no hidden cross-department conflict\",\"Given a cross-department clash is present When I inspect the conflict Then the system identifies the affected exams and the student overlap\"],\"nfrs\":[\"The validation must account for cross-department module enrollment relationships\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can start from a schedule that respects core constraints.\",\"acceptance_criteria\":[\"Given exam modules, cohorts, rooms, and exam dates are available When I request a timetable proposal Then the system returns a timetable with exams assigned to dates and rooms\",\"Given the proposed timetable is generated When I review it Then each assigned exam has a room that is available for the scheduled time\",\"Given room capacity and accessibility requirements are loaded When the timetable is generated Then each exam is assigned only to a room that satisfies its capacity and accessibility requirements\",\"Given a module requires a special setup When the timetable is generated Then the assigned room is marked as supporting that special setup\"],\"nfrs\":[\"The timetable proposal should be generated in a way that supports rapid iteration for short turnaround windows\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to detect student exam clashes so that I can prevent students from being scheduled for overlapping exams.\",\"acceptance_criteria\":[\"Given student enrollment across modules is available When I validate a timetable Then the system identifies any student who has two exams at the same time\",\"Given a clash is detected When I open the conflict details Then the system shows the modules and exam times involved\",\"Given multiple students are affected When conflicts are listed Then the system groups clashes by exam pair or exam time rather than by individual student only\",\"Given a timetable has no overlapping exams for any student When I validate it Then the system shows no student clash conflicts\"],\"nfrs\":[\"Conflict detection should support accurate enrollment data as a dependency for timetable validation\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to highlight room capacity and accessibility conflicts so that I can quickly identify infeasible room assignments.\",\"acceptance_criteria\":[\"Given a proposed exam timetable includes room assignments When I run conflict checks Then the system flags any exam assigned to a room with insufficient capacity\",\"Given a proposed exam timetable includes room assignments When I run conflict checks Then the system flags any exam assigned to a room that does not meet accessibility requirements\",\"Given a conflict is flagged When I inspect the issue Then the system shows the exam, the room, and the violated requirement\",\"Given all room assignments satisfy capacity and accessibility requirements When I run conflict checks Then no room capacity or accessibility conflicts are shown\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to identify exam setup conflicts so that I can ensure exams with special requirements are placed in suitable rooms.\",\"acceptance_criteria\":[\"Given an exam requires a special setup When I review the timetable Then the system indicates whether the assigned room supports that setup\",\"Given a special setup requirement is not met When the timetable is validated Then the system flags the exam as infeasible\",\"Given multiple exams require special setups When I inspect conflicts Then the system lists each affected exam separately\",\"Given an exam with a special setup is assigned to a suitable room When I validate the timetable Then the system does not flag a setup conflict\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to surface room bottlenecks in the timetable so that I can redistribute exams before finalizing the schedule.\",\"acceptance_criteria\":[\"Given the proposed timetable uses the same room for multiple exams When I review room utilization Then the system highlights rooms with overlapping or tightly packed assignments\",\"Given a room is required by more exams than it can host in the schedule When I review the timetable Then the system marks that room as a bottleneck\",\"Given room bottlenecks are highlighted When I inspect a bottleneck Then the system shows the exams competing for that room\",\"Given room assignments are balanced across available rooms When I review room utilization Then no room bottleneck is highlighted\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want to adjust exam assignments manually so that I can resolve exceptions without rebuilding the entire timetable.\",\"acceptance_criteria\":[\"Given a generated timetable exists When I move an exam to a different valid slot Then the timetable reflects the new assignment\",\"Given I move an exam that affects other assignments When I save the change Then the system updates the impacted conflicts or availability checks\",\"Given a manual change would violate a validated constraint When I attempt to save it Then the system prevents the invalid assignment\",\"Given a manual change is saved When I review the timetable Then the updated exam assignment is visible in the timetable\"],\"nfrs\":[\"The system should support reduced manual rework by allowing targeted timetable edits rather than full regeneration\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to show cascade effects from late changes so that I can understand downstream impacts before confirming them.\",\"acceptance_criteria\":[\"Given a timetable has been generated When I change an exam time or room Then the system shows the exams and room assignments affected by that change\",\"Given a late change creates a new student clash When I inspect the impact Then the system lists the newly affected student clash\",\"Given a late change creates a room conflict When I inspect the impact Then the system lists the affected room assignment\",\"Given a proposed change has no downstream impact When I inspect the impact Then the system shows that no cascade effects were created\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to present exception handling cases clearly so that I can manage unusual scheduling situations efficiently.\",\"acceptance_criteria\":[\"Given an exam cannot be placed without breaking a constraint When the system identifies the exception Then it marks the exam as requiring exception handling\",\"Given an exception handling case is shown When I open its details Then I can see the constraint that is blocking the placement\",\"Given multiple exceptions exist When I review them Then the system lists them separately with their affected exams\",\"Given an exception is resolved When I return to the timetable Then the exam is no longer marked as requiring exception handling\"],\"nfrs\":[]},{\"user_story\":\"As an Academic Operations Manager, I want the system to let me compare timetable options so that I can choose the most feasible schedule.\",\"acceptance_criteria\":[\"Given more than one timetable proposal exists When I compare them Then the system shows each proposal with its conflicts and resource usage indicators\",\"Given one proposal has fewer exam clashes than another When I compare them Then the clash difference is visible\",\"Given one proposal uses rooms more efficiently than another When I compare them Then room utilization differences are visible\",\"Given I select a timetable proposal When I confirm my choice Then the selected proposal becomes the active timetable\"],\"nfrs\":[\"The comparison view should support a constraint-aware and optimization-minded decision style\"]},{\"user_story\":\"As an Academic Operations Manager, I want the system to flag hidden clashes across departments so that I can prevent conflicts involving students taking modules in different faculties.\",\"acceptance_criteria\":[\"Given students take modules across departments When I validate a timetable Then the system checks for clashes across all departments involved\",\"Given a clash involves modules from different departments When conflicts are listed Then the system shows the departments associated with the conflicting exams\",\"Given no cross-department clashes exist When I validate the timetable Then the system shows no hidden cross-department conflict\",\"Given a cross-department clash is present When I inspect the conflict Then the system identifies the affected exams and the student overlap\"],\"nfrs\":[\"The validation must account for cross-department module enrollment relationships\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As an Academic Operations Manager, I want the system to propose a feasible exam timetable so that I can start from a schedule that respects core constraints.\",\"acceptance_criteria\":[\"Given exam modules, cohorts, rooms, and exam dates are available When I request a timetable proposal Then the system returns a timetable with exams assigned to dates and rooms\",\"Given the proposed timetable is generated When I review it Then each assigned exam has a room that is available for the scheduled time\",\"Given room capacity and accessibility requirements are loaded When the timetable is generated Then each exam is assigned only to a room that satisfies its capacity and accessibility requirements\",\"Given a module requires a special setup When the timetable is generated Then the assigned room is marked as supporting that special setup\"],\"nfrs\":[\"The timetable proposal should be generated in a way that supports rapid iteration for short turnaround windows\"]},{\"user_story\":\"",
+      "usage": {
+        "prompt_tokens": 885,
+        "completion_tokens": 1485,
+        "total_tokens": 2370
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6553,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 885,
+    "completion_tokens": 1485,
+    "total_tokens": 2370,
+    "latency_ms": 6553
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "'Feasible' and 'core constraints' lack strict definitions, leaving the scope of the optimization algorithm entirely open.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "temporal"
+        ],
+        "rationale": "'Overlapping exams' requires clarification on whether it means identical start times or intersecting exam durations.",
+        "overall": 4
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "No significant ambiguity detected; capacity and accessibility are standard measurable attributes.",
+        "overall": 5
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "'Special setup' relies on an assumed list of equipment or room configurations that must be explicitly defined.",
+        "overall": 4
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "'Tightly packed' and 'balanced' are subjective and require specific quantitative thresholds (e.g., turnaround time between exams) to be implemented.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 3,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "It is unclear if a 'valid slot' means strictly constraint-free, especially since the persona requires override capabilities.",
+        "overall": 3
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "'Cascade effects' could imply multi-level downstream impacts, but ACs limit it to immediate clashes and room conflicts.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "'Exception handling cases' and 'unusual scheduling situations' lack precise definitions, leaving it unclear how the system differentiates them from standard clashes.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "quantitative",
+          "referential"
+        ],
+        "rationale": "'Uses rooms more efficiently' requires a specific mathematical definition (e.g., fill rate percentage) to be implemented and compared.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "No significant ambiguity; cross-department clashes are clearly defined by student enrollment across different faculty modules.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 2.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 3.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Generating a timetable involves multiple complex sub-processes, though it represents one core capability."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous implementation details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by automating the baseline schedule creation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than the algorithmic solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'feasible' and 'core constraints' are highly vague and dictate the entire algorithmic scope."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Automated scheduling is a massive algorithmic task; without bounded constraints and performance thresholds, it is unestimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "'Feasible' and 'core constraints' lack strict definitions, leaving the scope of the optimization algorithm entirely open."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct validation checks on the generated timetable."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'feasible' without strict, measurable definitions of all constraints."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The output timetable and room assignments are visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing performance limits for generation and fallback behaviors if no feasible timetable exists."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on detecting student exam clashes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses a primary pain point of hidden clashes."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem clearly without dictating the detection mechanism."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Overlapping exams' could mean exact same start time or overlapping durations."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear scope, though exact definition of overlap needs minor clarification."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "temporal"
+            ],
+            "ambiguity_explanation": "'Overlapping exams' requires clarification on whether it means identical start times or intersecting exam durations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion tests a different aspect of clash detection and display."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Clashes can be objectively verified against enrollment data."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The system clearly shows the modules, times, and groupings."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main scenarios, though near-clashes are not addressed."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are well-structured and not artificially split."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Combines capacity and accessibility checks, though both relate to room validation."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for room management."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on identifying infeasible assignments."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Terms are clear and well-understood in this context."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Straightforward validation against room metadata."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "No significant ambiguity detected; capacity and accessibility are standard measurable attributes."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Capacity and accessibility are tested independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by comparing exam size/needs against room data."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Flags and violated requirements are explicitly shown."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers both positive and negative validation cases."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct logical checks."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on special setup conflicts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensures exams with specific needs are accommodated."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for suitable rooms."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Special setup' is slightly broad but acceptable if defined in the data model."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Easily estimable assuming special setups are categorized in the database."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "'Special setup' relies on an assumed list of equipment or room configurations that must be explicitly defined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover distinct aspects of setup validation."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable as long as setup requirements are mapped to room attributes."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "System indicates support and flags infeasible exams clearly."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers validation, flagging, and grouping."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are logically separated."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on surfacing room bottlenecks."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps administrators proactively manage room utilization."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of bottlenecks."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'tightly packed assignments' and 'balanced' lack measurable thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be reliably estimated without defining the quantitative thresholds for a bottleneck."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "'Tightly packed' and 'balanced' are subjective and require specific quantitative thresholds (e.g., turnaround time between exams) to be implemented."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria address different aspects of bottleneck identification."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'tightly packed' or 'balanced' without defined metrics."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Highlights and markers are visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definitions for the thresholds that trigger a bottleneck."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on manual adjustment of exams."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 3,
+              "issue": "AC3 prevents invalid assignments, which contradicts the persona's need for admin override capability to handle exceptions."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on resolving exceptions manually."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Valid slot' requires context on what constraints are active during manual moves."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Scope is clear, though constraint validation logic during manual moves adds complexity."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "It is unclear if a 'valid slot' means strictly constraint-free, especially since the persona requires override capabilities."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover moving, updating impacts, and validation."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Manual moves and their immediate system responses are easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Updates to the timetable and conflicts are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the basic manual move flow, though override handling is missing/contradictory."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are logically distinct."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on showing downstream impacts of changes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint of late changes creating cascade effects."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on understanding impacts before confirming."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Cascade effects' is slightly broad but clarified by the ACs."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Estimable as it relies on re-running validation checks on proposed changes."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "'Cascade effects' could imply multi-level downstream impacts, but ACs limit it to immediate clashes and room conflicts."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different types of impacts (student clashes vs room conflicts)."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Impacts can be objectively verified by comparing state before and after the change."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Affected exams, rooms, and students are explicitly listed."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers primary conflict types, though multi-step cascades are not explicitly detailed."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are well-structured."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on presenting exception handling cases."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports the persona's goal of managing exceptions clearly."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on surfacing unusual situations for manual review."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Exception handling cases' is vague regarding what specific conditions trigger an exception versus a standard conflict."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clear definition of the rules that classify an unplaced exam as an exception."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "'Exception handling cases' and 'unusual scheduling situations' lack precise definitions, leaving it unclear how the system differentiates them from standard clashes."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover identification, details, listing, and resolution independently."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once the definition of an exception is codified."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Exceptions and blocking constraints are clearly marked and visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the lifecycle of an exception marker."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct states and actions."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on comparing timetable options."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Allows the user to evaluate trade-offs between different generated schedules."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on decision-making support."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Most feasible' and 'more efficiently' lack objective metrics."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Building a comparison view requires defined metrics for efficiency and feasibility."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "referential"
+            ],
+            "ambiguity_explanation": "'Uses rooms more efficiently' requires a specific mathematical definition (e.g., fill rate percentage) to be implemented and compared."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different comparison metrics and the selection action."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot test 'uses rooms more efficiently' without a defined metric."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Differences and resource usage indicators are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers clashes and room usage, though other constraints might also need comparison."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are logically distinct."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on cross-department clashes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a specific organizational pain point."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on preventing cross-faculty conflicts."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Terms are clear and specific."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Easily estimable as an extension of standard clash detection."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "No significant ambiguity; cross-department clashes are clearly defined by student enrollment across different faculty modules."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover validation, display, and inspection."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable using student enrollment data spanning multiple departments."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Departments and student overlaps are explicitly shown."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the specific cross-department scenario."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 2,
+          "issue": "Story 6 strictly prevents saving invalid assignments, which directly contradicts the persona's need for admin override capability and Story 8's requirement to manage exceptions (which are inherent constraint violations)."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 10 (cross-department clashes) overlaps heavily with Story 2 (student exam clashes); detecting student clashes inherently covers cross-department modules if enrollment data is used."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard 'As a... I want... so that...' template."
+        },
+        "independent": {
+          "score": 3,
+          "issue": "Stories 2 through 9 are heavily dependent on the successful implementation of the complex timetable generation in Story 1."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "The set lacks stories for configuring optimization weights, defining the core constraints, or handling near-clashes as mentioned in the ambiguity triggers."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

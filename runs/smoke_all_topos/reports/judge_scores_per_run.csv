@@ -1,0 +1,10 @@
+mean_overall,median_overall,num_story_scores,replicate_id,run_file,scenario_id,status,std_overall,topology_id
+2.9,2.5,10,R01,runs\smoke_all_topos\S01_hospital_discharge_coordination\T0\R01.json,S01_hospital_discharge_coordination,ok,0.9434,T0
+2.0,2.0,10,R01,runs\smoke_all_topos\S01_hospital_discharge_coordination\T1\R01.json,S01_hospital_discharge_coordination,ok,0.0,T1
+1.9,2.0,10,R01,runs\smoke_all_topos\S01_hospital_discharge_coordination\T2\R01.json,S01_hospital_discharge_coordination,ok,0.3,T2
+2.0,2.0,10,R01,runs\smoke_all_topos\S01_hospital_discharge_coordination\T3\R01.json,S01_hospital_discharge_coordination,ok,0.0,T3
+2.0,2.0,10,R01,runs\smoke_all_topos\S01_hospital_discharge_coordination\T4\R01.json,S01_hospital_discharge_coordination,ok,0.0,T4
+2.4,2.0,10,R01,runs\smoke_all_topos\S01_hospital_discharge_coordination\T5\R01.json,S01_hospital_discharge_coordination,ok,0.4899,T5
+2.0,2.0,10,R01,runs\smoke_all_topos\S01_hospital_discharge_coordination\T6\R01.json,S01_hospital_discharge_coordination,ok,0.0,T6
+2.5,2.5,10,R01,runs\smoke_all_topos\S01_hospital_discharge_coordination\T7\R01.json,S01_hospital_discharge_coordination,ok,0.5,T7
+2.1,2.0,10,R01,runs\smoke_all_topos\S01_hospital_discharge_coordination\T8\R01.json,S01_hospital_discharge_coordination,ok,0.3,T8

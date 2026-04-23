@@ -1,0 +1,1286 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S21_utility_outage_console",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:21:42.354691+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S21_utility_outage_console",
+    "problem": {
+      "title": "Utility Outage Incident Management Console",
+      "problem_statement": "A utility wants a console that unifies outage intake, prioritizes incidents, supports technician dispatch, and improves communication with affected customers.",
+      "constraints": [
+        "duplicate reports are common",
+        "root cause may be unclear early",
+        "priority customers may need special handling",
+        "public updates must be timely but accurate"
+      ],
+      "stakeholder_notes": [
+        "incident managers",
+        "field crews",
+        "customer service",
+        "network operations"
+      ],
+      "extra": {
+        "industry": "Energy and Utilities",
+        "difficulty": "high",
+        "problem_type": [
+          "incident management",
+          "dispatch",
+          "communication"
+        ],
+        "system_context": "The utility receives outage reports from customers, sensors, and field teams and must coordinate diagnosis, crew dispatch, and public updates.",
+        "success_metrics": [
+          "faster restoration coordination",
+          "better incident prioritization",
+          "fewer duplicate dispatches",
+          "improved customer communication quality"
+        ],
+        "ambiguity_triggers": [
+          "how to merge duplicate reports",
+          "when estimated restoration times should be shown",
+          "what defines priority service incidents"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P21",
+      "name": "Patrick Hughes",
+      "description": "Utility incident manager balancing field realities with customer expectations during outage response.",
+      "goals": [
+        "improve restoration speed",
+        "prioritize credibly",
+        "communicate clearly",
+        "reduce duplicate work"
+      ],
+      "constraints": [
+        "uncertain field conditions",
+        "call center pressure",
+        "critical infrastructure dependencies"
+      ],
+      "domain_context": {
+        "role": "Utility Incident Manager",
+        "decision_style": "triage-based and communication-aware",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers one unified incident view",
+          "is cautious about optimistic ETAs"
+        ],
+        "pain_points": [
+          "duplicate outage noise",
+          "weak crew visibility",
+          "mismatched messaging"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Utility Incident Manager, I want to create a unified outage incident from customer, sensor, and field reports so that I can manage one incident view for the same event.",
+      "acceptance_criteria": [
+        "Given multiple outage reports describe the same area and time frame, When I create a unified incident, Then the reports are associated to that single incident record.",
+        "Given a unified incident exists, When I view the incident, Then I can see the linked customer, sensor, and field reports in one place.",
+        "Given a report is linked to a unified incident, When I open the original report, Then the incident linkage is visible."
+      ],
+      "nfrs": [
+        "The incident view should support rapid review during active outage response."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Utility Incident Manager, I want to identify and review duplicate outage reports so that I can reduce duplicate work.",
+      "acceptance_criteria": [
+        "Given two or more reports match the same outage pattern, When I open the incident, Then the console flags the reports as potential duplicates.",
+        "Given potential duplicates are flagged, When I review them, Then I can see the evidence used to group them in the incident view.",
+        "Given a report has been flagged as a potential duplicate, When I keep it linked to the incident, Then it remains associated with the unified incident instead of creating a new one."
+      ],
+      "nfrs": [
+        "The duplicate review flow should support fast triage during high call volume."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Utility Incident Manager, I want to prioritize outage incidents based on impact and customer class so that I can focus response on the most critical events first.",
+      "acceptance_criteria": [
+        "Given multiple open incidents, When I view the incident list, Then the incidents are ordered by priority.",
+        "Given an incident affects priority customers, When I review its details, Then the incident is visibly marked for special handling.",
+        "Given a new report is added to an incident, When the report changes the incident impact, Then the incident priority is updated in the console."
+      ],
+      "nfrs": [
+        "Priority handling should be clear enough to support triage-based decision making."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Utility Incident Manager, I want to see incident status and diagnostic confidence when the root cause is unclear so that I can communicate uncertainty accurately.",
+      "acceptance_criteria": [
+        "Given the root cause is not yet confirmed, When I open the incident, Then the console shows the incident as unresolved.",
+        "Given the incident is unresolved, When I view the diagnostic details, Then I can see the current status of investigation without a confirmed root cause label.",
+        "Given the investigation progresses, When new diagnostic information is entered, Then the incident status can be updated without changing the customer-facing incident record separately."
+      ],
+      "nfrs": [
+        "The console should avoid implying a confirmed root cause before it is known."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Utility Incident Manager, I want to dispatch field crews from the incident console so that I can coordinate restoration work from one place.",
+      "acceptance_criteria": [
+        "Given an incident requires field response, When I dispatch a crew from the incident, Then the dispatch is linked to that incident.",
+        "Given a crew has been dispatched, When I view the incident, Then I can see the dispatch status.",
+        "Given a dispatch is already linked to an incident, When I open the incident again, Then the console does not create a second dispatch for the same assignment."
+      ],
+      "nfrs": [
+        "The dispatch workflow should reduce duplicate dispatches."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Utility Incident Manager, I want to see field crew assignment and status updates so that I can track restoration progress with weak crew visibility.",
+      "acceptance_criteria": [
+        "Given a crew is assigned to an incident, When the crew status changes, Then the updated status is shown in the incident view.",
+        "Given multiple crews are assigned, When I open the incident, Then I can see each crew assignment separately.",
+        "Given a crew has not reported back, When I view the incident, Then the crew status remains shown as the last known state."
+      ],
+      "nfrs": [
+        "Crew status updates should be available in a format suitable for active incident coordination."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Utility Incident Manager, I want to prepare public outage updates from the incident console so that customer communication stays timely and accurate.",
+      "acceptance_criteria": [
+        "Given an incident affects customers, When I draft a public update, Then the update is tied to that incident.",
+        "Given the incident is unresolved, When I view the public update draft, Then it can be marked as not yet ready for release.",
+        "Given I publish an update, When the incident details change afterward, Then the existing published update remains separate from the incident record."
+      ],
+      "nfrs": [
+        "Public updates should support accuracy over optimistic messaging."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Utility Incident Manager, I want to control when estimated restoration times are shown so that I do not share overly optimistic ETAs.",
+      "acceptance_criteria": [
+        "Given the restoration estimate is not sufficiently supported, When I view the incident, Then the estimated restoration time is not shown as a confirmed value.",
+        "Given an estimate is available for the incident, When I choose to include it in a public update, Then the update reflects the current estimate tied to that incident.",
+        "Given the estimate changes, When I review the incident, Then the latest estimate is visible before release."
+      ],
+      "nfrs": [
+        "ETA display should be cautious and aligned with uncertain field conditions."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Utility Incident Manager, I want to receive alerts when a priority customer is affected by an outage so that I can handle the incident appropriately.",
+      "acceptance_criteria": [
+        "Given an outage report is linked to a priority customer, When the incident is created or updated, Then the console flags the incident for special handling.",
+        "Given the incident is flagged for special handling, When I open the incident, Then the priority customer status is visible.",
+        "Given the incident no longer involves a priority customer, When the customer linkage changes, Then the special handling flag is removed."
+      ],
+      "nfrs": [
+        "Priority customer handling should be visible without extra lookup steps."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Utility Incident Manager, I want a single incident timeline of reports, dispatches, and updates so that I can coordinate response from one unified view.",
+      "acceptance_criteria": [
+        "Given an incident has reports, dispatches, and updates, When I open the incident timeline, Then all of those events appear in chronological order.",
+        "Given a new report, dispatch, or update is added, When I refresh the incident view, Then the new event appears in the timeline.",
+        "Given an event is linked to the incident, When I review the timeline, Then I can identify whether the event came from a customer, sensor, field team, or incident manager."
+      ],
+      "nfrs": [
+        "The unified incident view should support faster restoration coordination."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S21_utility_outage_console",
+        "problem": {
+          "title": "Utility Outage Incident Management Console",
+          "problem_statement": "A utility wants a console that unifies outage intake, prioritizes incidents, supports technician dispatch, and improves communication with affected customers.",
+          "constraints": [
+            "duplicate reports are common",
+            "root cause may be unclear early",
+            "priority customers may need special handling",
+            "public updates must be timely but accurate"
+          ],
+          "stakeholder_notes": [
+            "incident managers",
+            "field crews",
+            "customer service",
+            "network operations"
+          ],
+          "success_metrics": [
+            "faster restoration coordination",
+            "better incident prioritization",
+            "fewer duplicate dispatches",
+            "improved customer communication quality"
+          ],
+          "ambiguity_triggers": [
+            "how to merge duplicate reports",
+            "when estimated restoration times should be shown",
+            "what defines priority service incidents"
+          ],
+          "industry": "Energy and Utilities",
+          "difficulty": "high",
+          "problem_type": [
+            "incident management",
+            "dispatch",
+            "communication"
+          ],
+          "system_context": "The utility receives outage reports from customers, sensors, and field teams and must coordinate diagnosis, crew dispatch, and public updates."
+        },
+        "persona": {
+          "name": "Patrick Hughes",
+          "description": "Utility incident manager balancing field realities with customer expectations during outage response.",
+          "role": "Utility Incident Manager",
+          "goals": [
+            "improve restoration speed",
+            "prioritize credibly",
+            "communicate clearly",
+            "reduce duplicate work"
+          ],
+          "constraints": [
+            "uncertain field conditions",
+            "call center pressure",
+            "critical infrastructure dependencies"
+          ],
+          "pain_points": [
+            "duplicate outage noise",
+            "weak crew visibility",
+            "mismatched messaging"
+          ],
+          "decision_style": "triage-based and communication-aware",
+          "biases": [
+            "prefers one unified incident view",
+            "is cautious about optimistic ETAs"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S21_utility_outage_console\",\n  \"problem\": {\n    \"title\": \"Utility Outage Incident Management Console\",\n    \"problem_statement\": \"A utility wants a console that unifies outage intake, prioritizes incidents, supports technician dispatch, and improves communication with affected customers.\",\n    \"constraints\": [\n      \"duplicate reports are common\",\n      \"root cause may be unclear early\",\n      \"priority customers may need special handling\",\n      \"public updates must be timely but accurate\"\n    ],\n    \"stakeholder_notes\": [\n      \"incident managers\",\n      \"field crews\",\n      \"customer service\",\n      \"network operations\"\n    ],\n    \"success_metrics\": [\n      \"faster restoration coordination\",\n      \"better incident prioritization\",\n      \"fewer duplicate dispatches\",\n      \"improved customer communication quality\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how to merge duplicate reports\",\n      \"when estimated restoration times should be shown\",\n      \"what defines priority service incidents\"\n    ],\n    \"industry\": \"Energy and Utilities\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"incident management\",\n      \"dispatch\",\n      \"communication\"\n    ],\n    \"system_context\": \"The utility receives outage reports from customers, sensors, and field teams and must coordinate diagnosis, crew dispatch, and public updates.\"\n  },\n  \"persona\": {\n    \"name\": \"Patrick Hughes\",\n    \"description\": \"Utility incident manager balancing field realities with customer expectations during outage response.\",\n    \"role\": \"Utility Incident Manager\",\n    \"goals\": [\n      \"improve restoration speed\",\n      \"prioritize credibly\",\n      \"communicate clearly\",\n      \"reduce duplicate work\"\n    ],\n    \"constraints\": [\n      \"uncertain field conditions\",\n      \"call center pressure\",\n      \"critical infrastructure dependencies\"\n    ],\n    \"pain_points\": [\n      \"duplicate outage noise\",\n      \"weak crew visibility\",\n      \"mismatched messaging\"\n    ],\n    \"decision_style\": \"triage-based and communication-aware\",\n    \"biases\": [\n      \"prefers one unified incident view\",\n      \"is cautious about optimistic ETAs\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Utility Incident Manager, I want to create a unified outage incident from customer, sensor, and field reports so that I can manage one incident view for the same event.\",\"acceptance_criteria\":[\"Given multiple outage reports describe the same area and time frame, When I create a unified incident, Then the reports are associated to that single incident record.\",\"Given a unified incident exists, When I view the incident, Then I can see the linked customer, sensor, and field reports in one place.\",\"Given a report is linked to a unified incident, When I open the original report, Then the incident linkage is visible.\"],\"nfrs\":[\"The incident view should support rapid review during active outage response.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to identify and review duplicate outage reports so that I can reduce duplicate work.\",\"acceptance_criteria\":[\"Given two or more reports match the same outage pattern, When I open the incident, Then the console flags the reports as potential duplicates.\",\"Given potential duplicates are flagged, When I review them, Then I can see the evidence used to group them in the incident view.\",\"Given a report has been flagged as a potential duplicate, When I keep it linked to the incident, Then it remains associated with the unified incident instead of creating a new one.\"],\"nfrs\":[\"The duplicate review flow should support fast triage during high call volume.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to prioritize outage incidents based on impact and customer class so that I can focus response on the most critical events first.\",\"acceptance_criteria\":[\"Given multiple open incidents, When I view the incident list, Then the incidents are ordered by priority.\",\"Given an incident affects priority customers, When I review its details, Then the incident is visibly marked for special handling.\",\"Given a new report is added to an incident, When the report changes the incident impact, Then the incident priority is updated in the console.\"],\"nfrs\":[\"Priority handling should be clear enough to support triage-based decision making.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to see incident status and diagnostic confidence when the root cause is unclear so that I can communicate uncertainty accurately.\",\"acceptance_criteria\":[\"Given the root cause is not yet confirmed, When I open the incident, Then the console shows the incident as unresolved.\",\"Given the incident is unresolved, When I view the diagnostic details, Then I can see the current status of investigation without a confirmed root cause label.\",\"Given the investigation progresses, When new diagnostic information is entered, Then the incident status can be updated without changing the customer-facing incident record separately.\"],\"nfrs\":[\"The console should avoid implying a confirmed root cause before it is known.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to dispatch field crews from the incident console so that I can coordinate restoration work from one place.\",\"acceptance_criteria\":[\"Given an incident requires field response, When I dispatch a crew from the incident, Then the dispatch is linked to that incident.\",\"Given a crew has been dispatched, When I view the incident, Then I can see the dispatch status.\",\"Given a dispatch is already linked to an incident, When I open the incident again, Then the console does not create a second dispatch for the same assignment.\"],\"nfrs\":[\"The dispatch workflow should reduce duplicate dispatches.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to see field crew assignment and status updates so that I can track restoration progress with weak crew visibility.\",\"acceptance_criteria\":[\"Given a crew is assigned to an incident, When the crew status changes, Then the updated status is shown in the incident view.\",\"Given multiple crews are assigned, When I open the incident, Then I can see each crew assignment separately.\",\"Given a crew has not reported back, When I view the incident, Then the crew status remains shown as the last known state.\"],\"nfrs\":[\"Crew status updates should be available in a format suitable for active incident coordination.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to prepare public outage updates from the incident console so that customer communication stays timely and accurate.\",\"acceptance_criteria\":[\"Given an incident affects customers, When I draft a public update, Then the update is tied to that incident.\",\"Given the incident is unresolved, When I view the public update draft, Then it can be marked as not yet ready for release.\",\"Given I publish an update, When the incident details change afterward, Then the existing published update remains separate from the incident record.\"],\"nfrs\":[\"Public updates should support accuracy over optimistic messaging.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to control when estimated restoration times are shown so that I do not share overly optimistic ETAs.\",\"acceptance_criteria\":[\"Given the restoration estimate is not sufficiently supported, When I view the incident, Then the estimated restoration time is not shown as a confirmed value.\",\"Given an estimate is available for the incident, When I choose to include it in a public update, Then the update reflects the current estimate tied to that incident.\",\"Given the estimate changes, When I review the incident, Then the latest estimate is visible before release.\"],\"nfrs\":[\"ETA display should be cautious and aligned with uncertain field conditions.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to receive alerts when a priority customer is affected by an outage so that I can handle the incident appropriately.\",\"acceptance_criteria\":[\"Given an outage report is linked to a priority customer, When the incident is created or updated, Then the console flags the incident for special handling.\",\"Given the incident is flagged for special handling, When I open the incident, Then the priority customer status is visible.\",\"Given the incident no longer involves a priority customer, When the customer linkage changes, Then the special handling flag is removed.\"],\"nfrs\":[\"Priority customer handling should be visible without extra lookup steps.\"]},{\"user_story\":\"As a Utility Incident Manager, I want a single incident timeline of reports, dispatches, and updates so that I can coordinate response from one unified view.\",\"acceptance_criteria\":[\"Given an incident has reports, dispatches, and updates, When I open the incident timeline, Then all of those events appear in chronological order.\",\"Given a new report, dispatch, or update is added, When I refresh the incident view, Then the new event appears in the timeline.\",\"Given an event is linked to the incident, When I review the timeline, Then I can identify whether the event came from a customer, sensor, field team, or incident manager.\"],\"nfrs\":[\"The unified incident view should support faster restoration coordination.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Utility Incident Manager, I want to create a unified outage incident from customer, sensor, and field reports so that I can manage one incident view for the same event.\",\"acceptance_criteria\":[\"Given multiple outage reports describe the same area and time frame, When I create a unified incident, Then the reports are associated to that single incident record.\",\"Given a unified incident exists, When I view the incident, Then I can see the linked customer, sensor, and field reports in one place.\",\"Given a report is linked to a unified incident, When I open the original report, Then the incident linkage is visible.\"],\"nfrs\":[\"The incident view should support rapid review during active outage response.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to identify and review duplicate outage reports so that I can reduce duplicate work.\",\"acceptance_criteria\":[\"Given two or more reports match the same outage pattern, When I open the incident, Then the console flags the reports as potential duplicates.\",\"Given potential duplicates are flagged, When I review them, Then I can see the evidence used to group them in the incident view.\",\"Given a report has been flagged as a potential duplicate, When I keep it linked to the incident, Then it remains associated with the unified incident instead of creating a new one.\"],\"nfrs\":[\"The duplicate review flow should support fast triage during high call volume.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to prioritize outage incidents based on impact and customer class so that I can focus response on the most critical events first.\",\"acceptance_criteria\":[\"Given multiple open incidents, When I view the incident list, Then the incidents are ordered by priority.\",\"Given an incident affects priority customers, When I review its details, Then the incident is visibly marked for special handling.\",\"Given a new report is added to an incident, When the report changes the incident impact, Then the incident priority is updated in the console.\"],\"nfrs\":[\"Priority handling should be clear enough to support triage-based decision making.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to see incident status and diagnostic confidence when the root cause is unclear so that I can communicate uncertainty accurately.\",\"acceptance_criteria\":[\"Given the root cause is not yet confirmed, When I open the incident, Then the console shows the incident as unresolved.\",\"Given the incident is unresolved, When I view the diagnostic details, Then I can see the current status of investigation without a confirmed root cause label.\",\"Given the investigation progresses, When new diagnostic information is entered, Then the incident status can be updated without changing the customer-facing incident record separately.\"],\"nfrs\":[\"The console should avoid implying a confirmed root cause before it is known.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to dispatch field crews from the incident console so that I can coordinate restoration work from one place.\",\"acceptance_criteria\":[\"Given an incident requires field response, When I dispatch a crew from the incident, Then the dispatch is linked to that incident.\",\"Given a crew has been dispatched, When I view the incident, Then I can see the dispatch status.\",\"Given a dispatch is already linked to an incident, When I open the incident again, Then the console does not create a second dispatch for the same assignment.\"],\"nfrs\":[\"The dispatch workflow should reduce duplicate dispatches.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to see field crew assignment and status updates so that I can track restoration progress with weak crew visibility.\",\"acceptance_criteria\":[\"Given a crew is assigned to an incident, When the crew status changes, Then the updated status is shown in the incident view.\",\"Given multiple crews are assigned, When I open the incident, Then I can see each crew assignment separately.\",\"Given a crew has not reported back, When I view the incident, Then the crew status remains shown as the last known state.\"],\"nfrs\":[\"Crew status updates should be available in a format suitable for active incident coordination.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to prepare public outage updates from the incident console so that customer communication stays timely and accurate.\",\"acceptance_criteria\":[\"Given an incident affects customers, When I draft a public update, Then the update is tied to that incident.\",\"Given the incident is unresolved, When I view the public update draft, Then it can be marked as not yet ready for release.\",\"Given I publish an update, When the incident details change afterward, Then the existing published update remains separate from the incident record.\"],\"nfrs\":[\"Public updates should support accuracy over optimistic messaging.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to control when estimated restoration times are shown so that I do not share overly optimistic ETAs.\",\"acceptance_criteria\":[\"Given the restoration estimate is not sufficiently supported, When I view the incident, Then the estimated restoration time is not shown as a confirmed value.\",\"Given an estimate is available for the incident, When I choose to include it in a public update, Then the update reflects the current estimate tied to that incident.\",\"Given the estimate changes, When I review the incident, Then the latest estimate is visible before release.\"],\"nfrs\":[\"ETA display should be cautious and aligned with uncertain field conditions.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to receive alerts when a priority customer is affected by an outage so that I can handle the incident appropriately.\",\"acceptance_criteria\":[\"Given an outage report is linked to a priority customer, When the incident is created or updated, Then the console flags the incident for special handling.\",\"Given the incident is flagged for special handling, When I open the incident, Then the priority customer status is visible.\",\"Given the incident no longer involves a priority customer, When the customer linkage changes, Then the special handling flag is removed.\"],\"nfrs\":[\"Priority customer handling should be visible without extra lookup steps.\"]},{\"user_story\":\"As a Utility Incident Manager, I want a single incident timeline of reports, dispatches, and updates so that I can coordinate response from one unified view.\",\"acceptance_criteria\":[\"Given an incident has reports, dispatches, and updates, When I open the incident timeline, Then all of those events appear in chronological order.\",\"Given a new report, dispatch, or update is added, When I refresh the incident view, Then the new event appears in the timeline.\",\"Given an event is linked to the incident, When I review the timeline, Then I can identify whether the event came from a customer, sensor, field team, or incident manager.\"],\"nfrs\":[\"The unified incident view should support faster restoration coordination.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Utility Incident Manager, I want to create a unified outage incident from customer, sensor, and field reports so that I can manage one incident view for the same event.\",\"acceptance_criteria\":[\"Given multiple outage reports describe the same area and time frame, When I create a unified incident, Then the reports are associated to that single incident record.\",\"Given a unified incident exists, When I view the incident, Then I can see the linked customer, sensor, and field reports in one place.\",\"Given a report is linked to a unified incident, When I open the original report, Then the incident linkage is visible.\"],\"nfrs\":[\"The incident view should support rapid review during active outage response.\"]},{\"user_story\":\"As a Utility Incident Manager, I want to identify and review duplicate outage reports so that I can reduce duplicate work.\",\"acceptance_criteria\":[\"Given two or more reports match the same outage pattern, When I open the incident, Then the con",
+      "usage": {
+        "prompt_tokens": 888,
+        "completion_tokens": 1362,
+        "total_tokens": 2250
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6369,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 888,
+    "completion_tokens": 1362,
+    "total_tokens": 2250,
+    "latency_ms": 6369
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "scope"
+        ],
+        "rationale": "The logic for determining 'same event' (area/time thresholds) and the integration boundaries for sensor/field reports are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "The phrase 'same outage pattern' is highly ambiguous and lacks defined logic for duplicate detection.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "The terms 'impact' and 'customer class' lack quantitative definitions and logical rules for calculating priority.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The measurement and representation of 'diagnostic confidence' are vague and undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "The system boundaries and integration targets for dispatching field crews are entirely undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "scope",
+          "condition"
+        ],
+        "rationale": "The source of the status updates (scope) and the specific lifecycle states of a crew (condition) are undefined.",
+        "overall": 3
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "The system boundaries regarding where public updates are sent (e.g., website, SMS, social media) are completely undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "The phrase 'not sufficiently supported' lacks measurable thresholds or logical conditions.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "The action 'receive alerts' is ambiguous as it does not specify the delivery mechanism, and the ACs only describe passive UI flags.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor ambiguity regarding how events from different sources are normalized into a single chronological timeline.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "The story correctly includes the role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "The story focuses on a single capability: creating a unified incident."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "The story contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Unifying reports provides clear value for incident management."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to manage one view rather than system design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Data entities and integration targets for sensor/field reports are undefined, as is the logic for 'same event'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "The story is grammatically complete and well-structured."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing integration targets and the specific logic for grouping reports."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "scope"
+            ],
+            "ambiguity_explanation": "The logic for determining 'same event' (area/time thresholds) and the integration boundaries for sensor/field reports are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC represents a distinct testable condition."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Same area and time frame' lacks measurable thresholds, making it impossible to test objectively."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The linkage of reports to the incident is clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the actual thresholds and rules for grouping reports."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "The ACs do not artificially fragment a single behavior."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Identifying and reviewing are distinct but closely related steps in the deduplication workflow."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous UI or technical details are included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Reducing duplicate work is a highly valuable feature."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of duplicate noise without dictating the algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The criteria for 'same outage pattern' and what constitutes a duplicate are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct and complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defined duplicate detection logic and parameters."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "The phrase 'same outage pattern' is highly ambiguous and lacks defined logic for duplicate detection."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover flagging, reviewing, and merging independently."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Same outage pattern' is subjective and untestable without defined rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Flagging and linkage are observable, but 'evidence used to group' is vague."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definition of what constitutes evidence for grouping."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Behaviors are not artificially split."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template perfectly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on prioritizing incidents."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Prioritization directly addresses the user's goal of focusing on critical events."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the need for prioritization without designing the sorting algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Routing logic, impact calculation, and customer class weighting are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the specific prioritization rules and data sources."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The terms 'impact' and 'customer class' lack quantitative definitions and logical rules for calculating priority."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "List ordering, special handling marks, and dynamic updates are independent conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test priority ordering without defined logic and weights."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "List ordering and visual marks are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to define how impact and customer class translate to a priority score."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs represent distinct behaviors."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on displaying diagnostic status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps manage uncertainty, which is a key constraint in the problem statement."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to communicate uncertainty accurately."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The concept of 'diagnostic confidence' is vague and undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs definition of diagnostic confidence levels to be accurately estimated."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The measurement and representation of 'diagnostic confidence' are vague and undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover unresolved status, diagnostic details, and internal updates independently."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Diagnostic confidence is not defined or measurable in the ACs."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Status updates are observable, but 'current status of investigation' is vague."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "The ACs completely miss the 'diagnostic confidence' aspect mentioned in the story."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the template correctly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on the single action of dispatching crews."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Keeps the description minimal and focused."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Dispatching from a unified console provides clear operational value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the coordination problem rather than the dispatch algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The integration target and mechanism for dispatching field crews to external systems are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the external dispatch system integration details."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "The system boundaries and integration targets for dispatching field crews are entirely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Linking, viewing status, and preventing duplicates are independent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "The dispatch mechanism is a black box, making end-to-end testing difficult without defined integrations."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Dispatch status and linkage are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the basic workflow but lacks integration specifics."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs are well-structured."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing crew status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the pain point of weak crew visibility."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on tracking progress."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The integration for crew status updates is implied, but specific statuses are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Depends on undefined external crew management system integrations."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "scope",
+              "condition"
+            ],
+            "ambiguity_explanation": "The source of the status updates (scope) and the specific lifecycle states of a crew (condition) are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Status changes, multiple crews, and stale states are independent conditions."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, though specific statuses need to be mocked or defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status updates are clearly visible in the UI."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main scenarios but lacks definition of what statuses exist."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No fragmentation."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on preparing public updates."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Minimal and focused."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the goal of communicating clearly and accurately."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the preparation workflow."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Integration targets and channels for publishing public outage updates are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing where and how updates are published."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "The system boundaries regarding where public updates are sent (e.g., website, SMS, social media) are completely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Drafting, marking readiness, and post-publish separation are independent."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "The publishing mechanism is undefined, making it hard to test the actual release."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Drafts and published states are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the drafting lifecycle but misses the actual publishing integration."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs are distinct."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on controlling ETA visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the persona's bias against optimistic ETAs."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the control mechanism."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The condition 'not sufficiently supported' is highly subjective and undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without rules for ETA visibility control."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "The phrase 'not sufficiently supported' lacks measurable thresholds or logical conditions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Hiding unconfirmed ETAs, including in updates, and reviewing changes are independent."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Not sufficiently supported' is untestable without measurable thresholds."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visibility of the ETA is easily observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the actual logic for when an ETA is considered supported."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No fragmentation."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on alerting for priority customers."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Minimal and focused."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps manage priority incidents effectively."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to be alerted."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The mechanism for 'alerts' is undefined (e.g., active push notification vs. passive UI flag)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs clarification on the alert delivery method to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "The action 'receive alerts' is ambiguous as it does not specify the delivery mechanism, and the ACs only describe passive UI flags."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Flagging, viewing, and removing flags are independent."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "The flags are testable, but the 'alerts' mentioned in the story are not."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Flags are observable in the UI."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "The story asks for alerts, but ACs only describe passive UI flags, missing the active alert requirement entirely."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No fragmentation."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single unified timeline view."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary UI details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "A unified timeline directly supports the persona's bias for one unified incident view."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the coordination problem."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Mostly clear, though relies on data normalization from other stories."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Straightforward to estimate assuming data from other stories is available."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor ambiguity regarding how events from different sources are normalized into a single chronological timeline."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Chronological ordering, dynamic updates, and source identification are independent."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by adding events and checking the timeline."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The timeline and event sources are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the necessary aspects of a unified timeline."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No fragmentation."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 3 and Story 9 overlap on priority customer handling, creating potential conflicts in implementation regarding how special handling is flagged."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 9 and Story 3 overlap significantly regarding priority customer flagging and special handling."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow the standard Connextra template consistently."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist: Story 2 requires the 'unified incident' from Story 1, and Story 10 depends on entities generated by multiple other stories."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist regarding data ingestion from sensors/field and integration with external dispatch/publishing systems."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

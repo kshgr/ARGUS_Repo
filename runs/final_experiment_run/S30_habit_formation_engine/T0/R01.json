@@ -1,0 +1,1275 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S30_habit_formation_engine",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:52:15.422361+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S30_habit_formation_engine",
+    "problem": {
+      "title": "Habit Formation Reminder and Nudge Engine",
+      "problem_statement": "A habit-building app wants a nudge engine that schedules reminders and encouragement based on user patterns while avoiding annoyance and dropout.",
+      "constraints": [
+        "habit types vary widely",
+        "user motivation changes over time",
+        "badly timed nudges reduce trust",
+        "overpersonalization may feel invasive"
+      ],
+      "stakeholder_notes": [
+        "users",
+        "behavioral design team",
+        "product managers",
+        "growth analysts"
+      ],
+      "extra": {
+        "industry": "Consumer Apps",
+        "difficulty": "medium",
+        "problem_type": [
+          "behavioral nudging",
+          "scheduling",
+          "personalization"
+        ],
+        "system_context": "The app helps users commit to routines such as reading, meditation, hydration, and language learning.",
+        "success_metrics": [
+          "higher streak retention",
+          "better completion rate",
+          "lower notification opt-out rate",
+          "improved perceived usefulness"
+        ],
+        "ambiguity_triggers": [
+          "how reminder timing should adapt",
+          "what counts as supportive versus nagging",
+          "how the system should respond to repeated misses"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P30",
+      "name": "Mila Petrović",
+      "description": "Behavioral science product lead designing gentle, evidence-based digital interventions for sustainable routines.",
+      "goals": [
+        "improve long-term adherence",
+        "keep accountability gentle",
+        "make nudges personally relevant",
+        "avoid notification fatigue"
+      ],
+      "constraints": [
+        "user attention limits",
+        "subjective motivation levels",
+        "notification fatigue risk"
+      ],
+      "domain_context": {
+        "role": "Behavioral Science Product Lead",
+        "decision_style": "behavioral and nuance-aware",
+        "technical_level": "moderate",
+        "biases": [
+          "favors subtle adaptive nudges",
+          "prefers evidence-backed interventions"
+        ],
+        "pain_points": [
+          "streak drop-off",
+          "poor reminder timing",
+          "generic nudges losing impact"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to schedule reminders based on each user's habit pattern so that nudges arrive at times that better support routine completion.",
+      "acceptance_criteria": [
+        "Given a user has an established habit pattern, when the app generates a reminder, then the reminder is scheduled based on that pattern.",
+        "Given a user has no established habit pattern, when the app generates a reminder, then the reminder uses the habit's configured reminder schedule.",
+        "Given a reminder is scheduled, when the user views upcoming nudges, then the scheduled time is shown.",
+        "Given a user updates their habit pattern, when the app generates the next reminder, then it uses the updated pattern."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to adjust reminder timing after missed completions so that nudges remain relevant when motivation changes.",
+      "acceptance_criteria": [
+        "Given a user misses a habit completion, when the next reminder is generated, then it can use the user's recent completion pattern.",
+        "Given a user has repeated misses, when the app generates reminders, then the reminder timing is adjusted from the prior schedule.",
+        "Given a user returns to completing the habit, when the app generates subsequent reminders, then the timing can return to the user's current pattern.",
+        "Given a reminder timing changes, when the user views reminder settings, then the updated timing is reflected."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to send encouragement after completion so that users receive reinforcement without additional pressure.",
+      "acceptance_criteria": [
+        "Given a user completes a habit, when the completion is recorded, then the app can send an encouragement message.",
+        "Given a completion message is sent, when the user receives it, then it references the completed habit.",
+        "Given a completion message is sent, when the user reviews notifications, then it is categorized as encouragement rather than a reminder.",
+        "Given a user has disabled encouragement messages, when they complete a habit, then no encouragement message is sent."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to vary nudges by habit type so that reminders fit routines such as reading, meditation, hydration, and language learning.",
+      "acceptance_criteria": [
+        "Given a habit type is reading, when the app generates a nudge, then the content can reflect reading as the habit.",
+        "Given a habit type is meditation, when the app generates a nudge, then the content can reflect meditation as the habit.",
+        "Given a habit type is hydration, when the app generates a nudge, then the content can reflect hydration as the habit.",
+        "Given a habit type is language learning, when the app generates a nudge, then the content can reflect language learning as the habit.",
+        "Given a user changes the habit type, when the app generates the next nudge, then the nudge reflects the new habit type."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to limit nudges when a user has not engaged for a while so that the experience does not feel nagging.",
+      "acceptance_criteria": [
+        "Given a user has repeatedly missed a habit, when the app considers sending another reminder, then the reminder is suppressed or reduced according to the engine's nudge rules.",
+        "Given a reminder is suppressed, when the user checks notification history, then the suppressed reminder is not shown as sent.",
+        "Given the app reduces nudges after repeated misses, when the user later completes the habit, then normal nudging can resume.",
+        "Given nudges are reduced, when the user views reminder activity, then fewer reminders are scheduled than before the reduction."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to keep nudges from becoming overly personalized so that users do not feel the system is invasive.",
+      "acceptance_criteria": [
+        "Given the app generates a nudge, when it selects reminder content, then it uses habit-relevant information rather than private personal details not needed for the habit.",
+        "Given a user has not provided personalization input, when the app generates a nudge, then the nudge uses generic habit language.",
+        "Given a personalized nudge is generated, when the user reviews the message, then it is still tied to the habit and not to unrelated user behavior.",
+        "Given the user changes personalization preferences, when the app generates the next nudge, then the content follows the updated preference."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to respect notification opt-out settings so that users can control whether they receive reminders.",
+      "acceptance_criteria": [
+        "Given a user has opted out of notifications, when the engine schedules a reminder, then no notification is sent.",
+        "Given a user opts back in, when the engine schedules the next reminder, then notifications can be sent again.",
+        "Given notifications are opted out, when the user views reminder settings, then the opt-out state is shown.",
+        "Given the user changes notification preferences, when the app saves the change, then the next reminder uses the updated preference."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to show upcoming reminder timing so that users can understand when nudges will arrive.",
+      "acceptance_criteria": [
+        "Given a reminder has been scheduled, when the user opens reminder settings, then the upcoming reminder time is displayed.",
+        "Given a reminder time changes, when the user reopens reminder settings, then the updated time is displayed.",
+        "Given a user has multiple habits, when the user views reminders, then each habit's reminder timing is shown separately.",
+        "Given a reminder is removed, when the user views reminder settings, then the removed reminder no longer appears."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to track reminder and completion patterns so that adaptive nudging can be based on observed user behavior.",
+      "acceptance_criteria": [
+        "Given a reminder is sent, when the event occurs, then the reminder is recorded in the user's habit history.",
+        "Given a habit is completed, when the event occurs, then the completion is recorded in the user's habit history.",
+        "Given the app has recorded multiple reminders and completions, when it calculates the next nudge, then it uses the recorded history.",
+        "Given the user views their habit history, when they open it, then recorded reminders and completions are visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Behavioral Science Product Lead, I want the app to adapt encouragement intensity based on recent engagement so that support stays gentle when motivation drops.",
+      "acceptance_criteria": [
+        "Given a user has recent completions, when the app generates encouragement, then it can use lighter encouragement language.",
+        "Given a user has recent misses, when the app generates encouragement, then it can use more supportive language instead of pressure-heavy language.",
+        "Given the user's recent engagement changes, when the app generates the next encouragement, then the encouragement style can change accordingly.",
+        "Given encouragement style changes, when the user receives the message, then the message reflects the current engagement state."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S30_habit_formation_engine",
+        "problem": {
+          "title": "Habit Formation Reminder and Nudge Engine",
+          "problem_statement": "A habit-building app wants a nudge engine that schedules reminders and encouragement based on user patterns while avoiding annoyance and dropout.",
+          "constraints": [
+            "habit types vary widely",
+            "user motivation changes over time",
+            "badly timed nudges reduce trust",
+            "overpersonalization may feel invasive"
+          ],
+          "stakeholder_notes": [
+            "users",
+            "behavioral design team",
+            "product managers",
+            "growth analysts"
+          ],
+          "success_metrics": [
+            "higher streak retention",
+            "better completion rate",
+            "lower notification opt-out rate",
+            "improved perceived usefulness"
+          ],
+          "ambiguity_triggers": [
+            "how reminder timing should adapt",
+            "what counts as supportive versus nagging",
+            "how the system should respond to repeated misses"
+          ],
+          "industry": "Consumer Apps",
+          "difficulty": "medium",
+          "problem_type": [
+            "behavioral nudging",
+            "scheduling",
+            "personalization"
+          ],
+          "system_context": "The app helps users commit to routines such as reading, meditation, hydration, and language learning."
+        },
+        "persona": {
+          "name": "Mila Petrović",
+          "description": "Behavioral science product lead designing gentle, evidence-based digital interventions for sustainable routines.",
+          "role": "Behavioral Science Product Lead",
+          "goals": [
+            "improve long-term adherence",
+            "keep accountability gentle",
+            "make nudges personally relevant",
+            "avoid notification fatigue"
+          ],
+          "constraints": [
+            "user attention limits",
+            "subjective motivation levels",
+            "notification fatigue risk"
+          ],
+          "pain_points": [
+            "streak drop-off",
+            "poor reminder timing",
+            "generic nudges losing impact"
+          ],
+          "decision_style": "behavioral and nuance-aware",
+          "biases": [
+            "favors subtle adaptive nudges",
+            "prefers evidence-backed interventions"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S30_habit_formation_engine\",\n  \"problem\": {\n    \"title\": \"Habit Formation Reminder and Nudge Engine\",\n    \"problem_statement\": \"A habit-building app wants a nudge engine that schedules reminders and encouragement based on user patterns while avoiding annoyance and dropout.\",\n    \"constraints\": [\n      \"habit types vary widely\",\n      \"user motivation changes over time\",\n      \"badly timed nudges reduce trust\",\n      \"overpersonalization may feel invasive\"\n    ],\n    \"stakeholder_notes\": [\n      \"users\",\n      \"behavioral design team\",\n      \"product managers\",\n      \"growth analysts\"\n    ],\n    \"success_metrics\": [\n      \"higher streak retention\",\n      \"better completion rate\",\n      \"lower notification opt-out rate\",\n      \"improved perceived usefulness\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how reminder timing should adapt\",\n      \"what counts as supportive versus nagging\",\n      \"how the system should respond to repeated misses\"\n    ],\n    \"industry\": \"Consumer Apps\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"behavioral nudging\",\n      \"scheduling\",\n      \"personalization\"\n    ],\n    \"system_context\": \"The app helps users commit to routines such as reading, meditation, hydration, and language learning.\"\n  },\n  \"persona\": {\n    \"name\": \"Mila Petrović\",\n    \"description\": \"Behavioral science product lead designing gentle, evidence-based digital interventions for sustainable routines.\",\n    \"role\": \"Behavioral Science Product Lead\",\n    \"goals\": [\n      \"improve long-term adherence\",\n      \"keep accountability gentle\",\n      \"make nudges personally relevant\",\n      \"avoid notification fatigue\"\n    ],\n    \"constraints\": [\n      \"user attention limits\",\n      \"subjective motivation levels\",\n      \"notification fatigue risk\"\n    ],\n    \"pain_points\": [\n      \"streak drop-off\",\n      \"poor reminder timing\",\n      \"generic nudges losing impact\"\n    ],\n    \"decision_style\": \"behavioral and nuance-aware\",\n    \"biases\": [\n      \"favors subtle adaptive nudges\",\n      \"prefers evidence-backed interventions\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to schedule reminders based on each user's habit pattern so that nudges arrive at times that better support routine completion.\",\n      \"acceptance_criteria\": [\n        \"Given a user has an established habit pattern, when the app generates a reminder, then the reminder is scheduled based on that pattern.\",\n        \"Given a user has no established habit pattern, when the app generates a reminder, then the reminder uses the habit's configured reminder schedule.\",\n        \"Given a reminder is scheduled, when the user views upcoming nudges, then the scheduled time is shown.\",\n        \"Given a user updates their habit pattern, when the app generates the next reminder, then it uses the updated pattern.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to adjust reminder timing after missed completions so that nudges remain relevant when motivation changes.\",\n      \"acceptance_criteria\": [\n        \"Given a user misses a habit completion, when the next reminder is generated, then it can use the user's recent completion pattern.\",\n        \"Given a user has repeated misses, when the app generates reminders, then the reminder timing is adjusted from the prior schedule.\",\n        \"Given a user returns to completing the habit, when the app generates subsequent reminders, then the timing can return to the user's current pattern.\",\n        \"Given a reminder timing changes, when the user views reminder settings, then the updated timing is reflected.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to send encouragement after completion so that users receive reinforcement without additional pressure.\",\n      \"acceptance_criteria\": [\n        \"Given a user completes a habit, when the completion is recorded, then the app can send an encouragement message.\",\n        \"Given a completion message is sent, when the user receives it, then it references the completed habit.\",\n        \"Given a completion message is sent, when the user reviews notifications, then it is categorized as encouragement rather than a reminder.\",\n        \"Given a user has disabled encouragement messages, when they complete a habit, then no encouragement message is sent.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to vary nudges by habit type so that reminders fit routines such as reading, meditation, hydration, and language learning.\",\n      \"acceptance_criteria\": [\n        \"Given a habit type is reading, when the app generates a nudge, then the content can reflect reading as the habit.\",\n        \"Given a habit type is meditation, when the app generates a nudge, then the content can reflect meditation as the habit.\",\n        \"Given a habit type is hydration, when the app generates a nudge, then the content can reflect hydration as the habit.\",\n        \"Given a habit type is language learning, when the app generates a nudge, then the content can reflect language learning as the habit.\",\n        \"Given a user changes the habit type, when the app generates the next nudge, then the nudge reflects the new habit type.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to limit nudges when a user has not engaged for a while so that the experience does not feel nagging.\",\n      \"acceptance_criteria\": [\n        \"Given a user has repeatedly missed a habit, when the app considers sending another reminder, then the reminder is suppressed or reduced according to the engine's nudge rules.\",\n        \"Given a reminder is suppressed, when the user checks notification history, then the suppressed reminder is not shown as sent.\",\n        \"Given the app reduces nudges after repeated misses, when the user later completes the habit, then normal nudging can resume.\",\n        \"Given nudges are reduced, when the user views reminder activity, then fewer reminders are scheduled than before the reduction.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to keep nudges from becoming overly personalized so that users do not feel the system is invasive.\",\n      \"acceptance_criteria\": [\n        \"Given the app generates a nudge, when it selects reminder content, then it uses habit-relevant information rather than private personal details not needed for the habit.\",\n        \"Given a user has not provided personalization input, when the app generates a nudge, then the nudge uses generic habit language.\",\n        \"Given a personalized nudge is generated, when the user reviews the message, then it is still tied to the habit and not to unrelated user behavior.\",\n        \"Given the user changes personalization preferences, when the app generates the next nudge, then the content follows the updated preference.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to respect notification opt-out settings so that users can control whether they receive reminders.\",\n      \"acceptance_criteria\": [\n        \"Given a user has opted out of notifications, when the engine schedules a reminder, then no notification is sent.\",\n        \"Given a user opts back in, when the engine schedules the next reminder, then notifications can be sent again.\",\n        \"Given notifications are opted out, when the user views reminder settings, then the opt-out state is shown.\",\n        \"Given the user changes notification preferences, when the app saves the change, then the next reminder uses the updated preference.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to show upcoming reminder timing so that users can understand when nudges will arrive.\",\n      \"acceptance_criteria\": [\n        \"Given a reminder has been scheduled, when the user opens reminder settings, then the upcoming reminder time is displayed.\",\n        \"Given a reminder time changes, when the user reopens reminder settings, then the updated time is displayed.\",\n        \"Given a user has multiple habits, when the user views reminders, then each habit's reminder timing is shown separately.\",\n        \"Given a reminder is removed, when the user views reminder settings, then the removed reminder no longer appears.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to track reminder and completion patterns so that adaptive nudging can be based on observed user behavior.\",\n      \"acceptance_criteria\": [\n        \"Given a reminder is sent, when the event occurs, then the reminder is recorded in the user's habit history.\",\n        \"Given a habit is completed, when the event occurs, then the completion is recorded in the user's habit history.\",\n        \"Given the app has recorded multiple reminders and completions, when it calculates the next nudge, then it uses the recorded history.\",\n        \"Given the user views their habit history, when they open it, then recorded reminders and completions are visible.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to adapt encouragement intensity based on recent engagement so that support stays gentle when motivation drops.\",\n      \"acceptance_criteria\": [\n        \"Given a user has recent completions, when the app generates encouragement, then it can use lighter encouragement language.\",\n        \"Given a user has recent misses, when the app generates encouragement, then it can use more supportive language instead of pressure-heavy language.\",\n        \"Given the user's recent engagement changes, when the app generates the next encouragement, then the encouragement style can change accordingly.\",\n        \"Given encouragement style changes, when the user receives the message, then the message reflects the current engagement state.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to schedule reminders based on each user's habit pattern so that nudges arrive at times that better support routine completion.\",\n      \"acceptance_criteria\": [\n        \"Given a user has an established habit pattern, when the app generates a reminder, then the reminder is scheduled based on that pattern.\",\n        \"Given a user has no established habit pattern, when the app generates a reminder, then the reminder uses the habit's configured reminder schedule.\",\n        \"Given a reminder is scheduled, when the user views upcoming nudges, then the scheduled time is shown.\",\n        \"Given a user updates their habit pattern, when the app generates the next reminder, then it uses the updated pattern.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to adjust reminder timing after missed completions so that nudges remain relevant when motivation changes.\",\n      \"acceptance_criteria\": [\n        \"Given a user misses a habit completion, when the next reminder is generated, then it can use the user's recent completion pattern.\",\n        \"Given a user has repeated misses, when the app generates reminders, then the reminder timing is adjusted from the prior schedule.\",\n        \"Given a user returns to completing the habit, when the app generates subsequent reminders, then the timing can return to the user's current pattern.\",\n        \"Given a reminder timing changes, when the user views reminder settings, then the updated timing is reflected.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to send encouragement after completion so that users receive reinforcement without additional pressure.\",\n      \"acceptance_criteria\": [\n        \"Given a user completes a habit, when the completion is recorded, then the app can send an encouragement message.\",\n        \"Given a completion message is sent, when the user receives it, then it references the completed habit.\",\n        \"Given a completion message is sent, when the user reviews notifications, then it is categorized as encouragement rather than a reminder.\",\n        \"Given a user has disabled encouragement messages, when they complete a habit, then no encouragement message is sent.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to vary nudges by habit type so that reminders fit routines such as reading, meditation, hydration, and language learning.\",\n      \"acceptance_criteria\": [\n        \"Given a habit type is reading, when the app generates a nudge, then the content can reflect reading as the habit.\",\n        \"Given a habit type is meditation, when the app generates a nudge, then the content can reflect meditation as the habit.\",\n        \"Given a habit type is hydration, when the app generates a nudge, then the content can reflect hydration as the habit.\",\n        \"Given a habit type is language learning, when the app generates a nudge, then the content can reflect language learning as the habit.\",\n        \"Given a user changes the habit type, when the app generates the next nudge, then the nudge reflects the new habit type.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to limit nudges when a user has not engaged for a while so that the experience does not feel nagging.\",\n      \"acceptance_criteria\": [\n        \"Given a user has repeatedly missed a habit, when the app considers sending another reminder, then the reminder is suppressed or reduced according to the engine's nudge rules.\",\n        \"Given a reminder is suppressed, when the user checks notification history, then the suppressed reminder is not shown as sent.\",\n        \"Given the app reduces nudges after repeated misses, when the user later completes the habit, then normal nudging can resume.\",\n        \"Given nudges are reduced, when the user views reminder activity, then fewer reminders are scheduled than before the reduction.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to keep nudges from becoming overly personalized so that users do not feel the system is invasive.\",\n      \"acceptance_criteria\": [\n        \"Given the app generates a nudge, when it selects reminder content, then it uses habit-relevant information rather than private personal details not needed for the habit.\",\n        \"Given a user has not provided personalization input, when the app generates a nudge, then the nudge uses generic habit language.\",\n        \"Given a personalized nudge is generated, when the user reviews the message, then it is still tied to the habit and not to unrelated user behavior.\",\n        \"Given the user changes personalization preferences, when the app generates the next nudge, then the content follows the updated preference.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to respect notification opt-out settings so that users can control whether they receive reminders.\",\n      \"acceptance_criteria\": [\n        \"Given a user has opted out of notifications, when the engine schedules a reminder, then no notification is sent.\",\n        \"Given a user opts back in, when the engine schedules the next reminder, then notifications can be sent again.\",\n        \"Given notifications are opted out, when the user views reminder settings, then the opt-out state is shown.\",\n        \"Given the user changes notification preferences, when the app saves the change, then the next reminder uses the updated preference.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to show upcoming reminder timing so that users can understand when nudges will arrive.\",\n      \"acceptance_criteria\": [\n        \"Given a reminder has been scheduled, when the user opens reminder settings, then the upcoming reminder time is displayed.\",\n        \"Given a reminder time changes, when the user reopens reminder settings, then the updated time is displayed.\",\n        \"Given a user has multiple habits, when the user views reminders, then each habit's reminder timing is shown separately.\",\n        \"Given a reminder is removed, when the user views reminder settings, then the removed reminder no longer appears.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to track reminder and completion patterns so that adaptive nudging can be based on observed user behavior.\",\n      \"acceptance_criteria\": [\n        \"Given a reminder is sent, when the event occurs, then the reminder is recorded in the user's habit history.\",\n        \"Given a habit is completed, when the event occurs, then the completion is recorded in the user's habit history.\",\n        \"Given the app has recorded multiple reminders and completions, when it calculates the next nudge, then it uses the recorded history.\",\n        \"Given the user views their habit history, when they open it, then recorded reminders and completions are visible.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to adapt encouragement intensity based on recent engagement so that support stays gentle when motivation drops.\",\n      \"acceptance_criteria\": [\n        \"Given a user has recent completions, when the app generates encouragement, then it can use lighter encouragement language.\",\n        \"Given a user has recent misses, when the app generates encouragement, then it can use more supportive language instead of pressure-heavy language.\",\n        \"Given the user's recent engagement changes, when the app generates the next encouragement, then the encouragement style can change accordingly.\",\n        \"Given encouragement style changes, when the user receives the message, then the message reflects the current engagement state.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to schedule reminders based on each user's habit pattern so that nudges arrive at times that better support routine completion.\",\n      \"acceptance_criteria\": [\n        \"Given a user has an established habit pattern, when the app generates a reminder, then the reminder is scheduled based on that pattern.\",\n        \"Given a user has no established habit pattern, when the app generates a reminder, then the reminder uses the habit's configured reminder schedule.\",\n        \"Given a reminder is scheduled, when the user views upcoming nudges, then the scheduled time is shown.\",\n        \"Given a user updates their habit pattern, when the app generates the next reminder, then it uses the updated pattern.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Behavioral Science Product Lead, I want the app to adjust reminder timing after missed completions so that nudges remain relevant w",
+      "usage": {
+        "prompt_tokens": 893,
+        "completion_tokens": 1649,
+        "total_tokens": 2542
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6657,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 893,
+    "completion_tokens": 1649,
+    "total_tokens": 2542,
+    "latency_ms": 6657
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "It is unclear what constitutes an 'established habit pattern' (referential) and under what exact conditions the system switches from a configured schedule to a pattern-based schedule (condition).",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The story lacks quantitative thresholds for 'repeated misses' and does not specify the condition or formula for how the timing is 'adjusted'.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "temporal"
+        ],
+        "rationale": "The temporal aspect of 'after completion' is slightly vague—it does not specify if the message is immediate or batched.",
+        "overall": 4
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "The action 'vary nudges' leaves minor room for interpretation regarding how deeply the content must change per habit.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "temporal",
+          "condition"
+        ],
+        "rationale": "Lacks quantitative thresholds for 'repeatedly missed', temporal definitions for 'for a while', and clear conditions for how nudges are 'suppressed or reduced'.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 2,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "referential"
+        ],
+        "rationale": "The scope of what constitutes 'overly personalized' or 'private personal details' is entirely undefined and subjective.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "No ambiguity detected; the opt-out logic is binary and clear.",
+        "overall": 5
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement to display scheduled times is clear and unambiguous.",
+        "overall": 5
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 3,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The term 'patterns' is slightly vague regarding the specific data schema required to track them effectively.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "referential",
+          "condition"
+        ],
+        "rationale": "Lacks quantitative definitions for 'recent engagement', referential clarity for 'intensity', and clear conditions for when to switch language styles.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 3.0,
+      "mean_conflict_free": 4.0,
+      "mean_unique": 3.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "The story contains a clear role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: scheduling reminders based on habit patterns."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details or extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "The feature provides clear value for the stated persona and problem."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the desired behavior without dictating the technical scheduling architecture."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'habit pattern' is highly ambiguous. It is unclear how this pattern is calculated, what data it uses, or what constitutes an 'established' pattern."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct and complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated because the logic for determining and applying a 'habit pattern' is completely undefined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "It is unclear what constitutes an 'established habit pattern' (referential) and under what exact conditions the system switches from a configured schedule to a pattern-based schedule (condition)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC represents a distinct scenario."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Testers cannot objectively verify 'established habit pattern' without mathematical or logical definitions."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The scheduled time is observable, though the internal pattern logic is hidden."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the thresholds or algorithms required to calculate the habit pattern."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "The criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are correctly formatted."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on adjusting timing after missed completions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details are included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a core problem of notification fatigue and changing motivation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than the technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'adjust reminder timing', 'recent completion pattern', and 'repeated misses' lack specific thresholds or definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Developers cannot estimate this without knowing the exact rules for how much to adjust the timing and after how many misses."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The story lacks quantitative thresholds for 'repeated misses' and does not specify the condition or formula for how the timing is 'adjusted'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "The ACs cover different states (misses, repeated misses, return to normal)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "The use of 'can use' and 'adjusted from the prior schedule' without exact values makes objective pass/fail testing impossible."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The updated timing is visible in settings."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the core business logic defining the adjustment rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct behavioral states."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template perfectly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: sending encouragement after completion."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary UI or implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear psychological value aligned with the persona's goals."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the user experience without dictating the messaging backend."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding exactly when 'after completion' the message is sent (immediately vs. delayed)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Properly structured sentence."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, though the exact trigger timing needs minor clarification."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "temporal"
+            ],
+            "ambiguity_explanation": "The temporal aspect of 'after completion' is slightly vague—it does not specify if the message is immediate or batched."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC tests a different aspect of the encouragement feature."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "AC1 states the app 'can send' a message, which implies optionality and makes strict testing difficult."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The message and its categorization are clearly observable by the user."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main flows, including opt-out, but lacks timing specifics."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial splitting of a single scenario."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on varying nudge content by habit type."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Does not over-specify the exact copy of the nudges."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Aligns with the goal of making nudges personally relevant."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the outcome rather than the database structure."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "The phrase 'vary nudges' is slightly broad but understandable in context."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimable, but the fragmented ACs make the exact scope of content variation slightly unclear."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "The action 'vary nudges' leaves minor room for interpretation regarding how deeply the content must change per habit."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1 through AC4 are essentially the same test repeated for different data values."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "The phrase 'can reflect' is weak and subjective for testing."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The varied content is observable to the user."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the habit types mentioned in the system context."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "Severe fragmentation: one behavioral rule (content matches habit type) is artificially split into four separate ACs."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: limiting nudges after disengagement."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint of avoiding notification fatigue."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem to solve without dictating the algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'not engaged for a while', 'limit nudges', and 'engine's nudge rules' are highly ambiguous."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining the thresholds for disengagement and the specific reduction rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "temporal",
+              "condition"
+            ],
+            "ambiguity_explanation": "Lacks quantitative thresholds for 'repeatedly missed', temporal definitions for 'for a while', and clear conditions for how nudges are 'suppressed or reduced'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover suppression, history visibility, and resumption independently."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'according to the engine's nudge rules' if those rules are not defined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The reduction in scheduled reminders is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual business logic and thresholds required to implement the feature."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial splitting of scenarios."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard user story format."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on restricting over-personalization."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Does not include unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 2,
+              "issue": "This is a negative constraint ('keep nudges from becoming overly personalized') disguised as a functional feature, making it conceptually weak as a user story."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user feeling of invasiveness."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Highly subjective terms: 'overly personalized', 'private personal details not needed', 'unrelated user behavior'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Developers cannot estimate or implement a subjective boundary without strict data usage guidelines."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "referential"
+            ],
+            "ambiguity_explanation": "The scope of what constitutes 'overly personalized' or 'private personal details' is entirely undefined and subjective."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Mostly independent, though AC1 and AC3 overlap in intent."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Testers cannot objectively verify if a message is 'tied to the habit and not to unrelated user behavior' without strict data mapping rules."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Observability relies on subjective interpretation of the message content."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing explicit definitions of allowed vs. disallowed data fields."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses entirely on notification opt-out settings."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value and respects user autonomy."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to control reminders."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "The requirement is clear and straightforward."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Easily estimable as a standard toggle feature."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "No ambiguity detected; the opt-out logic is binary and clear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC tests a distinct state or transition (opt-out, opt-in, view, change)."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Binary states make this highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The presence or absence of notifications and the UI state are easily observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers all necessary aspects of the opt-out feature."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on displaying upcoming reminder times."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary UI design details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Improves transparency and user trust."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user understanding rather than technical implementation."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and straightforward requirement."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Small, scoped, and easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement to display scheduled times is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Covers display, updates, multiple habits, and removal independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily verifiable by checking the UI against the scheduled data."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The timing is explicitly visible in the settings."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Adequately covers the intended behavior."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly defined."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Bundles tracking reminders, tracking completions, and calculating the next nudge into one story."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Essential foundational feature for the adaptive engine."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for data to drive behavior."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding exactly what data points constitute 'patterns' (e.g., timestamps, context)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimable for basic tracking, but the calculation aspect (AC3) is too vague to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'patterns' is slightly vague regarding the specific data schema required to track them effectively."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC tests a different aspect of tracking and utilization."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "AC3 ('uses the recorded history') is vague and difficult to test objectively without a defined algorithm."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The history is visible to the user."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks specifics on how the history is actually applied to calculate the next nudge."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on adapting encouragement intensity."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Aligns perfectly with the persona's goal of gentle accountability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user's emotional response to nudges."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'encouragement intensity', 'recent engagement', 'lighter encouragement', and 'pressure-heavy' are highly subjective and undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without a clear matrix mapping engagement thresholds to specific message categories."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "Lacks quantitative definitions for 'recent engagement', referential clarity for 'intensity', and clear conditions for when to switch language styles."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Covers different engagement states independently."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Subjective language ('lighter', 'more supportive') and optional phrasing ('can use') make objective testing impossible."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The resulting message is observable to the user."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual rules, thresholds, and content categories required to implement the feature."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 4,
+          "issue": "Mostly conflict-free, though the strict constraint against personalization in Story 6 could potentially conflict with the highly adaptive nudging required in Stories 1, 2, and 10 if not carefully managed."
+        },
+        "unique": {
+          "score": 3,
+          "issue": "There is noticeable overlap between Story 1 (scheduling based on patterns) and Story 2 (adjusting timing after misses), as both dictate the core scheduling algorithm."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard 'As a... I want... so that...' template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist. Stories 1, 2, 5, 9, and 10 all rely on a central, undefined 'habit pattern' and 'history' engine, meaning they cannot be implemented independently without first defining that core domain."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "The set covers the behavioral nudging aspects well but completely misses the foundational features of how a user actually creates, configures, or defines a habit in the first place."
+        },
+        "set_overall_score": 3
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

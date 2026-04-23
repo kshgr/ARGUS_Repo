@@ -1,0 +1,1294 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S02_telemedicine_intake_triage",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:22:55.410859+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S02_telemedicine_intake_triage",
+    "problem": {
+      "title": "Telemedicine Intake and Triage System",
+      "problem_statement": "A telemedicine provider wants a triage system that categorizes incoming cases by urgency, routes them to the right specialty, and schedules virtual consultations while minimizing wait times.",
+      "constraints": [
+        "clinical emergencies must be redirected safely",
+        "specialist availability changes throughout the day",
+        "patients may submit incomplete symptom descriptions",
+        "regional operating hours differ"
+      ],
+      "stakeholder_notes": [
+        "triage nurses",
+        "telehealth physicians",
+        "patients",
+        "operations managers",
+        "customer support"
+      ],
+      "extra": {
+        "industry": "Healthcare",
+        "difficulty": "medium",
+        "problem_type": [
+          "prioritization",
+          "scheduling",
+          "decision support"
+        ],
+        "system_context": "The provider serves patients across regions via web, mobile, and call-center intake.",
+        "success_metrics": [
+          "reduce urgent-case wait time",
+          "improve routing accuracy",
+          "reduce manual rescheduling",
+          "improve patient satisfaction"
+        ],
+        "ambiguity_triggers": [
+          "what constitutes urgent versus routine",
+          "how incomplete submissions are handled",
+          "whether the system auto-books or only recommends slots"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P02",
+      "name": "Nadia O'Brien",
+      "description": "Telehealth nurse supervisor overseeing triage quality and staffing for a fast-growing virtual care network.",
+      "goals": [
+        "protect patient safety",
+        "route patients quickly",
+        "escalate serious cases reliably",
+        "avoid clinician overload"
+      ],
+      "constraints": [
+        "limited specialist capacity",
+        "evening demand spikes",
+        "variable patient input quality"
+      ],
+      "domain_context": {
+        "role": "Telehealth Nurse Supervisor",
+        "decision_style": "safety-first and pragmatic",
+        "technical_level": "moderate",
+        "biases": [
+          "skeptical of over-automation",
+          "prefers human review for edge cases"
+        ],
+        "pain_points": [
+          "misrouted appointments",
+          "urgent cases hidden in vague descriptions",
+          "manual triage overload"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a telehealth nurse supervisor, I want incoming cases to be categorized by urgency so that urgent patients can be prioritized for faster care.",
+      "acceptance_criteria": [
+        "Given a new patient case is submitted, when the triage process runs, then the case is assigned an urgency category.",
+        "Given a case is assigned an urgency category, when the triage result is displayed, then the urgency category is visible to triage staff.",
+        "Given a case is categorized as urgent, when the queue is updated, then the case appears ahead of routine cases."
+      ],
+      "nfrs": [
+        "The urgency category must be available to triage staff before scheduling begins."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a telehealth nurse supervisor, I want cases with signs of clinical emergency to be redirected safely so that patients receive appropriate immediate care.",
+      "acceptance_criteria": [
+        "Given a submitted case is identified as a clinical emergency, when triage is completed, then the case is not routed to a routine virtual consultation queue.",
+        "Given a submitted case is identified as a clinical emergency, when the system presents the result, then it indicates that the case requires immediate safe redirection.",
+        "Given a clinical emergency case is redirected, when triage staff review it, then the emergency handling outcome is recorded on the case."
+      ],
+      "nfrs": [
+        "Emergency handling must prioritize patient safety over automated scheduling."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a telehealth nurse supervisor, I want incoming cases to be routed to the right specialty so that patients are connected with the most appropriate telehealth physician.",
+      "acceptance_criteria": [
+        "Given a case has been triaged, when specialty routing is determined, then the case is assigned to one specialty or specialty queue.",
+        "Given a case is assigned to a specialty, when triage staff review the result, then the assigned specialty is visible.",
+        "Given a case is routed to a specialty, when the consultation is prepared, then the routing decision is retained with the case."
+      ],
+      "nfrs": [
+        "Routing results must be available for review by triage staff."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a telehealth nurse supervisor, I want the system to consider specialist availability when scheduling virtual consultations so that patients are offered times that can actually be staffed.",
+      "acceptance_criteria": [
+        "Given a specialist is unavailable at a requested time, when scheduling is attempted, then that time is not offered as a confirmed consultation slot.",
+        "Given specialist availability changes during the day, when the schedule is refreshed, then available consultation slots reflect the current availability.",
+        "Given a consultation is scheduled, when the assignment is saved, then the selected specialist and slot are linked to the case."
+      ],
+      "nfrs": [
+        "Scheduling must use current specialist availability rather than stale availability."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a telehealth nurse supervisor, I want the system to account for regional operating hours when proposing consultation times so that patients are scheduled only within permitted hours.",
+      "acceptance_criteria": [
+        "Given a patient belongs to a region with defined operating hours, when consultation times are proposed, then only times within that region's operating hours are shown.",
+        "Given a proposed time falls outside regional operating hours, when scheduling is attempted, then the time is not selectable as a valid option.",
+        "Given a case is scheduled, when the appointment is saved, then the regional operating hours used for the decision are associated with the case."
+      ],
+      "nfrs": [
+        "Regional operating hours must be applied during scheduling."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a telehealth nurse supervisor, I want incomplete symptom descriptions to be flagged for review so that vague submissions do not bypass human triage.",
+      "acceptance_criteria": [
+        "Given a patient submits incomplete symptom information, when the case is triaged, then the case is flagged as incomplete.",
+        "Given a case is flagged as incomplete, when triage staff view the case, then the missing or unclear symptom information is visible.",
+        "Given an incomplete case is reviewed, when triage staff update the case, then the completeness flag can be cleared after the required information is added."
+      ],
+      "nfrs": [
+        "Incomplete submissions must remain visible to triage staff for human review."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a telehealth nurse supervisor, I want edge cases to be routed for human review so that skeptical oversight is preserved for uncertain triage decisions.",
+      "acceptance_criteria": [
+        "Given a case cannot be confidently categorized by the triage process, when triage is completed, then the case is marked for human review.",
+        "Given a case is marked for human review, when triage staff open the case, then the case shows that automation did not finalize the decision.",
+        "Given a reviewed case has been manually resolved, when the final triage outcome is saved, then the human decision replaces the pending review status."
+      ],
+      "nfrs": [
+        "The system must support manual review for uncertain cases."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a telehealth nurse supervisor, I want urgent cases to appear ahead of routine cases in the intake queue so that wait time for urgent patients is reduced.",
+      "acceptance_criteria": [
+        "Given both urgent and routine cases exist in the queue, when the queue is displayed, then urgent cases appear before routine cases.",
+        "Given a case is reclassified as urgent, when the queue updates, then the case moves ahead of routine cases.",
+        "Given a triage staff member opens the queue, when cases are listed, then the current ordering reflects the latest urgency categories."
+      ],
+      "nfrs": [
+        "Queue ordering must update after urgency changes."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a telehealth nurse supervisor, I want triage outcomes to be visible to staff so that routing and scheduling decisions can be reviewed consistently.",
+      "acceptance_criteria": [
+        "Given a case has been triaged, when a staff member opens the case, then the urgency category is visible.",
+        "Given a case has been routed, when a staff member opens the case, then the assigned specialty is visible.",
+        "Given a case has been scheduled, when a staff member opens the case, then the consultation status is visible."
+      ],
+      "nfrs": [
+        "Triage outcomes must be retained with the case record."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a telehealth nurse supervisor, I want scheduled consultations to be tied to the triage decision so that routing errors and manual rescheduling are reduced.",
+      "acceptance_criteria": [
+        "Given a case has an assigned specialty, when a consultation is scheduled, then the appointment is linked to that specialty assignment.",
+        "Given a scheduled consultation is reviewed, when staff inspect the case, then the original triage decision is visible with the appointment.",
+        "Given a case's triage decision changes before the appointment occurs, when the case is updated, then the linked consultation reflects the new triage outcome."
+      ],
+      "nfrs": [
+        "The schedule must preserve the connection between triage and appointment."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S02_telemedicine_intake_triage",
+        "problem": {
+          "title": "Telemedicine Intake and Triage System",
+          "problem_statement": "A telemedicine provider wants a triage system that categorizes incoming cases by urgency, routes them to the right specialty, and schedules virtual consultations while minimizing wait times.",
+          "constraints": [
+            "clinical emergencies must be redirected safely",
+            "specialist availability changes throughout the day",
+            "patients may submit incomplete symptom descriptions",
+            "regional operating hours differ"
+          ],
+          "stakeholder_notes": [
+            "triage nurses",
+            "telehealth physicians",
+            "patients",
+            "operations managers",
+            "customer support"
+          ],
+          "success_metrics": [
+            "reduce urgent-case wait time",
+            "improve routing accuracy",
+            "reduce manual rescheduling",
+            "improve patient satisfaction"
+          ],
+          "ambiguity_triggers": [
+            "what constitutes urgent versus routine",
+            "how incomplete submissions are handled",
+            "whether the system auto-books or only recommends slots"
+          ],
+          "industry": "Healthcare",
+          "difficulty": "medium",
+          "problem_type": [
+            "prioritization",
+            "scheduling",
+            "decision support"
+          ],
+          "system_context": "The provider serves patients across regions via web, mobile, and call-center intake."
+        },
+        "persona": {
+          "name": "Nadia O'Brien",
+          "description": "Telehealth nurse supervisor overseeing triage quality and staffing for a fast-growing virtual care network.",
+          "role": "Telehealth Nurse Supervisor",
+          "goals": [
+            "protect patient safety",
+            "route patients quickly",
+            "escalate serious cases reliably",
+            "avoid clinician overload"
+          ],
+          "constraints": [
+            "limited specialist capacity",
+            "evening demand spikes",
+            "variable patient input quality"
+          ],
+          "pain_points": [
+            "misrouted appointments",
+            "urgent cases hidden in vague descriptions",
+            "manual triage overload"
+          ],
+          "decision_style": "safety-first and pragmatic",
+          "biases": [
+            "skeptical of over-automation",
+            "prefers human review for edge cases"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S02_telemedicine_intake_triage\",\n  \"problem\": {\n    \"title\": \"Telemedicine Intake and Triage System\",\n    \"problem_statement\": \"A telemedicine provider wants a triage system that categorizes incoming cases by urgency, routes them to the right specialty, and schedules virtual consultations while minimizing wait times.\",\n    \"constraints\": [\n      \"clinical emergencies must be redirected safely\",\n      \"specialist availability changes throughout the day\",\n      \"patients may submit incomplete symptom descriptions\",\n      \"regional operating hours differ\"\n    ],\n    \"stakeholder_notes\": [\n      \"triage nurses\",\n      \"telehealth physicians\",\n      \"patients\",\n      \"operations managers\",\n      \"customer support\"\n    ],\n    \"success_metrics\": [\n      \"reduce urgent-case wait time\",\n      \"improve routing accuracy\",\n      \"reduce manual rescheduling\",\n      \"improve patient satisfaction\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what constitutes urgent versus routine\",\n      \"how incomplete submissions are handled\",\n      \"whether the system auto-books or only recommends slots\"\n    ],\n    \"industry\": \"Healthcare\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"prioritization\",\n      \"scheduling\",\n      \"decision support\"\n    ],\n    \"system_context\": \"The provider serves patients across regions via web, mobile, and call-center intake.\"\n  },\n  \"persona\": {\n    \"name\": \"Nadia O'Brien\",\n    \"description\": \"Telehealth nurse supervisor overseeing triage quality and staffing for a fast-growing virtual care network.\",\n    \"role\": \"Telehealth Nurse Supervisor\",\n    \"goals\": [\n      \"protect patient safety\",\n      \"route patients quickly\",\n      \"escalate serious cases reliably\",\n      \"avoid clinician overload\"\n    ],\n    \"constraints\": [\n      \"limited specialist capacity\",\n      \"evening demand spikes\",\n      \"variable patient input quality\"\n    ],\n    \"pain_points\": [\n      \"misrouted appointments\",\n      \"urgent cases hidden in vague descriptions\",\n      \"manual triage overload\"\n    ],\n    \"decision_style\": \"safety-first and pragmatic\",\n    \"biases\": [\n      \"skeptical of over-automation\",\n      \"prefers human review for edge cases\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want incoming cases to be categorized by urgency so that urgent patients can be prioritized for faster care.\",\n      \"acceptance_criteria\": [\n        \"Given a new patient case is submitted, when the triage process runs, then the case is assigned an urgency category.\",\n        \"Given a case is assigned an urgency category, when the triage result is displayed, then the urgency category is visible to triage staff.\",\n        \"Given a case is categorized as urgent, when the queue is updated, then the case appears ahead of routine cases.\"\n      ],\n      \"nfrs\": [\n        \"The urgency category must be available to triage staff before scheduling begins.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want cases with signs of clinical emergency to be redirected safely so that patients receive appropriate immediate care.\",\n      \"acceptance_criteria\": [\n        \"Given a submitted case is identified as a clinical emergency, when triage is completed, then the case is not routed to a routine virtual consultation queue.\",\n        \"Given a submitted case is identified as a clinical emergency, when the system presents the result, then it indicates that the case requires immediate safe redirection.\",\n        \"Given a clinical emergency case is redirected, when triage staff review it, then the emergency handling outcome is recorded on the case.\"\n      ],\n      \"nfrs\": [\n        \"Emergency handling must prioritize patient safety over automated scheduling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want incoming cases to be routed to the right specialty so that patients are connected with the most appropriate telehealth physician.\",\n      \"acceptance_criteria\": [\n        \"Given a case has been triaged, when specialty routing is determined, then the case is assigned to one specialty or specialty queue.\",\n        \"Given a case is assigned to a specialty, when triage staff review the result, then the assigned specialty is visible.\",\n        \"Given a case is routed to a specialty, when the consultation is prepared, then the routing decision is retained with the case.\"\n      ],\n      \"nfrs\": [\n        \"Routing results must be available for review by triage staff.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want the system to consider specialist availability when scheduling virtual consultations so that patients are offered times that can actually be staffed.\",\n      \"acceptance_criteria\": [\n        \"Given a specialist is unavailable at a requested time, when scheduling is attempted, then that time is not offered as a confirmed consultation slot.\",\n        \"Given specialist availability changes during the day, when the schedule is refreshed, then available consultation slots reflect the current availability.\",\n        \"Given a consultation is scheduled, when the assignment is saved, then the selected specialist and slot are linked to the case.\"\n      ],\n      \"nfrs\": [\n        \"Scheduling must use current specialist availability rather than stale availability.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want the system to account for regional operating hours when proposing consultation times so that patients are scheduled only within permitted hours.\",\n      \"acceptance_criteria\": [\n        \"Given a patient belongs to a region with defined operating hours, when consultation times are proposed, then only times within that region's operating hours are shown.\",\n        \"Given a proposed time falls outside regional operating hours, when scheduling is attempted, then the time is not selectable as a valid option.\",\n        \"Given a case is scheduled, when the appointment is saved, then the regional operating hours used for the decision are associated with the case.\"\n      ],\n      \"nfrs\": [\n        \"Regional operating hours must be applied during scheduling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want incomplete symptom descriptions to be flagged for review so that vague submissions do not bypass human triage.\",\n      \"acceptance_criteria\": [\n        \"Given a patient submits incomplete symptom information, when the case is triaged, then the case is flagged as incomplete.\",\n        \"Given a case is flagged as incomplete, when triage staff view the case, then the missing or unclear symptom information is visible.\",\n        \"Given an incomplete case is reviewed, when triage staff update the case, then the completeness flag can be cleared after the required information is added.\"\n      ],\n      \"nfrs\": [\n        \"Incomplete submissions must remain visible to triage staff for human review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want edge cases to be routed for human review so that skeptical oversight is preserved for uncertain triage decisions.\",\n      \"acceptance_criteria\": [\n        \"Given a case cannot be confidently categorized by the triage process, when triage is completed, then the case is marked for human review.\",\n        \"Given a case is marked for human review, when triage staff open the case, then the case shows that automation did not finalize the decision.\",\n        \"Given a reviewed case has been manually resolved, when the final triage outcome is saved, then the human decision replaces the pending review status.\"\n      ],\n      \"nfrs\": [\n        \"The system must support manual review for uncertain cases.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want urgent cases to appear ahead of routine cases in the intake queue so that wait time for urgent patients is reduced.\",\n      \"acceptance_criteria\": [\n        \"Given both urgent and routine cases exist in the queue, when the queue is displayed, then urgent cases appear before routine cases.\",\n        \"Given a case is reclassified as urgent, when the queue updates, then the case moves ahead of routine cases.\",\n        \"Given a triage staff member opens the queue, when cases are listed, then the current ordering reflects the latest urgency categories.\"\n      ],\n      \"nfrs\": [\n        \"Queue ordering must update after urgency changes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want triage outcomes to be visible to staff so that routing and scheduling decisions can be reviewed consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a case has been triaged, when a staff member opens the case, then the urgency category is visible.\",\n        \"Given a case has been routed, when a staff member opens the case, then the assigned specialty is visible.\",\n        \"Given a case has been scheduled, when a staff member opens the case, then the consultation status is visible.\"\n      ],\n      \"nfrs\": [\n        \"Triage outcomes must be retained with the case record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want scheduled consultations to be tied to the triage decision so that routing errors and manual rescheduling are reduced.\",\n      \"acceptance_criteria\": [\n        \"Given a case has an assigned specialty, when a consultation is scheduled, then the appointment is linked to that specialty assignment.\",\n        \"Given a scheduled consultation is reviewed, when staff inspect the case, then the original triage decision is visible with the appointment.\",\n        \"Given a case's triage decision changes before the appointment occurs, when the case is updated, then the linked consultation reflects the new triage outcome.\"\n      ],\n      \"nfrs\": [\n        \"The schedule must preserve the connection between triage and appointment.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want incoming cases to be categorized by urgency so that urgent patients can be prioritized for faster care.\",\n      \"acceptance_criteria\": [\n        \"Given a new patient case is submitted, when the triage process runs, then the case is assigned an urgency category.\",\n        \"Given a case is assigned an urgency category, when the triage result is displayed, then the urgency category is visible to triage staff.\",\n        \"Given a case is categorized as urgent, when the queue is updated, then the case appears ahead of routine cases.\"\n      ],\n      \"nfrs\": [\n        \"The urgency category must be available to triage staff before scheduling begins.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want cases with signs of clinical emergency to be redirected safely so that patients receive appropriate immediate care.\",\n      \"acceptance_criteria\": [\n        \"Given a submitted case is identified as a clinical emergency, when triage is completed, then the case is not routed to a routine virtual consultation queue.\",\n        \"Given a submitted case is identified as a clinical emergency, when the system presents the result, then it indicates that the case requires immediate safe redirection.\",\n        \"Given a clinical emergency case is redirected, when triage staff review it, then the emergency handling outcome is recorded on the case.\"\n      ],\n      \"nfrs\": [\n        \"Emergency handling must prioritize patient safety over automated scheduling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want incoming cases to be routed to the right specialty so that patients are connected with the most appropriate telehealth physician.\",\n      \"acceptance_criteria\": [\n        \"Given a case has been triaged, when specialty routing is determined, then the case is assigned to one specialty or specialty queue.\",\n        \"Given a case is assigned to a specialty, when triage staff review the result, then the assigned specialty is visible.\",\n        \"Given a case is routed to a specialty, when the consultation is prepared, then the routing decision is retained with the case.\"\n      ],\n      \"nfrs\": [\n        \"Routing results must be available for review by triage staff.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want the system to consider specialist availability when scheduling virtual consultations so that patients are offered times that can actually be staffed.\",\n      \"acceptance_criteria\": [\n        \"Given a specialist is unavailable at a requested time, when scheduling is attempted, then that time is not offered as a confirmed consultation slot.\",\n        \"Given specialist availability changes during the day, when the schedule is refreshed, then available consultation slots reflect the current availability.\",\n        \"Given a consultation is scheduled, when the assignment is saved, then the selected specialist and slot are linked to the case.\"\n      ],\n      \"nfrs\": [\n        \"Scheduling must use current specialist availability rather than stale availability.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want the system to account for regional operating hours when proposing consultation times so that patients are scheduled only within permitted hours.\",\n      \"acceptance_criteria\": [\n        \"Given a patient belongs to a region with defined operating hours, when consultation times are proposed, then only times within that region's operating hours are shown.\",\n        \"Given a proposed time falls outside regional operating hours, when scheduling is attempted, then the time is not selectable as a valid option.\",\n        \"Given a case is scheduled, when the appointment is saved, then the regional operating hours used for the decision are associated with the case.\"\n      ],\n      \"nfrs\": [\n        \"Regional operating hours must be applied during scheduling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want incomplete symptom descriptions to be flagged for review so that vague submissions do not bypass human triage.\",\n      \"acceptance_criteria\": [\n        \"Given a patient submits incomplete symptom information, when the case is triaged, then the case is flagged as incomplete.\",\n        \"Given a case is flagged as incomplete, when triage staff view the case, then the missing or unclear symptom information is visible.\",\n        \"Given an incomplete case is reviewed, when triage staff update the case, then the completeness flag can be cleared after the required information is added.\"\n      ],\n      \"nfrs\": [\n        \"Incomplete submissions must remain visible to triage staff for human review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want edge cases to be routed for human review so that skeptical oversight is preserved for uncertain triage decisions.\",\n      \"acceptance_criteria\": [\n        \"Given a case cannot be confidently categorized by the triage process, when triage is completed, then the case is marked for human review.\",\n        \"Given a case is marked for human review, when triage staff open the case, then the case shows that automation did not finalize the decision.\",\n        \"Given a reviewed case has been manually resolved, when the final triage outcome is saved, then the human decision replaces the pending review status.\"\n      ],\n      \"nfrs\": [\n        \"The system must support manual review for uncertain cases.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want urgent cases to appear ahead of routine cases in the intake queue so that wait time for urgent patients is reduced.\",\n      \"acceptance_criteria\": [\n        \"Given both urgent and routine cases exist in the queue, when the queue is displayed, then urgent cases appear before routine cases.\",\n        \"Given a case is reclassified as urgent, when the queue updates, then the case moves ahead of routine cases.\",\n        \"Given a triage staff member opens the queue, when cases are listed, then the current ordering reflects the latest urgency categories.\"\n      ],\n      \"nfrs\": [\n        \"Queue ordering must update after urgency changes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want triage outcomes to be visible to staff so that routing and scheduling decisions can be reviewed consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a case has been triaged, when a staff member opens the case, then the urgency category is visible.\",\n        \"Given a case has been routed, when a staff member opens the case, then the assigned specialty is visible.\",\n        \"Given a case has been scheduled, when a staff member opens the case, then the consultation status is visible.\"\n      ],\n      \"nfrs\": [\n        \"Triage outcomes must be retained with the case record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want scheduled consultations to be tied to the triage decision so that routing errors and manual rescheduling are reduced.\",\n      \"acceptance_criteria\": [\n        \"Given a case has an assigned specialty, when a consultation is scheduled, then the appointment is linked to that specialty assignment.\",\n        \"Given a scheduled consultation is reviewed, when staff inspect the case, then the original triage decision is visible with the appointment.\",\n        \"Given a case's triage decision changes before the appointment occurs, when the case is updated, then the linked consultation reflects the new triage outcome.\"\n      ],\n      \"nfrs\": [\n        \"The schedule must preserve the connection between triage and appointment.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want incoming cases to be categorized by urgency so that urgent patients can be prioritized for faster care.\",\n      \"acceptance_criteria\": [\n        \"Given a new patient case is submitted, when the triage process runs, then the case is assigned an urgency category.\",\n        \"Given a case is assigned an urgency category, when the triage result is displayed, then the urgency category is visible to triage staff.\",\n        \"Given a case is categorized as urgent, when the queue is updated, then the case appears ahead of routine cases.\"\n      ],\n      \"nfrs\": [\n        \"The urgency category must be available to triage staff before scheduling begins.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a telehealth nurse supervisor, I want cases with signs of clinical emergency to be redirected safely so that patients receive appropriate immediate care.\",\n      \"acceptance_criteria\": [\n        \"Given a submitted case i",
+      "usage": {
+        "prompt_tokens": 912,
+        "completion_tokens": 1563,
+        "total_tokens": 2475
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5672,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 912,
+    "completion_tokens": 1563,
+    "total_tokens": 2475,
+    "latency_ms": 5672
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Quantitative"
+        ],
+        "rationale": "The condition for what constitutes 'urgency' and the quantitative thresholds or rules for categorization are missing, leading to divergent implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Action",
+          "Scope"
+        ],
+        "rationale": "The condition for a 'clinical emergency' is vague, and the action/scope of 'redirected safely' does not specify where or how the redirection occurs (e.g., 911, ER instructions).",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Referential"
+        ],
+        "rationale": "The condition for routing and the reference to 'right specialty' lack specific business rules, mapping logic, or a defined list of specialties.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Action",
+          "Scope"
+        ],
+        "rationale": "The action of 'scheduling' is ambiguous regarding whether it is automated or manual, and the scope of 'specialist availability' lacks integration details.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Minor ambiguity regarding the scope of 'regions' and the specific logic for how a patient is mapped to one.",
+        "overall": 3
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Quantitative"
+        ],
+        "rationale": "The condition for what makes a description 'incomplete' or 'vague' lacks measurable thresholds, required fields, or NLP rules.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Quantitative"
+        ],
+        "rationale": "The condition for an 'edge case' and the quantitative threshold for 'confidently categorized' are missing.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Action"
+        ],
+        "rationale": "Minor ambiguity in the action of 'appear ahead' regarding secondary sorting criteria (e.g., sorting by wait time within the urgent category).",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Minor ambiguity regarding the scope of 'triage outcomes' and which specific staff roles have access to view them.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Action"
+        ],
+        "rationale": "Minor ambiguity in how the system 'reflects the new triage outcome' if a scheduled appointment is no longer valid for the new specialty.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: categorizing by urgency."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details and extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Expresses a clear feature with real user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem of prioritization without dictating the technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The definition of 'urgency' and the rules for categorization are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the specific clinical rules and data required for urgency categorization."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The condition for what constitutes 'urgency' and the quantitative thresholds or rules for categorization are missing, leading to divergent implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Conditions are mostly independent, though AC3 overlaps with queue sorting logic."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test urgency assignment without defined business rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The assigned category and queue order are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual urgency categories and the logic used to assign them."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Reasonable separation of assignment, display, and sorting behaviors."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: redirecting clinical emergencies."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides critical safety value for the user."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for safe redirection rather than how it is built."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Signs of clinical emergency' and 'redirected safely' lack specific definitions and targets."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the clinical criteria for emergencies and the technical destination for safe redirection."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Action",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The condition for a 'clinical emergency' is vague, and the action/scope of 'redirected safely' does not specify where or how the redirection occurs (e.g., 911, ER instructions)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Distinct outcomes: routing prevention, UI indication, and audit logging."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test emergency identification or safe redirection without concrete definitions."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "UI indication and recorded outcomes are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual mechanism, rules, and destination for safe redirection."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Appropriate separation of concerns across the ACs."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: specialty routing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature providing routing value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the routing need without dictating the algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The logic for determining the 'right specialty' is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Routing logic and specialty data entities are undefined, making estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The condition for routing and the reference to 'right specialty' lack specific business rules, mapping logic, or a defined list of specialties."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 and AC3 merely display and save the result of the action in AC1."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot verify if a case is routed to the 'right' specialty without mapping rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Assigned specialty is visible and retained."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely misses the rules for how specialties are determined."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Fragmented: assigning, displaying, and retaining are parts of the same routing action."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: availability-based scheduling."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by preventing unstaffed appointments."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the scheduling problem."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Unclear if the system auto-books slots or only recommends them based on availability."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on integration with specialist scheduling systems to estimate accurately."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Action",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The action of 'scheduling' is ambiguous regarding whether it is automated or manual, and the scope of 'specialist availability' lacks integration details."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Distinct conditions for unavailability, dynamic updates, and saving."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, though dependent on external availability data."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Slots and linked assignments are visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not clarify the booking mechanism versus recommendation."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Good separation of availability filtering, refreshing, and saving."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: regional operating hours."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by enforcing regional constraints."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the constraint problem."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity around how regions are defined and mapped to patients."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, assuming regional data mapping is available."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Minor ambiguity regarding the scope of 'regions' and the specific logic for how a patient is mapped to one."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 represent the exact same constraint from different angles (showing valid vs hiding invalid)."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once regional mapping is defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Proposed times and saved hours are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the requirement well."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC2 artificially fragment the single rule of filtering by operating hours."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: flagging incomplete descriptions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by preventing poor data from bypassing triage."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the data quality problem."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The criteria for 'incomplete symptom descriptions' and 'vague submissions' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the complexity of detecting incomplete or vague text without specific rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The condition for what makes a description 'incomplete' or 'vague' lacks measurable thresholds, required fields, or NLP rules."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Flagging, viewing, and clearing are distinct steps."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test if a case should be flagged without completeness criteria."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Flags and missing info are visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define how the system identifies missing or unclear information."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Logical progression of the review workflow."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: routing edge cases for human review."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides safety value by preserving human oversight."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the oversight problem."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Edge cases' and 'cannot be confidently categorized' lack specific thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Undefined confidence thresholds and routing logic for human review make estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The condition for an 'edge case' and the quantitative threshold for 'confidently categorized' are missing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Marking, displaying, and resolving are distinct actions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test the fallback mechanism without knowing the confidence threshold."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Review status and final decisions are visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the definition of automation confidence levels."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Good separation of the manual review lifecycle."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: queue sorting."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for wait time reduction."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the sorting problem."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though secondary sorting criteria (e.g., wait time within urgent cases) is not specified."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Sorting logic is straightforward assuming urgency categories are provided."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Action"
+            ],
+            "ambiguity_explanation": "Minor ambiguity in the action of 'appear ahead' regarding secondary sorting criteria (e.g., sorting by wait time within the urgent category)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "All three ACs describe the exact same sorting behavior in slightly different words."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable sorting order."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Queue order is highly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the sorting requirement."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Highly fragmented; one sorting rule is split into three redundant clauses."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles visibility of urgency, specialty, and consultation status, which represent separate lifecycle phases."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for staff review."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the visibility problem."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear what needs to be visible, though role access is slightly vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Straightforward UI updates."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Minor ambiguity regarding the scope of 'triage outcomes' and which specific staff roles have access to view them."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC addresses a distinct data attribute."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Presence of data on UI is easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Explicitly about UI visibility."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the bundled attributes well."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Appropriate mapping to the bundled attributes."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: linking scheduling to triage decisions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by reducing routing errors."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the data relationship problem."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear relationship between triage and scheduling."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Data linking is estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Action"
+            ],
+            "ambiguity_explanation": "Minor ambiguity in how the system 'reflects the new triage outcome' if a scheduled appointment is no longer valid for the new specialty."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Linking, viewing, and updating are distinct behaviors."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable data relationships."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Links and updates are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the linking lifecycle."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Good separation of creation, read, and update scenarios."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 1 and Story 8 overlap significantly on queue ordering, creating redundancy and potential conflict in implementation."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 8 is largely a duplicate of Story 1's third AC. Story 9 duplicates visibility requirements already present in Stories 1, 3, and 4."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist: Story 8 depends on Story 1's urgency categories; Story 10 depends on Story 3's routing and Story 4's scheduling."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist: the actual business rules for urgency, clinical emergencies, routing logic, and completeness checks are entirely missing."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,1472 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S28_fitness_goal_tracking",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:49:10.979188+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S28_fitness_goal_tracking",
+    "problem": {
+      "title": "Fitness Goal Tracking and Motivation Feature",
+      "problem_statement": "A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.",
+      "constraints": [
+        "motivation patterns differ greatly",
+        "notifications can feel intrusive",
+        "goal difficulty affects retention",
+        "mobile interaction must remain simple"
+      ],
+      "stakeholder_notes": [
+        "users",
+        "product team",
+        "growth team",
+        "support"
+      ],
+      "extra": {
+        "industry": "Consumer Apps",
+        "difficulty": "low",
+        "problem_type": [
+          "engagement",
+          "personalization",
+          "nudging"
+        ],
+        "system_context": "The app helps users log workouts, set targets, and maintain healthy habits over time.",
+        "success_metrics": [
+          "higher weekly engagement",
+          "better goal completion",
+          "improved retention",
+          "positive user sentiment"
+        ],
+        "ambiguity_triggers": [
+          "what should trigger adaptive goal adjustment",
+          "what tone reminders should use",
+          "how much personalization is too much"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P28",
+      "name": "Hannah Clarke",
+      "description": "Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.",
+      "goals": [
+        "build habit consistency",
+        "keep motivation positive",
+        "improve retention",
+        "maintain low-friction UX"
+      ],
+      "constraints": [
+        "limited notification budget",
+        "broad user diversity",
+        "simple mobile UX requirements"
+      ],
+      "domain_context": {
+        "role": "Consumer Fitness Product Manager",
+        "decision_style": "behavioral and empathy-driven",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers supportive language",
+          "values small wins and streaks"
+        ],
+        "pain_points": [
+          "users dropping off",
+          "one-size-fits-all goals",
+          "notification fatigue"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.",
+      "acceptance_criteria": [
+        "Given I have set a fitness goal, when I open the goal progress view, then I see my current progress toward that goal.",
+        "Given I have logged workouts, when the progress view loads, then it reflects the logged workouts in the progress calculation.",
+        "Given I have no logged workouts for a goal, when I open the progress view, then I see the goal and an initial progress state."
+      ],
+      "nfrs": [
+        "The progress view must be simple to access on mobile."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.",
+      "acceptance_criteria": [
+        "Given I am creating a new goal, when I enter a target and save it, then the goal is created and available for tracking.",
+        "Given I am editing an existing goal, when I change the target and save it, then the updated target is used for future progress tracking.",
+        "Given I have not saved the goal, when I leave the goal setup flow, then the goal is not created."
+      ],
+      "nfrs": [
+        "Goal setup must remain low-friction on mobile."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want my goal target to adapt when the app determines it is no longer appropriate so that my goal stays realistic over time.",
+      "acceptance_criteria": [
+        "Given my activity pattern has changed and the app determines the goal is no longer appropriate, when the app adjusts the goal target, then the goal target is updated.",
+        "Given a goal target is adjusted, when I view the goal, then I can see the updated target value.",
+        "Given a goal target is adjusted, when the change is presented, then it is shown as an adjustment to my existing goal rather than as a new goal."
+      ],
+      "nfrs": [
+        "Adaptive changes must avoid creating pressure or guilt."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.",
+      "acceptance_criteria": [
+        "Given I have an active goal, when the app sends a reminder, then the reminder references my goal.",
+        "Given a reminder is shown, when I read it, then the message uses supportive language.",
+        "Given I am not due for a reminder, when I use the app, then no goal reminder is shown."
+      ],
+      "nfrs": [
+        "Notifications must avoid feeling intrusive."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.",
+      "acceptance_criteria": [
+        "Given I am viewing reminder settings, when I disable goal reminders, then the app stops sending those reminders.",
+        "Given I am viewing reminder settings, when I change reminder preferences, then the app saves my updated choice.",
+        "Given I have disabled goal reminders, when the app evaluates reminders, then it does not show goal reminders to me."
+      ],
+      "nfrs": [
+        "Reminder controls must be simple to use on mobile."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.",
+      "acceptance_criteria": [
+        "Given I have completed part of my goal, when I view my progress, then I see the completed portion highlighted.",
+        "Given I have reached a milestone on my goal, when I open the goal view, then the milestone is shown as completed.",
+        "Given I have not made progress recently, when I view the goal, then the app still shows my existing progress without negative messaging."
+      ],
+      "nfrs": [
+        "Motivational messaging must remain positive and supportive."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.",
+      "acceptance_criteria": [
+        "Given I have logged workouts on consecutive days, when I view my profile or goal progress, then I see my current streak.",
+        "Given I miss a day with no logged workout, when the streak updates, then the streak value changes accordingly.",
+        "Given I have just started using the app, when I have only one logged workout, then the streak is shown from that workout."
+      ],
+      "nfrs": [
+        "Streak display must be easy to understand on mobile."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.",
+      "acceptance_criteria": [
+        "Given I am on the workout logging flow, when I save a workout, then it is recorded against my fitness goals.",
+        "Given I save a workout, when I return to my goal progress view, then the progress reflects the new workout.",
+        "Given I cancel workout logging, when I exit the flow, then no workout is added to my goal progress."
+      ],
+      "nfrs": [
+        "Workout logging must remain low-friction on mobile."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.",
+      "acceptance_criteria": [
+        "Given my goal target has been adjusted, when I view the goal details, then I see that the target was updated.",
+        "Given my goal target has been adjusted, when I view the goal details, then I can see the updated target value.",
+        "Given my goal target has been adjusted, when I view the goal details, then the adjustment is presented in a way that does not blame me."
+      ],
+      "nfrs": [
+        "Goal explanations must use empathetic language."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.",
+      "acceptance_criteria": [
+        "Given I have workout activity in the current week, when I open my weekly summary, then I see a summary of that week’s progress.",
+        "Given I have no workout activity in the current week, when I open my weekly summary, then I see that no activity has been logged for the week.",
+        "Given I log a new workout, when the weekly summary refreshes, then the new workout is reflected in the summary."
+      ],
+      "nfrs": [
+        "Weekly summary should support higher weekly engagement without increasing complexity."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S28_fitness_goal_tracking",
+        "problem": {
+          "title": "Fitness Goal Tracking and Motivation Feature",
+          "problem_statement": "A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.",
+          "constraints": [
+            "motivation patterns differ greatly",
+            "notifications can feel intrusive",
+            "goal difficulty affects retention",
+            "mobile interaction must remain simple"
+          ],
+          "stakeholder_notes": [
+            "users",
+            "product team",
+            "growth team",
+            "support"
+          ],
+          "success_metrics": [
+            "higher weekly engagement",
+            "better goal completion",
+            "improved retention",
+            "positive user sentiment"
+          ],
+          "ambiguity_triggers": [
+            "what should trigger adaptive goal adjustment",
+            "what tone reminders should use",
+            "how much personalization is too much"
+          ],
+          "industry": "Consumer Apps",
+          "difficulty": "low",
+          "problem_type": [
+            "engagement",
+            "personalization",
+            "nudging"
+          ],
+          "system_context": "The app helps users log workouts, set targets, and maintain healthy habits over time."
+        },
+        "persona": {
+          "name": "Hannah Clarke",
+          "description": "Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.",
+          "role": "Consumer Fitness Product Manager",
+          "goals": [
+            "build habit consistency",
+            "keep motivation positive",
+            "improve retention",
+            "maintain low-friction UX"
+          ],
+          "constraints": [
+            "limited notification budget",
+            "broad user diversity",
+            "simple mobile UX requirements"
+          ],
+          "pain_points": [
+            "users dropping off",
+            "one-size-fits-all goals",
+            "notification fatigue"
+          ],
+          "decision_style": "behavioral and empathy-driven",
+          "biases": [
+            "prefers supportive language",
+            "values small wins and streaks"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S28_fitness_goal_tracking\",\n  \"problem\": {\n    \"title\": \"Fitness Goal Tracking and Motivation Feature\",\n    \"problem_statement\": \"A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.\",\n    \"constraints\": [\n      \"motivation patterns differ greatly\",\n      \"notifications can feel intrusive\",\n      \"goal difficulty affects retention\",\n      \"mobile interaction must remain simple\"\n    ],\n    \"stakeholder_notes\": [\n      \"users\",\n      \"product team\",\n      \"growth team\",\n      \"support\"\n    ],\n    \"success_metrics\": [\n      \"higher weekly engagement\",\n      \"better goal completion\",\n      \"improved retention\",\n      \"positive user sentiment\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what should trigger adaptive goal adjustment\",\n      \"what tone reminders should use\",\n      \"how much personalization is too much\"\n    ],\n    \"industry\": \"Consumer Apps\",\n    \"difficulty\": \"low\",\n    \"problem_type\": [\n      \"engagement\",\n      \"personalization\",\n      \"nudging\"\n    ],\n    \"system_context\": \"The app helps users log workouts, set targets, and maintain healthy habits over time.\"\n  },\n  \"persona\": {\n    \"name\": \"Hannah Clarke\",\n    \"description\": \"Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.\",\n    \"role\": \"Consumer Fitness Product Manager\",\n    \"goals\": [\n      \"build habit consistency\",\n      \"keep motivation positive\",\n      \"improve retention\",\n      \"maintain low-friction UX\"\n    ],\n    \"constraints\": [\n      \"limited notification budget\",\n      \"broad user diversity\",\n      \"simple mobile UX requirements\"\n    ],\n    \"pain_points\": [\n      \"users dropping off\",\n      \"one-size-fits-all goals\",\n      \"notification fatigue\"\n    ],\n    \"decision_style\": \"behavioral and empathy-driven\",\n    \"biases\": [\n      \"prefers supportive language\",\n      \"values small wins and streaks\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\"acceptance_criteria\":[\"Given I have set a fitness goal, When I open the goal progress view, Then I see my current progress toward that goal.\",\"Given I have logged workouts, When the progress view loads, Then it reflects the logged workouts in the progress calculation.\",\"Given I have no logged workouts for a goal, When I open the progress view, Then I see the goal and an initial progress state.\"],\"nfrs\":[\"The progress view must be simple to access on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\"acceptance_criteria\":[\"Given I am creating a new goal, When I enter a target and save it, Then the goal is created and available for tracking.\",\"Given I am editing an existing goal, When I change the target and save it, Then the updated target is used for future progress tracking.\",\"Given I have not saved the goal, When I leave the goal setup flow, Then the goal is not created.\"],\"nfrs\":[\"Goal setup must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want my goal target to adapt when appropriate so that my goal stays realistic over time.\",\"acceptance_criteria\":[\"Given my activity pattern has changed, When the app determines the goal is no longer appropriate, Then the goal target is adjusted.\",\"Given a goal target is adjusted, When I view the goal, Then I can see the updated target value.\",\"Given a goal target is adjusted, When the change is presented, Then it is shown as an adjustment to my existing goal rather than as a new goal.\"],\"nfrs\":[\"Adaptive changes must avoid creating pressure or guilt.\"]},{\"user_story\":\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\",\"acceptance_criteria\":[\"Given I have an active goal, When the app sends a reminder, Then the reminder references my goal.\",\"Given a reminder is shown, When I read it, Then the message uses supportive language.\",\"Given I am not due for a reminder, When I use the app, Then no goal reminder is shown.\"],\"nfrs\":[\"Notifications must avoid feeling intrusive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\",\"acceptance_criteria\":[\"Given I am viewing reminder settings, When I disable goal reminders, Then the app stops sending those reminders.\",\"Given I am viewing reminder settings, When I change reminder preferences, Then the app saves my updated choice.\",\"Given I have disabled goal reminders, When the app evaluates reminders, Then it does not show goal reminders to me.\"],\"nfrs\":[\"Reminder controls must be simple to use on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\",\"acceptance_criteria\":[\"Given I have completed part of my goal, When I view my progress, Then I see the completed portion highlighted.\",\"Given I have reached a milestone on my goal, When I open the goal view, Then the milestone is shown as completed.\",\"Given I have not made progress recently, When I view the goal, Then the app still shows my existing progress without negative messaging.\"],\"nfrs\":[\"Motivational messaging must remain positive and supportive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\",\"acceptance_criteria\":[\"Given I have logged workouts on consecutive days, When I view my profile or goal progress, Then I see my current streak.\",\"Given I miss a day with no logged workout, When the streak updates, Then the streak value changes accordingly.\",\"Given I have just started using the app, When I have only one logged workout, Then the streak is shown from that workout.\"],\"nfrs\":[\"Streak display must be easy to understand on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\",\"acceptance_criteria\":[\"Given I am on the workout logging flow, When I save a workout, Then it is recorded against my fitness goals.\",\"Given I save a workout, When I return to my goal progress view, Then the progress reflects the new workout.\",\"Given I cancel workout logging, When I exit the flow, Then no workout is added to my goal progress.\"],\"nfrs\":[\"Workout logging must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\",\"acceptance_criteria\":[\"Given my goal target has been adjusted, When I view the goal details, Then I see that the target was updated.\",\"Given my goal target has been adjusted, When I view the goal details, Then I can see the updated target value.\",\"Given my goal target has been adjusted, When I view the goal details, Then the adjustment is presented in a way that does not blame me.\"],\"nfrs\":[\"Goal explanations must use empathetic language.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\",\"acceptance_criteria\":[\"Given I have workout activity in the current week, When I open my weekly summary, Then I see a summary of that week’s progress.\",\"Given I have no workout activity in the current week, When I open my weekly summary, Then I see that no activity has been logged for the week.\",\"Given I log a new workout, When the weekly summary refreshes, Then the new workout is reflected in the summary.\"],\"nfrs\":[\"Weekly summary should support higher weekly engagement without increasing complexity.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\"acceptance_criteria\":[\"Given I have set a fitness goal, When I open the goal progress view, Then I see my current progress toward that goal.\",\"Given I have logged workouts, When the progress view loads, Then it reflects the logged workouts in the progress calculation.\",\"Given I have no logged workouts for a goal, When I open the progress view, Then I see the goal and an initial progress state.\"],\"nfrs\":[\"The progress view must be simple to access on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\"acceptance_criteria\":[\"Given I am creating a new goal, When I enter a target and save it, Then the goal is created and available for tracking.\",\"Given I am editing an existing goal, When I change the target and save it, Then the updated target is used for future progress tracking.\",\"Given I have not saved the goal, When I leave the goal setup flow, Then the goal is not created.\"],\"nfrs\":[\"Goal setup must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want my goal target to adapt when appropriate so that my goal stays realistic over time.\",\"acceptance_criteria\":[\"Given my activity pattern has changed, When the app determines the goal is no longer appropriate, Then the goal target is adjusted.\",\"Given a goal target is adjusted, When I view the goal, Then I can see the updated target value.\",\"Given a goal target is adjusted, When the change is presented, Then it is shown as an adjustment to my existing goal rather than as a new goal.\"],\"nfrs\":[\"Adaptive changes must avoid creating pressure or guilt.\"]},{\"user_story\":\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\",\"acceptance_criteria\":[\"Given I have an active goal, When the app sends a reminder, Then the reminder references my goal.\",\"Given a reminder is shown, When I read it, Then the message uses supportive language.\",\"Given I am not due for a reminder, When I use the app, Then no goal reminder is shown.\"],\"nfrs\":[\"Notifications must avoid feeling intrusive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\",\"acceptance_criteria\":[\"Given I am viewing reminder settings, When I disable goal reminders, Then the app stops sending those reminders.\",\"Given I am viewing reminder settings, When I change reminder preferences, Then the app saves my updated choice.\",\"Given I have disabled goal reminders, When the app evaluates reminders, Then it does not show goal reminders to me.\"],\"nfrs\":[\"Reminder controls must be simple to use on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\",\"acceptance_criteria\":[\"Given I have completed part of my goal, When I view my progress, Then I see the completed portion highlighted.\",\"Given I have reached a milestone on my goal, When I open the goal view, Then the milestone is shown as completed.\",\"Given I have not made progress recently, When I view the goal, Then the app still shows my existing progress without negative messaging.\"],\"nfrs\":[\"Motivational messaging must remain positive and supportive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\",\"acceptance_criteria\":[\"Given I have logged workouts on consecutive days, When I view my profile or goal progress, Then I see my current streak.\",\"Given I miss a day with no logged workout, When the streak updates, Then the streak value changes accordingly.\",\"Given I have just started using the app, When I have only one logged workout, Then the streak is shown from that workout.\"],\"nfrs\":[\"Streak display must be easy to understand on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\",\"acceptance_criteria\":[\"Given I am on the workout logging flow, When I save a workout, Then it is recorded against my fitness goals.\",\"Given I save a workout, When I return to my goal progress view, Then the progress reflects the new workout.\",\"Given I cancel workout logging, When I exit the flow, Then no workout is added to my goal progress.\"],\"nfrs\":[\"Workout logging must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\",\"acceptance_criteria\":[\"Given my goal target has been adjusted, When I view the goal details, Then I see that the target was updated.\",\"Given my goal target has been adjusted, When I view the goal details, Then I can see the updated target value.\",\"Given my goal target has been adjusted, When I view the goal details, Then the adjustment is presented in a way that does not blame me.\"],\"nfrs\":[\"Goal explanations must use empathetic language.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\",\"acceptance_criteria\":[\"Given I have workout activity in the current week, When I open my weekly summary, Then I see a summary of that week’s progress.\",\"Given I have no workout activity in the current week, When I open my weekly summary, Then I see that no activity has been logged for the week.\",\"Given I log a new workout, When the weekly summary refreshes, Then the new workout is reflected in the summary.\"],\"nfrs\":[\"Weekly summary should support higher weekly engagement without increasing complexity.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\"acceptance_criteria\":[\"Given I have set a fitness goal, When I open the goal progress view, Then I see my current progress toward that goal.\",\"Given I have logged workouts, When the progress view loads, Then it reflects the logged workouts in the progress calculation.\",\"Given I have no logged workouts for a goal, When I open the progress view, Then I see the goal and an initial progress state.\"],\"nfrs\":[\"The progress view must be simple to access on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\"acceptance_criteria\":[\"Given I am creating a new goal, When I enter a target and save it, Then the goal is created and available for tracking.\",\"Given I am editing an existing goal, When I change the target and save it, Then the updated target is used for ",
+      "usage": {
+        "prompt_tokens": 875,
+        "completion_tokens": 1238,
+        "total_tokens": 2113
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5397,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S28_fitness_goal_tracking",
+        "problem": {
+          "title": "Fitness Goal Tracking and Motivation Feature",
+          "problem_statement": "A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.",
+          "constraints": [
+            "motivation patterns differ greatly",
+            "notifications can feel intrusive",
+            "goal difficulty affects retention",
+            "mobile interaction must remain simple"
+          ],
+          "stakeholder_notes": [
+            "users",
+            "product team",
+            "growth team",
+            "support"
+          ],
+          "success_metrics": [
+            "higher weekly engagement",
+            "better goal completion",
+            "improved retention",
+            "positive user sentiment"
+          ],
+          "ambiguity_triggers": [
+            "what should trigger adaptive goal adjustment",
+            "what tone reminders should use",
+            "how much personalization is too much"
+          ],
+          "industry": "Consumer Apps",
+          "difficulty": "low",
+          "problem_type": [
+            "engagement",
+            "personalization",
+            "nudging"
+          ],
+          "system_context": "The app helps users log workouts, set targets, and maintain healthy habits over time."
+        },
+        "persona": {
+          "name": "Hannah Clarke",
+          "description": "Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.",
+          "role": "Consumer Fitness Product Manager",
+          "goals": [
+            "build habit consistency",
+            "keep motivation positive",
+            "improve retention",
+            "maintain low-friction UX"
+          ],
+          "constraints": [
+            "limited notification budget",
+            "broad user diversity",
+            "simple mobile UX requirements"
+          ],
+          "pain_points": [
+            "users dropping off",
+            "one-size-fits-all goals",
+            "notification fatigue"
+          ],
+          "decision_style": "behavioral and empathy-driven",
+          "biases": [
+            "prefers supportive language",
+            "values small wins and streaks"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\"stories\":[{\"user_story\":\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\"acceptance_criteria\":[\"Given I have set a fitness goal, When I open the goal progress view, Then I see my current progress toward that goal.\",\"Given I have logged workouts, When the progress view loads, Then it reflects the logged workouts in the progress calculation.\",\"Given I have no logged workouts for a goal, When I open the progress view, Then I see the goal and an initial progress state.\"],\"nfrs\":[\"The progress view must be simple to access on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\"acceptance_criteria\":[\"Given I am creating a new goal, When I enter a target and save it, Then the goal is created and available for tracking.\",\"Given I am editing an existing goal, When I change the target and save it, Then the updated target is used for future progress tracking.\",\"Given I have not saved the goal, When I leave the goal setup flow, Then the goal is not created.\"],\"nfrs\":[\"Goal setup must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want my goal target to adapt when appropriate so that my goal stays realistic over time.\",\"acceptance_criteria\":[\"Given my activity pattern has changed, When the app determines the goal is no longer appropriate, Then the goal target is adjusted.\",\"Given a goal target is adjusted, When I view the goal, Then I can see the updated target value.\",\"Given a goal target is adjusted, When the change is presented, Then it is shown as an adjustment to my existing goal rather than as a new goal.\"],\"nfrs\":[\"Adaptive changes must avoid creating pressure or guilt.\"]},{\"user_story\":\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\",\"acceptance_criteria\":[\"Given I have an active goal, When the app sends a reminder, Then the reminder references my goal.\",\"Given a reminder is shown, When I read it, Then the message uses supportive language.\",\"Given I am not due for a reminder, When I use the app, Then no goal reminder is shown.\"],\"nfrs\":[\"Notifications must avoid feeling intrusive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\",\"acceptance_criteria\":[\"Given I am viewing reminder settings, When I disable goal reminders, Then the app stops sending those reminders.\",\"Given I am viewing reminder settings, When I change reminder preferences, Then the app saves my updated choice.\",\"Given I have disabled goal reminders, When the app evaluates reminders, Then it does not show goal reminders to me.\"],\"nfrs\":[\"Reminder controls must be simple to use on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\",\"acceptance_criteria\":[\"Given I have completed part of my goal, When I view my progress, Then I see the completed portion highlighted.\",\"Given I have reached a milestone on my goal, When I open the goal view, Then the milestone is shown as completed.\",\"Given I have not made progress recently, When I view the goal, Then the app still shows my existing progress without negative messaging.\"],\"nfrs\":[\"Motivational messaging must remain positive and supportive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\",\"acceptance_criteria\":[\"Given I have logged workouts on consecutive days, When I view my profile or goal progress, Then I see my current streak.\",\"Given I miss a day with no logged workout, When the streak updates, Then the streak value changes accordingly.\",\"Given I have just started using the app, When I have only one logged workout, Then the streak is shown from that workout.\"],\"nfrs\":[\"Streak display must be easy to understand on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\",\"acceptance_criteria\":[\"Given I am on the workout logging flow, When I save a workout, Then it is recorded against my fitness goals.\",\"Given I save a workout, When I return to my goal progress view, Then the progress reflects the new workout.\",\"Given I cancel workout logging, When I exit the flow, Then no workout is added to my goal progress.\"],\"nfrs\":[\"Workout logging must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\",\"acceptance_criteria\":[\"Given my goal target has been adjusted, When I view the goal details, Then I see that the target was updated.\",\"Given my goal target has been adjusted, When I view the goal details, Then I can see the updated target value.\",\"Given my goal target has been adjusted, When I view the goal details, Then the adjustment is presented in a way that does not blame me.\"],\"nfrs\":[\"Goal explanations must use empathetic language.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\",\"acceptance_criteria\":[\"Given I have workout activity in the current week, When I open my weekly summary, Then I see a summary of that week’s progress.\",\"Given I have no workout activity in the current week, When I open my weekly summary, Then I see that no activity has been logged for the week.\",\"Given I log a new workout, When the weekly summary refreshes, Then the new workout is reflected in the summary.\"],\"nfrs\":[\"Weekly summary should support higher weekly engagement without increasing complexity.\"]}]}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S28_fitness_goal_tracking\",\n  \"problem\": {\n    \"title\": \"Fitness Goal Tracking and Motivation Feature\",\n    \"problem_statement\": \"A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.\",\n    \"constraints\": [\n      \"motivation patterns differ greatly\",\n      \"notifications can feel intrusive\",\n      \"goal difficulty affects retention\",\n      \"mobile interaction must remain simple\"\n    ],\n    \"stakeholder_notes\": [\n      \"users\",\n      \"product team\",\n      \"growth team\",\n      \"support\"\n    ],\n    \"success_metrics\": [\n      \"higher weekly engagement\",\n      \"better goal completion\",\n      \"improved retention\",\n      \"positive user sentiment\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what should trigger adaptive goal adjustment\",\n      \"what tone reminders should use\",\n      \"how much personalization is too much\"\n    ],\n    \"industry\": \"Consumer Apps\",\n    \"difficulty\": \"low\",\n    \"problem_type\": [\n      \"engagement\",\n      \"personalization\",\n      \"nudging\"\n    ],\n    \"system_context\": \"The app helps users log workouts, set targets, and maintain healthy habits over time.\"\n  },\n  \"persona\": {\n    \"name\": \"Hannah Clarke\",\n    \"description\": \"Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.\",\n    \"role\": \"Consumer Fitness Product Manager\",\n    \"goals\": [\n      \"build habit consistency\",\n      \"keep motivation positive\",\n      \"improve retention\",\n      \"maintain low-friction UX\"\n    ],\n    \"constraints\": [\n      \"limited notification budget\",\n      \"broad user diversity\",\n      \"simple mobile UX requirements\"\n    ],\n    \"pain_points\": [\n      \"users dropping off\",\n      \"one-size-fits-all goals\",\n      \"notification fatigue\"\n    ],\n    \"decision_style\": \"behavioral and empathy-driven\",\n    \"biases\": [\n      \"prefers supportive language\",\n      \"values small wins and streaks\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have set a fitness goal, When I open the goal progress view, Then I see my current progress toward that goal.\\\",\\\"Given I have logged workouts, When the progress view loads, Then it reflects the logged workouts in the progress calculation.\\\",\\\"Given I have no logged workouts for a goal, When I open the progress view, Then I see the goal and an initial progress state.\\\"],\\\"nfrs\\\":[\\\"The progress view must be simple to access on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am creating a new goal, When I enter a target and save it, Then the goal is created and available for tracking.\\\",\\\"Given I am editing an existing goal, When I change the target and save it, Then the updated target is used for future progress tracking.\\\",\\\"Given I have not saved the goal, When I leave the goal setup flow, Then the goal is not created.\\\"],\\\"nfrs\\\":[\\\"Goal setup must remain low-friction on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want my goal target to adapt when appropriate so that my goal stays realistic over time.\\\",\\\"acceptance_criteria\\\":[\\\"Given my activity pattern has changed, When the app determines the goal is no longer appropriate, Then the goal target is adjusted.\\\",\\\"Given a goal target is adjusted, When I view the goal, Then I can see the updated target value.\\\",\\\"Given a goal target is adjusted, When the change is presented, Then it is shown as an adjustment to my existing goal rather than as a new goal.\\\"],\\\"nfrs\\\":[\\\"Adaptive changes must avoid creating pressure or guilt.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have an active goal, When the app sends a reminder, Then the reminder references my goal.\\\",\\\"Given a reminder is shown, When I read it, Then the message uses supportive language.\\\",\\\"Given I am not due for a reminder, When I use the app, Then no goal reminder is shown.\\\"],\\\"nfrs\\\":[\\\"Notifications must avoid feeling intrusive.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am viewing reminder settings, When I disable goal reminders, Then the app stops sending those reminders.\\\",\\\"Given I am viewing reminder settings, When I change reminder preferences, Then the app saves my updated choice.\\\",\\\"Given I have disabled goal reminders, When the app evaluates reminders, Then it does not show goal reminders to me.\\\"],\\\"nfrs\\\":[\\\"Reminder controls must be simple to use on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have completed part of my goal, When I view my progress, Then I see the completed portion highlighted.\\\",\\\"Given I have reached a milestone on my goal, When I open the goal view, Then the milestone is shown as completed.\\\",\\\"Given I have not made progress recently, When I view the goal, Then the app still shows my existing progress without negative messaging.\\\"],\\\"nfrs\\\":[\\\"Motivational messaging must remain positive and supportive.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have logged workouts on consecutive days, When I view my profile or goal progress, Then I see my current streak.\\\",\\\"Given I miss a day with no logged workout, When the streak updates, Then the streak value changes accordingly.\\\",\\\"Given I have just started using the app, When I have only one logged workout, Then the streak is shown from that workout.\\\"],\\\"nfrs\\\":[\\\"Streak display must be easy to understand on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am on the workout logging flow, When I save a workout, Then it is recorded against my fitness goals.\\\",\\\"Given I save a workout, When I return to my goal progress view, Then the progress reflects the new workout.\\\",\\\"Given I cancel workout logging, When I exit the flow, Then no workout is added to my goal progress.\\\"],\\\"nfrs\\\":[\\\"Workout logging must remain low-friction on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\\\",\\\"acceptance_criteria\\\":[\\\"Given my goal target has been adjusted, When I view the goal details, Then I see that the target was updated.\\\",\\\"Given my goal target has been adjusted, When I view the goal details, Then I can see the updated target value.\\\",\\\"Given my goal target has been adjusted, When I view the goal details, Then the adjustment is presented in a way that does not blame me.\\\"],\\\"nfrs\\\":[\\\"Goal explanations must use empathetic language.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have workout activity in the current week, When I open my weekly summary, Then I see a summary of that week’s progress.\\\",\\\"Given I have no workout activity in the current week, When I open my weekly summary, Then I see that no activity has been logged for the week.\\\",\\\"Given I log a new workout, When the weekly summary refreshes, Then the new workout is reflected in the summary.\\\"],\\\"nfrs\\\":[\\\"Weekly summary should support higher weekly engagement without increasing complexity.\\\"]}]}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\"acceptance_criteria\":[\"Given I have set a fitness goal, when I open the goal progress view, then I see my current progress toward that goal.\",\"Given I have logged workouts, when the progress view loads, then it reflects the logged workouts in the progress calculation.\",\"Given I have no logged workouts for a goal, when I open the progress view, then I see the goal and an initial progress state.\"],\"nfrs\":[\"The progress view must be simple to access on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\"acceptance_criteria\":[\"Given I am creating a new goal, when I enter a target and save it, then the goal is created and available for tracking.\",\"Given I am editing an existing goal, when I change the target and save it, then the updated target is used for future progress tracking.\",\"Given I have not saved the goal, when I leave the goal setup flow, then the goal is not created.\"],\"nfrs\":[\"Goal setup must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want my goal target to adapt when the app determines it is no longer appropriate so that my goal stays realistic over time.\",\"acceptance_criteria\":[\"Given my activity pattern has changed and the app determines the goal is no longer appropriate, when the app adjusts the goal target, then the goal target is updated.\",\"Given a goal target is adjusted, when I view the goal, then I can see the updated target value.\",\"Given a goal target is adjusted, when the change is presented, then it is shown as an adjustment to my existing goal rather than as a new goal.\"],\"nfrs\":[\"Adaptive changes must avoid creating pressure or guilt.\"]},{\"user_story\":\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\",\"acceptance_criteria\":[\"Given I have an active goal, when the app sends a reminder, then the reminder references my goal.\",\"Given a reminder is shown, when I read it, then the message uses supportive language.\",\"Given I am not due for a reminder, when I use the app, then no goal reminder is shown.\"],\"nfrs\":[\"Notifications must avoid feeling intrusive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\",\"acceptance_criteria\":[\"Given I am viewing reminder settings, when I disable goal reminders, then the app stops sending those reminders.\",\"Given I am viewing reminder settings, when I change reminder preferences, then the app saves my updated choice.\",\"Given I have disabled goal reminders, when the app evaluates reminders, then it does not show goal reminders to me.\"],\"nfrs\":[\"Reminder controls must be simple to use on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\",\"acceptance_criteria\":[\"Given I have completed part of my goal, when I view my progress, then I see the completed portion highlighted.\",\"Given I have reached a milestone on my goal, when I open the goal view, then the milestone is shown as completed.\",\"Given I have not made progress recently, when I view the goal, then the app still shows my existing progress without negative messaging.\"],\"nfrs\":[\"Motivational messaging must remain positive and supportive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\",\"acceptance_criteria\":[\"Given I have logged workouts on consecutive days, when I view my profile or goal progress, then I see my current streak.\",\"Given I miss a day with no logged workout, when the streak updates, then the streak value changes accordingly.\",\"Given I have just started using the app, when I have only one logged workout, then the streak is shown from that workout.\"],\"nfrs\":[\"Streak display must be easy to understand on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\",\"acceptance_criteria\":[\"Given I am on the workout logging flow, when I save a workout, then it is recorded against my fitness goals.\",\"Given I save a workout, when I return to my goal progress view, then the progress reflects the new workout.\",\"Given I cancel workout logging, when I exit the flow, then no workout is added to my goal progress.\"],\"nfrs\":[\"Workout logging must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\",\"acceptance_criteria\":[\"Given my goal target has been adjusted, when I view the goal details, then I see that the target was updated.\",\"Given my goal target has been adjusted, when I view the goal details, then I can see the updated target value.\",\"Given my goal target has been adjusted, when I view the goal details, then the adjustment is presented in a way that does not blame me.\"],\"nfrs\":[\"Goal explanations must use empathetic language.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\",\"acceptance_criteria\":[\"Given I have workout activity in the current week, when I open my weekly summary, then I see a summary of that week’s progress.\",\"Given I have no workout activity in the current week, when I open my weekly summary, then I see that no activity has been logged for the week.\",\"Given I log a new workout, when the weekly summary refreshes, then the new workout is reflected in the summary.\"],\"nfrs\":[\"Weekly summary should support higher weekly engagement without increasing complexity.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\"acceptance_criteria\":[\"Given I have set a fitness goal, when I open the goal progress view, then I see my current progress toward that goal.\",\"Given I have logged workouts, when the progress view loads, then it reflects the logged workouts in the progress calculation.\",\"Given I have no logged workouts for a goal, when I open the progress view, then I see the goal and an initial progress state.\"],\"nfrs\":[\"The progress view must be simple to access on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\"acceptance_criteria\":[\"Given I am creating a new goal, when I enter a target and save it, then the goal is created and available for tracking.\",\"Given I am editing an existing goal, when I change the target and save it, then the updated target is used for future progress tracking.\",\"Given I have not saved the goal, when I leave the goal setup flow, then the goal is not created.\"],\"nfrs\":[\"Goal setup must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want my goal target to adapt when the app determines it is no longer appropriate so that my goal stays realistic over time.\",\"acceptance_criteria\":[\"Given my activity pattern has changed and the app determines the goal is no longer appropriate, when the app adjusts the goal target, then the goal target is updated.\",\"Given a goal target is adjusted, when I view the goal, then I can see the updated target value.\",\"Given a goal target is adjusted, when the change is presented, then it is shown as an adjustment to my existing goal rather than as a new goal.\"],\"nfrs\":[\"Adaptive changes must avoid creating pressure or guilt.\"]},{\"user_story\":\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\",\"acceptance_criteria\":[\"Given I have an active goal, when the app sends a reminder, then the reminder references my goal.\",\"Given a reminder is shown, when I read it, then the message uses supportive language.\",\"Given I am not due for a reminder, when I use the app, then no goal reminder is shown.\"],\"nfrs\":[\"Notifications must avoid feeling intrusive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\",\"acceptance_criteria\":[\"Given I am viewing reminder settings, when I disable goal reminders, then the app stops sending those reminders.\",\"Given I am viewing reminder settings, when I change reminder preferences, then the app saves my updated choice.\",\"Given I have disabled goal reminders, when the app evaluates reminders, then it does not show goal reminders to me.\"],\"nfrs\":[\"Reminder controls must be simple to use on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\",\"acceptance_criteria\":[\"Given I have completed part of my goal, when I view my progress, then I see the completed portion highlighted.\",\"Given I have reached a milestone on my goal, when I open the goal view, then the milestone is shown as completed.\",\"Given I have not made progress recently, when I view the goal, then the app still shows my existing progress without negative messaging.\"],\"nfrs\":[\"Motivational messaging must remain positive and supportive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\",\"acceptance_criteria\":[\"Given I have logged workouts on consecutive days, when I view my profile or goal progress, then I see my current streak.\",\"Given I miss a day with no logged workout, when the streak updates, then the streak value changes accordingly.\",\"Given I have just started using the app, when I have only one logged workout, then the streak is shown from that workout.\"],\"nfrs\":[\"Streak display must be easy to understand on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\",\"acceptance_criteria\":[\"Given I am on the workout logging flow, when I save a workout, then it is recorded against my fitness goals.\",\"Given I save a workout, when I return to my goal progress view, then the progress reflects the new workout.\",\"Given I cancel workout logging, when I exit the flow, then no workout is added to my goal progress.\"],\"nfrs\":[\"Workout logging must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\",\"acceptance_criteria\":[\"Given my goal target has been adjusted, when I view the goal details, then I see that the target was updated.\",\"Given my goal target has been adjusted, when I view the goal details, then I can see the updated target value.\",\"Given my goal target has been adjusted, when I view the goal details, then the adjustment is presented in a way that does not blame me.\"],\"nfrs\":[\"Goal explanations must use empathetic language.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\",\"acceptance_criteria\":[\"Given I have workout activity in the current week, when I open my weekly summary, then I see a summary of that week’s progress.\",\"Given I have no workout activity in the current week, when I open my weekly summary, then I see that no activity has been logged for the week.\",\"Given I log a new workout, when the weekly summary refreshes, then the new workout is reflected in the summary.\"],\"nfrs\":[\"Weekly summary should support higher weekly engagement without increasing complexity.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\"acceptance_criteria\":[\"Given I have set a fitness goal, when I open the goal progress view, then I see my current progress toward that goal.\",\"Given I have logged workouts, when the progress view loads, then it reflects the logged workouts in the progress calculation.\",\"Given I have no logged workouts for a goal, when I open the progress view, then I see the goal and an initial progress state.\"],\"nfrs\":[\"The progress view must be simple to access on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\"acceptance_criteria\":[\"Given I am creating a new goal, when I enter a target and save it, then the goal is created and available for tracking.\",\"Given I am editing an existing goal, when I change the target and save it, then the updated target is used for ",
+      "usage": {
+        "prompt_tokens": 2219,
+        "completion_tokens": 1252,
+        "total_tokens": 3471
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5531,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S28_fitness_goal_tracking",
+        "problem": {
+          "title": "Fitness Goal Tracking and Motivation Feature",
+          "problem_statement": "A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.",
+          "constraints": [
+            "motivation patterns differ greatly",
+            "notifications can feel intrusive",
+            "goal difficulty affects retention",
+            "mobile interaction must remain simple"
+          ],
+          "stakeholder_notes": [
+            "users",
+            "product team",
+            "growth team",
+            "support"
+          ],
+          "success_metrics": [
+            "higher weekly engagement",
+            "better goal completion",
+            "improved retention",
+            "positive user sentiment"
+          ],
+          "ambiguity_triggers": [
+            "what should trigger adaptive goal adjustment",
+            "what tone reminders should use",
+            "how much personalization is too much"
+          ],
+          "industry": "Consumer Apps",
+          "difficulty": "low",
+          "problem_type": [
+            "engagement",
+            "personalization",
+            "nudging"
+          ],
+          "system_context": "The app helps users log workouts, set targets, and maintain healthy habits over time."
+        },
+        "persona": {
+          "name": "Hannah Clarke",
+          "description": "Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.",
+          "role": "Consumer Fitness Product Manager",
+          "goals": [
+            "build habit consistency",
+            "keep motivation positive",
+            "improve retention",
+            "maintain low-friction UX"
+          ],
+          "constraints": [
+            "limited notification budget",
+            "broad user diversity",
+            "simple mobile UX requirements"
+          ],
+          "pain_points": [
+            "users dropping off",
+            "one-size-fits-all goals",
+            "notification fatigue"
+          ],
+          "decision_style": "behavioral and empathy-driven",
+          "biases": [
+            "prefers supportive language",
+            "values small wins and streaks"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\"stories\":[{\"user_story\":\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\"acceptance_criteria\":[\"Given I have set a fitness goal, When I open the goal progress view, Then I see my current progress toward that goal.\",\"Given I have logged workouts, When the progress view loads, Then it reflects the logged workouts in the progress calculation.\",\"Given I have no logged workouts for a goal, When I open the progress view, Then I see the goal and an initial progress state.\"],\"nfrs\":[\"The progress view must be simple to access on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\"acceptance_criteria\":[\"Given I am creating a new goal, When I enter a target and save it, Then the goal is created and available for tracking.\",\"Given I am editing an existing goal, When I change the target and save it, Then the updated target is used for future progress tracking.\",\"Given I have not saved the goal, When I leave the goal setup flow, Then the goal is not created.\"],\"nfrs\":[\"Goal setup must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want my goal target to adapt when appropriate so that my goal stays realistic over time.\",\"acceptance_criteria\":[\"Given my activity pattern has changed, When the app determines the goal is no longer appropriate, Then the goal target is adjusted.\",\"Given a goal target is adjusted, When I view the goal, Then I can see the updated target value.\",\"Given a goal target is adjusted, When the change is presented, Then it is shown as an adjustment to my existing goal rather than as a new goal.\"],\"nfrs\":[\"Adaptive changes must avoid creating pressure or guilt.\"]},{\"user_story\":\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\",\"acceptance_criteria\":[\"Given I have an active goal, When the app sends a reminder, Then the reminder references my goal.\",\"Given a reminder is shown, When I read it, Then the message uses supportive language.\",\"Given I am not due for a reminder, When I use the app, Then no goal reminder is shown.\"],\"nfrs\":[\"Notifications must avoid feeling intrusive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\",\"acceptance_criteria\":[\"Given I am viewing reminder settings, When I disable goal reminders, Then the app stops sending those reminders.\",\"Given I am viewing reminder settings, When I change reminder preferences, Then the app saves my updated choice.\",\"Given I have disabled goal reminders, When the app evaluates reminders, Then it does not show goal reminders to me.\"],\"nfrs\":[\"Reminder controls must be simple to use on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\",\"acceptance_criteria\":[\"Given I have completed part of my goal, When I view my progress, Then I see the completed portion highlighted.\",\"Given I have reached a milestone on my goal, When I open the goal view, Then the milestone is shown as completed.\",\"Given I have not made progress recently, When I view the goal, Then the app still shows my existing progress without negative messaging.\"],\"nfrs\":[\"Motivational messaging must remain positive and supportive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\",\"acceptance_criteria\":[\"Given I have logged workouts on consecutive days, When I view my profile or goal progress, Then I see my current streak.\",\"Given I miss a day with no logged workout, When the streak updates, Then the streak value changes accordingly.\",\"Given I have just started using the app, When I have only one logged workout, Then the streak is shown from that workout.\"],\"nfrs\":[\"Streak display must be easy to understand on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\",\"acceptance_criteria\":[\"Given I am on the workout logging flow, When I save a workout, Then it is recorded against my fitness goals.\",\"Given I save a workout, When I return to my goal progress view, Then the progress reflects the new workout.\",\"Given I cancel workout logging, When I exit the flow, Then no workout is added to my goal progress.\"],\"nfrs\":[\"Workout logging must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\",\"acceptance_criteria\":[\"Given my goal target has been adjusted, When I view the goal details, Then I see that the target was updated.\",\"Given my goal target has been adjusted, When I view the goal details, Then I can see the updated target value.\",\"Given my goal target has been adjusted, When I view the goal details, Then the adjustment is presented in a way that does not blame me.\"],\"nfrs\":[\"Goal explanations must use empathetic language.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\",\"acceptance_criteria\":[\"Given I have workout activity in the current week, When I open my weekly summary, Then I see a summary of that week’s progress.\",\"Given I have no workout activity in the current week, When I open my weekly summary, Then I see that no activity has been logged for the week.\",\"Given I log a new workout, When the weekly summary refreshes, Then the new workout is reflected in the summary.\"],\"nfrs\":[\"Weekly summary should support higher weekly engagement without increasing complexity.\"]}]}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\"acceptance_criteria\":[\"Given I have set a fitness goal, when I open the goal progress view, then I see my current progress toward that goal.\",\"Given I have logged workouts, when the progress view loads, then it reflects the logged workouts in the progress calculation.\",\"Given I have no logged workouts for a goal, when I open the progress view, then I see the goal and an initial progress state.\"],\"nfrs\":[\"The progress view must be simple to access on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\"acceptance_criteria\":[\"Given I am creating a new goal, when I enter a target and save it, then the goal is created and available for tracking.\",\"Given I am editing an existing goal, when I change the target and save it, then the updated target is used for future progress tracking.\",\"Given I have not saved the goal, when I leave the goal setup flow, then the goal is not created.\"],\"nfrs\":[\"Goal setup must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want my goal target to adapt when the app determines it is no longer appropriate so that my goal stays realistic over time.\",\"acceptance_criteria\":[\"Given my activity pattern has changed and the app determines the goal is no longer appropriate, when the app adjusts the goal target, then the goal target is updated.\",\"Given a goal target is adjusted, when I view the goal, then I can see the updated target value.\",\"Given a goal target is adjusted, when the change is presented, then it is shown as an adjustment to my existing goal rather than as a new goal.\"],\"nfrs\":[\"Adaptive changes must avoid creating pressure or guilt.\"]},{\"user_story\":\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\",\"acceptance_criteria\":[\"Given I have an active goal, when the app sends a reminder, then the reminder references my goal.\",\"Given a reminder is shown, when I read it, then the message uses supportive language.\",\"Given I am not due for a reminder, when I use the app, then no goal reminder is shown.\"],\"nfrs\":[\"Notifications must avoid feeling intrusive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\",\"acceptance_criteria\":[\"Given I am viewing reminder settings, when I disable goal reminders, then the app stops sending those reminders.\",\"Given I am viewing reminder settings, when I change reminder preferences, then the app saves my updated choice.\",\"Given I have disabled goal reminders, when the app evaluates reminders, then it does not show goal reminders to me.\"],\"nfrs\":[\"Reminder controls must be simple to use on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\",\"acceptance_criteria\":[\"Given I have completed part of my goal, when I view my progress, then I see the completed portion highlighted.\",\"Given I have reached a milestone on my goal, when I open the goal view, then the milestone is shown as completed.\",\"Given I have not made progress recently, when I view the goal, then the app still shows my existing progress without negative messaging.\"],\"nfrs\":[\"Motivational messaging must remain positive and supportive.\"]},{\"user_story\":\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\",\"acceptance_criteria\":[\"Given I have logged workouts on consecutive days, when I view my profile or goal progress, then I see my current streak.\",\"Given I miss a day with no logged workout, when the streak updates, then the streak value changes accordingly.\",\"Given I have just started using the app, when I have only one logged workout, then the streak is shown from that workout.\"],\"nfrs\":[\"Streak display must be easy to understand on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\",\"acceptance_criteria\":[\"Given I am on the workout logging flow, when I save a workout, then it is recorded against my fitness goals.\",\"Given I save a workout, when I return to my goal progress view, then the progress reflects the new workout.\",\"Given I cancel workout logging, when I exit the flow, then no workout is added to my goal progress.\"],\"nfrs\":[\"Workout logging must remain low-friction on mobile.\"]},{\"user_story\":\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\",\"acceptance_criteria\":[\"Given my goal target has been adjusted, when I view the goal details, then I see that the target was updated.\",\"Given my goal target has been adjusted, when I view the goal details, then I can see the updated target value.\",\"Given my goal target has been adjusted, when I view the goal details, then the adjustment is presented in a way that does not blame me.\"],\"nfrs\":[\"Goal explanations must use empathetic language.\"]},{\"user_story\":\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\",\"acceptance_criteria\":[\"Given I have workout activity in the current week, when I open my weekly summary, then I see a summary of that week’s progress.\",\"Given I have no workout activity in the current week, when I open my weekly summary, then I see that no activity has been logged for the week.\",\"Given I log a new workout, when the weekly summary refreshes, then the new workout is reflected in the summary.\"],\"nfrs\":[\"Weekly summary should support higher weekly engagement without increasing complexity.\"]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S28_fitness_goal_tracking\",\n  \"problem\": {\n    \"title\": \"Fitness Goal Tracking and Motivation Feature\",\n    \"problem_statement\": \"A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.\",\n    \"constraints\": [\n      \"motivation patterns differ greatly\",\n      \"notifications can feel intrusive\",\n      \"goal difficulty affects retention\",\n      \"mobile interaction must remain simple\"\n    ],\n    \"stakeholder_notes\": [\n      \"users\",\n      \"product team\",\n      \"growth team\",\n      \"support\"\n    ],\n    \"success_metrics\": [\n      \"higher weekly engagement\",\n      \"better goal completion\",\n      \"improved retention\",\n      \"positive user sentiment\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what should trigger adaptive goal adjustment\",\n      \"what tone reminders should use\",\n      \"how much personalization is too much\"\n    ],\n    \"industry\": \"Consumer Apps\",\n    \"difficulty\": \"low\",\n    \"problem_type\": [\n      \"engagement\",\n      \"personalization\",\n      \"nudging\"\n    ],\n    \"system_context\": \"The app helps users log workouts, set targets, and maintain healthy habits over time.\"\n  },\n  \"persona\": {\n    \"name\": \"Hannah Clarke\",\n    \"description\": \"Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.\",\n    \"role\": \"Consumer Fitness Product Manager\",\n    \"goals\": [\n      \"build habit consistency\",\n      \"keep motivation positive\",\n      \"improve retention\",\n      \"maintain low-friction UX\"\n    ],\n    \"constraints\": [\n      \"limited notification budget\",\n      \"broad user diversity\",\n      \"simple mobile UX requirements\"\n    ],\n    \"pain_points\": [\n      \"users dropping off\",\n      \"one-size-fits-all goals\",\n      \"notification fatigue\"\n    ],\n    \"decision_style\": \"behavioral and empathy-driven\",\n    \"biases\": [\n      \"prefers supportive language\",\n      \"values small wins and streaks\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have set a fitness goal, When I open the goal progress view, Then I see my current progress toward that goal.\\\",\\\"Given I have logged workouts, When the progress view loads, Then it reflects the logged workouts in the progress calculation.\\\",\\\"Given I have no logged workouts for a goal, When I open the progress view, Then I see the goal and an initial progress state.\\\"],\\\"nfrs\\\":[\\\"The progress view must be simple to access on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am creating a new goal, When I enter a target and save it, Then the goal is created and available for tracking.\\\",\\\"Given I am editing an existing goal, When I change the target and save it, Then the updated target is used for future progress tracking.\\\",\\\"Given I have not saved the goal, When I leave the goal setup flow, Then the goal is not created.\\\"],\\\"nfrs\\\":[\\\"Goal setup must remain low-friction on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want my goal target to adapt when appropriate so that my goal stays realistic over time.\\\",\\\"acceptance_criteria\\\":[\\\"Given my activity pattern has changed, When the app determines the goal is no longer appropriate, Then the goal target is adjusted.\\\",\\\"Given a goal target is adjusted, When I view the goal, Then I can see the updated target value.\\\",\\\"Given a goal target is adjusted, When the change is presented, Then it is shown as an adjustment to my existing goal rather than as a new goal.\\\"],\\\"nfrs\\\":[\\\"Adaptive changes must avoid creating pressure or guilt.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have an active goal, When the app sends a reminder, Then the reminder references my goal.\\\",\\\"Given a reminder is shown, When I read it, Then the message uses supportive language.\\\",\\\"Given I am not due for a reminder, When I use the app, Then no goal reminder is shown.\\\"],\\\"nfrs\\\":[\\\"Notifications must avoid feeling intrusive.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am viewing reminder settings, When I disable goal reminders, Then the app stops sending those reminders.\\\",\\\"Given I am viewing reminder settings, When I change reminder preferences, Then the app saves my updated choice.\\\",\\\"Given I have disabled goal reminders, When the app evaluates reminders, Then it does not show goal reminders to me.\\\"],\\\"nfrs\\\":[\\\"Reminder controls must be simple to use on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have completed part of my goal, When I view my progress, Then I see the completed portion highlighted.\\\",\\\"Given I have reached a milestone on my goal, When I open the goal view, Then the milestone is shown as completed.\\\",\\\"Given I have not made progress recently, When I view the goal, Then the app still shows my existing progress without negative messaging.\\\"],\\\"nfrs\\\":[\\\"Motivational messaging must remain positive and supportive.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have logged workouts on consecutive days, When I view my profile or goal progress, Then I see my current streak.\\\",\\\"Given I miss a day with no logged workout, When the streak updates, Then the streak value changes accordingly.\\\",\\\"Given I have just started using the app, When I have only one logged workout, Then the streak is shown from that workout.\\\"],\\\"nfrs\\\":[\\\"Streak display must be easy to understand on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am on the workout logging flow, When I save a workout, Then it is recorded against my fitness goals.\\\",\\\"Given I save a workout, When I return to my goal progress view, Then the progress reflects the new workout.\\\",\\\"Given I cancel workout logging, When I exit the flow, Then no workout is added to my goal progress.\\\"],\\\"nfrs\\\":[\\\"Workout logging must remain low-friction on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\\\",\\\"acceptance_criteria\\\":[\\\"Given my goal target has been adjusted, When I view the goal details, Then I see that the target was updated.\\\",\\\"Given my goal target has been adjusted, When I view the goal details, Then I can see the updated target value.\\\",\\\"Given my goal target has been adjusted, When I view the goal details, Then the adjustment is presented in a way that does not blame me.\\\"],\\\"nfrs\\\":[\\\"Goal explanations must use empathetic language.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have workout activity in the current week, When I open my weekly summary, Then I see a summary of that week’s progress.\\\",\\\"Given I have no workout activity in the current week, When I open my weekly summary, Then I see that no activity has been logged for the week.\\\",\\\"Given I log a new workout, When the weekly summary refreshes, Then the new workout is reflected in the summary.\\\"],\\\"nfrs\\\":[\\\"Weekly summary should support higher weekly engagement without increasing complexity.\\\"]}]}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have set a fitness goal, when I open the goal progress view, then I see my current progress toward that goal.\\\",\\\"Given I have logged workouts, when the progress view loads, then it reflects the logged workouts in the progress calculation.\\\",\\\"Given I have no logged workouts for a goal, when I open the progress view, then I see the goal and an initial progress state.\\\"],\\\"nfrs\\\":[\\\"The progress view must be simple to access on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am creating a new goal, when I enter a target and save it, then the goal is created and available for tracking.\\\",\\\"Given I am editing an existing goal, when I change the target and save it, then the updated target is used for future progress tracking.\\\",\\\"Given I have not saved the goal, when I leave the goal setup flow, then the goal is not created.\\\"],\\\"nfrs\\\":[\\\"Goal setup must remain low-friction on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want my goal target to adapt when the app determines it is no longer appropriate so that my goal stays realistic over time.\\\",\\\"acceptance_criteria\\\":[\\\"Given my activity pattern has changed and the app determines the goal is no longer appropriate, when the app adjusts the goal target, then the goal target is updated.\\\",\\\"Given a goal target is adjusted, when I view the goal, then I can see the updated target value.\\\",\\\"Given a goal target is adjusted, when the change is presented, then it is shown as an adjustment to my existing goal rather than as a new goal.\\\"],\\\"nfrs\\\":[\\\"Adaptive changes must avoid creating pressure or guilt.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have an active goal, when the app sends a reminder, then the reminder references my goal.\\\",\\\"Given a reminder is shown, when I read it, then the message uses supportive language.\\\",\\\"Given I am not due for a reminder, when I use the app, then no goal reminder is shown.\\\"],\\\"nfrs\\\":[\\\"Notifications must avoid feeling intrusive.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am viewing reminder settings, when I disable goal reminders, then the app stops sending those reminders.\\\",\\\"Given I am viewing reminder settings, when I change reminder preferences, then the app saves my updated choice.\\\",\\\"Given I have disabled goal reminders, when the app evaluates reminders, then it does not show goal reminders to me.\\\"],\\\"nfrs\\\":[\\\"Reminder controls must be simple to use on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have completed part of my goal, when I view my progress, then I see the completed portion highlighted.\\\",\\\"Given I have reached a milestone on my goal, when I open the goal view, then the milestone is shown as completed.\\\",\\\"Given I have not made progress recently, when I view the goal, then the app still shows my existing progress without negative messaging.\\\"],\\\"nfrs\\\":[\\\"Motivational messaging must remain positive and supportive.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have logged workouts on consecutive days, when I view my profile or goal progress, then I see my current streak.\\\",\\\"Given I miss a day with no logged workout, when the streak updates, then the streak value changes accordingly.\\\",\\\"Given I have just started using the app, when I have only one logged workout, then the streak is shown from that workout.\\\"],\\\"nfrs\\\":[\\\"Streak display must be easy to understand on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\\\",\\\"acceptance_criteria\\\":[\\\"Given I am on the workout logging flow, when I save a workout, then it is recorded against my fitness goals.\\\",\\\"Given I save a workout, when I return to my goal progress view, then the progress reflects the new workout.\\\",\\\"Given I cancel workout logging, when I exit the flow, then no workout is added to my goal progress.\\\"],\\\"nfrs\\\":[\\\"Workout logging must remain low-friction on mobile.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\\\",\\\"acceptance_criteria\\\":[\\\"Given my goal target has been adjusted, when I view the goal details, then I see that the target was updated.\\\",\\\"Given my goal target has been adjusted, when I view the goal details, then I can see the updated target value.\\\",\\\"Given my goal target has been adjusted, when I view the goal details, then the adjustment is presented in a way that does not blame me.\\\"],\\\"nfrs\\\":[\\\"Goal explanations must use empathetic language.\\\"]},{\\\"user_story\\\":\\\"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\\\",\\\"acceptance_criteria\\\":[\\\"Given I have workout activity in the current week, when I open my weekly summary, then I see a summary of that week’s progress.\\\",\\\"Given I have no workout activity in the current week, when I open my weekly summary, then I see that no activity has been logged for the week.\\\",\\\"Given I log a new workout, when the weekly summary refreshes, then the new workout is reflected in the summary.\\\"],\\\"nfrs\\\":[\\\"Weekly summary should support higher weekly engagement without increasing complexity.\\\"]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\n      \"acceptance_criteria\": [\n        \"Given I have set a fitness goal, when I open the goal progress view, then I see my current progress toward that goal.\",\n        \"Given I have logged workouts, when the progress view loads, then it reflects the logged workouts in the progress calculation.\",\n        \"Given I have no logged workouts for a goal, when I open the progress view, then I see the goal and an initial progress state.\"\n      ],\n      \"nfrs\": [\n        \"The progress view must be simple to access on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\n      \"acceptance_criteria\": [\n        \"Given I am creating a new goal, when I enter a target and save it, then the goal is created and available for tracking.\",\n        \"Given I am editing an existing goal, when I change the target and save it, then the updated target is used for future progress tracking.\",\n        \"Given I have not saved the goal, when I leave the goal setup flow, then the goal is not created.\"\n      ],\n      \"nfrs\": [\n        \"Goal setup must remain low-friction on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want my goal target to adapt when the app determines it is no longer appropriate so that my goal stays realistic over time.\",\n      \"acceptance_criteria\": [\n        \"Given my activity pattern has changed and the app determines the goal is no longer appropriate, when the app adjusts the goal target, then the goal target is updated.\",\n        \"Given a goal target is adjusted, when I view the goal, then I can see the updated target value.\",\n        \"Given a goal target is adjusted, when the change is presented, then it is shown as an adjustment to my existing goal rather than as a new goal.\"\n      ],\n      \"nfrs\": [\n        \"Adaptive changes must avoid creating pressure or guilt.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active goal, when the app sends a reminder, then the reminder references my goal.\",\n        \"Given a reminder is shown, when I read it, then the message uses supportive language.\",\n        \"Given I am not due for a reminder, when I use the app, then no goal reminder is shown.\"\n      ],\n      \"nfrs\": [\n        \"Notifications must avoid feeling intrusive.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\",\n      \"acceptance_criteria\": [\n        \"Given I am viewing reminder settings, when I disable goal reminders, then the app stops sending those reminders.\",\n        \"Given I am viewing reminder settings, when I change reminder preferences, then the app saves my updated choice.\",\n        \"Given I have disabled goal reminders, when the app evaluates reminders, then it does not show goal reminders to me.\"\n      ],\n      \"nfrs\": [\n        \"Reminder controls must be simple to use on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\",\n      \"acceptance_criteria\": [\n        \"Given I have completed part of my goal, when I view my progress, then I see the completed portion highlighted.\",\n        \"Given I have reached a milestone on my goal, when I open the goal view, then the milestone is shown as completed.\",\n        \"Given I have not made progress recently, when I view the goal, then the app still shows my existing progress without negative messaging.\"\n      ],\n      \"nfrs\": [\n        \"Motivational messaging must remain positive and supportive.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\",\n      \"acceptance_criteria\": [\n        \"Given I have logged workouts on consecutive days, when I view my profile or goal progress, then I see my current streak.\",\n        \"Given I miss a day with no logged workout, when the streak updates, then the streak value changes accordingly.\",\n        \"Given I have just started using the app, when I have only one logged workout, then the streak is shown from that workout.\"\n      ],\n      \"nfrs\": [\n        \"Streak display must be easy to understand on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\",\n      \"acceptance_criteria\": [\n        \"Given I am on the workout logging flow, when I save a workout, then it is recorded against my fitness goals.\",\n        \"Given I save a workout, when I return to my goal progress view, then the progress reflects the new workout.\",\n        \"Given I cancel workout logging, when I exit the flow, then no workout is added to my goal progress.\"\n      ],\n      \"nfrs\": [\n        \"Workout logging must remain low-friction on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\",\n      \"acceptance_criteria\": [\n        \"Given my goal target has been adjusted, when I view the goal details, then I see that the target was updated.\",\n        \"Given my goal target has been adjusted, when I view the goal details, then I can see the updated target value.\",\n        \"Given my goal target has been adjusted, when I view the goal details, then the adjustment is presented in a way that does not blame me.\"\n      ],\n      \"nfrs\": [\n        \"Goal explanations must use empathetic language.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\",\n      \"acceptance_criteria\": [\n        \"Given I have workout activity in the current week, when I open my weekly summary, then I see a summary of that week’s progress.\",\n        \"Given I have no workout activity in the current week, when I open my weekly summary, then I see that no activity has been logged for the week.\",\n        \"Given I log a new workout, when the weekly summary refreshes, then the new workout is reflected in the summary.\"\n      ],\n      \"nfrs\": [\n        \"Weekly summary should support higher weekly engagement without increasing complexity.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": []\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\n      \"acceptance_criteria\": [\n        \"Given I have set a fitness goal, when I open the goal progress view, then I see my current progress toward that goal.\",\n        \"Given I have logged workouts, when the progress view loads, then it reflects the logged workouts in the progress calculation.\",\n        \"Given I have no logged workouts for a goal, when I open the progress view, then I see the goal and an initial progress state.\"\n      ],\n      \"nfrs\": [\n        \"The progress view must be simple to access on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\n      \"acceptance_criteria\": [\n        \"Given I am creating a new goal, when I enter a target and save it, then the goal is created and available for tracking.\",\n        \"Given I am editing an existing goal, when I change the target and save it, then the updated target is used for future progress tracking.\",\n        \"Given I have not saved the goal, when I leave the goal setup flow, then the goal is not created.\"\n      ],\n      \"nfrs\": [\n        \"Goal setup must remain low-friction on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want my goal target to adapt when the app determines it is no longer appropriate so that my goal stays realistic over time.\",\n      \"acceptance_criteria\": [\n        \"Given my activity pattern has changed and the app determines the goal is no longer appropriate, when the app adjusts the goal target, then the goal target is updated.\",\n        \"Given a goal target is adjusted, when I view the goal, then I can see the updated target value.\",\n        \"Given a goal target is adjusted, when the change is presented, then it is shown as an adjustment to my existing goal rather than as a new goal.\"\n      ],\n      \"nfrs\": [\n        \"Adaptive changes must avoid creating pressure or guilt.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want reminders about my fitness goals so that I can stay engaged with my habits.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active goal, when the app sends a reminder, then the reminder references my goal.\",\n        \"Given a reminder is shown, when I read it, then the message uses supportive language.\",\n        \"Given I am not due for a reminder, when I use the app, then no goal reminder is shown.\"\n      ],\n      \"nfrs\": [\n        \"Notifications must avoid feeling intrusive.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to control goal reminders so that I can avoid notification fatigue.\",\n      \"acceptance_criteria\": [\n        \"Given I am viewing reminder settings, when I disable goal reminders, then the app stops sending those reminders.\",\n        \"Given I am viewing reminder settings, when I change reminder preferences, then the app saves my updated choice.\",\n        \"Given I have disabled goal reminders, when the app evaluates reminders, then it does not show goal reminders to me.\"\n      ],\n      \"nfrs\": [\n        \"Reminder controls must be simple to use on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see small wins on my goal journey so that I feel encouraged to keep going.\",\n      \"acceptance_criteria\": [\n        \"Given I have completed part of my goal, when I view my progress, then I see the completed portion highlighted.\",\n        \"Given I have reached a milestone on my goal, when I open the goal view, then the milestone is shown as completed.\",\n        \"Given I have not made progress recently, when I view the goal, then the app still shows my existing progress without negative messaging.\"\n      ],\n      \"nfrs\": [\n        \"Motivational messaging must remain positive and supportive.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to view my workout streak so that I can build consistent habits.\",\n      \"acceptance_criteria\": [\n        \"Given I have logged workouts on consecutive days, when I view my profile or goal progress, then I see my current streak.\",\n        \"Given I miss a day with no logged workout, when the streak updates, then the streak value changes accordingly.\",\n        \"Given I have just started using the app, when I have only one logged workout, then the streak is shown from that workout.\"\n      ],\n      \"nfrs\": [\n        \"Streak display must be easy to understand on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to log workouts against my goal so that my progress stays up to date.\",\n      \"acceptance_criteria\": [\n        \"Given I am on the workout logging flow, when I save a workout, then it is recorded against my fitness goals.\",\n        \"Given I save a workout, when I return to my goal progress view, then the progress reflects the new workout.\",\n        \"Given I cancel workout logging, when I exit the flow, then no workout is added to my goal progress.\"\n      ],\n      \"nfrs\": [\n        \"Workout logging must remain low-friction on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to understand why my goal changed so that I can trust the app’s adjustments.\",\n      \"acceptance_criteria\": [\n        \"Given my goal target has been adjusted, when I view the goal details, then I see that the target was updated.\",\n        \"Given my goal target has been adjusted, when I view the goal details, then I can see the updated target value.\",\n        \"Given my goal target has been adjusted, when I view the goal details, then the adjustment is presented in a way that does not blame me.\"\n      ],\n      \"nfrs\": [\n        \"Goal explanations must use empathetic language.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see my weekly progress summary so that I can stay motivated by recent activity.\",\n      \"acceptance_criteria\": [\n        \"Given I have workout activity in the current week, when I open my weekly summary, then I see a summary of that week’s progress.\",\n        \"Given I have no workout activity in the current week, when I open my weekly summary, then I see that no activity has been logged for the week.\",\n        \"Given I log a new workout, when the weekly summary refreshes, then the new workout is reflected in the summary.\"\n      ],\n      \"nfrs\": [\n        \"Weekly summary should support higher weekly engagement without increasing complexity.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": []\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to view my progress toward a fitness goal so that I can see how close I am to reaching it.\",\n      \"acceptance_criteria\": [\n        \"Given I have set a fitness goal, when I open the goal progress view, then I see my current progress toward that goal.\",\n        \"Given I have logged workouts, when the progress view loads, then it reflects the logged workouts in the progress calculation.\",\n        \"Given I have no logged workouts for a goal, when I open the progress view, then I see the goal and an initial progress state.\"\n      ],\n      \"nfrs\": [\n        \"The progress view must be simple to access on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to set a fitness target so that I can work toward a clear goal.\",\n      \"acceptance_criteria\": [\n        \"Given I am creating a new goal, when I enter a target and save it, then the goal is created and available for track",
+      "usage": {
+        "prompt_tokens": 3512,
+        "completion_tokens": 1483,
+        "total_tokens": 4995
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4643,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 6606,
+    "completion_tokens": 3973,
+    "total_tokens": 10579,
+    "latency_ms": 15571
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Scope ambiguity: The data entities and metrics that define 'progress' and 'fitness goal' are completely undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Scope ambiguity: The 'fitness target' data entity is undefined (e.g., is it distance, time, or frequency?).",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 4,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition"
+        ],
+        "rationale": "Condition ambiguity: The trigger 'determines it is no longer appropriate' lacks defined business logic or thresholds.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Temporal",
+          "Condition"
+        ],
+        "rationale": "Temporal and Condition ambiguity: The timing and triggers for when 'reminders' are sent are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Scope ambiguity: It is unclear if 'control' implies adjusting frequency/types or just a boolean toggle.",
+        "overall": 4
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope",
+          "Quantitative"
+        ],
+        "rationale": "Scope and Quantitative ambiguity: 'Small wins' and 'milestone' lack defined measurable thresholds or data entities.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Quantitative"
+        ],
+        "rationale": "Action and Quantitative ambiguity: 'Changes accordingly' lacks specific routing logic for how a streak is recalculated when a day is missed.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Scope ambiguity: The data entities for 'log workouts' are undefined, leaving the required input data unclear.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 1,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Scope ambiguity: 'Understand why' lacks defined data entities or logic for how explanations are generated.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Scope ambiguity: The specific metrics and data entities that make up the 'weekly progress summary' are undefined.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: viewing progress."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to see progress."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Scope ambiguity: The data entities and metrics that define 'progress' and 'fitness goal' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate UI or backend without knowing what metrics constitute progress."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Scope ambiguity: The data entities and metrics that define 'progress' and 'fitness goal' are completely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 overlap slightly in the context of viewing progress."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Current progress' and 'initial progress state' lack measurable outputs."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Visual state of 'initial progress' is vague."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Covers basic states but misses edge cases like invalid data or specific metric displays."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "ACs represent mostly distinct states."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Combines creation and editing lifecycle phases into a single story."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to set a target."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Scope ambiguity: The 'fitness target' data entity is undefined (e.g., is it distance, time, or frequency?)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the target data structure and validation rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Scope ambiguity: The 'fitness target' data entity is undefined (e.g., is it distance, time, or frequency?)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Create, edit, and cancel are distinct independent conditions."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "'Enter a target' lacks specific data types or validation rules to test against."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Goal creation and updates are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Misses validation rules for target inputs."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs represent distinct lifecycle actions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: goal adaptation."
+            },
+            "minimal": {
+              "score": 4,
+              "issue": "Includes a slight implementation condition ('when the app determines')."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for realistic goals."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Condition ambiguity: The trigger 'determines it is no longer appropriate' lacks defined business logic or thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the adaptation algorithm without defined thresholds and logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition"
+            ],
+            "ambiguity_explanation": "Condition ambiguity: The trigger 'determines it is no longer appropriate' lacks defined business logic or thresholds."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 is the backend action, AC2/3 are frontend views of the same event."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "AC1 is untestable as the condition for 'no longer appropriate' is undefined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Updated target is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely misses the actual logic and thresholds for adaptation."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "ACs are mostly distinct but AC2 and AC3 overlap slightly on presentation."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: receiving reminders."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for engagement."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Temporal and Condition ambiguity: The timing and triggers for when 'reminders' are sent are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate reminder system without trigger logic and scheduling rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Temporal",
+              "Condition"
+            ],
+            "ambiguity_explanation": "Temporal and Condition ambiguity: The timing and triggers for when 'reminders' are sent are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Supportive language' is subjective; 'due for a reminder' lacks measurable thresholds."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Message is shown, but exact content structure is vague."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the triggers or schedule for when a reminder is actually sent."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs represent distinct conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Combines disabling reminders with changing general preferences."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to avoid fatigue."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor scope ambiguity on whether 'control' implies adjusting frequency/types or just a boolean toggle."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard settings toggle is estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Scope ambiguity: It is unclear if 'control' implies adjusting frequency/types or just a boolean toggle."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 are essentially the same condition from different perspectives."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable as a boolean toggle."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Settings change and lack of reminders are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the toggle behavior."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificial fragmentation: AC1 and AC3 split the exact same disable scenario into two clauses."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: viewing small wins."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for encouragement."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Scope and Quantitative ambiguity: 'Small wins' and 'milestone' lack defined measurable thresholds or data entities."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without definitions for milestones and win thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "Scope and Quantitative ambiguity: 'Small wins' and 'milestone' lack defined measurable thresholds or data entities."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Without negative messaging' is subjective; 'milestone' lacks a measurable definition."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Visual highlights are mentioned but vague."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing definitions of what constitutes a milestone."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs represent distinct progress states."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: viewing streaks."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to build habits."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Action and Quantitative ambiguity: 'Changes accordingly' lacks specific routing logic for how a streak is recalculated when a day is missed."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without exact streak calculation and reset rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "Action and Quantitative ambiguity: 'Changes accordingly' lacks specific routing logic for how a streak is recalculated when a day is missed."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Changes accordingly' is not a measurable outcome; exact reset values are needed."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Streak value is visible, but exact expected value in AC2 is missing."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing exact reset or decrement logic for missed days."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs represent distinct streak states."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: logging workouts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to keep progress up to date."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Scope ambiguity: The data entities for 'log workouts' are undefined, leaving the required input data unclear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate logging flow without knowing the workout data structure."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Scope ambiguity: The data entities for 'log workouts' are undefined, leaving the required input data unclear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 are highly related steps of the same save flow."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "'Reflects the new workout' lacks specific measurable output values."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Progress updates are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Misses validation and specific data entry fields for the workout."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "AC1 and AC2 slightly fragment the save action between backend and frontend."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: understanding goal changes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for trust and transparency."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Scope ambiguity: 'Understand why' lacks defined data entities or logic for how explanations are generated."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate explanation generation without knowing the underlying logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Scope ambiguity: 'Understand why' lacks defined data entities or logic for how explanations are generated."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1 and AC2 are basically the same observation. AC3 is a constraint on the same view."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Does not blame me' is highly subjective and untestable."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Update is visible, but the explanation (the 'why') is not observable."
+            },
+            "ac_completeness": {
+              "score": 1,
+              "issue": "Completely fails to address the 'understand why' rationale of the user story."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificial fragmentation: AC1 and AC2 split the observation of the updated target into multiple lines."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: viewing a weekly summary."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear feature linked to a valid user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for motivation."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Scope ambiguity: The specific metrics and data entities that make up the 'weekly progress summary' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate summary generation without knowing what data is summarized."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Scope ambiguity: The specific metrics and data entities that make up the 'weekly progress summary' are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "'See a summary' lacks specific measurable outputs or data points."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Summary is visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Misses definition of what data is actually summarized."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs represent distinct states."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 3 and Story 9 overlap significantly in capability regarding goal adjustments, causing potential conflicts in UI implementation."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 3 and Story 9 overlap significantly on goal adjustment presentation. Story 1 and Story 6 overlap on viewing progress."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow a consistent template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: Stories 3, 6, 8, and 9 depend on Story 2. Story 5 depends on Story 4. Story 7 depends on Story 8."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist: The core data entities for goals and workouts are never defined, and the adaptive logic mentioned in the problem statement is left as a black box."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,1278 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S22_it_service_desk_prioritization",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:25:07.406506+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S22_it_service_desk_prioritization",
+    "problem": {
+      "title": "Enterprise IT Service Desk Prioritization",
+      "problem_statement": "An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.",
+      "constraints": [
+        "ticket descriptions are inconsistent",
+        "business impact may be unclear at submission time",
+        "multiple teams own overlapping areas",
+        "SLA breaches damage trust"
+      ],
+      "stakeholder_notes": [
+        "service desk agents",
+        "resolver teams",
+        "employees",
+        "ITSM managers"
+      ],
+      "extra": {
+        "industry": "Enterprise SaaS and IT",
+        "difficulty": "medium",
+        "problem_type": [
+          "ticket routing",
+          "prioritization",
+          "SLA management"
+        ],
+        "system_context": "The service desk supports employees across business units and receives incidents and requests through email, chat, and forms.",
+        "success_metrics": [
+          "faster first response",
+          "better routing accuracy",
+          "fewer SLA breaches",
+          "higher employee satisfaction"
+        ],
+        "ambiguity_triggers": [
+          "how urgency and impact combine",
+          "whether users can self-set priority",
+          "how ownership conflicts should be handled"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P22",
+      "name": "Samir Kapoor",
+      "description": "ITSM process owner responsible for incident and request management across a global enterprise support environment.",
+      "goals": [
+        "improve routing accuracy",
+        "protect SLA health",
+        "clarify ownership",
+        "reduce ticket bounce"
+      ],
+      "constraints": [
+        "varied intake channels",
+        "incomplete tickets",
+        "distributed support teams"
+      ],
+      "domain_context": {
+        "role": "ITSM Process Owner",
+        "decision_style": "process-heavy and efficiency-minded",
+        "technical_level": "high",
+        "biases": [
+          "prefers strong categorization standards",
+          "wants measurable prioritization logic"
+        ],
+        "pain_points": [
+          "misrouted tickets",
+          "subjective priority setting",
+          "slow reassignment chains"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As an ITSM process owner, I want tickets classified into a service category so that they can be routed consistently to the right resolver groups.",
+      "acceptance_criteria": [
+        "Given a ticket is submitted through email, chat, or a form, when the ticket is created, then the system assigns a service category to the ticket.",
+        "Given a ticket description is inconsistent, when the system classifies the ticket, then the assigned service category is still stored on the ticket.",
+        "Given a ticket has a service category, when a service desk agent views the ticket, then the service category is visible on the ticket record.",
+        "Given a ticket is classified, when the classification is complete, then the ticket can be used for routing to resolver groups."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want tickets prioritized by urgency and business impact so that SLA risk can be managed consistently.",
+      "acceptance_criteria": [
+        "Given a ticket has urgency and business impact values, when the ticket is prioritized, then the system assigns a priority to the ticket.",
+        "Given a ticket is created without clear business impact, when prioritization occurs, then the ticket still receives a priority based on the available information.",
+        "Given two tickets with different urgency or business impact, when the system prioritizes them, then the resulting priorities can differ.",
+        "Given a ticket priority is assigned, when a service desk agent views the ticket, then the priority is visible on the ticket record."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want tickets routed to the appropriate resolver group so that service desk agents can reduce misrouted tickets.",
+      "acceptance_criteria": [
+        "Given a ticket has been classified, when routing runs, then the ticket is assigned to a resolver group.",
+        "Given a ticket matches a resolver group's ownership area, when routing runs, then the ticket is routed to that resolver group.",
+        "Given a ticket is routed, when a resolver team views the ticket, then the assigned resolver group is visible on the ticket record.",
+        "Given a ticket has no matching resolver group, when routing runs, then the ticket remains available for manual handling by the service desk."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want the system to handle overlapping resolver group ownership so that tickets are not left without a clear owner.",
+      "acceptance_criteria": [
+        "Given two resolver groups own overlapping areas, when a ticket matches both areas, then the system applies the configured ownership rule to assign one resolver group.",
+        "Given a ticket matches multiple resolver groups, when ownership is resolved, then the ticket is assigned to only one resolver group.",
+        "Given overlapping ownership affects a ticket, when the ticket is routed, then the selected resolver group is visible on the ticket record.",
+        "Given an ownership rule has been applied, when an ITSM manager reviews the ticket, then the routing result reflects a single resolved owner."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want to prevent employees from self-setting ticket priority so that prioritization remains controlled and measurable.",
+      "acceptance_criteria": [
+        "Given an employee submits a ticket through email, chat, or a form, when the ticket is created, then the employee's submitted priority value is not used as the final priority.",
+        "Given a ticket is submitted, when the system determines priority, then the final priority comes from the system prioritization logic.",
+        "Given a service desk agent views a ticket, when the ticket record is displayed, then the final priority is visible and distinct from any employee-entered value if one exists.",
+        "Given a ticket contains a user-entered priority, when the ticket is routed or prioritized, then the system uses the controlled priority value for processing."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want incomplete tickets to still be triaged so that support can start work without waiting for perfect ticket descriptions.",
+      "acceptance_criteria": [
+        "Given a ticket description is incomplete, when the ticket is created, then the ticket is still accepted into the system.",
+        "Given a ticket is incomplete, when triage occurs, then the ticket receives classification or remains available for manual triage by the service desk.",
+        "Given a ticket is incomplete, when a service desk agent opens the ticket, then the incomplete details are visible on the ticket record.",
+        "Given a ticket is incomplete, when routing is attempted, then the system does not block the ticket from being handled."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want SLA risk to be reflected in ticket prioritization so that breaches are less likely.",
+      "acceptance_criteria": [
+        "Given a ticket has a high urgency or business impact, when priority is assigned, then the ticket receives a higher priority than a ticket with lower urgency or business impact according to the same prioritization logic.",
+        "Given a ticket priority is assigned, when the ticket is viewed by a service desk agent, then the priority is available for SLA monitoring.",
+        "Given a ticket is routed, when the ticket is assigned to a resolver group, then the priority remains attached to the ticket.",
+        "Given a ticket is updated with new urgency or business impact, when prioritization runs again, then the ticket priority can change."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want routing to support email, chat, and form submissions so that all employee intake channels are handled consistently.",
+      "acceptance_criteria": [
+        "Given a ticket is submitted by email, when it enters the system, then it is eligible for classification and routing.",
+        "Given a ticket is submitted by chat, when it enters the system, then it is eligible for classification and routing.",
+        "Given a ticket is submitted by a form, when it enters the system, then it is eligible for classification and routing.",
+        "Given a ticket comes from any supported intake channel, when routing completes, then the ticket has a resolver group assigned or is available for manual handling."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want service desk agents to see the classification and priority on each ticket so that they can act quickly and consistently.",
+      "acceptance_criteria": [
+        "Given a ticket has been classified, when a service desk agent opens the ticket, then the service category is visible.",
+        "Given a ticket has been prioritized, when a service desk agent opens the ticket, then the priority is visible.",
+        "Given a ticket has been routed, when a service desk agent opens the ticket, then the assigned resolver group is visible.",
+        "Given a ticket is updated, when the agent refreshes the ticket record, then the latest classification, priority, and resolver group are displayed."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an ITSM process owner, I want ticket routing and prioritization to be based on measurable logic so that the process is less subjective.",
+      "acceptance_criteria": [
+        "Given a ticket is evaluated for priority, when the system applies prioritization, then the result is based on defined urgency and business impact inputs.",
+        "Given a ticket is evaluated for routing, when the system applies routing, then the result is based on the ticket's classification and resolver group ownership.",
+        "Given two tickets with the same urgency, business impact, and classification, when the system processes them, then the resulting priority and routing outcome are consistent.",
+        "Given an ITSM manager reviews a ticket, when the prioritization or routing outcome is displayed, then the inputs used for that outcome are available on the ticket record."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S22_it_service_desk_prioritization",
+        "problem": {
+          "title": "Enterprise IT Service Desk Prioritization",
+          "problem_statement": "An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.",
+          "constraints": [
+            "ticket descriptions are inconsistent",
+            "business impact may be unclear at submission time",
+            "multiple teams own overlapping areas",
+            "SLA breaches damage trust"
+          ],
+          "stakeholder_notes": [
+            "service desk agents",
+            "resolver teams",
+            "employees",
+            "ITSM managers"
+          ],
+          "success_metrics": [
+            "faster first response",
+            "better routing accuracy",
+            "fewer SLA breaches",
+            "higher employee satisfaction"
+          ],
+          "ambiguity_triggers": [
+            "how urgency and impact combine",
+            "whether users can self-set priority",
+            "how ownership conflicts should be handled"
+          ],
+          "industry": "Enterprise SaaS and IT",
+          "difficulty": "medium",
+          "problem_type": [
+            "ticket routing",
+            "prioritization",
+            "SLA management"
+          ],
+          "system_context": "The service desk supports employees across business units and receives incidents and requests through email, chat, and forms."
+        },
+        "persona": {
+          "name": "Samir Kapoor",
+          "description": "ITSM process owner responsible for incident and request management across a global enterprise support environment.",
+          "role": "ITSM Process Owner",
+          "goals": [
+            "improve routing accuracy",
+            "protect SLA health",
+            "clarify ownership",
+            "reduce ticket bounce"
+          ],
+          "constraints": [
+            "varied intake channels",
+            "incomplete tickets",
+            "distributed support teams"
+          ],
+          "pain_points": [
+            "misrouted tickets",
+            "subjective priority setting",
+            "slow reassignment chains"
+          ],
+          "decision_style": "process-heavy and efficiency-minded",
+          "biases": [
+            "prefers strong categorization standards",
+            "wants measurable prioritization logic"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S22_it_service_desk_prioritization\",\n  \"problem\": {\n    \"title\": \"Enterprise IT Service Desk Prioritization\",\n    \"problem_statement\": \"An internal IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.\",\n    \"constraints\": [\n      \"ticket descriptions are inconsistent\",\n      \"business impact may be unclear at submission time\",\n      \"multiple teams own overlapping areas\",\n      \"SLA breaches damage trust\"\n    ],\n    \"stakeholder_notes\": [\n      \"service desk agents\",\n      \"resolver teams\",\n      \"employees\",\n      \"ITSM managers\"\n    ],\n    \"success_metrics\": [\n      \"faster first response\",\n      \"better routing accuracy\",\n      \"fewer SLA breaches\",\n      \"higher employee satisfaction\"\n    ],\n    \"ambiguity_triggers\": [\n      \"how urgency and impact combine\",\n      \"whether users can self-set priority\",\n      \"how ownership conflicts should be handled\"\n    ],\n    \"industry\": \"Enterprise SaaS and IT\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"ticket routing\",\n      \"prioritization\",\n      \"SLA management\"\n    ],\n    \"system_context\": \"The service desk supports employees across business units and receives incidents and requests through email, chat, and forms.\"\n  },\n  \"persona\": {\n    \"name\": \"Samir Kapoor\",\n    \"description\": \"ITSM process owner responsible for incident and request management across a global enterprise support environment.\",\n    \"role\": \"ITSM Process Owner\",\n    \"goals\": [\n      \"improve routing accuracy\",\n      \"protect SLA health\",\n      \"clarify ownership\",\n      \"reduce ticket bounce\"\n    ],\n    \"constraints\": [\n      \"varied intake channels\",\n      \"incomplete tickets\",\n      \"distributed support teams\"\n    ],\n    \"pain_points\": [\n      \"misrouted tickets\",\n      \"subjective priority setting\",\n      \"slow reassignment chains\"\n    ],\n    \"decision_style\": \"process-heavy and efficiency-minded\",\n    \"biases\": [\n      \"prefers strong categorization standards\",\n      \"wants measurable prioritization logic\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an ITSM process owner, I want tickets classified into a service category so that they can be routed consistently to the right resolver groups.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket is submitted through email, chat, or a form, when the ticket is created, then the system assigns a service category to the ticket.\",\n        \"Given a ticket description is inconsistent, when the system classifies the ticket, then the assigned service category is still stored on the ticket.\",\n        \"Given a ticket has a service category, when a service desk agent views the ticket, then the service category is visible on the ticket record.\",\n        \"Given a ticket is classified, when the classification is complete, then the ticket can be used for routing to resolver groups.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want tickets prioritized by urgency and business impact so that SLA risk can be managed consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket has urgency and business impact values, when the ticket is prioritized, then the system assigns a priority to the ticket.\",\n        \"Given a ticket is created without clear business impact, when prioritization occurs, then the ticket still receives a priority based on the available information.\",\n        \"Given two tickets with different urgency or business impact, when the system prioritizes them, then the resulting priorities can differ.\",\n        \"Given a ticket priority is assigned, when a service desk agent views the ticket, then the priority is visible on the ticket record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want tickets routed to the appropriate resolver group so that service desk agents can reduce misrouted tickets.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket has been classified, when routing runs, then the ticket is assigned to a resolver group.\",\n        \"Given a ticket matches a resolver group's ownership area, when routing runs, then the ticket is routed to that resolver group.\",\n        \"Given a ticket is routed, when a resolver team views the ticket, then the assigned resolver group is visible on the ticket record.\",\n        \"Given a ticket has no matching resolver group, when routing runs, then the ticket remains available for manual handling by the service desk.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want the system to handle overlapping resolver group ownership so that tickets are not left without a clear owner.\",\n      \"acceptance_criteria\": [\n        \"Given two resolver groups own overlapping areas, when a ticket matches both areas, then the system applies the configured ownership rule to assign one resolver group.\",\n        \"Given a ticket matches multiple resolver groups, when ownership is resolved, then the ticket is assigned to only one resolver group.\",\n        \"Given overlapping ownership affects a ticket, when the ticket is routed, then the selected resolver group is visible on the ticket record.\",\n        \"Given an ownership rule has been applied, when an ITSM manager reviews the ticket, then the routing result reflects a single resolved owner.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want to prevent employees from self-setting ticket priority so that prioritization remains controlled and measurable.\",\n      \"acceptance_criteria\": [\n        \"Given an employee submits a ticket through email, chat, or a form, when the ticket is created, then the employee's submitted priority value is not used as the final priority.\",\n        \"Given a ticket is submitted, when the system determines priority, then the final priority comes from the system prioritization logic.\",\n        \"Given a service desk agent views a ticket, when the ticket record is displayed, then the final priority is visible and distinct from any employee-entered value if one exists.\",\n        \"Given a ticket contains a user-entered priority, when the ticket is routed or prioritized, then the system uses the controlled priority value for processing.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want incomplete tickets to still be triaged so that support can start work without waiting for perfect ticket descriptions.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket description is incomplete, when the ticket is created, then the ticket is still accepted into the system.\",\n        \"Given a ticket is incomplete, when triage occurs, then the ticket receives classification or remains available for manual triage by the service desk.\",\n        \"Given a ticket is incomplete, when a service desk agent opens the ticket, then the incomplete details are visible on the ticket record.\",\n        \"Given a ticket is incomplete, when routing is attempted, then the system does not block the ticket from being handled.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want SLA risk to be reflected in ticket prioritization so that breaches are less likely.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket has a high urgency or business impact, when priority is assigned, then the ticket receives a higher priority than a ticket with lower urgency or business impact according to the same prioritization logic.\",\n        \"Given a ticket priority is assigned, when the ticket is viewed by a service desk agent, then the priority is available for SLA monitoring.\",\n        \"Given a ticket is routed, when the ticket is assigned to a resolver group, then the priority remains attached to the ticket.\",\n        \"Given a ticket is updated with new urgency or business impact, when prioritization runs again, then the ticket priority can change.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want routing to support email, chat, and form submissions so that all employee intake channels are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket is submitted by email, when it enters the system, then it is eligible for classification and routing.\",\n        \"Given a ticket is submitted by chat, when it enters the system, then it is eligible for classification and routing.\",\n        \"Given a ticket is submitted by a form, when it enters the system, then it is eligible for classification and routing.\",\n        \"Given a ticket comes from any supported intake channel, when routing completes, then the ticket has a resolver group assigned or is available for manual handling.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want service desk agents to see the classification and priority on each ticket so that they can act quickly and consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket has been classified, when a service desk agent opens the ticket, then the service category is visible.\",\n        \"Given a ticket has been prioritized, when a service desk agent opens the ticket, then the priority is visible.\",\n        \"Given a ticket has been routed, when a service desk agent opens the ticket, then the assigned resolver group is visible.\",\n        \"Given a ticket is updated, when the agent refreshes the ticket record, then the latest classification, priority, and resolver group are displayed.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want ticket routing and prioritization to be based on measurable logic so that the process is less subjective.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket is evaluated for priority, when the system applies prioritization, then the result is based on defined urgency and business impact inputs.\",\n        \"Given a ticket is evaluated for routing, when the system applies routing, then the result is based on the ticket's classification and resolver group ownership.\",\n        \"Given two tickets with the same urgency, business impact, and classification, when the system processes them, then the resulting priority and routing outcome are consistent.\",\n        \"Given an ITSM manager reviews a ticket, when the prioritization or routing outcome is displayed, then the inputs used for that outcome are available on the ticket record.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an ITSM process owner, I want tickets classified into a service category so that they can be routed consistently to the right resolver groups.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket is submitted through email, chat, or a form, when the ticket is created, then the system assigns a service category to the ticket.\",\n        \"Given a ticket description is inconsistent, when the system classifies the ticket, then the assigned service category is still stored on the ticket.\",\n        \"Given a ticket has a service category, when a service desk agent views the ticket, then the service category is visible on the ticket record.\",\n        \"Given a ticket is classified, when the classification is complete, then the ticket can be used for routing to resolver groups.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want tickets prioritized by urgency and business impact so that SLA risk can be managed consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket has urgency and business impact values, when the ticket is prioritized, then the system assigns a priority to the ticket.\",\n        \"Given a ticket is created without clear business impact, when prioritization occurs, then the ticket still receives a priority based on the available information.\",\n        \"Given two tickets with different urgency or business impact, when the system prioritizes them, then the resulting priorities can differ.\",\n        \"Given a ticket priority is assigned, when a service desk agent views the ticket, then the priority is visible on the ticket record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want tickets routed to the appropriate resolver group so that service desk agents can reduce misrouted tickets.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket has been classified, when routing runs, then the ticket is assigned to a resolver group.\",\n        \"Given a ticket matches a resolver group's ownership area, when routing runs, then the ticket is routed to that resolver group.\",\n        \"Given a ticket is routed, when a resolver team views the ticket, then the assigned resolver group is visible on the ticket record.\",\n        \"Given a ticket has no matching resolver group, when routing runs, then the ticket remains available for manual handling by the service desk.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want the system to handle overlapping resolver group ownership so that tickets are not left without a clear owner.\",\n      \"acceptance_criteria\": [\n        \"Given two resolver groups own overlapping areas, when a ticket matches both areas, then the system applies the configured ownership rule to assign one resolver group.\",\n        \"Given a ticket matches multiple resolver groups, when ownership is resolved, then the ticket is assigned to only one resolver group.\",\n        \"Given overlapping ownership affects a ticket, when the ticket is routed, then the selected resolver group is visible on the ticket record.\",\n        \"Given an ownership rule has been applied, when an ITSM manager reviews the ticket, then the routing result reflects a single resolved owner.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want to prevent employees from self-setting ticket priority so that prioritization remains controlled and measurable.\",\n      \"acceptance_criteria\": [\n        \"Given an employee submits a ticket through email, chat, or a form, when the ticket is created, then the employee's submitted priority value is not used as the final priority.\",\n        \"Given a ticket is submitted, when the system determines priority, then the final priority comes from the system prioritization logic.\",\n        \"Given a service desk agent views a ticket, when the ticket record is displayed, then the final priority is visible and distinct from any employee-entered value if one exists.\",\n        \"Given a ticket contains a user-entered priority, when the ticket is routed or prioritized, then the system uses the controlled priority value for processing.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want incomplete tickets to still be triaged so that support can start work without waiting for perfect ticket descriptions.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket description is incomplete, when the ticket is created, then the ticket is still accepted into the system.\",\n        \"Given a ticket is incomplete, when triage occurs, then the ticket receives classification or remains available for manual triage by the service desk.\",\n        \"Given a ticket is incomplete, when a service desk agent opens the ticket, then the incomplete details are visible on the ticket record.\",\n        \"Given a ticket is incomplete, when routing is attempted, then the system does not block the ticket from being handled.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want SLA risk to be reflected in ticket prioritization so that breaches are less likely.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket has a high urgency or business impact, when priority is assigned, then the ticket receives a higher priority than a ticket with lower urgency or business impact according to the same prioritization logic.\",\n        \"Given a ticket priority is assigned, when the ticket is viewed by a service desk agent, then the priority is available for SLA monitoring.\",\n        \"Given a ticket is routed, when the ticket is assigned to a resolver group, then the priority remains attached to the ticket.\",\n        \"Given a ticket is updated with new urgency or business impact, when prioritization runs again, then the ticket priority can change.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want routing to support email, chat, and form submissions so that all employee intake channels are handled consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket is submitted by email, when it enters the system, then it is eligible for classification and routing.\",\n        \"Given a ticket is submitted by chat, when it enters the system, then it is eligible for classification and routing.\",\n        \"Given a ticket is submitted by a form, when it enters the system, then it is eligible for classification and routing.\",\n        \"Given a ticket comes from any supported intake channel, when routing completes, then the ticket has a resolver group assigned or is available for manual handling.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want service desk agents to see the classification and priority on each ticket so that they can act quickly and consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket has been classified, when a service desk agent opens the ticket, then the service category is visible.\",\n        \"Given a ticket has been prioritized, when a service desk agent opens the ticket, then the priority is visible.\",\n        \"Given a ticket has been routed, when a service desk agent opens the ticket, then the assigned resolver group is visible.\",\n        \"Given a ticket is updated, when the agent refreshes the ticket record, then the latest classification, priority, and resolver group are displayed.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want ticket routing and prioritization to be based on measurable logic so that the process is less subjective.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket is evaluated for priority, when the system applies prioritization, then the result is based on defined urgency and business impact inputs.\",\n        \"Given a ticket is evaluated for routing, when the system applies routing, then the result is based on the ticket's classification and resolver group ownership.\",\n        \"Given two tickets with the same urgency, business impact, and classification, when the system processes them, then the resulting priority and routing outcome are consistent.\",\n        \"Given an ITSM manager reviews a ticket, when the prioritization or routing outcome is displayed, then the inputs used for that outcome are available on the ticket record.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an ITSM process owner, I want tickets classified into a service category so that they can be routed consistently to the right resolver groups.\",\n      \"acceptance_criteria\": [\n        \"Given a ticket is submitted through email, chat, or a form, when the ticket is created, then the system assigns a service category to the ticket.\",\n        \"Given a ticket description is inconsistent, when the system classifies the ticket, then the assigned service category is still stored on the ticket.\",\n        \"Given a ticket has a service category, when a service desk agent views the ticket, then the service category is visible on the ticket record.\",\n        \"Given a ticket is classified, when the classification is complete, then the ticket can be used for routing to resolver groups.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an ITSM process owner, I want tickets prioritized by urgency and business impact so that SLA risk can be ma",
+      "usage": {
+        "prompt_tokens": 898,
+        "completion_tokens": 1713,
+        "total_tokens": 2611
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6592,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 898,
+    "completion_tokens": 1713,
+    "total_tokens": 2611,
+    "latency_ms": 6592
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Condition"
+        ],
+        "rationale": "It is unclear how the system determines the service category, especially given the constraint of inconsistent ticket descriptions.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition"
+        ],
+        "rationale": "It is unclear how urgency and business impact are mathematically or logically combined, and how the system handles unclear business impact.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Condition"
+        ],
+        "rationale": "The definition of an 'ownership area' and the exact logic used to route tickets to these areas are missing.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Condition"
+        ],
+        "rationale": "The specific rule used to resolve overlapping ownership is not defined, leading to divergent implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Action"
+        ],
+        "rationale": "It is slightly unclear if the user-submitted priority is discarded entirely or saved in a separate field for reference, though the system priority clearly takes precedence.",
+        "overall": 3
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Action"
+        ],
+        "rationale": "It is unclear what specific missing fields constitute an 'incomplete' ticket and how the system decides between classification or manual triage.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 3,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope",
+          "Action"
+        ],
+        "rationale": "It is ambiguous whether this story introduces new SLA-specific prioritization logic or merely restates the urgency/impact matrix from Story 2.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The scope of integration for email, chat, and forms is broad and lacks technical boundary definitions.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 3,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement for UI visibility of these specific fields is clear and unambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 2,
+          "problem_oriented": 4,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 1
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Scope"
+        ],
+        "rationale": "The term 'measurable logic' is highly subjective and lacks concrete algorithmic definitions for routing and prioritization.",
+        "overall": 1
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: ticket classification."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for routing consistency."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need of categorizing tickets."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The logic for classifying tickets and the definition of service categories are entirely missing."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the classification rules and categories."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Condition"
+            ],
+            "ambiguity_explanation": "It is unclear how the system determines the service category, especially given the constraint of inconsistent ticket descriptions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "ACs are mostly independent, though AC4 describes a state rather than a distinct behavior."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test classification outcomes without defined mapping rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The assigned category is visible on the record."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual mapping rules and categories required to implement the feature."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct aspects of the classification process."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: prioritization."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for managing SLA risks."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need of prioritizing work."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The matrix or formula combining urgency and business impact is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without the specific prioritization logic and fallback rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition"
+            ],
+            "ambiguity_explanation": "It is unclear how urgency and business impact are mathematically or logically combined, and how the system handles unclear business impact."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test priority assignment without the specific urgency/impact matrix."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Priority is visible on the ticket record."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the specific priority levels and fallback logic for unclear impact."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria cover different scenarios (normal, missing info, differing inputs)."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: routing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for reducing misrouted tickets."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need of assigning tickets."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The criteria for matching a ticket to an 'appropriate' resolver group are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the routing rules and resolver group structures."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The definition of an 'ownership area' and the exact logic used to route tickets to these areas are missing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct routing outcomes."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test routing without defined ownership areas and matching rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Assigned group is visible on the record."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual routing logic and conditions."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria cover match and no-match scenarios appropriately."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: resolving overlapping ownership."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a specific constraint (overlapping areas) to ensure clear ownership."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business problem of ownership conflicts."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The 'configured ownership rule' for tie-breaking is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the tie-breaking logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The specific rule used to resolve overlapping ownership is not defined, leading to divergent implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2, AC3, and AC4 overlap heavily in verifying a single owner is assigned and visible."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test the resolution without knowing the tie-breaker rule."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The resolved owner is visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual logic for resolving overlaps."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "The requirement to assign and display a single owner is artificially split across AC2, AC3, and AC4."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: overriding user-set priority."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for maintaining controlled prioritization."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need of preventing subjective priority."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity on whether the user's input is saved for reference or discarded entirely."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear enough to implement the override logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Action"
+            ],
+            "ambiguity_explanation": "It is slightly unclear if the user-submitted priority is discarded entirely or saved in a separate field for reference, though the system priority clearly takes precedence."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1, AC2, and AC4 describe the exact same behavior of using system priority over user priority."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "The override behavior is easily testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The final priority is visible and distinct."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the override requirement."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "The core behavior of overriding user priority is fragmented across AC1, AC2, and AC4."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: triaging incomplete tickets."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of incomplete tickets to prevent bottlenecks."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need of handling imperfect data."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The definition of an 'incomplete' ticket and the fallback triage process are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining required fields and fallback triage logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Action"
+            ],
+            "ambiguity_explanation": "It is unclear what specific missing fields constitute an 'incomplete' ticket and how the system decides between classification or manual triage."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct states and outcomes."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test without knowing which missing fields trigger the 'incomplete' state."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Incomplete details are visible on the record."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing definitions of required vs optional fields and specific fallback routing."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria cover acceptance, triage, visibility, and routing appropriately."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: SLA-based prioritization."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 3,
+              "issue": "Highly redundant with Story 2; prioritization by urgency/impact already covers SLA risk."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need of preventing SLA breaches."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Unclear if this introduces new logic beyond Story 2 or just restates the goal."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Unclear what new functionality is being estimated distinct from Story 2."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Action"
+            ],
+            "ambiguity_explanation": "It is ambiguous whether this story introduces new SLA-specific prioritization logic or merely restates the urgency/impact matrix from Story 2."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Difficult to test if it introduces new SLA logic or just duplicates Story 2."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Priority is available for monitoring."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define any unique SLA-based logic distinct from standard prioritization."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria cover assignment, monitoring, and updates."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles three distinct external intake channels (email, chat, form) which require separate integrations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for omnichannel support."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need of consistent intake."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, but integration details and boundaries are missing."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Estimating three different external integrations in one story is risky and complex."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The scope of integration for email, chat, and forms is broad and lacks technical boundary definitions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1, AC2, and AC3 are identical except for the channel name."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Eligibility for routing from each channel is testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Routing outcomes are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the specified channels."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "The eligibility of intake channels is artificially fragmented into separate ACs for email, chat, and form."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: UI visibility of ticket metadata."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 3,
+              "issue": "Merely extracts UI visibility requirements that were already covered in the ACs of Stories 1, 2, and 3."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the agent's need for quick information."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and straightforward requirement."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Easily estimable as a UI task."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement for UI visibility of these specific fields is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1, AC2, and AC3 are just listing individual fields to display."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Highly testable UI conditions."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Directly defines observable UI elements."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers all requested fields."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Displaying ticket metadata is fragmented into one AC per field (category, priority, resolver group)."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles both routing and prioritization logic into a single abstract requirement."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 2,
+              "issue": "This is a non-functional requirement or design principle masquerading as a user story."
+            },
+            "problem_oriented": {
+              "score": 4,
+              "issue": "Addresses the pain point of subjective processes."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'measurable logic' is highly subjective and lacks concrete definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 1,
+              "issue": "Impossible to estimate an abstract principle without concrete rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The term 'measurable logic' is highly subjective and lacks concrete algorithmic definitions for routing and prioritization."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct aspects of the logic."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'measurable logic' without the actual formulas or algorithms."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Inputs are available, but the logic itself is hidden."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely lacks the actual logic it demands."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria cover inputs, outcomes, and consistency."
+            }
+          },
+          "overall_story_score": 1
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 7 overlaps heavily with Story 2; Story 10 overlaps with Stories 1, 2, and 3."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant feature bundling and duplication across Stories 2/7, 1/2/3/10, and UI visibility in 9 vs earlier ACs."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: routing (3) depends on classification (1); prioritization (7) depends on (2); overlap resolution (4) depends on routing (3)."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist: the actual classification categories, priority matrix, and routing rules are entirely missing from the set."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

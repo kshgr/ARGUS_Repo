@@ -1,0 +1,1280 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S05_realtime_fraud_dashboard",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:30:36.719505+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S05_realtime_fraud_dashboard",
+    "problem": {
+      "title": "Real-Time Fraud Monitoring Dashboard",
+      "problem_statement": "A payment processor wants a dashboard that surfaces suspicious activity in real time, prioritizes alerts, supports analyst investigation, and tracks escalation outcomes.",
+      "constraints": [
+        "alert fatigue is already a problem",
+        "false positives can disrupt legitimate customers",
+        "investigations require evidence trails",
+        "high-risk patterns evolve quickly"
+      ],
+      "stakeholder_notes": [
+        "fraud analysts",
+        "fraud operations lead",
+        "customer support",
+        "compliance teams"
+      ],
+      "extra": {
+        "industry": "FinTech",
+        "difficulty": "high",
+        "problem_type": [
+          "real-time monitoring",
+          "alerting",
+          "incident workflow"
+        ],
+        "system_context": "The processor monitors millions of card and account-to-account transactions daily across multiple geographies.",
+        "success_metrics": [
+          "faster fraud detection",
+          "reduced false positives",
+          "higher analyst throughput",
+          "clear escalation history"
+        ],
+        "ambiguity_triggers": [
+          "what severity model should be used",
+          "when alerts should auto-escalate",
+          "what evidence is enough to close an alert"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P05",
+      "name": "Jonas Weber",
+      "description": "Fraud monitoring lead balancing protection with customer experience across a cross-border payments operation.",
+      "goals": [
+        "improve signal quality",
+        "respond quickly",
+        "keep analysts efficient",
+        "avoid unnecessary customer disruption"
+      ],
+      "constraints": [
+        "limited analyst headcount",
+        "24-7 monitoring needs",
+        "rapidly changing fraud patterns"
+      ],
+      "domain_context": {
+        "role": "Fraud Monitoring Lead",
+        "decision_style": "fast-paced and triage-driven",
+        "technical_level": "high",
+        "biases": [
+          "prefers ranked alert queues",
+          "distrusts unexplained prioritization"
+        ],
+        "pain_points": [
+          "too many low-value alerts",
+          "weak case traceability",
+          "manual shift handoffs"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want suspicious transactions to appear in a ranked alert queue so that analysts can focus on the highest-priority cases first.",
+      "acceptance_criteria": [
+        "Given new suspicious transactions are detected, When the dashboard updates, Then the alerts are ordered by priority in the queue.",
+        "Given multiple alerts are shown, When I review the queue, Then each alert displays its rank relative to other alerts.",
+        "Given the priority order changes, When a higher-priority alert arrives, Then it moves ahead of lower-priority alerts in the queue.",
+        "Given an alert is selected, When I open it, Then the selected alert remains visible with its current rank."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want each alert to show why it was prioritized so that I can trust the queue and make faster triage decisions.",
+      "acceptance_criteria": [
+        "Given an alert is displayed, When I view its details, Then the dashboard shows the reason it was prioritized.",
+        "Given an alert has multiple contributing signals, When I inspect the alert, Then the dashboard lists the contributing signals used to prioritize it.",
+        "Given two alerts have different priorities, When I compare them, Then the dashboard shows different prioritization reasons if the reasons differ.",
+        "Given an alert is updated, When the prioritization changes, Then the displayed reason updates to match the current priority."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want real-time suspicious activity indicators on the dashboard so that I can react quickly to evolving fraud patterns.",
+      "acceptance_criteria": [
+        "Given suspicious activity is detected in monitored transactions, When the dashboard receives the update, Then the new indicator appears without requiring a manual refresh.",
+        "Given a transaction status changes from normal to suspicious, When the update is processed, Then the dashboard reflects the new status.",
+        "Given multiple suspicious events occur, When the dashboard updates, Then each event is shown as a distinct alert or indicator.",
+        "Given the dashboard is open during monitoring, When new suspicious activity arrives, Then the displayed alert count changes accordingly."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want to filter alerts by severity so that I can reduce alert fatigue and focus on the most important cases.",
+      "acceptance_criteria": [
+        "Given alerts of different severities are present, When I apply a severity filter, Then only alerts matching the selected severity are shown.",
+        "Given a severity filter is active, When new alerts arrive, Then only matching alerts are added to the visible list.",
+        "Given I clear the severity filter, When the filter is removed, Then the full alert list is shown again.",
+        "Given an alert has a severity label, When I view the alert in the list, Then the severity label is visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want to open an alert and review its evidence trail so that analysts can investigate cases with traceable support.",
+      "acceptance_criteria": [
+        "Given an alert is opened, When I view its investigation details, Then the associated evidence trail is displayed.",
+        "Given evidence is attached to an alert, When I inspect the alert, Then each evidence item is visible in the trail.",
+        "Given the evidence trail contains multiple entries, When I review it, Then the entries are shown in a traceable sequence.",
+        "Given an alert has no evidence attached, When I open the alert, Then the dashboard shows that no evidence trail is available."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want to update an alert’s escalation outcome so that the escalation history is clearly tracked.",
+      "acceptance_criteria": [
+        "Given an alert is under review, When I mark an escalation outcome, Then the outcome is saved to the alert record.",
+        "Given an alert has an escalation outcome, When I view its history, Then the outcome is shown in the escalation history.",
+        "Given an alert receives multiple outcome updates, When I review the history, Then each update is recorded in order.",
+        "Given I refresh the alert after saving an outcome, When the alert reloads, Then the saved outcome remains visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want to assign an alert to an analyst so that limited headcount is used efficiently during 24-7 monitoring.",
+      "acceptance_criteria": [
+        "Given an unassigned alert is open, When I assign it to an analyst, Then the alert shows the assigned analyst.",
+        "Given an alert is assigned to an analyst, When I view the queue, Then the assignment is visible on the alert.",
+        "Given an alert is reassigned, When I save the new assignment, Then the current assignee changes to the new analyst.",
+        "Given an alert is assigned, When the analyst opens the alert, Then the alert is available to that analyst for investigation."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want to see alerts grouped by geography so that I can monitor cross-border fraud activity more effectively.",
+      "acceptance_criteria": [
+        "Given alerts from multiple geographies are present, When I open the grouping view, Then alerts are grouped by geography.",
+        "Given a geography group is expanded, When I view its contents, Then only alerts from that geography are shown in the group.",
+        "Given a new alert arrives for a geography, When the dashboard updates, Then it appears in the correct geography group.",
+        "Given I select a geography group, When I inspect it, Then the alerts in that group remain associated with that geography."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want to mark an alert as closed so that analysts can remove resolved cases from active monitoring.",
+      "acceptance_criteria": [
+        "Given an open alert is selected, When I close the alert, Then it is marked as closed.",
+        "Given an alert is closed, When I view the active queue, Then the alert no longer appears in the active list.",
+        "Given a closed alert is reopened, When the reopen action is saved, Then the alert returns to the active monitoring state.",
+        "Given an alert has been closed, When I inspect its record, Then the closed status is visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Fraud Monitoring Lead, I want the dashboard to update without manual refresh so that I can monitor fraud activity continuously during 24-7 operations.",
+      "acceptance_criteria": [
+        "Given the dashboard is open, When new alerts are generated, Then the dashboard updates automatically.",
+        "Given an alert is escalated, When the escalation occurs, Then the dashboard reflects the change without manual refresh.",
+        "Given the dashboard is displayed over time, When updates arrive, Then the visible counts and alert list change to match the latest state.",
+        "Given I do not refresh the page, When new monitoring events occur, Then the latest alert information still appears on the dashboard."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S05_realtime_fraud_dashboard",
+        "problem": {
+          "title": "Real-Time Fraud Monitoring Dashboard",
+          "problem_statement": "A payment processor wants a dashboard that surfaces suspicious activity in real time, prioritizes alerts, supports analyst investigation, and tracks escalation outcomes.",
+          "constraints": [
+            "alert fatigue is already a problem",
+            "false positives can disrupt legitimate customers",
+            "investigations require evidence trails",
+            "high-risk patterns evolve quickly"
+          ],
+          "stakeholder_notes": [
+            "fraud analysts",
+            "fraud operations lead",
+            "customer support",
+            "compliance teams"
+          ],
+          "success_metrics": [
+            "faster fraud detection",
+            "reduced false positives",
+            "higher analyst throughput",
+            "clear escalation history"
+          ],
+          "ambiguity_triggers": [
+            "what severity model should be used",
+            "when alerts should auto-escalate",
+            "what evidence is enough to close an alert"
+          ],
+          "industry": "FinTech",
+          "difficulty": "high",
+          "problem_type": [
+            "real-time monitoring",
+            "alerting",
+            "incident workflow"
+          ],
+          "system_context": "The processor monitors millions of card and account-to-account transactions daily across multiple geographies."
+        },
+        "persona": {
+          "name": "Jonas Weber",
+          "description": "Fraud monitoring lead balancing protection with customer experience across a cross-border payments operation.",
+          "role": "Fraud Monitoring Lead",
+          "goals": [
+            "improve signal quality",
+            "respond quickly",
+            "keep analysts efficient",
+            "avoid unnecessary customer disruption"
+          ],
+          "constraints": [
+            "limited analyst headcount",
+            "24-7 monitoring needs",
+            "rapidly changing fraud patterns"
+          ],
+          "pain_points": [
+            "too many low-value alerts",
+            "weak case traceability",
+            "manual shift handoffs"
+          ],
+          "decision_style": "fast-paced and triage-driven",
+          "biases": [
+            "prefers ranked alert queues",
+            "distrusts unexplained prioritization"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S05_realtime_fraud_dashboard\",\n  \"problem\": {\n    \"title\": \"Real-Time Fraud Monitoring Dashboard\",\n    \"problem_statement\": \"A payment processor wants a dashboard that surfaces suspicious activity in real time, prioritizes alerts, supports analyst investigation, and tracks escalation outcomes.\",\n    \"constraints\": [\n      \"alert fatigue is already a problem\",\n      \"false positives can disrupt legitimate customers\",\n      \"investigations require evidence trails\",\n      \"high-risk patterns evolve quickly\"\n    ],\n    \"stakeholder_notes\": [\n      \"fraud analysts\",\n      \"fraud operations lead\",\n      \"customer support\",\n      \"compliance teams\"\n    ],\n    \"success_metrics\": [\n      \"faster fraud detection\",\n      \"reduced false positives\",\n      \"higher analyst throughput\",\n      \"clear escalation history\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what severity model should be used\",\n      \"when alerts should auto-escalate\",\n      \"what evidence is enough to close an alert\"\n    ],\n    \"industry\": \"FinTech\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"real-time monitoring\",\n      \"alerting\",\n      \"incident workflow\"\n    ],\n    \"system_context\": \"The processor monitors millions of card and account-to-account transactions daily across multiple geographies.\"\n  },\n  \"persona\": {\n    \"name\": \"Jonas Weber\",\n    \"description\": \"Fraud monitoring lead balancing protection with customer experience across a cross-border payments operation.\",\n    \"role\": \"Fraud Monitoring Lead\",\n    \"goals\": [\n      \"improve signal quality\",\n      \"respond quickly\",\n      \"keep analysts efficient\",\n      \"avoid unnecessary customer disruption\"\n    ],\n    \"constraints\": [\n      \"limited analyst headcount\",\n      \"24-7 monitoring needs\",\n      \"rapidly changing fraud patterns\"\n    ],\n    \"pain_points\": [\n      \"too many low-value alerts\",\n      \"weak case traceability\",\n      \"manual shift handoffs\"\n    ],\n    \"decision_style\": \"fast-paced and triage-driven\",\n    \"biases\": [\n      \"prefers ranked alert queues\",\n      \"distrusts unexplained prioritization\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want suspicious transactions to appear in a ranked alert queue so that analysts can focus on the highest-priority cases first.\",\n      \"acceptance_criteria\": [\n        \"Given new suspicious transactions are detected, When the dashboard updates, Then the alerts are ordered by priority in the queue.\",\n        \"Given multiple alerts are shown, When I review the queue, Then each alert displays its rank relative to other alerts.\",\n        \"Given the priority order changes, When a higher-priority alert arrives, Then it moves ahead of lower-priority alerts in the queue.\",\n        \"Given an alert is selected, When I open it, Then the selected alert remains visible with its current rank.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want each alert to show why it was prioritized so that I can trust the queue and make faster triage decisions.\",\n      \"acceptance_criteria\": [\n        \"Given an alert is displayed, When I view its details, Then the dashboard shows the reason it was prioritized.\",\n        \"Given an alert has multiple contributing signals, When I inspect the alert, Then the dashboard lists the contributing signals used to prioritize it.\",\n        \"Given two alerts have different priorities, When I compare them, Then the dashboard shows different prioritization reasons if the reasons differ.\",\n        \"Given an alert is updated, When the prioritization changes, Then the displayed reason updates to match the current priority.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want real-time suspicious activity indicators on the dashboard so that I can react quickly to evolving fraud patterns.\",\n      \"acceptance_criteria\": [\n        \"Given suspicious activity is detected in monitored transactions, When the dashboard receives the update, Then the new indicator appears without requiring a manual refresh.\",\n        \"Given a transaction status changes from normal to suspicious, When the update is processed, Then the dashboard reflects the new status.\",\n        \"Given multiple suspicious events occur, When the dashboard updates, Then each event is shown as a distinct alert or indicator.\",\n        \"Given the dashboard is open during monitoring, When new suspicious activity arrives, Then the displayed alert count changes accordingly.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to filter alerts by severity so that I can reduce alert fatigue and focus on the most important cases.\",\n      \"acceptance_criteria\": [\n        \"Given alerts of different severities are present, When I apply a severity filter, Then only alerts matching the selected severity are shown.\",\n        \"Given a severity filter is active, When new alerts arrive, Then only matching alerts are added to the visible list.\",\n        \"Given I clear the severity filter, When the filter is removed, Then the full alert list is shown again.\",\n        \"Given an alert has a severity label, When I view the alert in the list, Then the severity label is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to open an alert and review its evidence trail so that analysts can investigate cases with traceable support.\",\n      \"acceptance_criteria\": [\n        \"Given an alert is opened, When I view its investigation details, Then the associated evidence trail is displayed.\",\n        \"Given evidence is attached to an alert, When I inspect the alert, Then each evidence item is visible in the trail.\",\n        \"Given the evidence trail contains multiple entries, When I review it, Then the entries are shown in a traceable sequence.\",\n        \"Given an alert has no evidence attached, When I open the alert, Then the dashboard shows that no evidence trail is available.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to update an alert’s escalation outcome so that the escalation history is clearly tracked.\",\n      \"acceptance_criteria\": [\n        \"Given an alert is under review, When I mark an escalation outcome, Then the outcome is saved to the alert record.\",\n        \"Given an alert has an escalation outcome, When I view its history, Then the outcome is shown in the escalation history.\",\n        \"Given an alert receives multiple outcome updates, When I review the history, Then each update is recorded in order.\",\n        \"Given I refresh the alert after saving an outcome, When the alert reloads, Then the saved outcome remains visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to assign an alert to an analyst so that limited headcount is used efficiently during 24-7 monitoring.\",\n      \"acceptance_criteria\": [\n        \"Given an unassigned alert is open, When I assign it to an analyst, Then the alert shows the assigned analyst.\",\n        \"Given an alert is assigned to an analyst, When I view the queue, Then the assignment is visible on the alert.\",\n        \"Given an alert is reassigned, When I save the new assignment, Then the current assignee changes to the new analyst.\",\n        \"Given an alert is assigned, When the analyst opens the alert, Then the alert is available to that analyst for investigation.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to see alerts grouped by geography so that I can monitor cross-border fraud activity more effectively.\",\n      \"acceptance_criteria\": [\n        \"Given alerts from multiple geographies are present, When I open the grouping view, Then alerts are grouped by geography.\",\n        \"Given a geography group is expanded, When I view its contents, Then only alerts from that geography are shown in the group.\",\n        \"Given a new alert arrives for a geography, When the dashboard updates, Then it appears in the correct geography group.\",\n        \"Given I select a geography group, When I inspect it, Then the alerts in that group remain associated with that geography.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to mark an alert as closed so that analysts can remove resolved cases from active monitoring.\",\n      \"acceptance_criteria\": [\n        \"Given an open alert is selected, When I close the alert, Then it is marked as closed.\",\n        \"Given an alert is closed, When I view the active queue, Then the alert no longer appears in the active list.\",\n        \"Given a closed alert is reopened, When the reopen action is saved, Then the alert returns to the active monitoring state.\",\n        \"Given an alert has been closed, When I inspect its record, Then the closed status is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want the dashboard to update without manual refresh so that I can monitor fraud activity continuously during 24-7 operations.\",\n      \"acceptance_criteria\": [\n        \"Given the dashboard is open, When new alerts are generated, Then the dashboard updates automatically.\",\n        \"Given an alert is escalated, When the escalation occurs, Then the dashboard reflects the change without manual refresh.\",\n        \"Given the dashboard is displayed over time, When updates arrive, Then the visible counts and alert list change to match the latest state.\",\n        \"Given I do not refresh the page, When new monitoring events occur, Then the latest alert information still appears on the dashboard.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want suspicious transactions to appear in a ranked alert queue so that analysts can focus on the highest-priority cases first.\",\n      \"acceptance_criteria\": [\n        \"Given new suspicious transactions are detected, When the dashboard updates, Then the alerts are ordered by priority in the queue.\",\n        \"Given multiple alerts are shown, When I review the queue, Then each alert displays its rank relative to other alerts.\",\n        \"Given the priority order changes, When a higher-priority alert arrives, Then it moves ahead of lower-priority alerts in the queue.\",\n        \"Given an alert is selected, When I open it, Then the selected alert remains visible with its current rank.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want each alert to show why it was prioritized so that I can trust the queue and make faster triage decisions.\",\n      \"acceptance_criteria\": [\n        \"Given an alert is displayed, When I view its details, Then the dashboard shows the reason it was prioritized.\",\n        \"Given an alert has multiple contributing signals, When I inspect the alert, Then the dashboard lists the contributing signals used to prioritize it.\",\n        \"Given two alerts have different priorities, When I compare them, Then the dashboard shows different prioritization reasons if the reasons differ.\",\n        \"Given an alert is updated, When the prioritization changes, Then the displayed reason updates to match the current priority.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want real-time suspicious activity indicators on the dashboard so that I can react quickly to evolving fraud patterns.\",\n      \"acceptance_criteria\": [\n        \"Given suspicious activity is detected in monitored transactions, When the dashboard receives the update, Then the new indicator appears without requiring a manual refresh.\",\n        \"Given a transaction status changes from normal to suspicious, When the update is processed, Then the dashboard reflects the new status.\",\n        \"Given multiple suspicious events occur, When the dashboard updates, Then each event is shown as a distinct alert or indicator.\",\n        \"Given the dashboard is open during monitoring, When new suspicious activity arrives, Then the displayed alert count changes accordingly.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to filter alerts by severity so that I can reduce alert fatigue and focus on the most important cases.\",\n      \"acceptance_criteria\": [\n        \"Given alerts of different severities are present, When I apply a severity filter, Then only alerts matching the selected severity are shown.\",\n        \"Given a severity filter is active, When new alerts arrive, Then only matching alerts are added to the visible list.\",\n        \"Given I clear the severity filter, When the filter is removed, Then the full alert list is shown again.\",\n        \"Given an alert has a severity label, When I view the alert in the list, Then the severity label is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to open an alert and review its evidence trail so that analysts can investigate cases with traceable support.\",\n      \"acceptance_criteria\": [\n        \"Given an alert is opened, When I view its investigation details, Then the associated evidence trail is displayed.\",\n        \"Given evidence is attached to an alert, When I inspect the alert, Then each evidence item is visible in the trail.\",\n        \"Given the evidence trail contains multiple entries, When I review it, Then the entries are shown in a traceable sequence.\",\n        \"Given an alert has no evidence attached, When I open the alert, Then the dashboard shows that no evidence trail is available.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to update an alert’s escalation outcome so that the escalation history is clearly tracked.\",\n      \"acceptance_criteria\": [\n        \"Given an alert is under review, When I mark an escalation outcome, Then the outcome is saved to the alert record.\",\n        \"Given an alert has an escalation outcome, When I view its history, Then the outcome is shown in the escalation history.\",\n        \"Given an alert receives multiple outcome updates, When I review the history, Then each update is recorded in order.\",\n        \"Given I refresh the alert after saving an outcome, When the alert reloads, Then the saved outcome remains visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to assign an alert to an analyst so that limited headcount is used efficiently during 24-7 monitoring.\",\n      \"acceptance_criteria\": [\n        \"Given an unassigned alert is open, When I assign it to an analyst, Then the alert shows the assigned analyst.\",\n        \"Given an alert is assigned to an analyst, When I view the queue, Then the assignment is visible on the alert.\",\n        \"Given an alert is reassigned, When I save the new assignment, Then the current assignee changes to the new analyst.\",\n        \"Given an alert is assigned, When the analyst opens the alert, Then the alert is available to that analyst for investigation.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to see alerts grouped by geography so that I can monitor cross-border fraud activity more effectively.\",\n      \"acceptance_criteria\": [\n        \"Given alerts from multiple geographies are present, When I open the grouping view, Then alerts are grouped by geography.\",\n        \"Given a geography group is expanded, When I view its contents, Then only alerts from that geography are shown in the group.\",\n        \"Given a new alert arrives for a geography, When the dashboard updates, Then it appears in the correct geography group.\",\n        \"Given I select a geography group, When I inspect it, Then the alerts in that group remain associated with that geography.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want to mark an alert as closed so that analysts can remove resolved cases from active monitoring.\",\n      \"acceptance_criteria\": [\n        \"Given an open alert is selected, When I close the alert, Then it is marked as closed.\",\n        \"Given an alert is closed, When I view the active queue, Then the alert no longer appears in the active list.\",\n        \"Given a closed alert is reopened, When the reopen action is saved, Then the alert returns to the active monitoring state.\",\n        \"Given an alert has been closed, When I inspect its record, Then the closed status is visible.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want the dashboard to update without manual refresh so that I can monitor fraud activity continuously during 24-7 operations.\",\n      \"acceptance_criteria\": [\n        \"Given the dashboard is open, When new alerts are generated, Then the dashboard updates automatically.\",\n        \"Given an alert is escalated, When the escalation occurs, Then the dashboard reflects the change without manual refresh.\",\n        \"Given the dashboard is displayed over time, When updates arrive, Then the visible counts and alert list change to match the latest state.\",\n        \"Given I do not refresh the page, When new monitoring events occur, Then the latest alert information still appears on the dashboard.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want suspicious transactions to appear in a ranked alert queue so that analysts can focus on the highest-priority cases first.\",\n      \"acceptance_criteria\": [\n        \"Given new suspicious transactions are detected, When the dashboard updates, Then the alerts are ordered by priority in the queue.\",\n        \"Given multiple alerts are shown, When I review the queue, Then each alert displays its rank relative to other alerts.\",\n        \"Given the priority order changes, When a higher-priority alert arrives, Then it moves ahead of lower-priority alerts in the queue.\",\n        \"Given an alert is selected, When I open it, Then the selected alert remains visible with its current rank.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Fraud Monitoring Lead, I want each alert to show why it was prioritized so that I can trust the queue and make faster triage decisions.\",\n      \"acceptance_criteria\": [\n        \"Given an ale",
+      "usage": {
+        "prompt_tokens": 897,
+        "completion_tokens": 1513,
+        "total_tokens": 2410
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6102,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 897,
+    "completion_tokens": 1513,
+    "total_tokens": 2410,
+    "latency_ms": 6102
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition"
+        ],
+        "rationale": "The criteria for ranking and determining 'highest-priority' are completely undefined, leaving the severity model open to divergent implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "The terms 'reason' and 'contributing signals' are vague and do not specify what data entities or logic constitute a valid explanation.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Temporal"
+        ],
+        "rationale": "It is unclear what constitutes an 'indicator' versus an alert, and 'real-time' lacks specific temporal performance thresholds for a high-volume system.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Quantitative"
+        ],
+        "rationale": "The severity model is undefined, making it impossible to know what levels exist or how they are assigned to alerts.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "The term 'evidence trail' is highly ambiguous. It is unclear what data entities, logs, or transaction details qualify as evidence.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Action"
+        ],
+        "rationale": "The valid 'escalation outcomes' are not defined, leaving the workflow and data entities open to interpretation.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Quantitative"
+        ],
+        "rationale": "The rationale mentions using headcount 'efficiently', which is not measurable, but the core action of assignment is clear.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Condition"
+        ],
+        "rationale": "The term 'geography' is ambiguous in a cross-border payments context. It is unclear which data entity (IP, BIN, merchant country) determines the geography.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition"
+        ],
+        "rationale": "The conditions under which an alert can be closed are undefined, ignoring the critical business rule of what evidence is required.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Temporal",
+          "Quantitative"
+        ],
+        "rationale": "The requirement to update 'without manual refresh' lacks measurable performance thresholds (e.g., latency limits) for a system processing millions of transactions.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 4.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 2.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: a ranked alert queue."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for triage efficiency."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the problem of prioritization without dictating the UI design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The terms 'ranked' and 'highest-priority' lack definition of the underlying severity model."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the ranking logic and data entities involved."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The criteria for ranking and determining 'highest-priority' are completely undefined, leaving the severity model open to divergent implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Mostly independent, though AC 1 and 3 overlap conceptually."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test priority ordering without defined ranking rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The ordering and rank display are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual ranking logic and priority definitions."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC 1 and 3 describe the same sorting behavior from slightly different angles."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on displaying prioritization reasons."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Builds trust in the system, providing real user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for transparency in prioritization."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The terms 'reason' and 'contributing signals' lack defined data entities."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Extracting reasons from an undefined priority model cannot be estimated."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "The terms 'reason' and 'contributing signals' are vague and do not specify what data entities or logic constitute a valid explanation."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test without knowing what a valid reason or signal looks like."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The display of reasons is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the structure or source of the prioritization reasons."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on real-time indicators."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the need to react to evolving patterns."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the user need clearly."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "It is unclear what constitutes an 'indicator' versus an alert, and 'real-time' lacks performance thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Undefined scope of indicators and real-time performance requirements prevent estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Temporal"
+            ],
+            "ambiguity_explanation": "It is unclear what constitutes an 'indicator' versus an alert, and 'real-time' lacks specific temporal performance thresholds for a high-volume system."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "Significant overlap in describing the auto-update behavior."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "No measurable latency threshold for 'real-time' testing."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Updates are visually observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing definition of indicators and performance metrics."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "ACs 1, 2, and 4 repetitively describe the dashboard updating automatically."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on filtering by severity."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary UI details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint of alert fatigue."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of finding important cases."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The severity model is undefined, which is explicitly noted as an ambiguity trigger."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate filtering without a defined severity data model."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The severity model is undefined, making it impossible to know what levels exist or how they are assigned to alerts."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion tests a different state of the filter."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test filtering without defined severity levels."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Filter results are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual severity levels to be filtered."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct filter lifecycle events."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing the evidence trail."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint that investigations require evidence trails."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for traceable support."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'evidence trail' is undefined; what constitutes evidence is an ambiguity trigger."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Scope and data entities of the evidence trail are unknown."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "The term 'evidence trail' is highly ambiguous. It is unclear what data entities, logs, or transaction details qualify as evidence."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Mostly independent conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test if an evidence trail is correct without knowing what it contains."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The display of evidence is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the contents or structure of the evidence trail."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC 1 and 2 are highly overlapping in describing the visibility of evidence."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on updating escalation outcomes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the need for clear escalation history."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on tracking outcomes."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The valid 'escalation outcomes' lack defined states or routing logic."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the valid outcomes and associated workflow actions."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Action"
+            ],
+            "ambiguity_explanation": "The valid 'escalation outcomes' are not defined, leaving the workflow and data entities open to interpretation."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct actions (save, view, multiple updates)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test without a defined list of valid outcomes."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Saved outcomes are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the specific outcomes that can be selected."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on assigning alerts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of limited headcount."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on workflow efficiency."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Standard assignment functionality, though 'efficiently' is subjective."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear, standard CRUD-like assignment functionality."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The rationale mentions using headcount 'efficiently', which is not measurable, but the core action of assignment is clear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Mostly independent, though AC 1 and 2 overlap."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Assignment state changes are easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Assigned analysts are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the basic assignment lifecycle."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC 1 and 2 describe the same visibility of assignment from slightly different views."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on grouping alerts by geography."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value for cross-border monitoring."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of organizing cross-border activity."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The definition of 'geography' is undefined in a complex cross-border context."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate grouping logic without knowing how geography is determined from transaction data."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The term 'geography' is ambiguous in a cross-border payments context. It is unclear which data entity (IP, BIN, merchant country) determines the geography."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct grouping behaviors."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test grouping without knowing the geographical routing logic."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Groupings are visually observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the definition of how geography is derived."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on closing alerts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the need to clear active queues."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on workflow management."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Ignores the constraint 'what evidence is enough to close an alert'; closure conditions are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the validation rules required for closure."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition"
+            ],
+            "ambiguity_explanation": "The conditions under which an alert can be closed are undefined, ignoring the critical business rule of what evidence is required."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion tests a distinct state change (close, remove, reopen)."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Can test the state change, but not the validity of the closure."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Closed status and list removal are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely misses the validation/evidence checks required before closure."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct lifecycle events."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on auto-updating the dashboard."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Critical for 24-7 real-time operations."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on continuous monitoring needs."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Performance thresholds for 'without manual refresh' in a high-volume system are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate real-time push architecture without performance and volume thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Temporal",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The requirement to update 'without manual refresh' lacks measurable performance thresholds (e.g., latency limits) for a system processing millions of transactions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "All ACs describe the exact same auto-update behavior."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "No measurable latency threshold to test against."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Updates are visually observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing performance metrics and thresholds."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "Highly fragmented; all four ACs are just rephrasing 'the dashboard updates automatically'."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 4,
+          "issue": "No explicit contradictions, but minor conceptual overlap exists between real-time indicators and general dashboard updates."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 3 and Story 10 overlap significantly on the capability of real-time dashboard updates without manual refresh."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard Connextra template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist. Filtering, grouping, and closing alerts depend on the undefined severity model, geography logic, and evidence rules."
+        },
+        "complete": {
+          "score": 2,
+          "issue": "Major functional areas are missing. The problem statement explicitly mentions auto-escalation rules, which are entirely absent from the set."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

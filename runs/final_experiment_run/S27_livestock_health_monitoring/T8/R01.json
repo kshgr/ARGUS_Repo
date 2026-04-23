@@ -1,0 +1,1466 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S27_livestock_health_monitoring",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:45:18.295575+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S27_livestock_health_monitoring",
+    "problem": {
+      "title": "Livestock Health Monitoring Dashboard",
+      "problem_statement": "A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.",
+      "constraints": [
+        "sensor data can be noisy or missing",
+        "animals differ in baseline behavior",
+        "staff time for review is limited",
+        "over-alerting leads to ignored warnings"
+      ],
+      "stakeholder_notes": [
+        "livestock supervisors",
+        "veterinarians",
+        "farm hands",
+        "owners"
+      ],
+      "extra": {
+        "industry": "Agriculture",
+        "difficulty": "medium",
+        "problem_type": [
+          "anomaly detection",
+          "monitoring",
+          "alerts"
+        ],
+        "system_context": "The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior.",
+        "success_metrics": [
+          "faster issue detection",
+          "reduced preventable illness impact",
+          "better herd visibility",
+          "higher intervention efficiency"
+        ],
+        "ambiguity_triggers": [
+          "what qualifies as abnormal",
+          "how individual baselines should be handled",
+          "when vet escalation is necessary"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P27",
+      "name": "Sean McBride",
+      "description": "Livestock health supervisor focused on early intervention and practical signal quality across the herd.",
+      "goals": [
+        "protect animal welfare",
+        "detect issues early",
+        "get fewer but better alerts",
+        "track follow-up clearly"
+      ],
+      "constraints": [
+        "limited review time",
+        "sensor inconsistency",
+        "seasonal behavior changes"
+      ],
+      "domain_context": {
+        "role": "Livestock Health Supervisor",
+        "decision_style": "observational and intervention-minded",
+        "technical_level": "low to moderate",
+        "biases": [
+          "prefers fewer high-quality alerts",
+          "values context around anomaly signals"
+        ],
+        "pain_points": [
+          "late issue recognition",
+          "alarm fatigue",
+          "difficulty tracking follow-up"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.",
+      "acceptance_criteria": [
+        "Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.",
+        "Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.",
+        "Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view."
+      ],
+      "nfrs": [
+        "The dashboard must work when sensor data is noisy or missing."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.",
+      "acceptance_criteria": [
+        "Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.",
+        "Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.",
+        "Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.",
+      "acceptance_criteria": [
+        "Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.",
+        "Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.",
+        "Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert."
+      ],
+      "nfrs": [
+        "The alert presentation should support quick review because staff time for review is limited."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.",
+      "acceptance_criteria": [
+        "Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.",
+        "Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.",
+        "Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list."
+      ],
+      "nfrs": [
+        "The alert list should reduce over-alerting by emphasizing higher-quality alerts."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.",
+      "acceptance_criteria": [
+        "Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.",
+        "Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.",
+        "Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.",
+      "acceptance_criteria": [
+        "Given an alert is open, when I add a follow-up action, then the action is saved to that alert.",
+        "Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.",
+        "Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.",
+      "acceptance_criteria": [
+        "Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.",
+        "Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.",
+        "Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.",
+      "acceptance_criteria": [
+        "Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.",
+        "Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.",
+        "Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk."
+      ],
+      "nfrs": [
+        "The herd view should support faster issue detection across the operation."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.",
+      "acceptance_criteria": [
+        "Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.",
+        "Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.",
+        "Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal."
+      ],
+      "nfrs": [
+        "The dashboard must tolerate sensor data that is missing or inconsistent."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.",
+      "acceptance_criteria": [
+        "Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.",
+        "Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.",
+        "Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list."
+      ],
+      "nfrs": [
+        "The alert persistence should support limited review time and avoid missed warnings."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S27_livestock_health_monitoring",
+        "problem": {
+          "title": "Livestock Health Monitoring Dashboard",
+          "problem_statement": "A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.",
+          "constraints": [
+            "sensor data can be noisy or missing",
+            "animals differ in baseline behavior",
+            "staff time for review is limited",
+            "over-alerting leads to ignored warnings"
+          ],
+          "stakeholder_notes": [
+            "livestock supervisors",
+            "veterinarians",
+            "farm hands",
+            "owners"
+          ],
+          "success_metrics": [
+            "faster issue detection",
+            "reduced preventable illness impact",
+            "better herd visibility",
+            "higher intervention efficiency"
+          ],
+          "ambiguity_triggers": [
+            "what qualifies as abnormal",
+            "how individual baselines should be handled",
+            "when vet escalation is necessary"
+          ],
+          "industry": "Agriculture",
+          "difficulty": "medium",
+          "problem_type": [
+            "anomaly detection",
+            "monitoring",
+            "alerts"
+          ],
+          "system_context": "The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior."
+        },
+        "persona": {
+          "name": "Sean McBride",
+          "description": "Livestock health supervisor focused on early intervention and practical signal quality across the herd.",
+          "role": "Livestock Health Supervisor",
+          "goals": [
+            "protect animal welfare",
+            "detect issues early",
+            "get fewer but better alerts",
+            "track follow-up clearly"
+          ],
+          "constraints": [
+            "limited review time",
+            "sensor inconsistency",
+            "seasonal behavior changes"
+          ],
+          "pain_points": [
+            "late issue recognition",
+            "alarm fatigue",
+            "difficulty tracking follow-up"
+          ],
+          "decision_style": "observational and intervention-minded",
+          "biases": [
+            "prefers fewer high-quality alerts",
+            "values context around anomaly signals"
+          ],
+          "technical_level": "low to moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S27_livestock_health_monitoring\",\n  \"problem\": {\n    \"title\": \"Livestock Health Monitoring Dashboard\",\n    \"problem_statement\": \"A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.\",\n    \"constraints\": [\n      \"sensor data can be noisy or missing\",\n      \"animals differ in baseline behavior\",\n      \"staff time for review is limited\",\n      \"over-alerting leads to ignored warnings\"\n    ],\n    \"stakeholder_notes\": [\n      \"livestock supervisors\",\n      \"veterinarians\",\n      \"farm hands\",\n      \"owners\"\n    ],\n    \"success_metrics\": [\n      \"faster issue detection\",\n      \"reduced preventable illness impact\",\n      \"better herd visibility\",\n      \"higher intervention efficiency\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what qualifies as abnormal\",\n      \"how individual baselines should be handled\",\n      \"when vet escalation is necessary\"\n    ],\n    \"industry\": \"Agriculture\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"anomaly detection\",\n      \"monitoring\",\n      \"alerts\"\n    ],\n    \"system_context\": \"The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior.\"\n  },\n  \"persona\": {\n    \"name\": \"Sean McBride\",\n    \"description\": \"Livestock health supervisor focused on early intervention and practical signal quality across the herd.\",\n    \"role\": \"Livestock Health Supervisor\",\n    \"goals\": [\n      \"protect animal welfare\",\n      \"detect issues early\",\n      \"get fewer but better alerts\",\n      \"track follow-up clearly\"\n    ],\n    \"constraints\": [\n      \"limited review time\",\n      \"sensor inconsistency\",\n      \"seasonal behavior changes\"\n    ],\n    \"pain_points\": [\n      \"late issue recognition\",\n      \"alarm fatigue\",\n      \"difficulty tracking follow-up\"\n    ],\n    \"decision_style\": \"observational and intervention-minded\",\n    \"biases\": [\n      \"prefers fewer high-quality alerts\",\n      \"values context around anomaly signals\"\n    ],\n    \"technical_level\": \"low to moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\",\"acceptance_criteria\":[\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\",\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\",\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\",\"acceptance_criteria\":[\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\"],\"nfrs\":[\"The alert presentation should support quick review because staff time for review is limited.\"]},{\"user_story\":\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\",\"acceptance_criteria\":[\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\",\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\",\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\"],\"nfrs\":[\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\"]},{\"user_story\":\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\",\"acceptance_criteria\":[\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\",\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\",\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\",\"acceptance_criteria\":[\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\",\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\",\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\",\"acceptance_criteria\":[\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\",\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\",\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\",\"acceptance_criteria\":[\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\",\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\",\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\"],\"nfrs\":[\"The herd view should support faster issue detection across the operation.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\",\"acceptance_criteria\":[\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\",\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\",\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\"],\"nfrs\":[\"The dashboard must tolerate sensor data that is missing or inconsistent.\"]},{\"user_story\":\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\",\"acceptance_criteria\":[\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\",\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\",\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\"],\"nfrs\":[\"The alert persistence should support limited review time and avoid missed warnings.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\",\"acceptance_criteria\":[\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\",\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\",\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\",\"acceptance_criteria\":[\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\"],\"nfrs\":[\"The alert presentation should support quick review because staff time for review is limited.\"]},{\"user_story\":\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\",\"acceptance_criteria\":[\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\",\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\",\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\"],\"nfrs\":[\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\"]},{\"user_story\":\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\",\"acceptance_criteria\":[\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\",\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\",\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\",\"acceptance_criteria\":[\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\",\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\",\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\",\"acceptance_criteria\":[\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\",\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\",\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\",\"acceptance_criteria\":[\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\",\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\",\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\"],\"nfrs\":[\"The herd view should support faster issue detection across the operation.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\",\"acceptance_criteria\":[\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\",\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\",\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\"],\"nfrs\":[\"The dashboard must tolerate sensor data that is missing or inconsistent.\"]},{\"user_story\":\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\",\"acceptance_criteria\":[\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\",\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\",\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\"],\"nfrs\":[\"The alert persistence should support limited review time and avoid missed warnings.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary al",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 1319,
+        "total_tokens": 2206
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6281,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S27_livestock_health_monitoring",
+        "problem": {
+          "title": "Livestock Health Monitoring Dashboard",
+          "problem_statement": "A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.",
+          "constraints": [
+            "sensor data can be noisy or missing",
+            "animals differ in baseline behavior",
+            "staff time for review is limited",
+            "over-alerting leads to ignored warnings"
+          ],
+          "stakeholder_notes": [
+            "livestock supervisors",
+            "veterinarians",
+            "farm hands",
+            "owners"
+          ],
+          "success_metrics": [
+            "faster issue detection",
+            "reduced preventable illness impact",
+            "better herd visibility",
+            "higher intervention efficiency"
+          ],
+          "ambiguity_triggers": [
+            "what qualifies as abnormal",
+            "how individual baselines should be handled",
+            "when vet escalation is necessary"
+          ],
+          "industry": "Agriculture",
+          "difficulty": "medium",
+          "problem_type": [
+            "anomaly detection",
+            "monitoring",
+            "alerts"
+          ],
+          "system_context": "The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior."
+        },
+        "persona": {
+          "name": "Sean McBride",
+          "description": "Livestock health supervisor focused on early intervention and practical signal quality across the herd.",
+          "role": "Livestock Health Supervisor",
+          "goals": [
+            "protect animal welfare",
+            "detect issues early",
+            "get fewer but better alerts",
+            "track follow-up clearly"
+          ],
+          "constraints": [
+            "limited review time",
+            "sensor inconsistency",
+            "seasonal behavior changes"
+          ],
+          "pain_points": [
+            "late issue recognition",
+            "alarm fatigue",
+            "difficulty tracking follow-up"
+          ],
+          "decision_style": "observational and intervention-minded",
+          "biases": [
+            "prefers fewer high-quality alerts",
+            "values context around anomaly signals"
+          ],
+          "technical_level": "low to moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\",\"acceptance_criteria\":[\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\",\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\",\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\",\"acceptance_criteria\":[\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\"],\"nfrs\":[\"The alert presentation should support quick review because staff time for review is limited.\"]},{\"user_story\":\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\",\"acceptance_criteria\":[\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\",\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\",\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\"],\"nfrs\":[\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\"]},{\"user_story\":\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\",\"acceptance_criteria\":[\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\",\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\",\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\",\"acceptance_criteria\":[\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\",\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\",\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\",\"acceptance_criteria\":[\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\",\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\",\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\",\"acceptance_criteria\":[\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\",\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\",\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\"],\"nfrs\":[\"The herd view should support faster issue detection across the operation.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\",\"acceptance_criteria\":[\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\",\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\",\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\"],\"nfrs\":[\"The dashboard must tolerate sensor data that is missing or inconsistent.\"]},{\"user_story\":\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\",\"acceptance_criteria\":[\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\",\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\",\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\"],\"nfrs\":[\"The alert persistence should support limited review time and avoid missed warnings.\"]}]}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S27_livestock_health_monitoring\",\n  \"problem\": {\n    \"title\": \"Livestock Health Monitoring Dashboard\",\n    \"problem_statement\": \"A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.\",\n    \"constraints\": [\n      \"sensor data can be noisy or missing\",\n      \"animals differ in baseline behavior\",\n      \"staff time for review is limited\",\n      \"over-alerting leads to ignored warnings\"\n    ],\n    \"stakeholder_notes\": [\n      \"livestock supervisors\",\n      \"veterinarians\",\n      \"farm hands\",\n      \"owners\"\n    ],\n    \"success_metrics\": [\n      \"faster issue detection\",\n      \"reduced preventable illness impact\",\n      \"better herd visibility\",\n      \"higher intervention efficiency\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what qualifies as abnormal\",\n      \"how individual baselines should be handled\",\n      \"when vet escalation is necessary\"\n    ],\n    \"industry\": \"Agriculture\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"anomaly detection\",\n      \"monitoring\",\n      \"alerts\"\n    ],\n    \"system_context\": \"The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior.\"\n  },\n  \"persona\": {\n    \"name\": \"Sean McBride\",\n    \"description\": \"Livestock health supervisor focused on early intervention and practical signal quality across the herd.\",\n    \"role\": \"Livestock Health Supervisor\",\n    \"goals\": [\n      \"protect animal welfare\",\n      \"detect issues early\",\n      \"get fewer but better alerts\",\n      \"track follow-up clearly\"\n    ],\n    \"constraints\": [\n      \"limited review time\",\n      \"sensor inconsistency\",\n      \"seasonal behavior changes\"\n    ],\n    \"pain_points\": [\n      \"late issue recognition\",\n      \"alarm fatigue\",\n      \"difficulty tracking follow-up\"\n    ],\n    \"decision_style\": \"observational and intervention-minded\",\n    \"biases\": [\n      \"prefers fewer high-quality alerts\",\n      \"values context around anomaly signals\"\n    ],\n    \"technical_level\": \"low to moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\\\",\\\"acceptance_criteria\\\":[\\\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\\\",\\\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\\\",\\\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\\\"],\\\"nfrs\\\":[\\\"The dashboard must work when sensor data is noisy or missing.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\\\",\\\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\\\",\\\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\\\",\\\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\\\",\\\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\\\"],\\\"nfrs\\\":[\\\"The alert presentation should support quick review because staff time for review is limited.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\\\",\\\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\\\",\\\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\\\"],\\\"nfrs\\\":[\\\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\\\",\\\"acceptance_criteria\\\":[\\\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\\\",\\\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\\\",\\\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\\\",\\\"acceptance_criteria\\\":[\\\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\\\",\\\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\\\",\\\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\\\",\\\"acceptance_criteria\\\":[\\\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\\\",\\\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\\\",\\\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\\\",\\\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\\\",\\\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\\\"],\\\"nfrs\\\":[\\\"The herd view should support faster issue detection across the operation.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\\\",\\\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\\\",\\\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\\\"],\\\"nfrs\\\":[\\\"The dashboard must tolerate sensor data that is missing or inconsistent.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\\\",\\\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\\\",\\\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\\\"],\\\"nfrs\\\":[\\\"The alert persistence should support limited review time and avoid missed warnings.\\\"]}]}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\",\"acceptance_criteria\":[\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\",\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\",\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\",\"acceptance_criteria\":[\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\"],\"nfrs\":[\"The alert presentation should support quick review because staff time for review is limited.\"]},{\"user_story\":\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\",\"acceptance_criteria\":[\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\",\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\",\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\"],\"nfrs\":[\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\"]},{\"user_story\":\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\",\"acceptance_criteria\":[\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\",\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\",\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\",\"acceptance_criteria\":[\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\",\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\",\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\",\"acceptance_criteria\":[\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\",\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\",\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\",\"acceptance_criteria\":[\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\",\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\",\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\"],\"nfrs\":[\"The herd view should support faster issue detection across the operation.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\",\"acceptance_criteria\":[\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\",\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\",\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\"],\"nfrs\":[\"The dashboard must tolerate sensor data that is missing or inconsistent.\"]},{\"user_story\":\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\",\"acceptance_criteria\":[\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\",\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\",\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\"],\"nfrs\":[\"The alert persistence should support limited review time and avoid missed warnings.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\",\"acceptance_criteria\":[\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\",\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\",\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\",\"acceptance_criteria\":[\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\"],\"nfrs\":[\"The alert presentation should support quick review because staff time for review is limited.\"]},{\"user_story\":\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\",\"acceptance_criteria\":[\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\",\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\",\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\"],\"nfrs\":[\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\"]},{\"user_story\":\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\",\"acceptance_criteria\":[\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\",\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\",\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\",\"acceptance_criteria\":[\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\",\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\",\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\",\"acceptance_criteria\":[\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\",\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\",\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\",\"acceptance_criteria\":[\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\",\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\",\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\"],\"nfrs\":[\"The herd view should support faster issue detection across the operation.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\",\"acceptance_criteria\":[\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\",\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\",\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\"],\"nfrs\":[\"The dashboard must tolerate sensor data that is missing or inconsistent.\"]},{\"user_story\":\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\",\"acceptance_criteria\":[\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\",\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\",\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\"],\"nfrs\":[\"The alert persistence should support limited review time and avoid missed warnings.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary al",
+      "usage": {
+        "prompt_tokens": 2308,
+        "completion_tokens": 1319,
+        "total_tokens": 3627
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4433,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S27_livestock_health_monitoring",
+        "problem": {
+          "title": "Livestock Health Monitoring Dashboard",
+          "problem_statement": "A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.",
+          "constraints": [
+            "sensor data can be noisy or missing",
+            "animals differ in baseline behavior",
+            "staff time for review is limited",
+            "over-alerting leads to ignored warnings"
+          ],
+          "stakeholder_notes": [
+            "livestock supervisors",
+            "veterinarians",
+            "farm hands",
+            "owners"
+          ],
+          "success_metrics": [
+            "faster issue detection",
+            "reduced preventable illness impact",
+            "better herd visibility",
+            "higher intervention efficiency"
+          ],
+          "ambiguity_triggers": [
+            "what qualifies as abnormal",
+            "how individual baselines should be handled",
+            "when vet escalation is necessary"
+          ],
+          "industry": "Agriculture",
+          "difficulty": "medium",
+          "problem_type": [
+            "anomaly detection",
+            "monitoring",
+            "alerts"
+          ],
+          "system_context": "The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior."
+        },
+        "persona": {
+          "name": "Sean McBride",
+          "description": "Livestock health supervisor focused on early intervention and practical signal quality across the herd.",
+          "role": "Livestock Health Supervisor",
+          "goals": [
+            "protect animal welfare",
+            "detect issues early",
+            "get fewer but better alerts",
+            "track follow-up clearly"
+          ],
+          "constraints": [
+            "limited review time",
+            "sensor inconsistency",
+            "seasonal behavior changes"
+          ],
+          "pain_points": [
+            "late issue recognition",
+            "alarm fatigue",
+            "difficulty tracking follow-up"
+          ],
+          "decision_style": "observational and intervention-minded",
+          "biases": [
+            "prefers fewer high-quality alerts",
+            "values context around anomaly signals"
+          ],
+          "technical_level": "low to moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\",\"acceptance_criteria\":[\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\",\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\",\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\",\"acceptance_criteria\":[\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\"],\"nfrs\":[\"The alert presentation should support quick review because staff time for review is limited.\"]},{\"user_story\":\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\",\"acceptance_criteria\":[\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\",\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\",\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\"],\"nfrs\":[\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\"]},{\"user_story\":\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\",\"acceptance_criteria\":[\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\",\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\",\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\",\"acceptance_criteria\":[\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\",\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\",\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\",\"acceptance_criteria\":[\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\",\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\",\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\",\"acceptance_criteria\":[\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\",\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\",\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\"],\"nfrs\":[\"The herd view should support faster issue detection across the operation.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\",\"acceptance_criteria\":[\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\",\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\",\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\"],\"nfrs\":[\"The dashboard must tolerate sensor data that is missing or inconsistent.\"]},{\"user_story\":\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\",\"acceptance_criteria\":[\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\",\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\",\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\"],\"nfrs\":[\"The alert persistence should support limited review time and avoid missed warnings.\"]}]}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\",\"acceptance_criteria\":[\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\",\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\",\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\",\"acceptance_criteria\":[\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\"],\"nfrs\":[\"The alert presentation should support quick review because staff time for review is limited.\"]},{\"user_story\":\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\",\"acceptance_criteria\":[\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\",\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\",\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\"],\"nfrs\":[\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\"]},{\"user_story\":\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\",\"acceptance_criteria\":[\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\",\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\",\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\",\"acceptance_criteria\":[\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\",\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\",\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\",\"acceptance_criteria\":[\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\",\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\",\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\",\"acceptance_criteria\":[\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\",\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\",\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\"],\"nfrs\":[\"The herd view should support faster issue detection across the operation.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\",\"acceptance_criteria\":[\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\",\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\",\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\"],\"nfrs\":[\"The dashboard must tolerate sensor data that is missing or inconsistent.\"]},{\"user_story\":\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\",\"acceptance_criteria\":[\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\",\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\",\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\"],\"nfrs\":[\"The alert persistence should support limited review time and avoid missed warnings.\"]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S27_livestock_health_monitoring\",\n  \"problem\": {\n    \"title\": \"Livestock Health Monitoring Dashboard\",\n    \"problem_statement\": \"A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.\",\n    \"constraints\": [\n      \"sensor data can be noisy or missing\",\n      \"animals differ in baseline behavior\",\n      \"staff time for review is limited\",\n      \"over-alerting leads to ignored warnings\"\n    ],\n    \"stakeholder_notes\": [\n      \"livestock supervisors\",\n      \"veterinarians\",\n      \"farm hands\",\n      \"owners\"\n    ],\n    \"success_metrics\": [\n      \"faster issue detection\",\n      \"reduced preventable illness impact\",\n      \"better herd visibility\",\n      \"higher intervention efficiency\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what qualifies as abnormal\",\n      \"how individual baselines should be handled\",\n      \"when vet escalation is necessary\"\n    ],\n    \"industry\": \"Agriculture\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"anomaly detection\",\n      \"monitoring\",\n      \"alerts\"\n    ],\n    \"system_context\": \"The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior.\"\n  },\n  \"persona\": {\n    \"name\": \"Sean McBride\",\n    \"description\": \"Livestock health supervisor focused on early intervention and practical signal quality across the herd.\",\n    \"role\": \"Livestock Health Supervisor\",\n    \"goals\": [\n      \"protect animal welfare\",\n      \"detect issues early\",\n      \"get fewer but better alerts\",\n      \"track follow-up clearly\"\n    ],\n    \"constraints\": [\n      \"limited review time\",\n      \"sensor inconsistency\",\n      \"seasonal behavior changes\"\n    ],\n    \"pain_points\": [\n      \"late issue recognition\",\n      \"alarm fatigue\",\n      \"difficulty tracking follow-up\"\n    ],\n    \"decision_style\": \"observational and intervention-minded\",\n    \"biases\": [\n      \"prefers fewer high-quality alerts\",\n      \"values context around anomaly signals\"\n    ],\n    \"technical_level\": \"low to moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\\\",\\\"acceptance_criteria\\\":[\\\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\\\",\\\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\\\",\\\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\\\"],\\\"nfrs\\\":[\\\"The dashboard must work when sensor data is noisy or missing.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\\\",\\\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\\\",\\\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\\\",\\\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\\\",\\\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\\\"],\\\"nfrs\\\":[\\\"The alert presentation should support quick review because staff time for review is limited.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\\\",\\\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\\\",\\\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\\\"],\\\"nfrs\\\":[\\\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\\\",\\\"acceptance_criteria\\\":[\\\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\\\",\\\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\\\",\\\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\\\",\\\"acceptance_criteria\\\":[\\\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\\\",\\\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\\\",\\\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\\\",\\\"acceptance_criteria\\\":[\\\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\\\",\\\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\\\",\\\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\\\",\\\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\\\",\\\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\\\"],\\\"nfrs\\\":[\\\"The herd view should support faster issue detection across the operation.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\\\",\\\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\\\",\\\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\\\"],\\\"nfrs\\\":[\\\"The dashboard must tolerate sensor data that is missing or inconsistent.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\\\",\\\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\\\",\\\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\\\"],\\\"nfrs\\\":[\\\"The alert persistence should support limited review time and avoid missed warnings.\\\"]}]}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\\\",\\\"acceptance_criteria\\\":[\\\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\\\",\\\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\\\",\\\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\\\"],\\\"nfrs\\\":[\\\"The dashboard must work when sensor data is noisy or missing.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\\\",\\\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\\\",\\\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\\\",\\\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\\\",\\\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\\\"],\\\"nfrs\\\":[\\\"The alert presentation should support quick review because staff time for review is limited.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\\\",\\\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\\\",\\\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\\\"],\\\"nfrs\\\":[\\\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\\\",\\\"acceptance_criteria\\\":[\\\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\\\",\\\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\\\",\\\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\\\",\\\"acceptance_criteria\\\":[\\\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\\\",\\\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\\\",\\\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\\\",\\\"acceptance_criteria\\\":[\\\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\\\",\\\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\\\",\\\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\\\",\\\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\\\",\\\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\\\"],\\\"nfrs\\\":[\\\"The herd view should support faster issue detection across the operation.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\\\",\\\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\\\",\\\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\\\"],\\\"nfrs\\\":[\\\"The dashboard must tolerate sensor data that is missing or inconsistent.\\\"]},{\\\"user_story\\\":\\\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\\\",\\\"acceptance_criteria\\\":[\\\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\\\",\\\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\\\",\\\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\\\"],\\\"nfrs\\\":[\\\"The alert persistence should support limited review time and avoid missed warnings.\\\"]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\",\"acceptance_criteria\":[\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\",\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\",\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\",\"acceptance_criteria\":[\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\"],\"nfrs\":[\"The alert presentation should support quick review because staff time for review is limited.\"]},{\"user_story\":\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\",\"acceptance_criteria\":[\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\",\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\",\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\"],\"nfrs\":[\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\"]},{\"user_story\":\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\",\"acceptance_criteria\":[\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\",\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\",\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\",\"acceptance_criteria\":[\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\",\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\",\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\",\"acceptance_criteria\":[\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\",\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\",\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\",\"acceptance_criteria\":[\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\",\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\",\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\"],\"nfrs\":[\"The herd view should support faster issue detection across the operation.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\",\"acceptance_criteria\":[\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\",\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\",\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\"],\"nfrs\":[\"The dashboard must tolerate sensor data that is missing or inconsistent.\"]},{\"user_story\":\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\",\"acceptance_criteria\":[\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\",\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\",\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\"],\"nfrs\":[\"The alert persistence should support limited review time and avoid missed warnings.\"]}],\"aggregation_rationale\":[{\"story_id\":\"1\",\"chosen_from\":[\"candidate_A_story_1\",\"candidate_B_story_1\"],\"why\":\"Kept as the clearest atomic story for initial anomaly detection across movement, temperature, and feeding behavior. It directly supports early intervention and is independently testable.\"},{\"story_id\":\"2\",\"chosen_from\":[\"candidate_A_story_2\",\"candidate_B_story_2\"],\"why\":\"Preserved because it uniquely addresses per-animal baselines, reducing false positives from normal individual variation. It is distinct from general anomaly detection and highly testable.\"},{\"story_id\":\"3\",\"chosen_from\":[\"candidate_A_story_3\",\"candidate_B_story_3\"],\"why\":\"Retained for alert context, which improves decision quality without overlapping heavily with prioritization or acknowledgment. The acceptance criteria are specific and verifiable.\"},{\"story_id\":\"4\",\"chosen_from\":[\"candidate_A_story_4\",\"candidate_B_story_4\"],\"why\":\"Kept because alert prioritization is a separate user need from anomaly detection and acknowledgment. It is clear and independently testable in the alert list.\"},{\"story_id\":\"5\",\"chosen_from\":[\"candidate_A_story_5\",\"candidate_B_story_5\"],\"why\":\"Selected as the single story for acknowledging alerts to track review status. It overlaps with persistence but is distinct enough to remain as the action of marking reviewed.\"},{\"story_id\":\"6\",\"chosen_from\":[\"candidate_A_story_6\",\"candidate_B_story_6\"],\"why\":\"Kept for recording follow-up actions, which supports intervention tracking and is not duplicated elsewhere. The story is atomic and easy to test.\"},{\"story_id\":\"7\",\"chosen_from\":[\"candidate_A_story_7\",\"candidate_B_story_7\"],\"why\":\"Retained to capture manual observations alongside sensor data, which is necessary for field context and anomaly evaluation. It cleanly complements sensor-based monitoring.\"},{\"story_id\":\"8\",\"chosen_from\":[\"candidate_A_story_8\",\"candidate_B_story_8\"],\"why\":\"Preserved because herd-level risk visibility is a distinct dashboard capability and supports proactive herd management. It does not substantially overlap with individual anomaly alerts.\"},{\"story_id\":\"9\",\"chosen_from\":[\"candidate_A_story_9\",\"candidate_B_story_9\"],\"why\":\"Kept to ensure missing or incomplete sensor data does not create misleading alerts. This directly addresses a core constraint and is independently testable.\"},{\"story_id\":\"10\",\"chosen_from\":[\"candidate_A_story_10\",\"candidate_B_story_10\"],\"why\":\"Retained because alert persistence until review addresses limited staff time and reduces missed warnings. It complements acknowledgment without duplicating it.\"}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary alerts.\",\"acceptance_criteria\":[\"Given an animal has historical movement, temperature, and feeding behavior records, when the dashboard evaluates current readings, then it uses that animal's prior behavior as the comparison reference.\",\"Given two animals with different normal behavior patterns, when they have similar current readings, then they may receive different anomaly results based on their own baselines.\",\"Given an animal has limited historical records, when the dashboard evaluates its readings, then it still produces an anomaly result without requiring a herd-wide average as the only reference.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want each anomaly alert to include supporting context so that I can judge whether the signal is credible before acting.\",\"acceptance_criteria\":[\"Given an animal is flagged for an anomaly, when the alert is displayed, then it includes the behavior type that triggered the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see recent observation context associated with the alert.\",\"Given an anomaly alert is displayed, when I inspect it, then I can see the animal identifier associated with the alert.\"],\"nfrs\":[\"The alert presentation should support quick review because staff time for review is limited.\"]},{\"user_story\":\"As a livestock health supervisor, I want alerts to be prioritized so that I can focus on the most important cases first.\",\"acceptance_criteria\":[\"Given multiple animals have active alerts, when the dashboard shows the alert list, then the alerts are ordered by priority.\",\"Given an alert is shown in the list, when I review it, then I can see its priority relative to other alerts.\",\"Given a new high-priority alert appears, when the alert list refreshes, then the new alert is shown in the appropriate position in the list.\"],\"nfrs\":[\"The alert list should reduce over-alerting by emphasizing higher-quality alerts.\"]},{\"user_story\":\"As a livestock health supervisor, I want to acknowledge an alert so that I can track which issues have already been reviewed.\",\"acceptance_criteria\":[\"Given an alert is active, when I acknowledge it, then the alert is marked as acknowledged.\",\"Given an alert has been acknowledged, when I return to the alert list, then the acknowledged state is visible.\",\"Given an alert has been acknowledged, when the dashboard refreshes, then the alert remains marked as acknowledged until its state changes.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to record a follow-up action on an alert so that I can track intervention work clearly.\",\"acceptance_criteria\":[\"Given an alert is open, when I add a follow-up action, then the action is saved to that alert.\",\"Given a follow-up action has been saved, when I reopen the alert, then I can see the recorded action.\",\"Given multiple follow-up actions are added over time, when I view the alert history, then the actions appear in the order they were recorded.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want to see manual observations alongside sensor readings so that I can use field context when evaluating an animal's condition.\",\"acceptance_criteria\":[\"Given a manual observation has been recorded for an animal, when I open the animal's dashboard view, then the observation is displayed with the animal's sensor-based measures.\",\"Given a manual observation is entered, when the dashboard refreshes, then the observation is associated with the correct animal.\",\"Given no manual observations exist for an animal, when I open the animal's view, then the sensor readings are still displayed without error.\"],\"nfrs\":[]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to surface herd-level risk indicators so that I can understand whether multiple animals may need attention.\",\"acceptance_criteria\":[\"Given multiple animals have active anomalies, when I view the herd dashboard, then it shows a herd-level risk indicator.\",\"Given the herd-level risk indicator is displayed, when I open it, then I can see which animals are contributing to the risk.\",\"Given no animals have active anomalies, when I view the herd dashboard, then the herd-level risk indicator does not show elevated risk.\"],\"nfrs\":[\"The herd view should support faster issue detection across the operation.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to handle missing sensor data without generating misleading alerts so that I can trust the warnings I receive.\",\"acceptance_criteria\":[\"Given an animal has missing sensor readings, when the dashboard evaluates it, then the animal is not flagged as anomalous solely because of the missing readings.\",\"Given missing sensor readings affect an alert decision, when I view the alert, then the missing readings are reflected in the alert context.\",\"Given sensor data is incomplete for an animal, when the dashboard refreshes, then the system still displays available manual observations for that animal.\"],\"nfrs\":[\"The dashboard must tolerate sensor data that is missing or inconsistent.\"]},{\"user_story\":\"As a livestock health supervisor, I want anomaly signals to remain visible over time until reviewed so that I do not miss issues during limited review windows.\",\"acceptance_criteria\":[\"Given an animal has an active anomaly, when I return to the dashboard later, then the anomaly is still visible until it is acknowledged or resolved.\",\"Given an anomaly is no longer active, when the dashboard refreshes, then it is removed from the active anomaly view.\",\"Given an active anomaly remains unreviewed, when the dashboard refreshes, then it continues to appear in the active anomaly list.\"],\"nfrs\":[\"The alert persistence should support limited review time and avoid missed warnings.\"]}],\"aggregation_rationale\":[{\"story_id\":\"1\",\"chosen_from\":[\"candidate_A_story_1\",\"candidate_B_story_1\"],\"why\":\"Kept as the clearest atomic story for initial anomaly detection across movement, temperature, and feeding behavior. It directly supports early intervention and is independently testable.\"},{\"story_id\":\"2\",\"chosen_from\":[\"candidate_A_story_2\",\"candidate_B_story_2\"],\"why\":\"Preserved because it uniquely addresses per-animal baselines, reducing false positives from normal individual variation. It is distinct from general anomaly detection and highly testable.\"},{\"story_id\":\"3\",\"chosen_from\":[\"candidate_A_story_3\",\"candidate_B_story_3\"],\"why\":\"Retained for alert context, which improves decision quality without overlapping heavily with prioritization or acknowledgment. The acceptance criteria are specific and verifiable.\"},{\"story_id\":\"4\",\"chosen_from\":[\"candidate_A_story_4\",\"candidate_B_story_4\"],\"why\":\"Kept because alert prioritization is a separate user need from anomaly detection and acknowledgment. It is clear and independently testable in the alert list.\"},{\"story_id\":\"5\",\"chosen_from\":[\"candidate_A_story_5\",\"candidate_B_story_5\"],\"why\":\"Selected as the single story for acknowledging alerts to track review status. It overlaps with persistence but is distinct enough to remain as the action of marking reviewed.\"},{\"story_id\":\"6\",\"chosen_from\":[\"candidate_A_story_6\",\"candidate_B_story_6\"],\"why\":\"Kept for recording follow-up actions, which supports intervention tracking and is not duplicated elsewhere. The story is atomic and easy to test.\"},{\"story_id\":\"7\",\"chosen_from\":[\"candidate_A_story_7\",\"candidate_B_story_7\"],\"why\":\"Retained to capture manual observations alongside sensor data, which is necessary for field context and anomaly evaluation. It cleanly complements sensor-based monitoring.\"},{\"story_id\":\"8\",\"chosen_from\":[\"candidate_A_story_8\",\"candidate_B_story_8\"],\"why\":\"Preserved because herd-level risk visibility is a distinct dashboard capability and supports proactive herd management. It does not substantially overlap with individual anomaly alerts.\"},{\"story_id\":\"9\",\"chosen_from\":[\"candidate_A_story_9\",\"candidate_B_story_9\"],\"why\":\"Kept to ensure missing or incomplete sensor data does not create misleading alerts. This directly addresses a core constraint and is independently testable.\"},{\"story_id\":\"10\",\"chosen_from\":[\"candidate_A_story_10\",\"candidate_B_story_10\"],\"why\":\"Retained because alert persistence until review addresses limited staff time and reduces missed warnings. It complements acknowledgment without duplicating it.\"}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a livestock health supervisor, I want the dashboard to flag animals with abnormal movement, temperature, or feeding behavior so that I can detect potential health issues early.\",\"acceptance_criteria\":[\"Given wearable sensor and manual observation records are available for an animal, when the dashboard identifies a pattern outside the animal's expected behavior, then the animal is marked as having a health anomaly.\",\"Given an animal is marked as having a health anomaly, when I open the animal's record, then I can see which behavior types triggered the flag.\",\"Given no abnormal pattern is detected for an animal, when the dashboard refreshes, then the animal is not shown as an anomaly in the alert view.\"],\"nfrs\":[\"The dashboard must work when sensor data is noisy or missing.\"]},{\"user_story\":\"As a livestock health supervisor, I want the dashboard to compare each animal against its own baseline so that normal individual differences do not create unnecessary al",
+      "usage": {
+        "prompt_tokens": 3664,
+        "completion_tokens": 1850,
+        "total_tokens": 5514
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6243,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 6859,
+    "completion_tokens": 4488,
+    "total_tokens": 11347,
+    "latency_ms": 16957
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "The definition of 'abnormal' lacks quantitative thresholds and specific conditional triggers, leading to divergent possible implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "temporal"
+        ],
+        "rationale": "Ambiguity exists around the temporal window for a 'baseline' and the quantitative threshold for 'limited historical records'.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "temporal"
+        ],
+        "rationale": "'Supporting context' is referentially ambiguous (what data?), and 'recent' is temporally ambiguous (how many hours/days?).",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "The conditions that trigger different priority levels and the quantitative ranking system are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The story is clear and unambiguous.",
+        "overall": 4
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The term 'follow-up action' is referentially ambiguous as its data structure (text vs. predefined list) is not specified.",
+        "overall": 4
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor referential ambiguity regarding the exact schema of 'manual observations'.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The quantitative thresholds and conditional logic required to calculate and trigger a 'herd-level risk indicator' are missing.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "action",
+          "condition"
+        ],
+        "rationale": "The action the system takes to handle missing data and the conditions under which an alert is suppressed are ambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "There is minor action ambiguity regarding whether the system auto-resolves alerts when the underlying anomaly ceases, or if manual review is strictly required.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 3.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 4.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 3.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "The story correctly includes the role, means, and rationale."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Combines multiple data types (movement, temperature, feeding) into one anomaly detection feature, which is acceptable but borders on multiple conditions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details or extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by enabling early detection of health issues."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than specifying the technical solution for anomaly detection."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'abnormal' is highly ambiguous. It does not specify the thresholds or conditions that define an abnormality."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "The story is a grammatically complete sentence."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated accurately without defining what constitutes 'abnormal' behavior."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The definition of 'abnormal' lacks quantitative thresholds and specific conditional triggers, leading to divergent possible implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "The criteria represent mostly distinct conditions (flagging, viewing, and negative case)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'outside the animal's expected behavior' without defined thresholds."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The system state changes (marked as anomaly) are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the mathematical or logical rules for detecting an anomaly."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "The criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured with role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: baseline comparison."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of differing baseline behaviors effectively."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the problem of individual differences without dictating the algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'own baseline' and 'limited historical records' are undefined. The time window and calculation method are missing."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct and complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "The lack of definition for baseline calculations makes this impossible to estimate reliably."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "temporal"
+            ],
+            "ambiguity_explanation": "Ambiguity exists around the temporal window for a 'baseline' and the quantitative threshold for 'limited historical records'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different scenarios (normal baseline, differing baselines, limited history)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test baseline comparisons without knowing the formula or timeframes involved."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Produces an anomaly result, but the exact observable output for 'limited records' is vague."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual rules for how a baseline is established and applied."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct logical branches."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard user story template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on displaying context for an alert."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Does not include UI design specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by helping the user judge signal credibility."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user's need for context."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Supporting context' and 'recent observation context' are vague regarding exactly what data fields are included."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation requires clarification on exactly which data points constitute 'context'."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "temporal"
+            ],
+            "ambiguity_explanation": "'Supporting context' is referentially ambiguous (what data?), and 'recent' is temporally ambiguous (how many hours/days?)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "The criteria simply list different fields (behavior type, observation context, identifier) of the same alert view."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "'Recent observation context' is not specific enough to test objectively."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The display of information is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not exhaustively define all necessary context fields."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially fragments the display of a single alert's details into multiple criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses entirely on alert prioritization."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint of limited staff time by prioritizing work."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the need without defining the sorting algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The rules for what makes an alert 'most important' or 'high-priority' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the complexity of the prioritization logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The conditions that trigger different priority levels and the quantitative ranking system are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "Criteria overlap significantly around the concept of showing items in a sorted list."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test sorting order without defined priority rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "List ordering is an observable outcome."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely lacks the business logic for determining priority."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Slightly fragmented by separating the list view from the individual alert view."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly formatted user story."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on acknowledging an alert."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Kept to the essential elements."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for workflow tracking."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user action rather than database updates."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "The intent and action of acknowledging an alert are clear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "A simple state change that is easy to estimate."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The story is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "The criteria fragment a single state change (mark it, see it, it persists) into three separate lines."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "The state change is highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The acknowledged state is clearly visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the basic lifecycle of the acknowledgment state."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially decomposes one behavior (saving and displaying a state) into multiple fragments."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on recording follow-up actions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports the persona's goal of tracking follow-up clearly."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Follow-up action' is slightly vague (is it free text, a dropdown, or a specific workflow?)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, though format of the action needs minor clarification."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'follow-up action' is referentially ambiguous as its data structure (text vs. predefined list) is not specified."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "Fragments a basic CRUD operation (save action, view action, view list of actions) into separate criteria."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Easily testable once the input format is known."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Saved actions are observable in the UI."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the necessary functionality for recording actions."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Splits the standard save-and-display flow into artificial fragments."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on displaying manual observations with sensor data."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary UI details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Combines data sources to provide better context, matching persona goals."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for combined context."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Manual observations' is clear in context, though the exact data points are not listed."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Straightforward data aggregation task."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor referential ambiguity regarding the exact schema of 'manual observations'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 overlap heavily on the concept of displaying the observation for the correct animal."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable by verifying UI output against database records."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The display of combined data is highly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers both the presence and absence of manual observations."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Slight fragmentation between associating the data and displaying it."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on herd-level risk indicators."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the problem statement's goal of managing herd-level risk."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for aggregated risk visibility."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Herd-level risk indicators' is highly ambiguous. The calculation and thresholds are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining the risk calculation logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The quantitative thresholds and conditional logic required to calculate and trigger a 'herd-level risk indicator' are missing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover distinct states (elevated risk, drill-down, no risk)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'elevated risk' without a defined threshold."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The indicator and drill-down list are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the core business logic for risk calculation."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on handling missing sensor data."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint that sensor data can be noisy or missing."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on preventing misleading alerts."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "How the system should 'handle' missing data to avoid 'misleading alerts' is not specified."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on the fallback logic for missing data before estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "action",
+              "condition"
+            ],
+            "ambiguity_explanation": "The action the system takes to handle missing data and the conditions under which an alert is suppressed are ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover different aspects of missing data handling."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing 'solely because of missing readings' requires specific logical rules that are absent."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The presence of missing data context in the alert is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks specific rules for how much missing data invalidates an alert."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on the persistence of anomaly signals."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of limited staff review time."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to not miss issues."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity around the interaction between an anomaly being 'no longer active' versus 'unreviewed'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Straightforward state persistence logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "There is minor action ambiguity regarding whether the system auto-resolves alerts when the underlying anomaly ceases, or if manual review is strictly required."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 overlap heavily on the concept of the alert remaining visible until reviewed."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, though the conflict between AC1 and AC2 needs resolution."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visibility in the dashboard is highly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the persistence lifecycle."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "Slight fragmentation between returning later and dashboard refreshes."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "There is a contradiction in Story 10: AC1 states an anomaly is visible until acknowledged, but AC2 states it is removed when no longer active. It is unclear what happens to an inactive but unacknowledged anomaly."
+        },
+        "unique": {
+          "score": 4,
+          "issue": "Mostly unique, but Story 1 and Story 2 overlap significantly in defining how an anomaly is detected."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard user story template."
+        },
+        "independent": {
+          "score": 3,
+          "issue": "Strong hidden dependencies exist: Story 2 depends on Story 1's detection logic, and Stories 3-6 depend on the alert generation established in Story 1."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist: the set lacks stories for data ingestion, manual observation entry, and the vet escalation process mentioned in the problem constraints."
+        },
+        "set_overall_score": 3
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

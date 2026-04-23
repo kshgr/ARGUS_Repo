@@ -1,0 +1,1476 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S01_hospital_discharge_coordination",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:22:43.929535+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S01_hospital_discharge_coordination",
+    "problem": {
+      "title": "Hospital Discharge Coordination Platform",
+      "problem_statement": "A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.",
+      "constraints": [
+        "insurance approval may be required before release",
+        "some patients need medication reconciliation and transport booking",
+        "documentation must be preserved for audits",
+        "bed-pressure can conflict with readiness checks"
+      ],
+      "stakeholder_notes": [
+        "discharge coordinators",
+        "attending physicians",
+        "nurses",
+        "insurance case managers",
+        "pharmacy staff",
+        "home-care agencies",
+        "patients and families"
+      ],
+      "extra": {
+        "industry": "Healthcare",
+        "difficulty": "high",
+        "problem_type": [
+          "workflow automation",
+          "compliance",
+          "multi-stakeholder coordination"
+        ],
+        "system_context": "A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers.",
+        "success_metrics": [
+          "reduce discharge delay",
+          "increase documentation completeness",
+          "reduce readmission risk",
+          "reduce manual coordination effort"
+        ],
+        "ambiguity_triggers": [
+          "what qualifies as discharge ready",
+          "who can mark approval complete",
+          "how urgent cases should be prioritized when documentation is incomplete"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P01",
+      "name": "Elena Petrova",
+      "description": "Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.",
+      "goals": [
+        "ensure timely discharge",
+        "maintain patient safety",
+        "meet compliance obligations",
+        "reduce avoidable bed occupancy"
+      ],
+      "constraints": [
+        "limited staff time",
+        "frequent last-minute clinical changes",
+        "high administrative load",
+        "strong audit expectations"
+      ],
+      "domain_context": {
+        "role": "Senior Discharge Coordinator",
+        "decision_style": "process-driven and escalation-oriented",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers structured workflows",
+          "trus ts documented approvals over verbal confirmation"
+        ],
+        "pain_points": [
+          "chasing approvals across teams",
+          "unclear ownership",
+          "poor visibility into bottlenecks"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.",
+      "acceptance_criteria": [
+        "Given a patient has outstanding discharge blockers, when I open the patient’s discharge record, then I can see the current readiness status and the list of blocking items.",
+        "Given a patient has no outstanding discharge blockers, when I open the patient’s discharge record, then I can see the patient marked as discharge ready.",
+        "Given a blocker is added or removed, when the record is refreshed, then the readiness status reflects the current blocker state."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.",
+      "acceptance_criteria": [
+        "Given a discharge requires an approval, when I view the discharge record, then the approval is shown as pending until it is completed.",
+        "Given an approval has been completed, when I view the discharge record, then the approval is shown as completed.",
+        "Given an approval is pending, when I view the record, then I can see which approval is still needed."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.",
+      "acceptance_criteria": [
+        "Given an authorized approver completes a discharge approval, when the approval is saved, then the patient record stores the approval as documented.",
+        "Given a discharge approval has been documented, when I open the patient’s discharge record later, then the approval remains visible in the record.",
+        "Given a discharge approval is documented, when I review the audit trail, then I can see who completed the approval and when it was completed."
+      ],
+      "nfrs": [
+        "The discharge record must preserve documented approvals for audit review."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.",
+      "acceptance_criteria": [
+        "Given a patient discharge requires insurance approval, when I open the discharge record, then the requirement is shown before the patient is released.",
+        "Given a patient discharge does not require insurance approval, when I open the discharge record, then the record does not show insurance approval as a blocker.",
+        "Given insurance approval is completed, when I refresh the discharge record, then the insurance approval requirement is no longer shown as pending."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.",
+      "acceptance_criteria": [
+        "Given a patient requires medication reconciliation, when I view the discharge record, then I can see that medication reconciliation is pending until it is completed.",
+        "Given medication reconciliation has been completed, when I view the discharge record, then I can see it marked as completed.",
+        "Given medication reconciliation is incomplete, when I review discharge blockers, then medication reconciliation appears as a blocking item."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.",
+      "acceptance_criteria": [
+        "Given a patient requires transport booking, when I view the discharge record, then I can see transport booking as pending until it is arranged.",
+        "Given transport booking has been arranged, when I view the discharge record, then I can see transport booking as completed.",
+        "Given transport booking is pending, when I review discharge blockers, then transport booking appears in the list of blockers."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.",
+      "acceptance_criteria": [
+        "Given a discharge task is assigned, when I open the discharge record, then I can see the assigned owner for that task.",
+        "Given a discharge task has no owner, when I open the discharge record, then I can see that ownership is not assigned.",
+        "Given the owner of a discharge task changes, when I refresh the record, then the updated owner is shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.",
+      "acceptance_criteria": [
+        "Given a patient discharge has pending items, when I open the workflow view, then I can see the current bottleneck items for that discharge.",
+        "Given a patient discharge has no pending items, when I open the workflow view, then I can see that there are no current bottlenecks.",
+        "Given a bottleneck item is resolved, when I refresh the workflow view, then the resolved item no longer appears as a bottleneck."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.",
+      "acceptance_criteria": [
+        "Given discharge-related documentation is added to a patient record, when I open the documentation view, then I can see the documentation listed in the record.",
+        "Given a discharge-related document is updated, when I view the record, then I can see the latest version reflected in the documentation view.",
+        "Given discharge-related documentation exists, when I review the record, then I can access the documented items without relying on verbal confirmation."
+      ],
+      "nfrs": [
+        "The documentation view must support audit review of discharge-related records."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.",
+      "acceptance_criteria": [
+        "Given a discharge case has unresolved blockers, when bed pressure is present, then the case remains shown as not ready for discharge.",
+        "Given a discharge case is not ready, when I view the case, then the readiness status is visible and does not change to ready without blockers being resolved.",
+        "Given all readiness checks are complete, when I view the case, then the case can be shown as ready for discharge."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S01_hospital_discharge_coordination",
+        "problem": {
+          "title": "Hospital Discharge Coordination Platform",
+          "problem_statement": "A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.",
+          "constraints": [
+            "insurance approval may be required before release",
+            "some patients need medication reconciliation and transport booking",
+            "documentation must be preserved for audits",
+            "bed-pressure can conflict with readiness checks"
+          ],
+          "stakeholder_notes": [
+            "discharge coordinators",
+            "attending physicians",
+            "nurses",
+            "insurance case managers",
+            "pharmacy staff",
+            "home-care agencies",
+            "patients and families"
+          ],
+          "success_metrics": [
+            "reduce discharge delay",
+            "increase documentation completeness",
+            "reduce readmission risk",
+            "reduce manual coordination effort"
+          ],
+          "ambiguity_triggers": [
+            "what qualifies as discharge ready",
+            "who can mark approval complete",
+            "how urgent cases should be prioritized when documentation is incomplete"
+          ],
+          "industry": "Healthcare",
+          "difficulty": "high",
+          "problem_type": [
+            "workflow automation",
+            "compliance",
+            "multi-stakeholder coordination"
+          ],
+          "system_context": "A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers."
+        },
+        "persona": {
+          "name": "Elena Petrova",
+          "description": "Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.",
+          "role": "Senior Discharge Coordinator",
+          "goals": [
+            "ensure timely discharge",
+            "maintain patient safety",
+            "meet compliance obligations",
+            "reduce avoidable bed occupancy"
+          ],
+          "constraints": [
+            "limited staff time",
+            "frequent last-minute clinical changes",
+            "high administrative load",
+            "strong audit expectations"
+          ],
+          "pain_points": [
+            "chasing approvals across teams",
+            "unclear ownership",
+            "poor visibility into bottlenecks"
+          ],
+          "decision_style": "process-driven and escalation-oriented",
+          "biases": [
+            "prefers structured workflows",
+            "trus ts documented approvals over verbal confirmation"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S01_hospital_discharge_coordination\",\n  \"problem\": {\n    \"title\": \"Hospital Discharge Coordination Platform\",\n    \"problem_statement\": \"A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.\",\n    \"constraints\": [\n      \"insurance approval may be required before release\",\n      \"some patients need medication reconciliation and transport booking\",\n      \"documentation must be preserved for audits\",\n      \"bed-pressure can conflict with readiness checks\"\n    ],\n    \"stakeholder_notes\": [\n      \"discharge coordinators\",\n      \"attending physicians\",\n      \"nurses\",\n      \"insurance case managers\",\n      \"pharmacy staff\",\n      \"home-care agencies\",\n      \"patients and families\"\n    ],\n    \"success_metrics\": [\n      \"reduce discharge delay\",\n      \"increase documentation completeness\",\n      \"reduce readmission risk\",\n      \"reduce manual coordination effort\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what qualifies as discharge ready\",\n      \"who can mark approval complete\",\n      \"how urgent cases should be prioritized when documentation is incomplete\"\n    ],\n    \"industry\": \"Healthcare\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"workflow automation\",\n      \"compliance\",\n      \"multi-stakeholder coordination\"\n    ],\n    \"system_context\": \"A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers.\"\n  },\n  \"persona\": {\n    \"name\": \"Elena Petrova\",\n    \"description\": \"Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.\",\n    \"role\": \"Senior Discharge Coordinator\",\n    \"goals\": [\n      \"ensure timely discharge\",\n      \"maintain patient safety\",\n      \"meet compliance obligations\",\n      \"reduce avoidable bed occupancy\"\n    ],\n    \"constraints\": [\n      \"limited staff time\",\n      \"frequent last-minute clinical changes\",\n      \"high administrative load\",\n      \"strong audit expectations\"\n    ],\n    \"pain_points\": [\n      \"chasing approvals across teams\",\n      \"unclear ownership\",\n      \"poor visibility into bottlenecks\"\n    ],\n    \"decision_style\": \"process-driven and escalation-oriented\",\n    \"biases\": [\n      \"prefers structured workflows\",\n      \"trus ts documented approvals over verbal confirmation\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the current readiness status and the list of blocking items.\",\n        \"Given a patient has no outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the patient marked as discharge ready.\",\n        \"Given a blocker is added or removed, When the record is refreshed, Then the readiness status reflects the current blocker state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge requires an approval, When I view the discharge record, Then the approval is shown as pending until it is completed.\",\n        \"Given an approval has been completed, When I view the discharge record, Then the approval is shown as completed.\",\n        \"Given an approval is pending, When I view the record, Then I can see which approval is still needed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\",\n      \"acceptance_criteria\": [\n        \"Given an authorized approver completes a discharge approval, When the approval is saved, Then the patient record stores the approval as documented.\",\n        \"Given a discharge approval has been documented, When I open the patient’s discharge record later, Then the approval remains visible in the record.\",\n        \"Given a discharge approval is documented, When I review the audit trail, Then I can see who completed the approval and when it was completed.\"\n      ],\n      \"nfrs\": [\n        \"The discharge record must preserve documented approvals for audit review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge requires insurance approval, When I open the discharge record, Then the requirement is shown before the patient is released.\",\n        \"Given a patient discharge does not require insurance approval, When I open the discharge record, Then the record does not show insurance approval as a blocker.\",\n        \"Given insurance approval is completed, When I refresh the discharge record, Then the insurance approval requirement is no longer shown as pending.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires medication reconciliation, When I view the discharge record, Then I can see that medication reconciliation is pending until it is completed.\",\n        \"Given medication reconciliation has been completed, When I view the discharge record, Then I can see it marked as completed.\",\n        \"Given medication reconciliation is incomplete, When I review discharge blockers, Then medication reconciliation appears as a blocking item.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires transport booking, When I view the discharge record, Then I can see transport booking as pending until it is arranged.\",\n        \"Given transport booking has been arranged, When I view the discharge record, Then I can see transport booking as completed.\",\n        \"Given transport booking is pending, When I review discharge blockers, Then transport booking appears in the list of blockers.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge task is assigned, When I open the discharge record, Then I can see the assigned owner for that task.\",\n        \"Given a discharge task has no owner, When I open the discharge record, Then I can see that ownership is not assigned.\",\n        \"Given the owner of a discharge task changes, When I refresh the record, Then the updated owner is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge has pending items, When I open the workflow view, Then I can see the current bottleneck items for that discharge.\",\n        \"Given a patient discharge has no pending items, When I open the workflow view, Then I can see that there are no current bottlenecks.\",\n        \"Given a bottleneck item is resolved, When I refresh the workflow view, Then the resolved item no longer appears as a bottleneck.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\",\n      \"acceptance_criteria\": [\n        \"Given discharge-related documentation is added to a patient record, When I open the documentation view, Then I can see the documentation listed in the record.\",\n        \"Given a discharge-related document is updated, When I view the record, Then I can see the latest version reflected in the documentation view.\",\n        \"Given discharge-related documentation exists, When I review the record, Then I can access the documented items without relying on verbal confirmation.\"\n      ],\n      \"nfrs\": [\n        \"The documentation view must support audit review of discharge-related records.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge case has unresolved blockers, When bed pressure is present, Then the case remains shown as not ready for discharge.\",\n        \"Given a discharge case is not ready, When I view the case, Then the readiness status is visible and does not change to ready without blockers being resolved.\",\n        \"Given all readiness checks are complete, When I view the case, Then the case can be shown as ready for discharge.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the current readiness status and the list of blocking items.\",\n        \"Given a patient has no outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the patient marked as discharge ready.\",\n        \"Given a blocker is added or removed, When the record is refreshed, Then the readiness status reflects the current blocker state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge requires an approval, When I view the discharge record, Then the approval is shown as pending until it is completed.\",\n        \"Given an approval has been completed, When I view the discharge record, Then the approval is shown as completed.\",\n        \"Given an approval is pending, When I view the record, Then I can see which approval is still needed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\",\n      \"acceptance_criteria\": [\n        \"Given an authorized approver completes a discharge approval, When the approval is saved, Then the patient record stores the approval as documented.\",\n        \"Given a discharge approval has been documented, When I open the patient’s discharge record later, Then the approval remains visible in the record.\",\n        \"Given a discharge approval is documented, When I review the audit trail, Then I can see who completed the approval and when it was completed.\"\n      ],\n      \"nfrs\": [\n        \"The discharge record must preserve documented approvals for audit review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge requires insurance approval, When I open the discharge record, Then the requirement is shown before the patient is released.\",\n        \"Given a patient discharge does not require insurance approval, When I open the discharge record, Then the record does not show insurance approval as a blocker.\",\n        \"Given insurance approval is completed, When I refresh the discharge record, Then the insurance approval requirement is no longer shown as pending.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires medication reconciliation, When I view the discharge record, Then I can see that medication reconciliation is pending until it is completed.\",\n        \"Given medication reconciliation has been completed, When I view the discharge record, Then I can see it marked as completed.\",\n        \"Given medication reconciliation is incomplete, When I review discharge blockers, Then medication reconciliation appears as a blocking item.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires transport booking, When I view the discharge record, Then I can see transport booking as pending until it is arranged.\",\n        \"Given transport booking has been arranged, When I view the discharge record, Then I can see transport booking as completed.\",\n        \"Given transport booking is pending, When I review discharge blockers, Then transport booking appears in the list of blockers.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge task is assigned, When I open the discharge record, Then I can see the assigned owner for that task.\",\n        \"Given a discharge task has no owner, When I open the discharge record, Then I can see that ownership is not assigned.\",\n        \"Given the owner of a discharge task changes, When I refresh the record, Then the updated owner is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge has pending items, When I open the workflow view, Then I can see the current bottleneck items for that discharge.\",\n        \"Given a patient discharge has no pending items, When I open the workflow view, Then I can see that there are no current bottlenecks.\",\n        \"Given a bottleneck item is resolved, When I refresh the workflow view, Then the resolved item no longer appears as a bottleneck.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\",\n      \"acceptance_criteria\": [\n        \"Given discharge-related documentation is added to a patient record, When I open the documentation view, Then I can see the documentation listed in the record.\",\n        \"Given a discharge-related document is updated, When I view the record, Then I can see the latest version reflected in the documentation view.\",\n        \"Given discharge-related documentation exists, When I review the record, Then I can access the documented items without relying on verbal confirmation.\"\n      ],\n      \"nfrs\": [\n        \"The documentation view must support audit review of discharge-related records.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge case has unresolved blockers, When bed pressure is present, Then the case remains shown as not ready for discharge.\",\n        \"Given a discharge case is not ready, When I view the case, Then the readiness status is visible and does not change to ready without blockers being resolved.\",\n        \"Given all readiness checks are complete, When I view the case, Then the case can be shown as ready for discharge.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the current readiness status and the list of blocking items.\",\n        \"Given a patient has no outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the patient marked as discharge ready.\",\n        \"Given a blocker is added or removed, When the record is refreshed, Then the readiness status reflects the current blocker state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge requires an approval, When ",
+      "usage": {
+        "prompt_tokens": 940,
+        "completion_tokens": 1368,
+        "total_tokens": 2308
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5703,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S01_hospital_discharge_coordination",
+        "problem": {
+          "title": "Hospital Discharge Coordination Platform",
+          "problem_statement": "A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.",
+          "constraints": [
+            "insurance approval may be required before release",
+            "some patients need medication reconciliation and transport booking",
+            "documentation must be preserved for audits",
+            "bed-pressure can conflict with readiness checks"
+          ],
+          "stakeholder_notes": [
+            "discharge coordinators",
+            "attending physicians",
+            "nurses",
+            "insurance case managers",
+            "pharmacy staff",
+            "home-care agencies",
+            "patients and families"
+          ],
+          "success_metrics": [
+            "reduce discharge delay",
+            "increase documentation completeness",
+            "reduce readmission risk",
+            "reduce manual coordination effort"
+          ],
+          "ambiguity_triggers": [
+            "what qualifies as discharge ready",
+            "who can mark approval complete",
+            "how urgent cases should be prioritized when documentation is incomplete"
+          ],
+          "industry": "Healthcare",
+          "difficulty": "high",
+          "problem_type": [
+            "workflow automation",
+            "compliance",
+            "multi-stakeholder coordination"
+          ],
+          "system_context": "A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers."
+        },
+        "persona": {
+          "name": "Elena Petrova",
+          "description": "Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.",
+          "role": "Senior Discharge Coordinator",
+          "goals": [
+            "ensure timely discharge",
+            "maintain patient safety",
+            "meet compliance obligations",
+            "reduce avoidable bed occupancy"
+          ],
+          "constraints": [
+            "limited staff time",
+            "frequent last-minute clinical changes",
+            "high administrative load",
+            "strong audit expectations"
+          ],
+          "pain_points": [
+            "chasing approvals across teams",
+            "unclear ownership",
+            "poor visibility into bottlenecks"
+          ],
+          "decision_style": "process-driven and escalation-oriented",
+          "biases": [
+            "prefers structured workflows",
+            "trus ts documented approvals over verbal confirmation"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the current readiness status and the list of blocking items.\",\n        \"Given a patient has no outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the patient marked as discharge ready.\",\n        \"Given a blocker is added or removed, When the record is refreshed, Then the readiness status reflects the current blocker state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge requires an approval, When I view the discharge record, Then the approval is shown as pending until it is completed.\",\n        \"Given an approval has been completed, When I view the discharge record, Then the approval is shown as completed.\",\n        \"Given an approval is pending, When I view the record, Then I can see which approval is still needed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\",\n      \"acceptance_criteria\": [\n        \"Given an authorized approver completes a discharge approval, When the approval is saved, Then the patient record stores the approval as documented.\",\n        \"Given a discharge approval has been documented, When I open the patient’s discharge record later, Then the approval remains visible in the record.\",\n        \"Given a discharge approval is documented, When I review the audit trail, Then I can see who completed the approval and when it was completed.\"\n      ],\n      \"nfrs\": [\n        \"The discharge record must preserve documented approvals for audit review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge requires insurance approval, When I open the discharge record, Then the requirement is shown before the patient is released.\",\n        \"Given a patient discharge does not require insurance approval, When I open the discharge record, Then the record does not show insurance approval as a blocker.\",\n        \"Given insurance approval is completed, When I refresh the discharge record, Then the insurance approval requirement is no longer shown as pending.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires medication reconciliation, When I view the discharge record, Then I can see that medication reconciliation is pending until it is completed.\",\n        \"Given medication reconciliation has been completed, When I view the discharge record, Then I can see it marked as completed.\",\n        \"Given medication reconciliation is incomplete, When I review discharge blockers, Then medication reconciliation appears as a blocking item.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires transport booking, When I view the discharge record, Then I can see transport booking as pending until it is arranged.\",\n        \"Given transport booking has been arranged, When I view the discharge record, Then I can see transport booking as completed.\",\n        \"Given transport booking is pending, When I review discharge blockers, Then transport booking appears in the list of blockers.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge task is assigned, When I open the discharge record, Then I can see the assigned owner for that task.\",\n        \"Given a discharge task has no owner, When I open the discharge record, Then I can see that ownership is not assigned.\",\n        \"Given the owner of a discharge task changes, When I refresh the record, Then the updated owner is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge has pending items, When I open the workflow view, Then I can see the current bottleneck items for that discharge.\",\n        \"Given a patient discharge has no pending items, When I open the workflow view, Then I can see that there are no current bottlenecks.\",\n        \"Given a bottleneck item is resolved, When I refresh the workflow view, Then the resolved item no longer appears as a bottleneck.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\",\n      \"acceptance_criteria\": [\n        \"Given discharge-related documentation is added to a patient record, When I open the documentation view, Then I can see the documentation listed in the record.\",\n        \"Given a discharge-related document is updated, When I view the record, Then I can see the latest version reflected in the documentation view.\",\n        \"Given discharge-related documentation exists, When I review the record, Then I can access the documented items without relying on verbal confirmation.\"\n      ],\n      \"nfrs\": [\n        \"The documentation view must support audit review of discharge-related records.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge case has unresolved blockers, When bed pressure is present, Then the case remains shown as not ready for discharge.\",\n        \"Given a discharge case is not ready, When I view the case, Then the readiness status is visible and does not change to ready without blockers being resolved.\",\n        \"Given all readiness checks are complete, When I view the case, Then the case can be shown as ready for discharge.\"\n      ]\n    }\n  ]\n}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S01_hospital_discharge_coordination\",\n  \"problem\": {\n    \"title\": \"Hospital Discharge Coordination Platform\",\n    \"problem_statement\": \"A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.\",\n    \"constraints\": [\n      \"insurance approval may be required before release\",\n      \"some patients need medication reconciliation and transport booking\",\n      \"documentation must be preserved for audits\",\n      \"bed-pressure can conflict with readiness checks\"\n    ],\n    \"stakeholder_notes\": [\n      \"discharge coordinators\",\n      \"attending physicians\",\n      \"nurses\",\n      \"insurance case managers\",\n      \"pharmacy staff\",\n      \"home-care agencies\",\n      \"patients and families\"\n    ],\n    \"success_metrics\": [\n      \"reduce discharge delay\",\n      \"increase documentation completeness\",\n      \"reduce readmission risk\",\n      \"reduce manual coordination effort\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what qualifies as discharge ready\",\n      \"who can mark approval complete\",\n      \"how urgent cases should be prioritized when documentation is incomplete\"\n    ],\n    \"industry\": \"Healthcare\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"workflow automation\",\n      \"compliance\",\n      \"multi-stakeholder coordination\"\n    ],\n    \"system_context\": \"A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers.\"\n  },\n  \"persona\": {\n    \"name\": \"Elena Petrova\",\n    \"description\": \"Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.\",\n    \"role\": \"Senior Discharge Coordinator\",\n    \"goals\": [\n      \"ensure timely discharge\",\n      \"maintain patient safety\",\n      \"meet compliance obligations\",\n      \"reduce avoidable bed occupancy\"\n    ],\n    \"constraints\": [\n      \"limited staff time\",\n      \"frequent last-minute clinical changes\",\n      \"high administrative load\",\n      \"strong audit expectations\"\n    ],\n    \"pain_points\": [\n      \"chasing approvals across teams\",\n      \"unclear ownership\",\n      \"poor visibility into bottlenecks\"\n    ],\n    \"decision_style\": \"process-driven and escalation-oriented\",\n    \"biases\": [\n      \"prefers structured workflows\",\n      \"trus ts documented approvals over verbal confirmation\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\n  \\\"stories\\\": [\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient has outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the current readiness status and the list of blocking items.\\\",\\n        \\\"Given a patient has no outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the patient marked as discharge ready.\\\",\\n        \\\"Given a blocker is added or removed, When the record is refreshed, Then the readiness status reflects the current blocker state.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a discharge requires an approval, When I view the discharge record, Then the approval is shown as pending until it is completed.\\\",\\n        \\\"Given an approval has been completed, When I view the discharge record, Then the approval is shown as completed.\\\",\\n        \\\"Given an approval is pending, When I view the record, Then I can see which approval is still needed.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an authorized approver completes a discharge approval, When the approval is saved, Then the patient record stores the approval as documented.\\\",\\n        \\\"Given a discharge approval has been documented, When I open the patient’s discharge record later, Then the approval remains visible in the record.\\\",\\n        \\\"Given a discharge approval is documented, When I review the audit trail, Then I can see who completed the approval and when it was completed.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"The discharge record must preserve documented approvals for audit review.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient discharge requires insurance approval, When I open the discharge record, Then the requirement is shown before the patient is released.\\\",\\n        \\\"Given a patient discharge does not require insurance approval, When I open the discharge record, Then the record does not show insurance approval as a blocker.\\\",\\n        \\\"Given insurance approval is completed, When I refresh the discharge record, Then the insurance approval requirement is no longer shown as pending.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient requires medication reconciliation, When I view the discharge record, Then I can see that medication reconciliation is pending until it is completed.\\\",\\n        \\\"Given medication reconciliation has been completed, When I view the discharge record, Then I can see it marked as completed.\\\",\\n        \\\"Given medication reconciliation is incomplete, When I review discharge blockers, Then medication reconciliation appears as a blocking item.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient requires transport booking, When I view the discharge record, Then I can see transport booking as pending until it is arranged.\\\",\\n        \\\"Given transport booking has been arranged, When I view the discharge record, Then I can see transport booking as completed.\\\",\\n        \\\"Given transport booking is pending, When I review discharge blockers, Then transport booking appears in the list of blockers.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a discharge task is assigned, When I open the discharge record, Then I can see the assigned owner for that task.\\\",\\n        \\\"Given a discharge task has no owner, When I open the discharge record, Then I can see that ownership is not assigned.\\\",\\n        \\\"Given the owner of a discharge task changes, When I refresh the record, Then the updated owner is shown.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient discharge has pending items, When I open the workflow view, Then I can see the current bottleneck items for that discharge.\\\",\\n        \\\"Given a patient discharge has no pending items, When I open the workflow view, Then I can see that there are no current bottlenecks.\\\",\\n        \\\"Given a bottleneck item is resolved, When I refresh the workflow view, Then the resolved item no longer appears as a bottleneck.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given discharge-related documentation is added to a patient record, When I open the documentation view, Then I can see the documentation listed in the record.\\\",\\n        \\\"Given a discharge-related document is updated, When I view the record, Then I can see the latest version reflected in the documentation view.\\\",\\n        \\\"Given discharge-related documentation exists, When I review the record, Then I can access the documented items without relying on verbal confirmation.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"The documentation view must support audit review of discharge-related records.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a discharge case has unresolved blockers, When bed pressure is present, Then the case remains shown as not ready for discharge.\\\",\\n        \\\"Given a discharge case is not ready, When I view the case, Then the readiness status is visible and does not change to ready without blockers being resolved.\\\",\\n        \\\"Given all readiness checks are complete, When I view the case, Then the case can be shown as ready for discharge.\\\"\\n      ]\\n    }\\n  ]\\n}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\"acceptance_criteria\":[\"Given a patient has outstanding discharge blockers, when I open the patient’s discharge record, then I can see the current readiness status and the list of blocking items.\",\"Given a patient has no outstanding discharge blockers, when I open the patient’s discharge record, then I can see the patient marked as discharge ready.\",\"Given a blocker is added or removed, when the record is refreshed, then the readiness status reflects the current blocker state.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\"acceptance_criteria\":[\"Given a discharge requires an approval, when I view the discharge record, then the approval is shown as pending until it is completed.\",\"Given an approval has been completed, when I view the discharge record, then the approval is shown as completed.\",\"Given an approval is pending, when I view the record, then I can see which approval is still needed.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\",\"acceptance_criteria\":[\"Given an approved discharge approval is saved, when I open the patient’s discharge record later, then the approval remains visible in the record.\",\"Given a discharge approval is documented, when I review the audit trail, then I can see who completed the approval and when it was completed.\"],\"nfrs\":[\"The discharge record must preserve documented approvals for audit review.\"]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\",\"acceptance_criteria\":[\"Given a patient discharge requires insurance approval, when I open the discharge record, then the requirement is shown before the patient is released.\",\"Given a patient discharge does not require insurance approval, when I open the discharge record, then the record does not show insurance approval as a blocker.\",\"Given insurance approval is completed, when I refresh the discharge record, then the insurance approval requirement is no longer shown as pending.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\",\"acceptance_criteria\":[\"Given a patient requires medication reconciliation, when I view the discharge record, then I can see that medication reconciliation is pending until it is completed.\",\"Given medication reconciliation has been completed, when I view the discharge record, then I can see it marked as completed.\",\"Given medication reconciliation is incomplete, when I review discharge blockers, then medication reconciliation appears as a blocking item.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\",\"acceptance_criteria\":[\"Given a patient requires transport booking, when I view the discharge record, then I can see transport booking as pending until it is arranged.\",\"Given transport booking has been arranged, when I view the discharge record, then I can see transport booking as completed.\",\"Given transport booking is pending, when I review discharge blockers, then transport booking appears in the list of blockers.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\",\"acceptance_criteria\":[\"Given a discharge task is assigned, when I open the discharge record, then I can see the assigned owner for that task.\",\"Given a discharge task has no owner, when I open the discharge record, then I can see that ownership is not assigned.\",\"Given the owner of a discharge task changes, when I refresh the record, then the updated owner is shown.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\",\"acceptance_criteria\":[\"Given a patient discharge has pending items, when I open the workflow view, then I can see the current bottleneck items for that discharge.\",\"Given a patient discharge has no pending items, when I open the workflow view, then I can see that there are no current bottlenecks.\",\"Given a bottleneck item is resolved, when I refresh the workflow view, then the resolved item no longer appears as a bottleneck.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\",\"acceptance_criteria\":[\"Given discharge-related documentation is added to a patient record, when I open the documentation view, then I can see the documentation listed in the record.\",\"Given a discharge-related document is updated, when I view the record, then I can see the latest version reflected in the documentation view.\",\"Given discharge-related documentation exists, when I review the record, then I can access the documented items without relying on verbal confirmation.\"],\"nfrs\":[\"The documentation view must support audit review of discharge-related records.\"]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\",\"acceptance_criteria\":[\"Given a discharge case has unresolved blockers, when bed pressure is present, then the case remains shown as not ready for discharge.\",\"Given a discharge case is not ready, when I view the case, then the readiness status is visible and does not change to ready without blockers being resolved.\",\"Given all readiness checks are complete, when I view the case, then the case can be shown as ready for discharge.\"],\"nfrs\":[] }]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\"acceptance_criteria\":[\"Given a patient has outstanding discharge blockers, when I open the patient’s discharge record, then I can see the current readiness status and the list of blocking items.\",\"Given a patient has no outstanding discharge blockers, when I open the patient’s discharge record, then I can see the patient marked as discharge ready.\",\"Given a blocker is added or removed, when the record is refreshed, then the readiness status reflects the current blocker state.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\"acceptance_criteria\":[\"Given a discharge requires an approval, when I view the discharge record, then the approval is shown as pending until it is completed.\",\"Given an approval has been completed, when I view the discharge record, then the approval is shown as completed.\",\"Given an approval is pending, when I view the record, then I can see which approval is still needed.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\",\"acceptance_criteria\":[\"Given an approved discharge approval is saved, when I open the patient’s discharge record later, then the approval remains visible in the record.\",\"Given a discharge approval is documented, when I review the audit trail, then I can see who completed the approval and when it was completed.\"],\"nfrs\":[\"The discharge record must preserve documented approvals for audit review.\"]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\",\"acceptance_criteria\":[\"Given a patient discharge requires insurance approval, when I open the discharge record, then the requirement is shown before the patient is released.\",\"Given a patient discharge does not require insurance approval, when I open the discharge record, then the record does not show insurance approval as a blocker.\",\"Given insurance approval is completed, when I refresh the discharge record, then the insurance approval requirement is no longer shown as pending.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\",\"acceptance_criteria\":[\"Given a patient requires medication reconciliation, when I view the discharge record, then I can see that medication reconciliation is pending until it is completed.\",\"Given medication reconciliation has been completed, when I view the discharge record, then I can see it marked as completed.\",\"Given medication reconciliation is incomplete, when I review discharge blockers, then medication reconciliation appears as a blocking item.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\",\"acceptance_criteria\":[\"Given a patient requires transport booking, when I view the discharge record, then I can see transport booking as pending until it is arranged.\",\"Given transport booking has been arranged, when I view the discharge record, then I can see transport booking as completed.\",\"Given transport booking is pending, when I review discharge blockers, then transport booking appears in the list of blockers.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\",\"acceptance_criteria\":[\"Given a discharge task is assigned, when I open the discharge record, then I can see the assigned owner for that task.\",\"Given a discharge task has no owner, when I open the discharge record, then I can see that ownership is not assigned.\",\"Given the owner of a discharge task changes, when I refresh the record, then the updated owner is shown.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\",\"acceptance_criteria\":[\"Given a patient discharge has pending items, when I open the workflow view, then I can see the current bottleneck items for that discharge.\",\"Given a patient discharge has no pending items, when I open the workflow view, then I can see that there are no current bottlenecks.\",\"Given a bottleneck item is resolved, when I refresh the workflow view, then the resolved item no longer appears as a bottleneck.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\",\"acceptance_criteria\":[\"Given discharge-related documentation is added to a patient record, when I open the documentation view, then I can see the documentation listed in the record.\",\"Given a discharge-related document is updated, when I view the record, then I can see the latest version reflected in the documentation view.\",\"Given discharge-related documentation exists, when I review the record, then I can access the documented items without relying on verbal confirmation.\"],\"nfrs\":[\"The documentation view must support audit review of discharge-related records.\"]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\",\"acceptance_criteria\":[\"Given a discharge case has unresolved blockers, when bed pressure is present, then the case remains shown as not ready for discharge.\",\"Given a discharge case is not ready, when I view the case, then the readiness status is visible and does not change to ready without blockers being resolved.\",\"Given all readiness checks are complete, when I view the case, then the case can be shown as ready for discharge.\"],\"nfrs\":[] }]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\"acceptance_criteria\":[\"Given a patient has outstanding discharge blockers, when I open the patient’s discharge record, then I can see the current readiness status and the list of blocking items.\",\"Given a patient has no outstanding discharge blockers, when I open the patient’s discharge record, then I can see the patient marked as discharge ready.\",\"Given a blocker is added or removed, when the record is refreshed, then the readiness status reflects the current blocker state.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\"acceptance_criteria\":[\"Given a discharge requires an approval, when I view the discharge record, then the approval is shown as pending until it is compl",
+      "usage": {
+        "prompt_tokens": 2490,
+        "completion_tokens": 1198,
+        "total_tokens": 3688
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4544,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S01_hospital_discharge_coordination",
+        "problem": {
+          "title": "Hospital Discharge Coordination Platform",
+          "problem_statement": "A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.",
+          "constraints": [
+            "insurance approval may be required before release",
+            "some patients need medication reconciliation and transport booking",
+            "documentation must be preserved for audits",
+            "bed-pressure can conflict with readiness checks"
+          ],
+          "stakeholder_notes": [
+            "discharge coordinators",
+            "attending physicians",
+            "nurses",
+            "insurance case managers",
+            "pharmacy staff",
+            "home-care agencies",
+            "patients and families"
+          ],
+          "success_metrics": [
+            "reduce discharge delay",
+            "increase documentation completeness",
+            "reduce readmission risk",
+            "reduce manual coordination effort"
+          ],
+          "ambiguity_triggers": [
+            "what qualifies as discharge ready",
+            "who can mark approval complete",
+            "how urgent cases should be prioritized when documentation is incomplete"
+          ],
+          "industry": "Healthcare",
+          "difficulty": "high",
+          "problem_type": [
+            "workflow automation",
+            "compliance",
+            "multi-stakeholder coordination"
+          ],
+          "system_context": "A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers."
+        },
+        "persona": {
+          "name": "Elena Petrova",
+          "description": "Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.",
+          "role": "Senior Discharge Coordinator",
+          "goals": [
+            "ensure timely discharge",
+            "maintain patient safety",
+            "meet compliance obligations",
+            "reduce avoidable bed occupancy"
+          ],
+          "constraints": [
+            "limited staff time",
+            "frequent last-minute clinical changes",
+            "high administrative load",
+            "strong audit expectations"
+          ],
+          "pain_points": [
+            "chasing approvals across teams",
+            "unclear ownership",
+            "poor visibility into bottlenecks"
+          ],
+          "decision_style": "process-driven and escalation-oriented",
+          "biases": [
+            "prefers structured workflows",
+            "trus ts documented approvals over verbal confirmation"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the current readiness status and the list of blocking items.\",\n        \"Given a patient has no outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the patient marked as discharge ready.\",\n        \"Given a blocker is added or removed, When the record is refreshed, Then the readiness status reflects the current blocker state.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge requires an approval, When I view the discharge record, Then the approval is shown as pending until it is completed.\",\n        \"Given an approval has been completed, When I view the discharge record, Then the approval is shown as completed.\",\n        \"Given an approval is pending, When I view the record, Then I can see which approval is still needed.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\",\n      \"acceptance_criteria\": [\n        \"Given an authorized approver completes a discharge approval, When the approval is saved, Then the patient record stores the approval as documented.\",\n        \"Given a discharge approval has been documented, When I open the patient’s discharge record later, Then the approval remains visible in the record.\",\n        \"Given a discharge approval is documented, When I review the audit trail, Then I can see who completed the approval and when it was completed.\"\n      ],\n      \"nfrs\": [\n        \"The discharge record must preserve documented approvals for audit review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge requires insurance approval, When I open the discharge record, Then the requirement is shown before the patient is released.\",\n        \"Given a patient discharge does not require insurance approval, When I open the discharge record, Then the record does not show insurance approval as a blocker.\",\n        \"Given insurance approval is completed, When I refresh the discharge record, Then the insurance approval requirement is no longer shown as pending.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires medication reconciliation, When I view the discharge record, Then I can see that medication reconciliation is pending until it is completed.\",\n        \"Given medication reconciliation has been completed, When I view the discharge record, Then I can see it marked as completed.\",\n        \"Given medication reconciliation is incomplete, When I review discharge blockers, Then medication reconciliation appears as a blocking item.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires transport booking, When I view the discharge record, Then I can see transport booking as pending until it is arranged.\",\n        \"Given transport booking has been arranged, When I view the discharge record, Then I can see transport booking as completed.\",\n        \"Given transport booking is pending, When I review discharge blockers, Then transport booking appears in the list of blockers.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge task is assigned, When I open the discharge record, Then I can see the assigned owner for that task.\",\n        \"Given a discharge task has no owner, When I open the discharge record, Then I can see that ownership is not assigned.\",\n        \"Given the owner of a discharge task changes, When I refresh the record, Then the updated owner is shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge has pending items, When I open the workflow view, Then I can see the current bottleneck items for that discharge.\",\n        \"Given a patient discharge has no pending items, When I open the workflow view, Then I can see that there are no current bottlenecks.\",\n        \"Given a bottleneck item is resolved, When I refresh the workflow view, Then the resolved item no longer appears as a bottleneck.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\",\n      \"acceptance_criteria\": [\n        \"Given discharge-related documentation is added to a patient record, When I open the documentation view, Then I can see the documentation listed in the record.\",\n        \"Given a discharge-related document is updated, When I view the record, Then I can see the latest version reflected in the documentation view.\",\n        \"Given discharge-related documentation exists, When I review the record, Then I can access the documented items without relying on verbal confirmation.\"\n      ],\n      \"nfrs\": [\n        \"The documentation view must support audit review of discharge-related records.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge case has unresolved blockers, When bed pressure is present, Then the case remains shown as not ready for discharge.\",\n        \"Given a discharge case is not ready, When I view the case, Then the readiness status is visible and does not change to ready without blockers being resolved.\",\n        \"Given all readiness checks are complete, When I view the case, Then the case can be shown as ready for discharge.\"\n      ]\n    }\n  ]\n}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\"acceptance_criteria\":[\"Given a patient has outstanding discharge blockers, when I open the patient’s discharge record, then I can see the current readiness status and the list of blocking items.\",\"Given a patient has no outstanding discharge blockers, when I open the patient’s discharge record, then I can see the patient marked as discharge ready.\",\"Given a blocker is added or removed, when the record is refreshed, then the readiness status reflects the current blocker state.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\"acceptance_criteria\":[\"Given a discharge requires an approval, when I view the discharge record, then the approval is shown as pending until it is completed.\",\"Given an approval has been completed, when I view the discharge record, then the approval is shown as completed.\",\"Given an approval is pending, when I view the record, then I can see which approval is still needed.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\",\"acceptance_criteria\":[\"Given an approved discharge approval is saved, when I open the patient’s discharge record later, then the approval remains visible in the record.\",\"Given a discharge approval is documented, when I review the audit trail, then I can see who completed the approval and when it was completed.\"],\"nfrs\":[\"The discharge record must preserve documented approvals for audit review.\"]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\",\"acceptance_criteria\":[\"Given a patient discharge requires insurance approval, when I open the discharge record, then the requirement is shown before the patient is released.\",\"Given a patient discharge does not require insurance approval, when I open the discharge record, then the record does not show insurance approval as a blocker.\",\"Given insurance approval is completed, when I refresh the discharge record, then the insurance approval requirement is no longer shown as pending.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\",\"acceptance_criteria\":[\"Given a patient requires medication reconciliation, when I view the discharge record, then I can see that medication reconciliation is pending until it is completed.\",\"Given medication reconciliation has been completed, when I view the discharge record, then I can see it marked as completed.\",\"Given medication reconciliation is incomplete, when I review discharge blockers, then medication reconciliation appears as a blocking item.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\",\"acceptance_criteria\":[\"Given a patient requires transport booking, when I view the discharge record, then I can see transport booking as pending until it is arranged.\",\"Given transport booking has been arranged, when I view the discharge record, then I can see transport booking as completed.\",\"Given transport booking is pending, when I review discharge blockers, then transport booking appears in the list of blockers.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\",\"acceptance_criteria\":[\"Given a discharge task is assigned, when I open the discharge record, then I can see the assigned owner for that task.\",\"Given a discharge task has no owner, when I open the discharge record, then I can see that ownership is not assigned.\",\"Given the owner of a discharge task changes, when I refresh the record, then the updated owner is shown.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\",\"acceptance_criteria\":[\"Given a patient discharge has pending items, when I open the workflow view, then I can see the current bottleneck items for that discharge.\",\"Given a patient discharge has no pending items, when I open the workflow view, then I can see that there are no current bottlenecks.\",\"Given a bottleneck item is resolved, when I refresh the workflow view, then the resolved item no longer appears as a bottleneck.\"],\"nfrs\":[]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\",\"acceptance_criteria\":[\"Given discharge-related documentation is added to a patient record, when I open the documentation view, then I can see the documentation listed in the record.\",\"Given a discharge-related document is updated, when I view the record, then I can see the latest version reflected in the documentation view.\",\"Given discharge-related documentation exists, when I review the record, then I can access the documented items without relying on verbal confirmation.\"],\"nfrs\":[\"The documentation view must support audit review of discharge-related records.\"]},{\"user_story\":\"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\",\"acceptance_criteria\":[\"Given a discharge case has unresolved blockers, when bed pressure is present, then the case remains shown as not ready for discharge.\",\"Given a discharge case is not ready, when I view the case, then the readiness status is visible and does not change to ready without blockers being resolved.\",\"Given all readiness checks are complete, when I view the case, then the case can be shown as ready for discharge.\"],\"nfrs\":[] }]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S01_hospital_discharge_coordination\",\n  \"problem\": {\n    \"title\": \"Hospital Discharge Coordination Platform\",\n    \"problem_statement\": \"A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.\",\n    \"constraints\": [\n      \"insurance approval may be required before release\",\n      \"some patients need medication reconciliation and transport booking\",\n      \"documentation must be preserved for audits\",\n      \"bed-pressure can conflict with readiness checks\"\n    ],\n    \"stakeholder_notes\": [\n      \"discharge coordinators\",\n      \"attending physicians\",\n      \"nurses\",\n      \"insurance case managers\",\n      \"pharmacy staff\",\n      \"home-care agencies\",\n      \"patients and families\"\n    ],\n    \"success_metrics\": [\n      \"reduce discharge delay\",\n      \"increase documentation completeness\",\n      \"reduce readmission risk\",\n      \"reduce manual coordination effort\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what qualifies as discharge ready\",\n      \"who can mark approval complete\",\n      \"how urgent cases should be prioritized when documentation is incomplete\"\n    ],\n    \"industry\": \"Healthcare\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"workflow automation\",\n      \"compliance\",\n      \"multi-stakeholder coordination\"\n    ],\n    \"system_context\": \"A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers.\"\n  },\n  \"persona\": {\n    \"name\": \"Elena Petrova\",\n    \"description\": \"Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.\",\n    \"role\": \"Senior Discharge Coordinator\",\n    \"goals\": [\n      \"ensure timely discharge\",\n      \"maintain patient safety\",\n      \"meet compliance obligations\",\n      \"reduce avoidable bed occupancy\"\n    ],\n    \"constraints\": [\n      \"limited staff time\",\n      \"frequent last-minute clinical changes\",\n      \"high administrative load\",\n      \"strong audit expectations\"\n    ],\n    \"pain_points\": [\n      \"chasing approvals across teams\",\n      \"unclear ownership\",\n      \"poor visibility into bottlenecks\"\n    ],\n    \"decision_style\": \"process-driven and escalation-oriented\",\n    \"biases\": [\n      \"prefers structured workflows\",\n      \"trus ts documented approvals over verbal confirmation\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\n  \\\"stories\\\": [\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient has outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the current readiness status and the list of blocking items.\\\",\\n        \\\"Given a patient has no outstanding discharge blockers, When I open the patient’s discharge record, Then I can see the patient marked as discharge ready.\\\",\\n        \\\"Given a blocker is added or removed, When the record is refreshed, Then the readiness status reflects the current blocker state.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a discharge requires an approval, When I view the discharge record, Then the approval is shown as pending until it is completed.\\\",\\n        \\\"Given an approval has been completed, When I view the discharge record, Then the approval is shown as completed.\\\",\\n        \\\"Given an approval is pending, When I view the record, Then I can see which approval is still needed.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given an authorized approver completes a discharge approval, When the approval is saved, Then the patient record stores the approval as documented.\\\",\\n        \\\"Given a discharge approval has been documented, When I open the patient’s discharge record later, Then the approval remains visible in the record.\\\",\\n        \\\"Given a discharge approval is documented, When I review the audit trail, Then I can see who completed the approval and when it was completed.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"The discharge record must preserve documented approvals for audit review.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient discharge requires insurance approval, When I open the discharge record, Then the requirement is shown before the patient is released.\\\",\\n        \\\"Given a patient discharge does not require insurance approval, When I open the discharge record, Then the record does not show insurance approval as a blocker.\\\",\\n        \\\"Given insurance approval is completed, When I refresh the discharge record, Then the insurance approval requirement is no longer shown as pending.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient requires medication reconciliation, When I view the discharge record, Then I can see that medication reconciliation is pending until it is completed.\\\",\\n        \\\"Given medication reconciliation has been completed, When I view the discharge record, Then I can see it marked as completed.\\\",\\n        \\\"Given medication reconciliation is incomplete, When I review discharge blockers, Then medication reconciliation appears as a blocking item.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient requires transport booking, When I view the discharge record, Then I can see transport booking as pending until it is arranged.\\\",\\n        \\\"Given transport booking has been arranged, When I view the discharge record, Then I can see transport booking as completed.\\\",\\n        \\\"Given transport booking is pending, When I review discharge blockers, Then transport booking appears in the list of blockers.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a discharge task is assigned, When I open the discharge record, Then I can see the assigned owner for that task.\\\",\\n        \\\"Given a discharge task has no owner, When I open the discharge record, Then I can see that ownership is not assigned.\\\",\\n        \\\"Given the owner of a discharge task changes, When I refresh the record, Then the updated owner is shown.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a patient discharge has pending items, When I open the workflow view, Then I can see the current bottleneck items for that discharge.\\\",\\n        \\\"Given a patient discharge has no pending items, When I open the workflow view, Then I can see that there are no current bottlenecks.\\\",\\n        \\\"Given a bottleneck item is resolved, When I refresh the workflow view, Then the resolved item no longer appears as a bottleneck.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given discharge-related documentation is added to a patient record, When I open the documentation view, Then I can see the documentation listed in the record.\\\",\\n        \\\"Given a discharge-related document is updated, When I view the record, Then I can see the latest version reflected in the documentation view.\\\",\\n        \\\"Given discharge-related documentation exists, When I review the record, Then I can access the documented items without relying on verbal confirmation.\\\"\\n      ],\\n      \\\"nfrs\\\": [\\n        \\\"The documentation view must support audit review of discharge-related records.\\\"\\n      ]\\n    },\\n    {\\n      \\\"user_story\\\": \\\"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\\\",\\n      \\\"acceptance_criteria\\\": [\\n        \\\"Given a discharge case has unresolved blockers, When bed pressure is present, Then the case remains shown as not ready for discharge.\\\",\\n        \\\"Given a discharge case is not ready, When I view the case, Then the readiness status is visible and does not change to ready without blockers being resolved.\\\",\\n        \\\"Given all readiness checks are complete, When I view the case, Then the case can be shown as ready for discharge.\\\"\\n      ]\\n    }\\n  ]\\n}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\\\",\\\"acceptance_criteria\\\":[\\\"Given a patient has outstanding discharge blockers, when I open the patient’s discharge record, then I can see the current readiness status and the list of blocking items.\\\",\\\"Given a patient has no outstanding discharge blockers, when I open the patient’s discharge record, then I can see the patient marked as discharge ready.\\\",\\\"Given a blocker is added or removed, when the record is refreshed, then the readiness status reflects the current blocker state.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\\\",\\\"acceptance_criteria\\\":[\\\"Given a discharge requires an approval, when I view the discharge record, then the approval is shown as pending until it is completed.\\\",\\\"Given an approval has been completed, when I view the discharge record, then the approval is shown as completed.\\\",\\\"Given an approval is pending, when I view the record, then I can see which approval is still needed.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\\\",\\\"acceptance_criteria\\\":[\\\"Given an approved discharge approval is saved, when I open the patient’s discharge record later, then the approval remains visible in the record.\\\",\\\"Given a discharge approval is documented, when I review the audit trail, then I can see who completed the approval and when it was completed.\\\"],\\\"nfrs\\\":[\\\"The discharge record must preserve documented approvals for audit review.\\\"]},{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\\\",\\\"acceptance_criteria\\\":[\\\"Given a patient discharge requires insurance approval, when I open the discharge record, then the requirement is shown before the patient is released.\\\",\\\"Given a patient discharge does not require insurance approval, when I open the discharge record, then the record does not show insurance approval as a blocker.\\\",\\\"Given insurance approval is completed, when I refresh the discharge record, then the insurance approval requirement is no longer shown as pending.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\\\",\\\"acceptance_criteria\\\":[\\\"Given a patient requires medication reconciliation, when I view the discharge record, then I can see that medication reconciliation is pending until it is completed.\\\",\\\"Given medication reconciliation has been completed, when I view the discharge record, then I can see it marked as completed.\\\",\\\"Given medication reconciliation is incomplete, when I review discharge blockers, then medication reconciliation appears as a blocking item.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\\\",\\\"acceptance_criteria\\\":[\\\"Given a patient requires transport booking, when I view the discharge record, then I can see transport booking as pending until it is arranged.\\\",\\\"Given transport booking has been arranged, when I view the discharge record, then I can see transport booking as completed.\\\",\\\"Given transport booking is pending, when I review discharge blockers, then transport booking appears in the list of blockers.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\\\",\\\"acceptance_criteria\\\":[\\\"Given a discharge task is assigned, when I open the discharge record, then I can see the assigned owner for that task.\\\",\\\"Given a discharge task has no owner, when I open the discharge record, then I can see that ownership is not assigned.\\\",\\\"Given the owner of a discharge task changes, when I refresh the record, then the updated owner is shown.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\\\",\\\"acceptance_criteria\\\":[\\\"Given a patient discharge has pending items, when I open the workflow view, then I can see the current bottleneck items for that discharge.\\\",\\\"Given a patient discharge has no pending items, when I open the workflow view, then I can see that there are no current bottlenecks.\\\",\\\"Given a bottleneck item is resolved, when I refresh the workflow view, then the resolved item no longer appears as a bottleneck.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\\\",\\\"acceptance_criteria\\\":[\\\"Given discharge-related documentation is added to a patient record, when I open the documentation view, then I can see the documentation listed in the record.\\\",\\\"Given a discharge-related document is updated, when I view the record, then I can see the latest version reflected in the documentation view.\\\",\\\"Given discharge-related documentation exists, when I review the record, then I can access the documented items without relying on verbal confirmation.\\\"],\\\"nfrs\\\":[\\\"The documentation view must support audit review of discharge-related records.\\\"]},{\\\"user_story\\\":\\\"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\\\",\\\"acceptance_criteria\\\":[\\\"Given a discharge case has unresolved blockers, when bed pressure is present, then the case remains shown as not ready for discharge.\\\",\\\"Given a discharge case is not ready, when I view the case, then the readiness status is visible and does not change to ready without blockers being resolved.\\\",\\\"Given all readiness checks are complete, when I view the case, then the case can be shown as ready for discharge.\\\"],\\\"nfrs\\\":[] }]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge blockers, when I open the patient’s discharge record, then I can see the current readiness status and the list of blocking items.\",\n        \"Given a patient has no outstanding discharge blockers, when I open the patient’s discharge record, then I can see the patient marked as discharge ready.\",\n        \"Given a blocker is added or removed, when the record is refreshed, then the readiness status reflects the current blocker state.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge requires an approval, when I view the discharge record, then the approval is shown as pending until it is completed.\",\n        \"Given an approval has been completed, when I view the discharge record, then the approval is shown as completed.\",\n        \"Given an approval is pending, when I view the record, then I can see which approval is still needed.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\",\n      \"acceptance_criteria\": [\n        \"Given an authorized approver completes a discharge approval, when the approval is saved, then the patient record stores the approval as documented.\",\n        \"Given a discharge approval has been documented, when I open the patient’s discharge record later, then the approval remains visible in the record.\",\n        \"Given a discharge approval is documented, when I review the audit trail, then I can see who completed the approval and when it was completed.\"\n      ],\n      \"nfrs\": [\n        \"The discharge record must preserve documented approvals for audit review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge requires insurance approval, when I open the discharge record, then the requirement is shown before the patient is released.\",\n        \"Given a patient discharge does not require insurance approval, when I open the discharge record, then the record does not show insurance approval as a blocker.\",\n        \"Given insurance approval is completed, when I refresh the discharge record, then the insurance approval requirement is no longer shown as pending.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires medication reconciliation, when I view the discharge record, then I can see that medication reconciliation is pending until it is completed.\",\n        \"Given medication reconciliation has been completed, when I view the discharge record, then I can see it marked as completed.\",\n        \"Given medication reconciliation is incomplete, when I review discharge blockers, then medication reconciliation appears as a blocking item.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires transport booking, when I view the discharge record, then I can see transport booking as pending until it is arranged.\",\n        \"Given transport booking has been arranged, when I view the discharge record, then I can see transport booking as completed.\",\n        \"Given transport booking is pending, when I review discharge blockers, then transport booking appears in the list of blockers.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge task is assigned, when I open the discharge record, then I can see the assigned owner for that task.\",\n        \"Given a discharge task has no owner, when I open the discharge record, then I can see that ownership is not assigned.\",\n        \"Given the owner of a discharge task changes, when I refresh the record, then the updated owner is shown.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge has pending items, when I open the workflow view, then I can see the current bottleneck items for that discharge.\",\n        \"Given a patient discharge has no pending items, when I open the workflow view, then I can see that there are no current bottlenecks.\",\n        \"Given a bottleneck item is resolved, when I refresh the workflow view, then the resolved item no longer appears as a bottleneck.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\",\n      \"acceptance_criteria\": [\n        \"Given discharge-related documentation is added to a patient record, when I open the documentation view, then I can see the documentation listed in the record.\",\n        \"Given a discharge-related document is updated, when I view the record, then I can see the latest version reflected in the documentation view.\",\n        \"Given discharge-related documentation exists, when I review the record, then I can access the documented items without relying on verbal confirmation.\"\n      ],\n      \"nfrs\": [\n        \"The documentation view must support audit review of discharge-related records.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge case has unresolved blockers, when bed pressure is present, then the case remains shown as not ready for discharge.\",\n        \"Given a discharge case is not ready, when I view the case, then the readiness status is visible and does not change to ready without blockers being resolved.\",\n        \"Given all readiness checks are complete, when I view the case, then the case can be shown as ready for discharge.\"\n      ],\n      \"nfrs\": []\n    }\n  ],\n  \"aggregation_rationale\": []\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge blockers, when I open the patient’s discharge record, then I can see the current readiness status and the list of blocking items.\",\n        \"Given a patient has no outstanding discharge blockers, when I open the patient’s discharge record, then I can see the patient marked as discharge ready.\",\n        \"Given a blocker is added or removed, when the record is refreshed, then the readiness status reflects the current blocker state.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge requires an approval, when I view the discharge record, then the approval is shown as pending until it is completed.\",\n        \"Given an approval has been completed, when I view the discharge record, then the approval is shown as completed.\",\n        \"Given an approval is pending, when I view the record, then I can see which approval is still needed.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to record documented discharge approvals so that the discharge record supports audit requirements.\",\n      \"acceptance_criteria\": [\n        \"Given an authorized approver completes a discharge approval, when the approval is saved, then the patient record stores the approval as documented.\",\n        \"Given a discharge approval has been documented, when I open the patient’s discharge record later, then the approval remains visible in the record.\",\n        \"Given a discharge approval is documented, when I review the audit trail, then I can see who completed the approval and when it was completed.\"\n      ],\n      \"nfrs\": [\n        \"The discharge record must preserve documented approvals for audit review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see whether insurance approval is required for discharge so that I can coordinate release in the correct order.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge requires insurance approval, when I open the discharge record, then the requirement is shown before the patient is released.\",\n        \"Given a patient discharge does not require insurance approval, when I open the discharge record, then the record does not show insurance approval as a blocker.\",\n        \"Given insurance approval is completed, when I refresh the discharge record, then the insurance approval requirement is no longer shown as pending.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track medication reconciliation status so that I can ensure required medication review is completed before discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires medication reconciliation, when I view the discharge record, then I can see that medication reconciliation is pending until it is completed.\",\n        \"Given medication reconciliation has been completed, when I view the discharge record, then I can see it marked as completed.\",\n        \"Given medication reconciliation is incomplete, when I review discharge blockers, then medication reconciliation appears as a blocking item.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track transport booking status so that I can confirm discharge logistics are arranged before release.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires transport booking, when I view the discharge record, then I can see transport booking as pending until it is arranged.\",\n        \"Given transport booking has been arranged, when I view the discharge record, then I can see transport booking as completed.\",\n        \"Given transport booking is pending, when I review discharge blockers, then transport booking appears in the list of blockers.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see who owns each outstanding discharge task so that I can reduce unclear ownership.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge task is assigned, when I open the discharge record, then I can see the assigned owner for that task.\",\n        \"Given a discharge task has no owner, when I open the discharge record, then I can see that ownership is not assigned.\",\n        \"Given the owner of a discharge task changes, when I refresh the record, then the updated owner is shown.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to view the discharge workflow bottlenecks so that I can prioritize follow-up on delayed cases.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge has pending items, when I open the workflow view, then I can see the current bottleneck items for that discharge.\",\n        \"Given a patient discharge has no pending items, when I open the workflow view, then I can see that there are no current bottlenecks.\",\n        \"Given a bottleneck item is resolved, when I refresh the workflow view, then the resolved item no longer appears as a bottleneck.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to receive a clear record of discharge-related documentation so that I can meet audit expectations.\",\n      \"acceptance_criteria\": [\n        \"Given discharge-related documentation is added to a patient record, when I open the documentation view, then I can see the documentation listed in the record.\",\n        \"Given a discharge-related document is updated, when I view the record, then I can see the latest version reflected in the documentation view.\",\n        \"Given discharge-related documentation exists, when I review the record, then I can access the documented items without relying on verbal confirmation.\"\n      ],\n      \"nfrs\": [\n        \"The documentation view must support audit review of discharge-related records.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to flag discharge cases that are not ready despite bed pressure so that safety checks are not bypassed.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge case has unresolved blockers, when bed pressure is present, then the case remains shown as not ready for discharge.\",\n        \"Given a discharge case is not ready, when I view the case, then the readiness status is visible and does not change to ready without blockers being resolved.\",\n        \"Given all readiness checks are complete, when I view the case, then the case can be shown as ready for discharge.\"\n      ],\n      \"nfrs\": []\n    }\n  ],\n  \"aggregation_rationale\": []\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to see each patient’s discharge readiness status and blocking items so that I can identify what is preventing discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge blockers, when I open the patient’s discharge record, then I can see the current readiness status and the list of blocking items.\",\n        \"Given a patient has no outstanding discharge blockers, when I open the patient’s discharge record, then I can see the patient marked as discharge ready.\",\n        \"Given a blocker is added or removed, when the record is refreshed, then the readiness status reflects the current blocker state.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to track pending approvals for discharge so that I can follow up on required sign-offs before release.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge requires ",
+      "usage": {
+        "prompt_tokens": 3719,
+        "completion_tokens": 1431,
+        "total_tokens": 5150
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5622,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 7149,
+    "completion_tokens": 3997,
+    "total_tokens": 11146,
+    "latency_ms": 15869
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "It is unclear what specific conditions qualify a patient as 'ready' or what specific entities count as 'blocking items'.",
+        "overall": 3
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The term 'approvals' lacks specific domain boundaries regarding who approves and what is approved.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "action"
+        ],
+        "rationale": "Unclear who qualifies as an authorized approver and what specific action constitutes 'documenting' an approval.",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "Minor ambiguity around how the system initially determines if insurance approval is required.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor ambiguity on who exactly completes the reconciliation in the system.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor ambiguity on how booking is arranged and by whom.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "action"
+        ],
+        "rationale": "Unclear what constitutes a task and how assignment actions occur within the system.",
+        "overall": 3
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "Significant ambiguity regarding the definition and calculation of a bottleneck versus a standard pending item or blocker.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Unclear exactly which documents are included in 'discharge-related documentation'.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "Severe ambiguity regarding how the system detects, measures, or integrates the concept of 'bed pressure'.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Focuses on viewing readiness and blockers, which are tightly coupled concepts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for the coordinator to identify delays."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than dictating a UI solution."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The exact definition of 'readiness status' and what qualifies as 'blocking items' is not explicitly defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct and complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on the specific logic that constitutes a blocker before accurate estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "It is unclear what specific conditions qualify a patient as 'ready' or what specific entities count as 'blocking items'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 cover mutually exclusive states effectively."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once the definition of a blocker is established."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Clear visual state changes are defined."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to define the underlying logic for calculating readiness."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor overlap, but generally distinct conditions."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on tracking pending approvals."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a clear coordination need for sign-offs."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem without dictating system design."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The types of 'approvals' and who provides 'sign-offs' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "AC fragmentation and undefined approval workflows make estimation highly difficult."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'approvals' lacks specific domain boundaries regarding who approves and what is approved."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 overlap significantly in describing the pending state."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable if approval types are defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "UI states are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definitions of approval types and sources."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC3 artificially split the pending state into showing it is pending and showing which one is needed."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on recording documented approvals."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports critical audit compliance."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the audit need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Authorized approver' and 'documented' are vague terms."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs definition of authorization roles and documentation methods."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "action"
+            ],
+            "ambiguity_explanation": "Unclear who qualifies as an authorized approver and what specific action constitutes 'documenting' an approval."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Distinct criteria for saving, viewing, and auditing."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once roles are defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Audit trail and visibility are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not specify authorization logic or validation."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct aspects of the feature."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on insurance approval visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a specific constraint mentioned in the problem."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on coordination order."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Relatively clear, though 'correct order' in rationale is slightly vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Depends heavily on the broader blocker framework established in other stories."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "Minor ambiguity around how the system initially determines if insurance approval is required."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Covers required, not required, and completed states."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Clear boolean states to test."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Clear visibility requirements."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main states of insurance approval."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Appropriate separation of states."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on medication reconciliation."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a specific patient safety constraint."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on tracking the review."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear domain concept."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "AC fragmentation artificially inflates the scope, reducing estimability."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor ambiguity on who exactly completes the reconciliation in the system."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 describe the same incomplete state."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable states."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Clear UI updates."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the necessary tracking states."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 (pending) and AC3 (appears as blocking item) artificially fragment the exact same behavioral state."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on transport booking."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses logistical constraints."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on confirming logistics."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear domain concept."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "AC fragmentation reduces estimability."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor ambiguity on how booking is arranged and by whom."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 describe the same pending state."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable states."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Clear UI updates."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the necessary tracking states."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 (pending) and AC3 (appears in blockers) artificially fragment the same behavioral state."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on task ownership."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses unclear ownership pain point."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on visibility of owners."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The definition of 'discharge task' and how ownership is assigned is unclear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires definition of task entities and assignment logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "action"
+            ],
+            "ambiguity_explanation": "Unclear what constitutes a task and how assignment actions occur within the system."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Covers assigned, unassigned, and changed states."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once assignment logic is defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Clear visibility of owners."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing how tasks are generated or assigned."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Appropriate separation of states."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing bottlenecks."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses prioritization needs."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on identifying delays."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'bottlenecks' is undefined and overlaps heavily with 'blockers' and 'pending items'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Undefined routing logic and thresholds for what constitutes a bottleneck make estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "Significant ambiguity regarding the definition and calculation of a bottleneck versus a standard pending item or blocker."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Covers presence, absence, and resolution of bottlenecks."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test without a measurable definition of a bottleneck."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visibility is mentioned, but the underlying data is vague."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the logic or thresholds for bottlenecks."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "States are distinct."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on documentation records."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports audit requirements."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on having a clear record."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Clear record' and 'discharge-related documentation' are broad and vague."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Needs specification of document types."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Unclear exactly which documents are included in 'discharge-related documentation'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Covers adding, updating, and accessing."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "AC3 includes 'without relying on verbal confirmation', which is a subjective user experience, not an objectively testable system state."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visibility of documents is clear."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks specifics on document types."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Distinct actions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Standard format followed."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on flagging cases under bed pressure."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the conflict between bed pressure and safety checks."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on preventing bypassed checks."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Bed pressure' is a real-world condition with no defined system representation or integration."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Complete sentence."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing how bed pressure data enters the system."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "Severe ambiguity regarding how the system detects, measures, or integrates the concept of 'bed pressure'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 and AC3 describe standard readiness logic, largely independent of the bed pressure condition in AC1."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'when bed pressure is present' without a defined system input or threshold."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Readiness status is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely misses the definition of the bed pressure trigger."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are distinct, though flawed."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Significant conceptual overlap between blockers, pending approvals, and bottlenecks creates potential logical conflicts in system behavior."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Heavy feature bundling and duplication across stories (e.g., S1 tracks blockers, S5/S6 track specific blockers, S8 tracks bottlenecks)."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Stories 4, 5, 6, and 8 have strong hidden dependencies on the core blocker/approval framework established in Stories 1 and 2."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "The set focuses entirely on the coordinator's view, missing the crucial input mechanisms for other stakeholders (physicians, pharmacy) mentioned in the problem statement."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

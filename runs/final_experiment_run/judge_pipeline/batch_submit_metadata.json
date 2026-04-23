@@ -1,0 +1,8 @@
+{
+  "uploaded_file_name": "files/cqzqqfxws5ze",
+  "batch_id": "batches/ncscb2dwtng4pp57xdv6vqegddc401yihopy",
+  "status": "in_progress",
+  "completion_window": "24h",
+  "display_name": "argus-judge-batch",
+  "input_jsonl": "runs\\final_experiment_run\\judge_pipeline\\gemini_openai_batch.jsonl"
+}

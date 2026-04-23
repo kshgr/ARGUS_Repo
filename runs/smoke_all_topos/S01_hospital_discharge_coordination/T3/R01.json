@@ -1,0 +1,915 @@
+{
+  "run_id": {
+    "experiment_id": "smoke_all_topos",
+    "scenario_id": "S01_hospital_discharge_coordination",
+    "topology_id": "T3",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-16T17:43:02.803914+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S01_hospital_discharge_coordination",
+    "problem": {
+      "title": "Hospital Discharge Coordination Platform",
+      "problem_statement": "A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.",
+      "constraints": [
+        "insurance approval may be required before release",
+        "some patients need medication reconciliation and transport booking",
+        "documentation must be preserved for audits",
+        "bed-pressure can conflict with readiness checks"
+      ],
+      "stakeholder_notes": [
+        "discharge coordinators",
+        "attending physicians",
+        "nurses",
+        "insurance case managers",
+        "pharmacy staff",
+        "home-care agencies",
+        "patients and families"
+      ],
+      "extra": {
+        "industry": "Healthcare",
+        "difficulty": "high",
+        "problem_type": [
+          "workflow automation",
+          "compliance",
+          "multi-stakeholder coordination"
+        ],
+        "system_context": "A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers.",
+        "success_metrics": [
+          "reduce discharge delay",
+          "increase documentation completeness",
+          "reduce readmission risk",
+          "reduce manual coordination effort"
+        ],
+        "ambiguity_triggers": [
+          "what qualifies as discharge ready",
+          "who can mark approval complete",
+          "how urgent cases should be prioritized when documentation is incomplete"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P01",
+      "name": "Elena Petrova",
+      "description": "Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.",
+      "goals": [
+        "ensure timely discharge",
+        "maintain patient safety",
+        "meet compliance obligations",
+        "reduce avoidable bed occupancy"
+      ],
+      "constraints": [
+        "limited staff time",
+        "frequent last-minute clinical changes",
+        "high administrative load",
+        "strong audit expectations"
+      ],
+      "domain_context": {
+        "role": "Senior Discharge Coordinator",
+        "decision_style": "process-driven and escalation-oriented",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers structured workflows",
+          "trus ts documented approvals over verbal confirmation"
+        ],
+        "pain_points": [
+          "chasing approvals across teams",
+          "unclear ownership",
+          "poor visibility into bottlenecks"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to capture discharge readiness data for each patient using a clearly defined readiness checklist so that readiness status is recorded consistently with a timestamp and author.",
+      "acceptance_criteria": [
+        "Given readiness data fields are completed for a patient, when I mark readiness, then the patient status is set to Ready for Discharge with a timestamp and the author role.",
+        "Given readiness is marked, when any stakeholder opens their queue or dashboard, then the patient appears on their list with status Ready for Discharge and linked downstream actions.",
+        "Given readiness data is saved, the system records the readiness data fields defined in the readiness checklist into the patient record.",
+        "Given a user without the required role attempts to mark readiness, the system denies the action with an appropriate error.",
+        "Given readiness is recorded, an audit log entry is created for the readiness action."
+      ],
+      "nfrs": [
+        "Role-based access control for readiness updates.",
+        "Auditability and traceability of readiness actions with timestamps.",
+        "Availability of readiness capture during discharge hours."
+      ],
+      "ambiguity_flags": [
+        "Unclear what constitutes readiness; readiness criteria and checklist contents are not specified.",
+        "Authority to mark readiness is not explicitly defined beyond the general role.",
+        "Downstream tasks and bed-implication effects are out of scope for this story."
+      ]
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want a defined approval workflow where insurance and attending physician approvals are required before discharge, with clearly defined completion criteria.",
+      "acceptance_criteria": [
+        "Given readiness is ready for approval, when the system routes tasks to Insurance and Attending Physician, then approval tasks are created with due times and owner roles defined.",
+        "Given both required approvals are completed, when all approvals are present, then the patient status updates to Approved for Release and downstream tasks are unlocked.",
+        "Given any approval is overdue, when the due time passes, then the system escalates to the discharge coordinator and marks items as overdue.",
+        "Given approvals are completed, when the status advances, then notifications are sent to relevant teams and a final approval record is stored.",
+        "Given any approval action, then an audit log entry is written."
+      ],
+      "nfrs": [
+        "Role-based access to approve discharge; privacy and data handling for approvals.",
+        "Reliability and timely delivery of approval tasks across external systems.",
+        "Auditability of approval actions with timestamps and identities."
+      ],
+      "ambiguity_flags": [
+        "Explicitly defined roles for approvals are Insurance and Attending Physician, but other approvers are not specified.",
+        "Due times are mentioned but not quantified; escalation and sequencing rules lack numeric thresholds."
+      ]
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want medication reconciliation to be completed by Pharmacy before discharge so that med safety and accuracy are ensured.",
+      "acceptance_criteria": [
+        "Given a patient requires medication reconciliation, when Pharmacy is assigned, then a reconciliation task appears with due date and meds to reconcile.",
+        "Given Pharmacy completes reconciliation, when the meds list matches the discharge plan, then the status updates to Medication Reconciled and changes are reflected in the discharge summary.",
+        "Given reconciliation is pending, when the due date approaches, then the system escalates to the coordinator and pharmacy lead.",
+        "Given reconciliation is completed, when the discharge package is prepared, then the reconciliation record is included in patient documentation.",
+        "Given any reconciliation action, then an audit log entry is created."
+      ],
+      "nfrs": [
+        "Data integrity and accuracy for medication data; secure handling of med lists.",
+        "Interoperability with Pharmacy information systems; reliable data exchange.",
+        "Auditability and traceability of reconciliation actions."
+      ],
+      "ambiguity_flags": [
+        "What meds to reconcile and which data sources to use are not specified.",
+        "How reconciliation results map to the discharge plan and discharge summary is not defined.",
+        "Due date semantics and escalation rules for reconciliation are unclear."
+      ]
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want an automated transport booking created when discharge readiness and approvals are confirmed so that patient movement is planned.",
+      "acceptance_criteria": [
+        "Given a patient requires transport and readiness and approvals are confirmed, the system creates a transport booking with pickup time and destination.",
+        "Given the transport provider confirms, the booking status updates to Confirmed and patient record includes transport details.",
+        "Given changes occur (time, address, or patient status), the system updates booking and notifies stakeholders.",
+        "Given the patient does not require transport, no transport booking is created.",
+        "Given any transport action occurs, an audit log entry is created."
+      ],
+      "nfrs": [
+        "Interoperability with transport provider systems; reliability of bookings.",
+        "Data accuracy and privacy of transport details.",
+        "Availability of Transport booking service."
+      ],
+      "ambiguity_flags": [
+        "Presets for pickup time and destination depend on who defines them; not specified.",
+        "Handling of changes and failure scenarios in transport is not fully described."
+      ]
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want discharge actions to be auditable and preserved for regulators so that we meet compliance requirements.",
+      "acceptance_criteria": [
+        "Given any discharge action occurs, the system records an audit entry with timestamp, action type, actor, and outcome.",
+        "Given records are created, when the patient record is archived or exported for audits, the full discharge trail includes actions, statuses, and owners.",
+        "Given an audit request is initiated, the system returns a complete, auditable discharge trail.",
+        "Given any changes, the previous state is preserved and a new entry records the update.",
+        "Given regulatory requirements, the discharge package export validates required fields before export."
+      ],
+      "nfrs": [
+        "Immutability and retention of audit logs; secure access controls.",
+        "Versioning and export integrity for audit trails.",
+        "Regulatory compliance with audit data handling."
+      ],
+      "ambiguity_flags": [
+        "Immutability mechanism and retention policies are not specified.",
+        "Exact scope of what is considered part of the auditable package is unclear.",
+        "Access controls and versioning semantics for audit data are not defined."
+      ]
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want prioritization of ready-to-discharge cases when bed capacity is high so that safety and throughput are optimized.",
+      "acceptance_criteria": [
+        "Given bed occupancy exceeds threshold and there are multiple ready discharges, the dashboard surfaces top-priority cases based on risk, regulatory urgency, and pending approvals.",
+        "Given a high-priority case exists, when a user attempts to delay it, then the system requires justification and records escalation path.",
+        "Given a bottleneck is detected and the owner does not respond within SLA, the system escalates to the supervisor and records the reason.",
+        "Given prioritization is acted upon, downstream tasks are reordered accordingly and affected teams are notified.",
+        "Given decisions are made, an audit entry records the prioritization rationale."
+      ],
+      "nfrs": [
+        "Performance and responsiveness under load; accurate prioritization display.",
+        "Data integrity of prioritization decisions and auditability.",
+        "Security and access control for priority views and actions."
+      ],
+      "ambiguity_flags": [
+        "No numeric threshold for high bed occupancy; prioritization weighting unclear.",
+        "How prioritization interacts with readiness, approvals, and other constraints is not specified."
+      ]
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want real-time visibility into bottlenecks and ownership so that I can drive timely resolutions.",
+      "acceptance_criteria": [
+        "Given there are multiple discharges in progress, when I view the dashboard, then I see each patient’s status, assigned owner, and next action.",
+        "Given a bottleneck occurs, when the responsible owner does not act within SLA, then the system flags the bottleneck and sends reminders.",
+        "Given a new task is created, then all relevant teams receive notifications.",
+        "Given a bottleneck is cleared, then the dashboard updates the status and removes alerts.",
+        "Given an audit is needed, then all visibility actions are logged with timestamps."
+      ],
+      "nfrs": [
+        "Real-time data freshness and low latency for visibility.",
+        "Security and access control for dashboards and data exposure.",
+        "High availability and scalability of the visibility service."
+      ],
+      "ambiguity_flags": [
+        "Refresh rate and data latency expectations are not specified.",
+        "Who has access to real-time visibility views is not explicitly defined."
+      ]
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want an escalation workflow for blockers so that stalled discharges can be resolved quickly.",
+      "acceptance_criteria": [
+        "Given a blocker is identified and a stakeholder does not respond within SLA, the system escalates to their supervisor and reassigns ownership if needed.",
+        "Given escalation occurs, when a response arrives, the workflow resumes with updated ownership and due dates.",
+        "Given multiple escalations occur, the system surfaces history and current state to the coordinator.",
+        "Given the case resolves, the system closes the escalated task and logs the resolution.",
+        "Given compliance, the escalation steps are auditable."
+      ],
+      "nfrs": [
+        "Reliability and traceability of escalation workflows.",
+        "Auditability of escalation states and history.",
+        "Timely escalation and resolution under varying workloads."
+      ],
+      "ambiguity_flags": [
+        "SLA thresholds and escalation state definitions are not specified.",
+        "Ownership transfer rules and precedence in escalations are unclear."
+      ]
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want to monitor post-discharge risk and schedule follow-ups so that we reduce readmission risk.",
+      "acceptance_criteria": [
+        "Given a patient is discharged, the system flags 7-day readmission risk and recommends follow-up actions.",
+        "Given risk is high, when the patient is scheduled for home health or PCP follow-up, follow-up tasks are created and assigned to the appropriate agency.",
+        "Given risk, when follow-up tasks are scheduled, notifications are sent to patient and family with instructions and contact info.",
+        "Given risk changes, the system updates risk status accordingly.",
+        "Given data is tracked, an audit trail is created for follow-up activities."
+      ],
+      "nfrs": [
+        "Data privacy and security for post-discharge data.",
+        "Interoperability with home health agencies and primary care providers.",
+        "Reliability and accuracy of risk modeling and follow-up task creation."
+      ],
+      "ambiguity_flags": [
+        "Source and method of risk modeling are not defined; what constitutes high risk is unspecified.",
+        "Handoffs to external agencies and notification channels are not detailed."
+      ]
+    },
+    {
+      "user_story": "As a Senior Discharge Coordinator, I want easy-to-generate compliance reports so regulators can review discharge performance and documentation.",
+      "acceptance_criteria": [
+        "Given a report is requested, the system generates a discharge compliance report including completion rates, bottlenecks, and time-to-discharge metrics.",
+        "Given required fields are defined, when the report is generated, the system validates fields against regulatory requirements.",
+        "Given the report is prepared, it is accessible to auditors with secure access and versioned history.",
+        "Given the report includes sensitive data, data is masked per policy where appropriate.",
+        "Given the report is exported, an audit entry is created."
+      ],
+      "nfrs": [
+        "Regulatory compliance and data protection requirements.",
+        "Secure access, versioning, and auditability of reports.",
+        "Performance and scalability of report generation."
+      ],
+      "ambiguity_flags": [
+        "Which fields are required and how masking is applied are not specified.",
+        "Exact regulatory mappings and validation rules for fields are not defined."
+      ]
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to capture and view discharge readiness for each patient so that I can coordinate downstream tasks and minimize delays.\",\n      \"acceptance_criteria\": [\n        \"Given clinical readiness checks are complete for a patient, When I mark the patient as Ready for Discharge, Then the system updates the patient status to \\\"Ready for Discharge\\\" with a timestamp and the responsible user role.\",\n        \"Given a patient is marked Ready for Discharge, When any stakeholder opens their queue or dashboard, Then the patient appears on their list with status \\\"Ready for Discharge\\\" and linked actions.\",\n        \"Given a patient is Ready for Discharge, When bed management runs occupancy planning, Then the system surfaces bed-hold or bed-release implications for that patient.\",\n        \"Given a patient is Ready for Discharge, When a required action (e.g., approval or medication reconciliation) is pending, Then the sys",
+      "usage": {
+        "prompt_tokens": 898,
+        "completion_tokens": 5779,
+        "total_tokens": 6677
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 42868,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "critic_A",
+      "agent": "critic",
+      "role": "critic",
+      "output_preview": "{\n  \"story_critiques\": [\n    {\n      \"story_id\": \"1\",\n      \"clarity_gaps\": [\n        \"No explicit definition of what constitutes discharge readiness or which exact data fields constitute a readiness assessment.\",\n        \"Actors who can mark readiness are implied (Senior Discharge Coordinator) but not stated as a role with authority in this story alone.\",\n        \"Downstream tasks are referenced but not described; no explicit list of downstream actions is provided within this story.\"\n      ],\n      \"ambiguity\": {\n        \"types_detected\": [\"action\", \"scope\", \"condition\"],\n        \"evidence\": [\n          \"\\\"what qualifies as discharge ready\\\"\",\n          \"\\\"who can mark approval complete\\\"\",\n          \"\\\"how urgent cases should be prioritized when documentation is incomplete\\\"\"\n        ],\n        \"explanation\": \"The story relies on ambiguous criteria for readiness, ownership of actions, and prioritization rules, inviting multiple interpretations of who can perform actions and under wha",
+      "usage": {
+        "prompt_tokens": 3096,
+        "completion_tokens": 6999,
+        "total_tokens": 10095
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 41587,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "refiner_A",
+      "agent": "refiner",
+      "role": "refiner",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to capture and view discharge readiness data for each patient and mark readiness when authorized, so that I can coordinate downstream tasks and minimize delays.\",\n      \"acceptance_criteria\": [\n        \"Given readiness data fields are completed for a patient, When I mark the patient as Ready for Discharge, Then the system updates the patient status to \\\"Ready for Discharge\\\" with a timestamp and the responsible user role.\",\n        \"Given a patient is marked Ready for Discharge, When any stakeholder opens their queue or dashboard, Then the patient appears on their list with status \\\"Ready for Discharge\\\" and linked downstream actions.\",\n        \"Given readiness is reached and downstream actions exist, When bed management runs occupancy planning, Then the system surfaces bed-hold or bed-release implications for that patient.\",\n        \"Given any Ready for Discharge action is pending, When the due date ",
+      "usage": {
+        "prompt_tokens": 7474,
+        "completion_tokens": 8542,
+        "total_tokens": 16016
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 54395,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 4,
+      "label": "refiner_B",
+      "agent": "refiner",
+      "role": "refiner",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to capture discharge readiness for a patient using a clearly defined readiness checklist so that readiness status is recorded consistently with a timestamp and author.\",\n      \"acceptance_criteria\": [\n        \"Given readiness data is entered for a patient, when the coordinator marks readiness, then the patient status is set to Ready for Discharge and a timestamp and author are stored.\",\n        \"Given readiness has been marked, when a member opens the patient in their view, then the readiness status is visible with the corresponding timestamp and author.\",\n        \"Given readiness data is saved, the system records the readiness data fields defined in the readiness checklist into the patient record.\",\n        \"Given a user without the required role attempts to mark readiness, the system denies the action with an appropriate error.\",\n        \"Given readiness is recorded, an audit log entry is created fo",
+      "usage": {
+        "prompt_tokens": 7474,
+        "completion_tokens": 9655,
+        "total_tokens": 17129
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 60703,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 5,
+      "label": "critic_B",
+      "agent": "critic",
+      "role": "critic",
+      "output_preview": "{\n  \"story_critiques\": [\n    {\n      \"story_id\": \"1\",\n      \"clarity_gaps\": [\n        \"Unclear what constitutes 'clinical readiness checks' and who is responsible for marking readiness.\",\n        \"Ambiguity around what exactly 'Ready for Discharge' means in terms of system states and downstream behavior.\",\n        \"No detail on what 'linked actions' are visible to stakeholders or how they are represented.\"\n      ],\n      \"ambiguity\": {\n        \"types_detected\": [\"scope\", \"referential\", \"temporal\"],\n        \"evidence\": [\n          \"\\\"clinical readiness checks are complete\\\"\",\n          \"\\\"mark the patient as Ready for Discharge\\\"\",\n          \"\\\"linked actions\\\"\"\n        ],\n        \"explanation\": \"Multiple interpretations exist for readiness criteria, who can perform the 'mark' action, and how the state persists and propagates over time.\"\n      },\n      \"scope_boundaries\": [\n        \"Does this story include all readiness checks across disciplines, or only a subset? Are there exclusions (",
+      "usage": {
+        "prompt_tokens": 3096,
+        "completion_tokens": 8577,
+        "total_tokens": 11673
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 60364,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 6,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Senior Discharge Coordinator, I want to capture discharge readiness data for each patient using a clearly defined readiness checklist so that readiness status is recorded consistently with a timestamp and author.\",\n      \"acceptance_criteria\": [\n        \"Given readiness data fields are completed for a patient, when I mark readiness, then the patient status is set to Ready for Discharge with a timestamp and the author role.\",\n        \"Given readiness is marked, when any stakeholder opens their queue or dashboard, then the patient appears on their list with status Ready for Discharge and linked downstream actions.\",\n        \"Given readiness data is saved, the system records the readiness data fields defined in the readiness checklist into the patient record.\",\n        \"Given a user without the required role attempts to mark readiness, the system denies the action with an appropriate error.\",\n        \"Given readiness is recorded, an audit l",
+      "usage": {
+        "prompt_tokens": 11955,
+        "completion_tokens": 9436,
+        "total_tokens": 21391
+      },
+      "model": "gpt-5-nano",
+      "provider": "openai",
+      "latency_ms": 56605,
+      "meta": {
+        "model": "gpt-5-nano",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5-nano",
+  "usage": {
+    "prompt_tokens": 33993,
+    "completion_tokens": 48988,
+    "total_tokens": 82981,
+    "latency_ms": 316522
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 4.0,
+      "mean_independent": 2.0,
+      "mean_complete": 2.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: capturing readiness data."
+            },
+            "minimal": {
+              "score": 4,
+              "issue": "Slightly prescriptive by specifying 'using a clearly defined readiness checklist', but mostly minimal."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Capturing readiness provides clear value for the discharge process."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of recording readiness rather than technical implementation."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The contents of the 'readiness checklist' and 'readiness data fields' are undefined, leaving core domain boundaries unclear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated because the specific data fields and checklist criteria are not defined."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "Referential ambiguity exists around 'readiness data fields'. Scope ambiguity exists regarding what constitutes the 'readiness checklist'."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 2,
+              "issue": "Missing the explicit 'so that' rationale clause; the benefit is only implied."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles multiple workflows: insurance approval and attending physician approval, plus escalation routing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Approval workflows are essential for safe discharge."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the business need for approvals without dictating system architecture."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Clearly defined completion criteria' and 'due times' are mentioned but not quantified or defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Lack of numeric thresholds for due times and undefined completion criteria make estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "Quantitative ambiguity in 'due times' (no thresholds). Condition ambiguity in 'completion criteria' (undefined conditions for approval)."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: medication reconciliation by Pharmacy."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Free of technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Medication reconciliation directly supports patient safety."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for med safety."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Integration targets (Pharmacy systems) and data entities ('meds to reconcile') are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the integration requirements for the Pharmacy system and the data model for medications."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "temporal"
+            ],
+            "ambiguity_explanation": "Referential ambiguity regarding 'meds to reconcile' and 'Pharmacy' integration. Temporal ambiguity in 'due date approaches' (no specific timeframe)."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on automated transport booking."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Does not dictate how the automation is technically achieved."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Automating transport based on readiness provides clear operational value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the problem of planning patient movement."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Integration targets for the transport provider and the logic for handling 'changes' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "External integration with transport providers is completely unspecified, preventing accurate estimation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "condition"
+            ],
+            "ambiguity_explanation": "Action ambiguity in how the 'transport provider confirms'. Condition ambiguity in 'changes occur' (what specific changes trigger updates?)."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Bundles logging of actions with the exporting/archiving of the discharge trail."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Focuses on the need for auditability without specifying database technologies."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Auditability is a critical compliance requirement."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on regulatory compliance needs."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The scope of 'any discharge action' and specific 'regulatory requirements' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without a defined list of auditable actions and specific regulatory export formats."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "referential"
+            ],
+            "ambiguity_explanation": "Scope ambiguity regarding what constitutes 'any discharge action'. Referential ambiguity in 'regulatory requirements' (which regulations?)."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles prioritization logic, SLA escalation, and downstream task reordering into one story."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Describes the need without UI or technical specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Prioritization during high bed capacity is highly valuable."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the business problem of throughput and safety."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Performance thresholds ('bed occupancy exceeds threshold') and routing logic ('SLA') are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Missing numeric thresholds, SLA definitions, and prioritization weighting make it unestimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "Quantitative ambiguity in 'threshold' and 'SLA'. Condition ambiguity in what defines a 'high-priority case'."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles dashboard visibility, SLA bottleneck flagging, and cross-team notifications."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Focuses on visibility without dictating dashboard layout."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Visibility into bottlenecks is crucial for coordination."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the problem of driving timely resolutions."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'real-time', 'bottleneck', and 'SLA' lack measurable definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without defined SLAs, latency expectations for 'real-time', and bottleneck conditions."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "temporal",
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "Temporal ambiguity in 'real-time'. Condition ambiguity in what constitutes a 'bottleneck'. Quantitative ambiguity in 'SLA'."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles escalation routing, ownership reassignment, and history surfacing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Describes the workflow without technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Escalation workflows are necessary for resolving stalled processes."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on resolving stalled discharges."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Routing logic ('escalates to their supervisor') and thresholds ('SLA') are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Missing SLA definitions and organizational hierarchy rules for escalation make it unestimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative",
+              "temporal"
+            ],
+            "ambiguity_explanation": "Condition ambiguity in 'blocker'. Quantitative ambiguity in 'SLA'. Temporal ambiguity in 'quickly'."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles risk modeling/monitoring with external follow-up task scheduling."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Focuses on the goal without specifying the predictive algorithm."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Reducing readmission risk is a highly valuable clinical goal."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses post-discharge patient safety."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Data entities for 'risk' and integration targets for 'home health or PCP' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Risk modeling is a complex, undefined domain, and external agency integrations are unspecified."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "Condition ambiguity in 'high risk' (no threshold). Referential ambiguity in how '7-day readmission risk' is calculated and flagged."
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqsua_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Bundles report generation, regulatory validation, and data masking."
+            },
+            "minimal": {
+              "score": 4,
+              "issue": "The phrase 'easy-to-generate' is subjective and slightly prescriptive."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Compliance reporting is essential for hospital operations."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for regulators to review performance."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Data entities ('required fields', 'sensitive data') and masking policies are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the specific regulatory fields, report formats, and masking rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "Referential ambiguity in 'required fields' and 'policy'. Scope ambiguity in what constitutes 'sensitive data'."
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Stories 6, 7, and 8 have overlapping and potentially conflicting logic regarding SLA monitoring, bottleneck flagging, and escalation routing."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant overlap in capability between stories 6, 7, and 8, all of which deal with SLA breaches, bottlenecks, and escalations."
+        },
+        "uniform": {
+          "score": 4,
+          "issue": "Mostly uniform, but Story 2 deviates by missing the standard 'so that' rationale clause."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist; transport (Story 4) and approvals (Story 2) depend entirely on the readiness state introduced in Story 1."
+        },
+        "complete": {
+          "score": 2,
+          "issue": "Major functional areas are missing: core domain boundaries, data entities (checklists, med lists), integration targets, and numeric thresholds are undefined across the set."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

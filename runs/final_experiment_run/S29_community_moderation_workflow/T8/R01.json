@@ -1,0 +1,1465 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S29_community_moderation_workflow",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:52:02.103826+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S29_community_moderation_workflow",
+    "problem": {
+      "title": "Community Content Moderation Workflow",
+      "problem_statement": "A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.",
+      "constraints": [
+        "context affects interpretation heavily",
+        "false positives can frustrate users",
+        "harmful content may spread quickly",
+        "policies evolve over time"
+      ],
+      "stakeholder_notes": [
+        "moderators",
+        "policy team",
+        "users",
+        "trust and safety leadership"
+      ],
+      "extra": {
+        "industry": "Consumer Apps",
+        "difficulty": "high",
+        "problem_type": [
+          "moderation",
+          "triage",
+          "policy enforcement"
+        ],
+        "system_context": "The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure.",
+        "success_metrics": [
+          "faster harmful content review",
+          "better triage precision",
+          "more consistent policy application",
+          "lower moderator overload"
+        ],
+        "ambiguity_triggers": [
+          "what content should be auto-flagged",
+          "how severity should be ranked",
+          "when contextual ambiguity requires escalation"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P29",
+      "name": "Aarav Menon",
+      "description": "Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.",
+      "goals": [
+        "protect user safety",
+        "maintain consistency",
+        "improve review efficiency",
+        "handle edge cases clearly"
+      ],
+      "constraints": [
+        "high queue volumes",
+        "emotional toll",
+        "policy ambiguity in edge cases"
+      ],
+      "domain_context": {
+        "role": "Online Community Moderator",
+        "decision_style": "policy-guided and context-sensitive",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers transparent escalation rules",
+          "is wary of simplistic keyword flagging"
+        ],
+        "pain_points": [
+          "backlog growth",
+          "unclear edge-case handling",
+          "inconsistent outcomes"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As an online community moderator, I want content to be flagged when it matches a configured risky moderation rule so that potentially harmful posts, comments, or reports enter review quickly.",
+      "acceptance_criteria": [
+        "Given a post, comment, or report matches a configured risky moderation rule, when it is processed, then it is flagged for moderation review.",
+        "Given content does not match any configured risky moderation rule, when it is processed, then it is not flagged.",
+        "Given content is flagged, when the moderation queue is displayed, then the item appears in the queue with flagged status."
+      ],
+      "nfrs": [
+        "The workflow should support high-volume content intake without blocking moderation queue visibility."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.",
+      "acceptance_criteria": [
+        "Given multiple flagged items are in the moderation queue, when the queue is displayed, then items are ordered by assigned severity.",
+        "Given two flagged items have different severity levels, when the queue is sorted, then the higher severity item appears before the lower severity item.",
+        "Given a flagged item's severity changes, when the queue is refreshed, then its position reflects the updated severity."
+      ],
+      "nfrs": [
+        "The queue ordering should remain responsive enough for moderators to act on urgent items quickly."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.",
+      "acceptance_criteria": [
+        "Given a content item contains ambiguous context relevant to policy interpretation, when it is reviewed, then it is escalated for additional review.",
+        "Given a content item is clearly covered by policy, when it is reviewed, then it is not escalated solely because it was flagged.",
+        "Given an item is escalated, when the queue is displayed, then the escalation status is visible to moderators."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.",
+      "acceptance_criteria": [
+        "Given a content item is flagged, when I open its moderation details, then I can see the policy reason associated with the flag.",
+        "Given a content item is not flagged, when I open its moderation details, then no moderation reason is shown for a flag that did not occur.",
+        "Given multiple items are flagged for different reasons, when I compare their details, then each item shows its own policy reason."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.",
+      "acceptance_criteria": [
+        "Given a flagged item is open for review, when I save a moderation decision, then the item is marked as reviewed.",
+        "Given an item is marked as reviewed, when the moderation queue is displayed, then the item no longer appears as pending review.",
+        "Given a moderation decision is saved, when the item record is viewed later, then the saved decision is still shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.",
+      "acceptance_criteria": [
+        "Given an incoming item is a report, when it is processed, then it is placed in the report triage flow.",
+        "Given an incoming item is a post or comment, when it is processed, then it is placed in the content moderation flow rather than the report triage flow.",
+        "Given a report is reviewed, when the outcome is saved, then it remains recorded as a report rather than being reclassified as a post or comment."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.",
+      "acceptance_criteria": [
+        "Given a content item has prior moderation actions, when I open the item, then I can see the recorded moderation history.",
+        "Given a new moderation decision is saved, when the item history is viewed again, then the new decision is added to the history.",
+        "Given a content item has no prior moderation actions, when I open the item, then the history section is empty or indicates no prior actions."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.",
+      "acceptance_criteria": [
+        "Given a new item is flagged as harmful, when the moderation queue updates, then the item becomes visible in the queue.",
+        "Given a flagged item is in the queue, when moderators refresh or revisit the queue, then the item remains accessible until it is reviewed.",
+        "Given multiple new flagged items arrive, when the queue is updated, then each item appears with its current moderation status.",
+        "Given a harmful item is reviewed, when the queue is displayed again, then it is no longer shown as newly flagged."
+      ],
+      "nfrs": [
+        "The workflow should support timely queue updates to help limit harmful content exposure."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.",
+      "acceptance_criteria": [
+        "Given a policy has been updated, when a moderator reviews a content item afterward, then the current policy version is available for that review.",
+        "Given the policy used for a review is different from the previous version, when the item is saved, then the review record reflects the policy version used.",
+        "Given a content item was reviewed before a policy update, when I open its record later, then the previous review remains associated with the earlier policy version."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.",
+      "acceptance_criteria": [
+        "Given a content item is escalated, when I open its moderation details, then I can see the escalation reason.",
+        "Given a content item is not escalated, when I open its moderation details, then no escalation reason is shown.",
+        "Given multiple escalated items are in the queue, when I inspect them individually, then each item shows its own escalation reason."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S29_community_moderation_workflow",
+        "problem": {
+          "title": "Community Content Moderation Workflow",
+          "problem_statement": "A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.",
+          "constraints": [
+            "context affects interpretation heavily",
+            "false positives can frustrate users",
+            "harmful content may spread quickly",
+            "policies evolve over time"
+          ],
+          "stakeholder_notes": [
+            "moderators",
+            "policy team",
+            "users",
+            "trust and safety leadership"
+          ],
+          "success_metrics": [
+            "faster harmful content review",
+            "better triage precision",
+            "more consistent policy application",
+            "lower moderator overload"
+          ],
+          "ambiguity_triggers": [
+            "what content should be auto-flagged",
+            "how severity should be ranked",
+            "when contextual ambiguity requires escalation"
+          ],
+          "industry": "Consumer Apps",
+          "difficulty": "high",
+          "problem_type": [
+            "moderation",
+            "triage",
+            "policy enforcement"
+          ],
+          "system_context": "The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure."
+        },
+        "persona": {
+          "name": "Aarav Menon",
+          "description": "Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.",
+          "role": "Online Community Moderator",
+          "goals": [
+            "protect user safety",
+            "maintain consistency",
+            "improve review efficiency",
+            "handle edge cases clearly"
+          ],
+          "constraints": [
+            "high queue volumes",
+            "emotional toll",
+            "policy ambiguity in edge cases"
+          ],
+          "pain_points": [
+            "backlog growth",
+            "unclear edge-case handling",
+            "inconsistent outcomes"
+          ],
+          "decision_style": "policy-guided and context-sensitive",
+          "biases": [
+            "prefers transparent escalation rules",
+            "is wary of simplistic keyword flagging"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S29_community_moderation_workflow\",\n  \"problem\": {\n    \"title\": \"Community Content Moderation Workflow\",\n    \"problem_statement\": \"A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.\",\n    \"constraints\": [\n      \"context affects interpretation heavily\",\n      \"false positives can frustrate users\",\n      \"harmful content may spread quickly\",\n      \"policies evolve over time\"\n    ],\n    \"stakeholder_notes\": [\n      \"moderators\",\n      \"policy team\",\n      \"users\",\n      \"trust and safety leadership\"\n    ],\n    \"success_metrics\": [\n      \"faster harmful content review\",\n      \"better triage precision\",\n      \"more consistent policy application\",\n      \"lower moderator overload\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what content should be auto-flagged\",\n      \"how severity should be ranked\",\n      \"when contextual ambiguity requires escalation\"\n    ],\n    \"industry\": \"Consumer Apps\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"moderation\",\n      \"triage\",\n      \"policy enforcement\"\n    ],\n    \"system_context\": \"The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure.\"\n  },\n  \"persona\": {\n    \"name\": \"Aarav Menon\",\n    \"description\": \"Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.\",\n    \"role\": \"Online Community Moderator\",\n    \"goals\": [\n      \"protect user safety\",\n      \"maintain consistency\",\n      \"improve review efficiency\",\n      \"handle edge cases clearly\"\n    ],\n    \"constraints\": [\n      \"high queue volumes\",\n      \"emotional toll\",\n      \"policy ambiguity in edge cases\"\n    ],\n    \"pain_points\": [\n      \"backlog growth\",\n      \"unclear edge-case handling\",\n      \"inconsistent outcomes\"\n    ],\n    \"decision_style\": \"policy-guided and context-sensitive\",\n    \"biases\": [\n      \"prefers transparent escalation rules\",\n      \"is wary of simplistic keyword flagging\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches risky moderation rules so that potentially harmful posts, comments, or reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report matches a configured risky moderation rule, When it is processed, Then it is flagged for moderation review.\",\"Given content does not match any configured risky moderation rule, When it is processed, Then it is not flagged by the workflow.\",\"Given content is flagged, When the moderator queue is displayed, Then the item appears in the moderation queue with a flagged status.\",\"Given the same content is processed again without rule changes, When it is evaluated, Then it receives the same flagging outcome.\"],\"nfrs\":[\"The workflow should support high-volume content intake without blocking moderation queue visibility.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the moderation queue, When the queue is displayed, Then items are ordered by assigned severity.\",\"Given two flagged items have different severity levels, When the queue is sorted, Then the higher severity item appears before the lower severity item.\",\"Given a flagged item's severity changes, When the queue is refreshed, Then its position reflects the updated severity.\",\"Given an item is flagged with no severity assigned, When it enters the queue, Then it is not placed ahead of items with assigned severity.\"],\"nfrs\":[\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\"]},{\"user_story\":\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\",\"acceptance_criteria\":[\"Given a content item contains ambiguous context relevant to policy interpretation, When it is reviewed, Then it is escalated for additional review.\",\"Given a content item is clearly covered by policy, When it is reviewed, Then it is not escalated solely because it was flagged.\",\"Given an item is escalated, When the queue is displayed, Then the escalation status is visible to moderators.\",\"Given an item is escalated due to ambiguity, When the review workflow continues, Then the item remains available for policy-guided follow-up rather than being finalized automatically.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\",\"acceptance_criteria\":[\"Given a content item is flagged, When I open its moderation details, Then I can see the policy reason associated with the flag.\",\"Given a content item is not flagged, When I open its moderation details, Then no moderation reason is shown for a flag that did not occur.\",\"Given multiple items are flagged for different reasons, When I compare their details, Then each item shows its own policy reason.\",\"Given a flagged item is reviewed, When the review outcome is saved, Then the original policy reason remains associated with the item.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\",\"acceptance_criteria\":[\"Given a flagged item is open for review, When I save a moderation decision, Then the item is marked as reviewed.\",\"Given an item is marked as reviewed, When the moderation queue is displayed, Then the item no longer appears as pending review.\",\"Given a reviewed item is reopened, When the queue is refreshed, Then it appears with a status indicating it needs review again.\",\"Given a moderation decision is saved, When the item record is viewed later, Then the saved decision is still shown.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\",\"acceptance_criteria\":[\"Given an incoming item is a report, When it is processed, Then it is placed in the report triage flow.\",\"Given an incoming item is a post or comment, When it is processed, Then it is placed in the content moderation flow rather than the report triage flow.\",\"Given a report is prioritized, When the triage queue is displayed, Then the report appears with its triage status visible.\",\"Given a report is reviewed, When the outcome is saved, Then it remains recorded as a report rather than being reclassified as a post or comment.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\",\"acceptance_criteria\":[\"Given a content item has prior moderation actions, When I open the item, Then I can see the recorded moderation history.\",\"Given a new moderation decision is saved, When the item history is viewed again, Then the new decision is added to the history.\",\"Given a content item has no prior moderation actions, When I open the item, Then the history section is empty or indicates no prior actions.\",\"Given a moderator reviews a previously handled item, When the history is visible, Then prior actions are shown before the current decision is made.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\",\"acceptance_criteria\":[\"Given a new item is flagged as harmful, When the moderation queue updates, Then the item becomes visible in the queue.\",\"Given a flagged item is in the queue, When moderators refresh or revisit the queue, Then the item remains accessible until it is reviewed.\",\"Given multiple new flagged items arrive, When the queue is updated, Then each item appears with its current moderation status.\",\"Given a harmful item is reviewed, When the queue is displayed again, Then it is no longer shown as newly flagged.\"],\"nfrs\":[\"The workflow should support timely queue updates to help limit harmful content exposure.\"]},{\"user_story\":\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\",\"acceptance_criteria\":[\"Given a policy has been updated, When a moderator reviews a content item afterward, Then the current policy version is available for that review.\",\"Given the policy used for a review is different from the previous version, When the item is saved, Then the review record reflects the policy version used.\",\"Given a content item was reviewed before a policy update, When I open its record later, Then the previous review remains associated with the earlier policy version.\",\"Given a policy update changes how a rule is interpreted, When a new item is reviewed, Then the new interpretation is used for that review.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\",\"acceptance_criteria\":[\"Given a content item is escalated, When I open its moderation details, Then I can see the escalation reason.\",\"Given a content item is not escalated, When I open its moderation details, Then no escalation reason is shown.\",\"Given multiple escalated items are in the queue, When I inspect them individually, Then each item shows its own escalation reason.\",\"Given an item is escalated due to contextual ambiguity, When the item is displayed in the queue, Then the ambiguity is visible to the moderator.\"],\"nfrs\":[]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches risky moderation rules so that potentially harmful posts, comments, or reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report matches a configured risky moderation rule, When it is processed, Then it is flagged for moderation review.\",\"Given content does not match any configured risky moderation rule, When it is processed, Then it is not flagged by the workflow.\",\"Given content is flagged, When the moderator queue is displayed, Then the item appears in the moderation queue with a flagged status.\",\"Given the same content is processed again without rule changes, When it is evaluated, Then it receives the same flagging outcome.\"],\"nfrs\":[\"The workflow should support high-volume content intake without blocking moderation queue visibility.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the moderation queue, When the queue is displayed, Then items are ordered by assigned severity.\",\"Given two flagged items have different severity levels, When the queue is sorted, Then the higher severity item appears before the lower severity item.\",\"Given a flagged item's severity changes, When the queue is refreshed, Then its position reflects the updated severity.\",\"Given an item is flagged with no severity assigned, When it enters the queue, Then it is not placed ahead of items with assigned severity.\"],\"nfrs\":[\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\"]},{\"user_story\":\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\",\"acceptance_criteria\":[\"Given a content item contains ambiguous context relevant to policy interpretation, When it is reviewed, Then it is escalated for additional review.\",\"Given a content item is clearly covered by policy, When it is reviewed, Then it is not escalated solely because it was flagged.\",\"Given an item is escalated, When the queue is displayed, Then the escalation status is visible to moderators.\",\"Given an item is escalated due to ambiguity, When the review workflow continues, Then the item remains available for policy-guided follow-up rather than being finalized automatically.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\",\"acceptance_criteria\":[\"Given a content item is flagged, When I open its moderation details, Then I can see the policy reason associated with the flag.\",\"Given a content item is not flagged, When I open its moderation details, Then no moderation reason is shown for a flag that did not occur.\",\"Given multiple items are flagged for different reasons, When I compare their details, Then each item shows its own policy reason.\",\"Given a flagged item is reviewed, When the review outcome is saved, Then the original policy reason remains associated with the item.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\",\"acceptance_criteria\":[\"Given a flagged item is open for review, When I save a moderation decision, Then the item is marked as reviewed.\",\"Given an item is marked as reviewed, When the moderation queue is displayed, Then the item no longer appears as pending review.\",\"Given a reviewed item is reopened, When the queue is refreshed, Then it appears with a status indicating it needs review again.\",\"Given a moderation decision is saved, When the item record is viewed later, Then the saved decision is still shown.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\",\"acceptance_criteria\":[\"Given an incoming item is a report, When it is processed, Then it is placed in the report triage flow.\",\"Given an incoming item is a post or comment, When it is processed, Then it is placed in the content moderation flow rather than the report triage flow.\",\"Given a report is prioritized, When the triage queue is displayed, Then the report appears with its triage status visible.\",\"Given a report is reviewed, When the outcome is saved, Then it remains recorded as a report rather than being reclassified as a post or comment.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\",\"acceptance_criteria\":[\"Given a content item has prior moderation actions, When I open the item, Then I can see the recorded moderation history.\",\"Given a new moderation decision is saved, When the item history is viewed again, Then the new decision is added to the history.\",\"Given a content item has no prior moderation actions, When I open the item, Then the history section is empty or indicates no prior actions.\",\"Given a moderator reviews a previously handled item, When the history is visible, Then prior actions are shown before the current decision is made.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\",\"acceptance_criteria\":[\"Given a new item is flagged as harmful, When the moderation queue updates, Then the item becomes visible in the queue.\",\"Given a flagged item is in the queue, When moderators refresh or revisit the queue, Then the item remains accessible until it is reviewed.\",\"Given multiple new flagged items arrive, When the queue is updated, Then each item appears with its current moderation status.\",\"Given a harmful item is reviewed, When the queue is displayed again, Then it is no longer shown as newly flagged.\"],\"nfrs\":[\"The workflow should support timely queue updates to help limit harmful content exposure.\"]},{\"user_story\":\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\",\"acceptance_criteria\":[\"Given a policy has been updated, When a moderator reviews a content item afterward, Then the current policy version is available for that review.\",\"Given the policy used for a review is different from the previous version, When the item is saved, Then the review record reflects the policy version used.\",\"Given a content item was reviewed before a policy update, When I open its record later, Then the previous review remains associated with the earlier policy version.\",\"Given a policy update changes how a rule is interpreted, When a new item is reviewed, Then the new interpretation is used for that review.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\",\"acceptance_criteria\":[\"Given a content item is escalated, When I open its moderation details, Then I can see the escalation reason.\",\"Given a content item is not escalated, When I open its moderation details, Then no escalation reason is shown.\",\"Given multiple escalated items are in the queue, When I inspect them individually, Then each item shows its own escalation reason.\",\"Given an item is escalated due to contextual ambiguity, When the item is displayed in the queue, Then the ambiguity is visible to the moderator.\"],\"nfrs\":[]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches risky moderation rules so that potentially harmful posts, comments, or reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report matches a configured risky moderation rule, When it is processed, Then it is flagged for moderation review.\",\"Given content does not match any configured risky moderation rule, When it is processed, Then it is not flagged by the workflow.\",\"Given content is flagged, When the moderator queue is displayed, Then the item appears in the moderation queue with a flagged status.\",\"Given the same content is processed again without rule changes, When it is evaluated, Then it receives the same flagging outcome.\"],\"nfrs\":[\"The workflow should support high-volume content intake without blocking moderation queue visibility.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that the m",
+      "usage": {
+        "prompt_tokens": 895,
+        "completion_tokens": 1516,
+        "total_tokens": 2411
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6717,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S29_community_moderation_workflow",
+        "problem": {
+          "title": "Community Content Moderation Workflow",
+          "problem_statement": "A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.",
+          "constraints": [
+            "context affects interpretation heavily",
+            "false positives can frustrate users",
+            "harmful content may spread quickly",
+            "policies evolve over time"
+          ],
+          "stakeholder_notes": [
+            "moderators",
+            "policy team",
+            "users",
+            "trust and safety leadership"
+          ],
+          "success_metrics": [
+            "faster harmful content review",
+            "better triage precision",
+            "more consistent policy application",
+            "lower moderator overload"
+          ],
+          "ambiguity_triggers": [
+            "what content should be auto-flagged",
+            "how severity should be ranked",
+            "when contextual ambiguity requires escalation"
+          ],
+          "industry": "Consumer Apps",
+          "difficulty": "high",
+          "problem_type": [
+            "moderation",
+            "triage",
+            "policy enforcement"
+          ],
+          "system_context": "The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure."
+        },
+        "persona": {
+          "name": "Aarav Menon",
+          "description": "Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.",
+          "role": "Online Community Moderator",
+          "goals": [
+            "protect user safety",
+            "maintain consistency",
+            "improve review efficiency",
+            "handle edge cases clearly"
+          ],
+          "constraints": [
+            "high queue volumes",
+            "emotional toll",
+            "policy ambiguity in edge cases"
+          ],
+          "pain_points": [
+            "backlog growth",
+            "unclear edge-case handling",
+            "inconsistent outcomes"
+          ],
+          "decision_style": "policy-guided and context-sensitive",
+          "biases": [
+            "prefers transparent escalation rules",
+            "is wary of simplistic keyword flagging"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches risky moderation rules so that potentially harmful posts, comments, or reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report matches a configured risky moderation rule, When it is processed, Then it is flagged for moderation review.\",\"Given content does not match any configured risky moderation rule, When it is processed, Then it is not flagged by the workflow.\",\"Given content is flagged, When the moderator queue is displayed, Then the item appears in the moderation queue with a flagged status.\",\"Given the same content is processed again without rule changes, When it is evaluated, Then it receives the same flagging outcome.\"],\"nfrs\":[\"The workflow should support high-volume content intake without blocking moderation queue visibility.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the moderation queue, When the queue is displayed, Then items are ordered by assigned severity.\",\"Given two flagged items have different severity levels, When the queue is sorted, Then the higher severity item appears before the lower severity item.\",\"Given a flagged item's severity changes, When the queue is refreshed, Then its position reflects the updated severity.\",\"Given an item is flagged with no severity assigned, When it enters the queue, Then it is not placed ahead of items with assigned severity.\"],\"nfrs\":[\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\"]},{\"user_story\":\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\",\"acceptance_criteria\":[\"Given a content item contains ambiguous context relevant to policy interpretation, When it is reviewed, Then it is escalated for additional review.\",\"Given a content item is clearly covered by policy, When it is reviewed, Then it is not escalated solely because it was flagged.\",\"Given an item is escalated, When the queue is displayed, Then the escalation status is visible to moderators.\",\"Given an item is escalated due to ambiguity, When the review workflow continues, Then the item remains available for policy-guided follow-up rather than being finalized automatically.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\",\"acceptance_criteria\":[\"Given a content item is flagged, When I open its moderation details, Then I can see the policy reason associated with the flag.\",\"Given a content item is not flagged, When I open its moderation details, Then no moderation reason is shown for a flag that did not occur.\",\"Given multiple items are flagged for different reasons, When I compare their details, Then each item shows its own policy reason.\",\"Given a flagged item is reviewed, When the review outcome is saved, Then the original policy reason remains associated with the item.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\",\"acceptance_criteria\":[\"Given a flagged item is open for review, When I save a moderation decision, Then the item is marked as reviewed.\",\"Given an item is marked as reviewed, When the moderation queue is displayed, Then the item no longer appears as pending review.\",\"Given a reviewed item is reopened, When the queue is refreshed, Then it appears with a status indicating it needs review again.\",\"Given a moderation decision is saved, When the item record is viewed later, Then the saved decision is still shown.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\",\"acceptance_criteria\":[\"Given an incoming item is a report, When it is processed, Then it is placed in the report triage flow.\",\"Given an incoming item is a post or comment, When it is processed, Then it is placed in the content moderation flow rather than the report triage flow.\",\"Given a report is prioritized, When the triage queue is displayed, Then the report appears with its triage status visible.\",\"Given a report is reviewed, When the outcome is saved, Then it remains recorded as a report rather than being reclassified as a post or comment.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\",\"acceptance_criteria\":[\"Given a content item has prior moderation actions, When I open the item, Then I can see the recorded moderation history.\",\"Given a new moderation decision is saved, When the item history is viewed again, Then the new decision is added to the history.\",\"Given a content item has no prior moderation actions, When I open the item, Then the history section is empty or indicates no prior actions.\",\"Given a moderator reviews a previously handled item, When the history is visible, Then prior actions are shown before the current decision is made.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\",\"acceptance_criteria\":[\"Given a new item is flagged as harmful, When the moderation queue updates, Then the item becomes visible in the queue.\",\"Given a flagged item is in the queue, When moderators refresh or revisit the queue, Then the item remains accessible until it is reviewed.\",\"Given multiple new flagged items arrive, When the queue is updated, Then each item appears with its current moderation status.\",\"Given a harmful item is reviewed, When the queue is displayed again, Then it is no longer shown as newly flagged.\"],\"nfrs\":[\"The workflow should support timely queue updates to help limit harmful content exposure.\"]},{\"user_story\":\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\",\"acceptance_criteria\":[\"Given a policy has been updated, When a moderator reviews a content item afterward, Then the current policy version is available for that review.\",\"Given the policy used for a review is different from the previous version, When the item is saved, Then the review record reflects the policy version used.\",\"Given a content item was reviewed before a policy update, When I open its record later, Then the previous review remains associated with the earlier policy version.\",\"Given a policy update changes how a rule is interpreted, When a new item is reviewed, Then the new interpretation is used for that review.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\",\"acceptance_criteria\":[\"Given a content item is escalated, When I open its moderation details, Then I can see the escalation reason.\",\"Given a content item is not escalated, When I open its moderation details, Then no escalation reason is shown.\",\"Given multiple escalated items are in the queue, When I inspect them individually, Then each item shows its own escalation reason.\",\"Given an item is escalated due to contextual ambiguity, When the item is displayed in the queue, Then the ambiguity is visible to the moderator.\"],\"nfrs\":[]}]}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S29_community_moderation_workflow\",\n  \"problem\": {\n    \"title\": \"Community Content Moderation Workflow\",\n    \"problem_statement\": \"A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.\",\n    \"constraints\": [\n      \"context affects interpretation heavily\",\n      \"false positives can frustrate users\",\n      \"harmful content may spread quickly\",\n      \"policies evolve over time\"\n    ],\n    \"stakeholder_notes\": [\n      \"moderators\",\n      \"policy team\",\n      \"users\",\n      \"trust and safety leadership\"\n    ],\n    \"success_metrics\": [\n      \"faster harmful content review\",\n      \"better triage precision\",\n      \"more consistent policy application\",\n      \"lower moderator overload\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what content should be auto-flagged\",\n      \"how severity should be ranked\",\n      \"when contextual ambiguity requires escalation\"\n    ],\n    \"industry\": \"Consumer Apps\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"moderation\",\n      \"triage\",\n      \"policy enforcement\"\n    ],\n    \"system_context\": \"The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure.\"\n  },\n  \"persona\": {\n    \"name\": \"Aarav Menon\",\n    \"description\": \"Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.\",\n    \"role\": \"Online Community Moderator\",\n    \"goals\": [\n      \"protect user safety\",\n      \"maintain consistency\",\n      \"improve review efficiency\",\n      \"handle edge cases clearly\"\n    ],\n    \"constraints\": [\n      \"high queue volumes\",\n      \"emotional toll\",\n      \"policy ambiguity in edge cases\"\n    ],\n    \"pain_points\": [\n      \"backlog growth\",\n      \"unclear edge-case handling\",\n      \"inconsistent outcomes\"\n    ],\n    \"decision_style\": \"policy-guided and context-sensitive\",\n    \"biases\": [\n      \"prefers transparent escalation rules\",\n      \"is wary of simplistic keyword flagging\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As an online community moderator, I want content to be flagged when it matches risky moderation rules so that potentially harmful posts, comments, or reports enter review quickly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a post, comment, or report matches a configured risky moderation rule, When it is processed, Then it is flagged for moderation review.\\\",\\\"Given content does not match any configured risky moderation rule, When it is processed, Then it is not flagged by the workflow.\\\",\\\"Given content is flagged, When the moderator queue is displayed, Then the item appears in the moderation queue with a flagged status.\\\",\\\"Given the same content is processed again without rule changes, When it is evaluated, Then it receives the same flagging outcome.\\\"],\\\"nfrs\\\":[\\\"The workflow should support high-volume content intake without blocking moderation queue visibility.\\\"]},{\\\"user_story\\\":\\\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple flagged items are in the moderation queue, When the queue is displayed, Then items are ordered by assigned severity.\\\",\\\"Given two flagged items have different severity levels, When the queue is sorted, Then the higher severity item appears before the lower severity item.\\\",\\\"Given a flagged item's severity changes, When the queue is refreshed, Then its position reflects the updated severity.\\\",\\\"Given an item is flagged with no severity assigned, When it enters the queue, Then it is not placed ahead of items with assigned severity.\\\"],\\\"nfrs\\\":[\\\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\\\"]},{\\\"user_story\\\":\\\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item contains ambiguous context relevant to policy interpretation, When it is reviewed, Then it is escalated for additional review.\\\",\\\"Given a content item is clearly covered by policy, When it is reviewed, Then it is not escalated solely because it was flagged.\\\",\\\"Given an item is escalated, When the queue is displayed, Then the escalation status is visible to moderators.\\\",\\\"Given an item is escalated due to ambiguity, When the review workflow continues, Then the item remains available for policy-guided follow-up rather than being finalized automatically.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item is flagged, When I open its moderation details, Then I can see the policy reason associated with the flag.\\\",\\\"Given a content item is not flagged, When I open its moderation details, Then no moderation reason is shown for a flag that did not occur.\\\",\\\"Given multiple items are flagged for different reasons, When I compare their details, Then each item shows its own policy reason.\\\",\\\"Given a flagged item is reviewed, When the review outcome is saved, Then the original policy reason remains associated with the item.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\\\",\\\"acceptance_criteria\\\":[\\\"Given a flagged item is open for review, When I save a moderation decision, Then the item is marked as reviewed.\\\",\\\"Given an item is marked as reviewed, When the moderation queue is displayed, Then the item no longer appears as pending review.\\\",\\\"Given a reviewed item is reopened, When the queue is refreshed, Then it appears with a status indicating it needs review again.\\\",\\\"Given a moderation decision is saved, When the item record is viewed later, Then the saved decision is still shown.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\\\",\\\"acceptance_criteria\\\":[\\\"Given an incoming item is a report, When it is processed, Then it is placed in the report triage flow.\\\",\\\"Given an incoming item is a post or comment, When it is processed, Then it is placed in the content moderation flow rather than the report triage flow.\\\",\\\"Given a report is prioritized, When the triage queue is displayed, Then the report appears with its triage status visible.\\\",\\\"Given a report is reviewed, When the outcome is saved, Then it remains recorded as a report rather than being reclassified as a post or comment.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item has prior moderation actions, When I open the item, Then I can see the recorded moderation history.\\\",\\\"Given a new moderation decision is saved, When the item history is viewed again, Then the new decision is added to the history.\\\",\\\"Given a content item has no prior moderation actions, When I open the item, Then the history section is empty or indicates no prior actions.\\\",\\\"Given a moderator reviews a previously handled item, When the history is visible, Then prior actions are shown before the current decision is made.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\\\",\\\"acceptance_criteria\\\":[\\\"Given a new item is flagged as harmful, When the moderation queue updates, Then the item becomes visible in the queue.\\\",\\\"Given a flagged item is in the queue, When moderators refresh or revisit the queue, Then the item remains accessible until it is reviewed.\\\",\\\"Given multiple new flagged items arrive, When the queue is updated, Then each item appears with its current moderation status.\\\",\\\"Given a harmful item is reviewed, When the queue is displayed again, Then it is no longer shown as newly flagged.\\\"],\\\"nfrs\\\":[\\\"The workflow should support timely queue updates to help limit harmful content exposure.\\\"]},{\\\"user_story\\\":\\\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\\\",\\\"acceptance_criteria\\\":[\\\"Given a policy has been updated, When a moderator reviews a content item afterward, Then the current policy version is available for that review.\\\",\\\"Given the policy used for a review is different from the previous version, When the item is saved, Then the review record reflects the policy version used.\\\",\\\"Given a content item was reviewed before a policy update, When I open its record later, Then the previous review remains associated with the earlier policy version.\\\",\\\"Given a policy update changes how a rule is interpreted, When a new item is reviewed, Then the new interpretation is used for that review.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item is escalated, When I open its moderation details, Then I can see the escalation reason.\\\",\\\"Given a content item is not escalated, When I open its moderation details, Then no escalation reason is shown.\\\",\\\"Given multiple escalated items are in the queue, When I inspect them individually, Then each item shows its own escalation reason.\\\",\\\"Given an item is escalated due to contextual ambiguity, When the item is displayed in the queue, Then the ambiguity is visible to the moderator.\\\"],\\\"nfrs\\\":[]}]}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches a configured risky moderation rule so that potentially harmful posts, comments, or reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report matches a configured risky moderation rule, when it is processed, then it is flagged for moderation review.\",\"Given content does not match any configured risky moderation rule, when it is processed, then it is not flagged.\",\"Given content is flagged, when the moderation queue is displayed, then the item appears in the queue with flagged status.\"],\"nfrs\":[\"The workflow should support high-volume content intake without blocking moderation queue visibility.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the moderation queue, when the queue is displayed, then items are ordered by assigned severity.\",\"Given two flagged items have different severity levels, when the queue is sorted, then the higher severity item appears before the lower severity item.\",\"Given a flagged item's severity changes, when the queue is refreshed, then its position reflects the updated severity.\"],\"nfrs\":[\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\"]},{\"user_story\":\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\",\"acceptance_criteria\":[\"Given a content item contains ambiguous context relevant to policy interpretation, when it is reviewed, then it is escalated for additional review.\",\"Given a content item is clearly covered by policy, when it is reviewed, then it is not escalated solely because it was flagged.\",\"Given an item is escalated, when the queue is displayed, then the escalation status is visible to moderators.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\",\"acceptance_criteria\":[\"Given a content item is flagged, when I open its moderation details, then I can see the policy reason associated with the flag.\",\"Given a content item is not flagged, when I open its moderation details, then no moderation reason is shown for a flag that did not occur.\",\"Given multiple items are flagged for different reasons, when I compare their details, then each item shows its own policy reason.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\",\"acceptance_criteria\":[\"Given a flagged item is open for review, when I save a moderation decision, then the item is marked as reviewed.\",\"Given an item is marked as reviewed, when the moderation queue is displayed, then the item no longer appears as pending review.\",\"Given a moderation decision is saved, when the item record is viewed later, then the saved decision is still shown.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\",\"acceptance_criteria\":[\"Given an incoming item is a report, when it is processed, then it is placed in the report triage flow.\",\"Given an incoming item is a post or comment, when it is processed, then it is placed in the content moderation flow rather than the report triage flow.\",\"Given a report is reviewed, when the outcome is saved, then it remains recorded as a report rather than being reclassified as a post or comment.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\",\"acceptance_criteria\":[\"Given a content item has prior moderation actions, when I open the item, then I can see the recorded moderation history.\",\"Given a new moderation decision is saved, when the item history is viewed again, then the new decision is added to the history.\",\"Given a content item has no prior moderation actions, when I open the item, then the history section is empty or indicates no prior actions.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\",\"acceptance_criteria\":[\"Given a new item is flagged as harmful, when the moderation queue updates, then the item becomes visible in the queue.\",\"Given a flagged item is in the queue, when moderators refresh or revisit the queue, then the item remains accessible until it is reviewed.\",\"Given a harmful item is reviewed, when the queue is displayed again, then it is no longer shown as newly flagged.\"],\"nfrs\":[\"The workflow should support timely queue updates to help limit harmful content exposure.\"]},{\"user_story\":\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\",\"acceptance_criteria\":[\"Given a policy has been updated, when a moderator reviews a content item afterward, then the current policy version is available for that review.\",\"Given the policy used for a review is different from the previous version, when the item is saved, then the review record reflects the policy version used.\",\"Given a content item was reviewed before a policy update, when I open its record later, then the previous review remains associated with the earlier policy version.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\",\"acceptance_criteria\":[\"Given a content item is escalated, when I open its moderation details, then I can see the escalation reason.\",\"Given a content item is not escalated, when I open its moderation details, then no escalation reason is shown.\",\"Given multiple escalated items are in the queue, when I inspect them individually, then each item shows its own escalation reason.\"],\"nfrs\":[]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches a configured risky moderation rule so that potentially harmful posts, comments, or reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report matches a configured risky moderation rule, when it is processed, then it is flagged for moderation review.\",\"Given content does not match any configured risky moderation rule, when it is processed, then it is not flagged.\",\"Given content is flagged, when the moderation queue is displayed, then the item appears in the queue with flagged status.\"],\"nfrs\":[\"The workflow should support high-volume content intake without blocking moderation queue visibility.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the moderation queue, when the queue is displayed, then items are ordered by assigned severity.\",\"Given two flagged items have different severity levels, when the queue is sorted, then the higher severity item appears before the lower severity item.\",\"Given a flagged item's severity changes, when the queue is refreshed, then its position reflects the updated severity.\"],\"nfrs\":[\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\"]},{\"user_story\":\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\",\"acceptance_criteria\":[\"Given a content item contains ambiguous context relevant to policy interpretation, when it is reviewed, then it is escalated for additional review.\",\"Given a content item is clearly covered by policy, when it is reviewed, then it is not escalated solely because it was flagged.\",\"Given an item is escalated, when the queue is displayed, then the escalation status is visible to moderators.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\",\"acceptance_criteria\":[\"Given a content item is flagged, when I open its moderation details, then I can see the policy reason associated with the flag.\",\"Given a content item is not flagged, when I open its moderation details, then no moderation reason is shown for a flag that did not occur.\",\"Given multiple items are flagged for different reasons, when I compare their details, then each item shows its own policy reason.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\",\"acceptance_criteria\":[\"Given a flagged item is open for review, when I save a moderation decision, then the item is marked as reviewed.\",\"Given an item is marked as reviewed, when the moderation queue is displayed, then the item no longer appears as pending review.\",\"Given a moderation decision is saved, when the item record is viewed later, then the saved decision is still shown.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\",\"acceptance_criteria\":[\"Given an incoming item is a report, when it is processed, then it is placed in the report triage flow.\",\"Given an incoming item is a post or comment, when it is processed, then it is placed in the content moderation flow rather than the report triage flow.\",\"Given a report is reviewed, when the outcome is saved, then it remains recorded as a report rather than being reclassified as a post or comment.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\",\"acceptance_criteria\":[\"Given a content item has prior moderation actions, when I open the item, then I can see the recorded moderation history.\",\"Given a new moderation decision is saved, when the item history is viewed again, then the new decision is added to the history.\",\"Given a content item has no prior moderation actions, when I open the item, then the history section is empty or indicates no prior actions.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\",\"acceptance_criteria\":[\"Given a new item is flagged as harmful, when the moderation queue updates, then the item becomes visible in the queue.\",\"Given a flagged item is in the queue, when moderators refresh or revisit the queue, then the item remains accessible until it is reviewed.\",\"Given a harmful item is reviewed, when the queue is displayed again, then it is no longer shown as newly flagged.\"],\"nfrs\":[\"The workflow should support timely queue updates to help limit harmful content exposure.\"]},{\"user_story\":\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\",\"acceptance_criteria\":[\"Given a policy has been updated, when a moderator reviews a content item afterward, then the current policy version is available for that review.\",\"Given the policy used for a review is different from the previous version, when the item is saved, then the review record reflects the policy version used.\",\"Given a content item was reviewed before a policy update, when I open its record later, then the previous review remains associated with the earlier policy version.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\",\"acceptance_criteria\":[\"Given a content item is escalated, when I open its moderation details, then I can see the escalation reason.\",\"Given a content item is not escalated, when I open its moderation details, then no escalation reason is shown.\",\"Given multiple escalated items are in the queue, when I inspect them individually, then each item shows its own escalation reason.\"],\"nfrs\":[]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches a configured risky moderation rule so that potentially harmful posts, comments, or reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report matches a configured risky moderation rule, when it is processed, then it is flagged for moderation review.\",\"Given content does not match any configured risky moderation rule, when it is processed, then it is not flagged.\",\"Given content is flagged, when the moderation queue is displayed, then the item appears in the queue with flagged status.\"],\"nfrs\":[\"The workflow should support high-volume content intake without blocking moderation queue visibility.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the moderation queue, when the queue is displaye",
+      "usage": {
+        "prompt_tokens": 2528,
+        "completion_tokens": 1244,
+        "total_tokens": 3772
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4216,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S29_community_moderation_workflow",
+        "problem": {
+          "title": "Community Content Moderation Workflow",
+          "problem_statement": "A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.",
+          "constraints": [
+            "context affects interpretation heavily",
+            "false positives can frustrate users",
+            "harmful content may spread quickly",
+            "policies evolve over time"
+          ],
+          "stakeholder_notes": [
+            "moderators",
+            "policy team",
+            "users",
+            "trust and safety leadership"
+          ],
+          "success_metrics": [
+            "faster harmful content review",
+            "better triage precision",
+            "more consistent policy application",
+            "lower moderator overload"
+          ],
+          "ambiguity_triggers": [
+            "what content should be auto-flagged",
+            "how severity should be ranked",
+            "when contextual ambiguity requires escalation"
+          ],
+          "industry": "Consumer Apps",
+          "difficulty": "high",
+          "problem_type": [
+            "moderation",
+            "triage",
+            "policy enforcement"
+          ],
+          "system_context": "The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure."
+        },
+        "persona": {
+          "name": "Aarav Menon",
+          "description": "Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.",
+          "role": "Online Community Moderator",
+          "goals": [
+            "protect user safety",
+            "maintain consistency",
+            "improve review efficiency",
+            "handle edge cases clearly"
+          ],
+          "constraints": [
+            "high queue volumes",
+            "emotional toll",
+            "policy ambiguity in edge cases"
+          ],
+          "pain_points": [
+            "backlog growth",
+            "unclear edge-case handling",
+            "inconsistent outcomes"
+          ],
+          "decision_style": "policy-guided and context-sensitive",
+          "biases": [
+            "prefers transparent escalation rules",
+            "is wary of simplistic keyword flagging"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches risky moderation rules so that potentially harmful posts, comments, or reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report matches a configured risky moderation rule, When it is processed, Then it is flagged for moderation review.\",\"Given content does not match any configured risky moderation rule, When it is processed, Then it is not flagged by the workflow.\",\"Given content is flagged, When the moderator queue is displayed, Then the item appears in the moderation queue with a flagged status.\",\"Given the same content is processed again without rule changes, When it is evaluated, Then it receives the same flagging outcome.\"],\"nfrs\":[\"The workflow should support high-volume content intake without blocking moderation queue visibility.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the moderation queue, When the queue is displayed, Then items are ordered by assigned severity.\",\"Given two flagged items have different severity levels, When the queue is sorted, Then the higher severity item appears before the lower severity item.\",\"Given a flagged item's severity changes, When the queue is refreshed, Then its position reflects the updated severity.\",\"Given an item is flagged with no severity assigned, When it enters the queue, Then it is not placed ahead of items with assigned severity.\"],\"nfrs\":[\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\"]},{\"user_story\":\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\",\"acceptance_criteria\":[\"Given a content item contains ambiguous context relevant to policy interpretation, When it is reviewed, Then it is escalated for additional review.\",\"Given a content item is clearly covered by policy, When it is reviewed, Then it is not escalated solely because it was flagged.\",\"Given an item is escalated, When the queue is displayed, Then the escalation status is visible to moderators.\",\"Given an item is escalated due to ambiguity, When the review workflow continues, Then the item remains available for policy-guided follow-up rather than being finalized automatically.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\",\"acceptance_criteria\":[\"Given a content item is flagged, When I open its moderation details, Then I can see the policy reason associated with the flag.\",\"Given a content item is not flagged, When I open its moderation details, Then no moderation reason is shown for a flag that did not occur.\",\"Given multiple items are flagged for different reasons, When I compare their details, Then each item shows its own policy reason.\",\"Given a flagged item is reviewed, When the review outcome is saved, Then the original policy reason remains associated with the item.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\",\"acceptance_criteria\":[\"Given a flagged item is open for review, When I save a moderation decision, Then the item is marked as reviewed.\",\"Given an item is marked as reviewed, When the moderation queue is displayed, Then the item no longer appears as pending review.\",\"Given a reviewed item is reopened, When the queue is refreshed, Then it appears with a status indicating it needs review again.\",\"Given a moderation decision is saved, When the item record is viewed later, Then the saved decision is still shown.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\",\"acceptance_criteria\":[\"Given an incoming item is a report, When it is processed, Then it is placed in the report triage flow.\",\"Given an incoming item is a post or comment, When it is processed, Then it is placed in the content moderation flow rather than the report triage flow.\",\"Given a report is prioritized, When the triage queue is displayed, Then the report appears with its triage status visible.\",\"Given a report is reviewed, When the outcome is saved, Then it remains recorded as a report rather than being reclassified as a post or comment.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\",\"acceptance_criteria\":[\"Given a content item has prior moderation actions, When I open the item, Then I can see the recorded moderation history.\",\"Given a new moderation decision is saved, When the item history is viewed again, Then the new decision is added to the history.\",\"Given a content item has no prior moderation actions, When I open the item, Then the history section is empty or indicates no prior actions.\",\"Given a moderator reviews a previously handled item, When the history is visible, Then prior actions are shown before the current decision is made.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\",\"acceptance_criteria\":[\"Given a new item is flagged as harmful, When the moderation queue updates, Then the item becomes visible in the queue.\",\"Given a flagged item is in the queue, When moderators refresh or revisit the queue, Then the item remains accessible until it is reviewed.\",\"Given multiple new flagged items arrive, When the queue is updated, Then each item appears with its current moderation status.\",\"Given a harmful item is reviewed, When the queue is displayed again, Then it is no longer shown as newly flagged.\"],\"nfrs\":[\"The workflow should support timely queue updates to help limit harmful content exposure.\"]},{\"user_story\":\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\",\"acceptance_criteria\":[\"Given a policy has been updated, When a moderator reviews a content item afterward, Then the current policy version is available for that review.\",\"Given the policy used for a review is different from the previous version, When the item is saved, Then the review record reflects the policy version used.\",\"Given a content item was reviewed before a policy update, When I open its record later, Then the previous review remains associated with the earlier policy version.\",\"Given a policy update changes how a rule is interpreted, When a new item is reviewed, Then the new interpretation is used for that review.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\",\"acceptance_criteria\":[\"Given a content item is escalated, When I open its moderation details, Then I can see the escalation reason.\",\"Given a content item is not escalated, When I open its moderation details, Then no escalation reason is shown.\",\"Given multiple escalated items are in the queue, When I inspect them individually, Then each item shows its own escalation reason.\",\"Given an item is escalated due to contextual ambiguity, When the item is displayed in the queue, Then the ambiguity is visible to the moderator.\"],\"nfrs\":[]}]}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As an online community moderator, I want content to be flagged when it matches a configured risky moderation rule so that potentially harmful posts, comments, or reports enter review quickly.\",\"acceptance_criteria\":[\"Given a post, comment, or report matches a configured risky moderation rule, when it is processed, then it is flagged for moderation review.\",\"Given content does not match any configured risky moderation rule, when it is processed, then it is not flagged.\",\"Given content is flagged, when the moderation queue is displayed, then the item appears in the queue with flagged status.\"],\"nfrs\":[\"The workflow should support high-volume content intake without blocking moderation queue visibility.\"]},{\"user_story\":\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\"acceptance_criteria\":[\"Given multiple flagged items are in the moderation queue, when the queue is displayed, then items are ordered by assigned severity.\",\"Given two flagged items have different severity levels, when the queue is sorted, then the higher severity item appears before the lower severity item.\",\"Given a flagged item's severity changes, when the queue is refreshed, then its position reflects the updated severity.\"],\"nfrs\":[\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\"]},{\"user_story\":\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\",\"acceptance_criteria\":[\"Given a content item contains ambiguous context relevant to policy interpretation, when it is reviewed, then it is escalated for additional review.\",\"Given a content item is clearly covered by policy, when it is reviewed, then it is not escalated solely because it was flagged.\",\"Given an item is escalated, when the queue is displayed, then the escalation status is visible to moderators.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\",\"acceptance_criteria\":[\"Given a content item is flagged, when I open its moderation details, then I can see the policy reason associated with the flag.\",\"Given a content item is not flagged, when I open its moderation details, then no moderation reason is shown for a flag that did not occur.\",\"Given multiple items are flagged for different reasons, when I compare their details, then each item shows its own policy reason.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\",\"acceptance_criteria\":[\"Given a flagged item is open for review, when I save a moderation decision, then the item is marked as reviewed.\",\"Given an item is marked as reviewed, when the moderation queue is displayed, then the item no longer appears as pending review.\",\"Given a moderation decision is saved, when the item record is viewed later, then the saved decision is still shown.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\",\"acceptance_criteria\":[\"Given an incoming item is a report, when it is processed, then it is placed in the report triage flow.\",\"Given an incoming item is a post or comment, when it is processed, then it is placed in the content moderation flow rather than the report triage flow.\",\"Given a report is reviewed, when the outcome is saved, then it remains recorded as a report rather than being reclassified as a post or comment.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\",\"acceptance_criteria\":[\"Given a content item has prior moderation actions, when I open the item, then I can see the recorded moderation history.\",\"Given a new moderation decision is saved, when the item history is viewed again, then the new decision is added to the history.\",\"Given a content item has no prior moderation actions, when I open the item, then the history section is empty or indicates no prior actions.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\",\"acceptance_criteria\":[\"Given a new item is flagged as harmful, when the moderation queue updates, then the item becomes visible in the queue.\",\"Given a flagged item is in the queue, when moderators refresh or revisit the queue, then the item remains accessible until it is reviewed.\",\"Given a harmful item is reviewed, when the queue is displayed again, then it is no longer shown as newly flagged.\"],\"nfrs\":[\"The workflow should support timely queue updates to help limit harmful content exposure.\"]},{\"user_story\":\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\",\"acceptance_criteria\":[\"Given a policy has been updated, when a moderator reviews a content item afterward, then the current policy version is available for that review.\",\"Given the policy used for a review is different from the previous version, when the item is saved, then the review record reflects the policy version used.\",\"Given a content item was reviewed before a policy update, when I open its record later, then the previous review remains associated with the earlier policy version.\"],\"nfrs\":[]},{\"user_story\":\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\",\"acceptance_criteria\":[\"Given a content item is escalated, when I open its moderation details, then I can see the escalation reason.\",\"Given a content item is not escalated, when I open its moderation details, then no escalation reason is shown.\",\"Given multiple escalated items are in the queue, when I inspect them individually, then each item shows its own escalation reason.\"],\"nfrs\":[]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S29_community_moderation_workflow\",\n  \"problem\": {\n    \"title\": \"Community Content Moderation Workflow\",\n    \"problem_statement\": \"A social community platform wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.\",\n    \"constraints\": [\n      \"context affects interpretation heavily\",\n      \"false positives can frustrate users\",\n      \"harmful content may spread quickly\",\n      \"policies evolve over time\"\n    ],\n    \"stakeholder_notes\": [\n      \"moderators\",\n      \"policy team\",\n      \"users\",\n      \"trust and safety leadership\"\n    ],\n    \"success_metrics\": [\n      \"faster harmful content review\",\n      \"better triage precision\",\n      \"more consistent policy application\",\n      \"lower moderator overload\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what content should be auto-flagged\",\n      \"how severity should be ranked\",\n      \"when contextual ambiguity requires escalation\"\n    ],\n    \"industry\": \"Consumer Apps\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"moderation\",\n      \"triage\",\n      \"policy enforcement\"\n    ],\n    \"system_context\": \"The platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure.\"\n  },\n  \"persona\": {\n    \"name\": \"Aarav Menon\",\n    \"description\": \"Online community moderator dealing daily with nuanced policy edge cases in high-volume trust and safety operations.\",\n    \"role\": \"Online Community Moderator\",\n    \"goals\": [\n      \"protect user safety\",\n      \"maintain consistency\",\n      \"improve review efficiency\",\n      \"handle edge cases clearly\"\n    ],\n    \"constraints\": [\n      \"high queue volumes\",\n      \"emotional toll\",\n      \"policy ambiguity in edge cases\"\n    ],\n    \"pain_points\": [\n      \"backlog growth\",\n      \"unclear edge-case handling\",\n      \"inconsistent outcomes\"\n    ],\n    \"decision_style\": \"policy-guided and context-sensitive\",\n    \"biases\": [\n      \"prefers transparent escalation rules\",\n      \"is wary of simplistic keyword flagging\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As an online community moderator, I want content to be flagged when it matches risky moderation rules so that potentially harmful posts, comments, or reports enter review quickly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a post, comment, or report matches a configured risky moderation rule, When it is processed, Then it is flagged for moderation review.\\\",\\\"Given content does not match any configured risky moderation rule, When it is processed, Then it is not flagged by the workflow.\\\",\\\"Given content is flagged, When the moderator queue is displayed, Then the item appears in the moderation queue with a flagged status.\\\",\\\"Given the same content is processed again without rule changes, When it is evaluated, Then it receives the same flagging outcome.\\\"],\\\"nfrs\\\":[\\\"The workflow should support high-volume content intake without blocking moderation queue visibility.\\\"]},{\\\"user_story\\\":\\\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple flagged items are in the moderation queue, When the queue is displayed, Then items are ordered by assigned severity.\\\",\\\"Given two flagged items have different severity levels, When the queue is sorted, Then the higher severity item appears before the lower severity item.\\\",\\\"Given a flagged item's severity changes, When the queue is refreshed, Then its position reflects the updated severity.\\\",\\\"Given an item is flagged with no severity assigned, When it enters the queue, Then it is not placed ahead of items with assigned severity.\\\"],\\\"nfrs\\\":[\\\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\\\"]},{\\\"user_story\\\":\\\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item contains ambiguous context relevant to policy interpretation, When it is reviewed, Then it is escalated for additional review.\\\",\\\"Given a content item is clearly covered by policy, When it is reviewed, Then it is not escalated solely because it was flagged.\\\",\\\"Given an item is escalated, When the queue is displayed, Then the escalation status is visible to moderators.\\\",\\\"Given an item is escalated due to ambiguity, When the review workflow continues, Then the item remains available for policy-guided follow-up rather than being finalized automatically.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item is flagged, When I open its moderation details, Then I can see the policy reason associated with the flag.\\\",\\\"Given a content item is not flagged, When I open its moderation details, Then no moderation reason is shown for a flag that did not occur.\\\",\\\"Given multiple items are flagged for different reasons, When I compare their details, Then each item shows its own policy reason.\\\",\\\"Given a flagged item is reviewed, When the review outcome is saved, Then the original policy reason remains associated with the item.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\\\",\\\"acceptance_criteria\\\":[\\\"Given a flagged item is open for review, When I save a moderation decision, Then the item is marked as reviewed.\\\",\\\"Given an item is marked as reviewed, When the moderation queue is displayed, Then the item no longer appears as pending review.\\\",\\\"Given a reviewed item is reopened, When the queue is refreshed, Then it appears with a status indicating it needs review again.\\\",\\\"Given a moderation decision is saved, When the item record is viewed later, Then the saved decision is still shown.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\\\",\\\"acceptance_criteria\\\":[\\\"Given an incoming item is a report, When it is processed, Then it is placed in the report triage flow.\\\",\\\"Given an incoming item is a post or comment, When it is processed, Then it is placed in the content moderation flow rather than the report triage flow.\\\",\\\"Given a report is prioritized, When the triage queue is displayed, Then the report appears with its triage status visible.\\\",\\\"Given a report is reviewed, When the outcome is saved, Then it remains recorded as a report rather than being reclassified as a post or comment.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item has prior moderation actions, When I open the item, Then I can see the recorded moderation history.\\\",\\\"Given a new moderation decision is saved, When the item history is viewed again, Then the new decision is added to the history.\\\",\\\"Given a content item has no prior moderation actions, When I open the item, Then the history section is empty or indicates no prior actions.\\\",\\\"Given a moderator reviews a previously handled item, When the history is visible, Then prior actions are shown before the current decision is made.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\\\",\\\"acceptance_criteria\\\":[\\\"Given a new item is flagged as harmful, When the moderation queue updates, Then the item becomes visible in the queue.\\\",\\\"Given a flagged item is in the queue, When moderators refresh or revisit the queue, Then the item remains accessible until it is reviewed.\\\",\\\"Given multiple new flagged items arrive, When the queue is updated, Then each item appears with its current moderation status.\\\",\\\"Given a harmful item is reviewed, When the queue is displayed again, Then it is no longer shown as newly flagged.\\\"],\\\"nfrs\\\":[\\\"The workflow should support timely queue updates to help limit harmful content exposure.\\\"]},{\\\"user_story\\\":\\\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\\\",\\\"acceptance_criteria\\\":[\\\"Given a policy has been updated, When a moderator reviews a content item afterward, Then the current policy version is available for that review.\\\",\\\"Given the policy used for a review is different from the previous version, When the item is saved, Then the review record reflects the policy version used.\\\",\\\"Given a content item was reviewed before a policy update, When I open its record later, Then the previous review remains associated with the earlier policy version.\\\",\\\"Given a policy update changes how a rule is interpreted, When a new item is reviewed, Then the new interpretation is used for that review.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item is escalated, When I open its moderation details, Then I can see the escalation reason.\\\",\\\"Given a content item is not escalated, When I open its moderation details, Then no escalation reason is shown.\\\",\\\"Given multiple escalated items are in the queue, When I inspect them individually, Then each item shows its own escalation reason.\\\",\\\"Given an item is escalated due to contextual ambiguity, When the item is displayed in the queue, Then the ambiguity is visible to the moderator.\\\"],\\\"nfrs\\\":[]}]}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As an online community moderator, I want content to be flagged when it matches a configured risky moderation rule so that potentially harmful posts, comments, or reports enter review quickly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a post, comment, or report matches a configured risky moderation rule, when it is processed, then it is flagged for moderation review.\\\",\\\"Given content does not match any configured risky moderation rule, when it is processed, then it is not flagged.\\\",\\\"Given content is flagged, when the moderation queue is displayed, then the item appears in the queue with flagged status.\\\"],\\\"nfrs\\\":[\\\"The workflow should support high-volume content intake without blocking moderation queue visibility.\\\"]},{\\\"user_story\\\":\\\"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple flagged items are in the moderation queue, when the queue is displayed, then items are ordered by assigned severity.\\\",\\\"Given two flagged items have different severity levels, when the queue is sorted, then the higher severity item appears before the lower severity item.\\\",\\\"Given a flagged item's severity changes, when the queue is refreshed, then its position reflects the updated severity.\\\"],\\\"nfrs\\\":[\\\"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\\\"]},{\\\"user_story\\\":\\\"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item contains ambiguous context relevant to policy interpretation, when it is reviewed, then it is escalated for additional review.\\\",\\\"Given a content item is clearly covered by policy, when it is reviewed, then it is not escalated solely because it was flagged.\\\",\\\"Given an item is escalated, when the queue is displayed, then the escalation status is visible to moderators.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item is flagged, when I open its moderation details, then I can see the policy reason associated with the flag.\\\",\\\"Given a content item is not flagged, when I open its moderation details, then no moderation reason is shown for a flag that did not occur.\\\",\\\"Given multiple items are flagged for different reasons, when I compare their details, then each item shows its own policy reason.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\\\",\\\"acceptance_criteria\\\":[\\\"Given a flagged item is open for review, when I save a moderation decision, then the item is marked as reviewed.\\\",\\\"Given an item is marked as reviewed, when the moderation queue is displayed, then the item no longer appears as pending review.\\\",\\\"Given a moderation decision is saved, when the item record is viewed later, then the saved decision is still shown.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\\\",\\\"acceptance_criteria\\\":[\\\"Given an incoming item is a report, when it is processed, then it is placed in the report triage flow.\\\",\\\"Given an incoming item is a post or comment, when it is processed, then it is placed in the content moderation flow rather than the report triage flow.\\\",\\\"Given a report is reviewed, when the outcome is saved, then it remains recorded as a report rather than being reclassified as a post or comment.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item has prior moderation actions, when I open the item, then I can see the recorded moderation history.\\\",\\\"Given a new moderation decision is saved, when the item history is viewed again, then the new decision is added to the history.\\\",\\\"Given a content item has no prior moderation actions, when I open the item, then the history section is empty or indicates no prior actions.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\\\",\\\"acceptance_criteria\\\":[\\\"Given a new item is flagged as harmful, when the moderation queue updates, then the item becomes visible in the queue.\\\",\\\"Given a flagged item is in the queue, when moderators refresh or revisit the queue, then the item remains accessible until it is reviewed.\\\",\\\"Given a harmful item is reviewed, when the queue is displayed again, then it is no longer shown as newly flagged.\\\"],\\\"nfrs\\\":[\\\"The workflow should support timely queue updates to help limit harmful content exposure.\\\"]},{\\\"user_story\\\":\\\"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\\\",\\\"acceptance_criteria\\\":[\\\"Given a policy has been updated, when a moderator reviews a content item afterward, then the current policy version is available for that review.\\\",\\\"Given the policy used for a review is different from the previous version, when the item is saved, then the review record reflects the policy version used.\\\",\\\"Given a content item was reviewed before a policy update, when I open its record later, then the previous review remains associated with the earlier policy version.\\\"],\\\"nfrs\\\":[]},{\\\"user_story\\\":\\\"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\\\",\\\"acceptance_criteria\\\":[\\\"Given a content item is escalated, when I open its moderation details, then I can see the escalation reason.\\\",\\\"Given a content item is not escalated, when I open its moderation details, then no escalation reason is shown.\\\",\\\"Given multiple escalated items are in the queue, when I inspect them individually, then each item shows its own escalation reason.\\\"],\\\"nfrs\\\":[]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an online community moderator, I want content to be flagged when it matches a configured risky moderation rule so that potentially harmful posts, comments, or reports enter review quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a post, comment, or report matches a configured risky moderation rule, when it is processed, then it is flagged for moderation review.\",\n        \"Given content does not match any configured risky moderation rule, when it is processed, then it is not flagged.\",\n        \"Given content is flagged, when the moderation queue is displayed, then the item appears in the queue with flagged status.\"\n      ],\n      \"nfrs\": [\n        \"The workflow should support high-volume content intake without blocking moderation queue visibility.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\n      \"acceptance_criteria\": [\n        \"Given multiple flagged items are in the moderation queue, when the queue is displayed, then items are ordered by assigned severity.\",\n        \"Given two flagged items have different severity levels, when the queue is sorted, then the higher severity item appears before the lower severity item.\",\n        \"Given a flagged item's severity changes, when the queue is refreshed, then its position reflects the updated severity.\"\n      ],\n      \"nfrs\": [\n        \"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\",\n      \"acceptance_criteria\": [\n        \"Given a content item contains ambiguous context relevant to policy interpretation, when it is reviewed, then it is escalated for additional review.\",\n        \"Given a content item is clearly covered by policy, when it is reviewed, then it is not escalated solely because it was flagged.\",\n        \"Given an item is escalated, when the queue is displayed, then the escalation status is visible to moderators.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a content item is flagged, when I open its moderation details, then I can see the policy reason associated with the flag.\",\n        \"Given a content item is not flagged, when I open its moderation details, then no moderation reason is shown for a flag that did not occur.\",\n        \"Given multiple items are flagged for different reasons, when I compare their details, then each item shows its own policy reason.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\",\n      \"acceptance_criteria\": [\n        \"Given a flagged item is open for review, when I save a moderation decision, then the item is marked as reviewed.\",\n        \"Given an item is marked as reviewed, when the moderation queue is displayed, then the item no longer appears as pending review.\",\n        \"Given a moderation decision is saved, when the item record is viewed later, then the saved decision is still shown.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\",\n      \"acceptance_criteria\": [\n        \"Given an incoming item is a report, when it is processed, then it is placed in the report triage flow.\",\n        \"Given an incoming item is a post or comment, when it is processed, then it is placed in the content moderation flow rather than the report triage flow.\",\n        \"Given a report is reviewed, when the outcome is saved, then it remains recorded as a report rather than being reclassified as a post or comment.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\",\n      \"acceptance_criteria\": [\n        \"Given a content item has prior moderation actions, when I open the item, then I can see the recorded moderation history.\",\n        \"Given a new moderation decision is saved, when the item history is viewed again, then the new decision is added to the history.\",\n        \"Given a content item has no prior moderation actions, when I open the item, then the history section is empty or indicates no prior actions.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\",\n      \"acceptance_criteria\": [\n        \"Given a new item is flagged as harmful, when the moderation queue updates, then the item becomes visible in the queue.\",\n        \"Given a flagged item is in the queue, when moderators refresh or revisit the queue, then the item remains accessible until it is reviewed.\",\n        \"Given multiple new flagged items arrive, when the queue is updated, then each item appears with its current moderation status.\",\n        \"Given a harmful item is reviewed, when the queue is displayed again, then it is no longer shown as newly flagged.\"\n      ],\n      \"nfrs\": [\n        \"The workflow should support timely queue updates to help limit harmful content exposure.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\",\n      \"acceptance_criteria\": [\n        \"Given a policy has been updated, when a moderator reviews a content item afterward, then the current policy version is available for that review.\",\n        \"Given the policy used for a review is different from the previous version, when the item is saved, then the review record reflects the policy version used.\",\n        \"Given a content item was reviewed before a policy update, when I open its record later, then the previous review remains associated with the earlier policy version.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\",\n      \"acceptance_criteria\": [\n        \"Given a content item is escalated, when I open its moderation details, then I can see the escalation reason.\",\n        \"Given a content item is not escalated, when I open its moderation details, then no escalation reason is shown.\",\n        \"Given multiple escalated items are in the queue, when I inspect them individually, then each item shows its own escalation reason.\"\n      ],\n      \"nfrs\": []\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\"candidate_A_story_1\", \"candidate_B_story_1\"],\n      \"why\": \"This version is the clearest and most atomic for rule-based flagging and queue visibility. Duplicate wording and the extra repeated acceptance criterion were consolidated.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\"candidate_A_story_2\", \"candidate_B_story_2\"],\n      \"why\": \"This is the strongest severity-prioritization story and the acceptance criteria are independently testable. The duplicated queue-ordering detail was removed.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"This story cleanly captures ambiguity-driven escalation without overlap with policy-reason or escalation-explanation stories. The acceptance criteria are concise and testable.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\"candidate_A_story_4\", \"candidate_B_story_4\"],\n      \"why\": \"This is the best standalone story for exposing the policy reason on flagged items. It overlaps less than the alternative escalation-explanation story.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\"candidate_A_story_5\", \"candidate_B_story_5\"],\n      \"why\": \"This is the clearest item-handled workflow story and is independently testable through review status changes. It avoids overlap with history and queue-prioritization stories.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\"candidate_A_story_6\", \"candidate_B_story_6\"],\n      \"why\": \"This separates report triage from content moderation in a way that is easy to verify and does not overlap with general moderation queue behavior. It is a distinct workflow slice.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\"candidate_A_story_7\", \"candidate_B_story_7\"],\n      \"why\": \"This is the strongest history/auditability story and is clearly testable for prior-action visibility and append behavior. The extra follow-up visibility criterion was omitted to keep it atomic.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\"candidate_A_story_8\", \"candidate_B_story_8\"],\n      \"why\": \"This story best satisfies the need to surface harmful content quickly and remains distinct from severity prioritization. The acceptance criteria focus on queue visibility and persistence until review.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\"candidate_A_story_9\", \"candidate_B_story_9\"],\n      \"why\": \"This is the strongest policy-versioning story and keeps policy evolution testable without overlapping with generic review history. The saved-version criterion is the key differentiator.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\"candidate_A_story_10\", \"candidate_B_story_10\"],\n      \"why\": \"This story cleanly covers escalation transparency and complements the ambiguity-trigger story without duplicating it. It provides independently testable reason visibility.\"\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an online community moderator, I want content to be flagged when it matches a configured risky moderation rule so that potentially harmful posts, comments, or reports enter review quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a post, comment, or report matches a configured risky moderation rule, when it is processed, then it is flagged for moderation review.\",\n        \"Given content does not match any configured risky moderation rule, when it is processed, then it is not flagged.\",\n        \"Given content is flagged, when the moderation queue is displayed, then the item appears in the queue with flagged status.\"\n      ],\n      \"nfrs\": [\n        \"The workflow should support high-volume content intake without blocking moderation queue visibility.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\n      \"acceptance_criteria\": [\n        \"Given multiple flagged items are in the moderation queue, when the queue is displayed, then items are ordered by assigned severity.\",\n        \"Given two flagged items have different severity levels, when the queue is sorted, then the higher severity item appears before the lower severity item.\",\n        \"Given a flagged item's severity changes, when the queue is refreshed, then its position reflects the updated severity.\"\n      ],\n      \"nfrs\": [\n        \"The queue ordering should remain responsive enough for moderators to act on urgent items quickly.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want contextual ambiguity to trigger escalation so that edge cases reach the right reviewers instead of being decided inconsistently.\",\n      \"acceptance_criteria\": [\n        \"Given a content item contains ambiguous context relevant to policy interpretation, when it is reviewed, then it is escalated for additional review.\",\n        \"Given a content item is clearly covered by policy, when it is reviewed, then it is not escalated solely because it was flagged.\",\n        \"Given an item is escalated, when the queue is displayed, then the escalation status is visible to moderators.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want each flagged item to show the policy reason for its status so that I can apply rules consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a content item is flagged, when I open its moderation details, then I can see the policy reason associated with the flag.\",\n        \"Given a content item is not flagged, when I open its moderation details, then no moderation reason is shown for a flag that did not occur.\",\n        \"Given multiple items are flagged for different reasons, when I compare their details, then each item shows its own policy reason.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want to mark a reviewed item with a moderation decision so that the queue reflects that the item has been handled.\",\n      \"acceptance_criteria\": [\n        \"Given a flagged item is open for review, when I save a moderation decision, then the item is marked as reviewed.\",\n        \"Given an item is marked as reviewed, when the moderation queue is displayed, then the item no longer appears as pending review.\",\n        \"Given a moderation decision is saved, when the item record is viewed later, then the saved decision is still shown.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want reports to be triaged separately from other content so that user-submitted concerns are handled in the appropriate review flow.\",\n      \"acceptance_criteria\": [\n        \"Given an incoming item is a report, when it is processed, then it is placed in the report triage flow.\",\n        \"Given an incoming item is a post or comment, when it is processed, then it is placed in the content moderation flow rather than the report triage flow.\",\n        \"Given a report is reviewed, when the outcome is saved, then it remains recorded as a report rather than being reclassified as a post or comment.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want content to retain its moderation history so that I can understand previous actions before making a new decision.\",\n      \"acceptance_criteria\": [\n        \"Given a content item has prior moderation actions, when I open the item, then I can see the recorded moderation history.\",\n        \"Given a new moderation decision is saved, when the item history is viewed again, then the new decision is added to the history.\",\n        \"Given a content item has no prior moderation actions, when I open the item, then the history section is empty or indicates no prior actions.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want the moderation queue to surface newly flagged harmful content quickly so that harmful exposure is reduced.\",\n      \"acceptance_criteria\": [\n        \"Given a new item is flagged as harmful, when the moderation queue updates, then the item becomes visible in the queue.\",\n        \"Given a flagged item is in the queue, when moderators refresh or revisit the queue, then the item remains accessible until it is reviewed.\",\n        \"Given multiple new flagged items arrive, when the queue is updated, then each item appears with its current moderation status.\",\n        \"Given a harmful item is reviewed, when the queue is displayed again, then it is no longer shown as newly flagged.\"\n      ],\n      \"nfrs\": [\n        \"The workflow should support timely queue updates to help limit harmful content exposure.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want policy updates to be reflected in moderation review so that decisions stay aligned with current rules.\",\n      \"acceptance_criteria\": [\n        \"Given a policy has been updated, when a moderator reviews a content item afterward, then the current policy version is available for that review.\",\n        \"Given the policy used for a review is different from the previous version, when the item is saved, then the review record reflects the policy version used.\",\n        \"Given a content item was reviewed before a policy update, when I open its record later, then the previous review remains associated with the earlier policy version.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want to see why an item was escalated so that I can handle edge cases with clear context.\",\n      \"acceptance_criteria\": [\n        \"Given a content item is escalated, when I open its moderation details, then I can see the escalation reason.\",\n        \"Given a content item is not escalated, when I open its moderation details, then no escalation reason is shown.\",\n        \"Given multiple escalated items are in the queue, when I inspect them individually, then each item shows its own escalation reason.\"\n      ],\n      \"nfrs\": []\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"1\",\n      \"chosen_from\": [\"candidate_A_story_1\", \"candidate_B_story_1\"],\n      \"why\": \"This version is the clearest and most atomic for rule-based flagging and queue visibility. Duplicate wording and the extra repeated acceptance criterion were consolidated.\"\n    },\n    {\n      \"story_id\": \"2\",\n      \"chosen_from\": [\"candidate_A_story_2\", \"candidate_B_story_2\"],\n      \"why\": \"This is the strongest severity-prioritization story and the acceptance criteria are independently testable. The duplicated queue-ordering detail was removed.\"\n    },\n    {\n      \"story_id\": \"3\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"This story cleanly captures ambiguity-driven escalation without overlap with policy-reason or escalation-explanation stories. The acceptance criteria are concise and testable.\"\n    },\n    {\n      \"story_id\": \"4\",\n      \"chosen_from\": [\"candidate_A_story_4\", \"candidate_B_story_4\"],\n      \"why\": \"This is the best standalone story for exposing the policy reason on flagged items. It overlaps less than the alternative escalation-explanation story.\"\n    },\n    {\n      \"story_id\": \"5\",\n      \"chosen_from\": [\"candidate_A_story_5\", \"candidate_B_story_5\"],\n      \"why\": \"This is the clearest item-handled workflow story and is independently testable through review status changes. It avoids overlap with history and queue-prioritization stories.\"\n    },\n    {\n      \"story_id\": \"6\",\n      \"chosen_from\": [\"candidate_A_story_6\", \"candidate_B_story_6\"],\n      \"why\": \"This separates report triage from content moderation in a way that is easy to verify and does not overlap with general moderation queue behavior. It is a distinct workflow slice.\"\n    },\n    {\n      \"story_id\": \"7\",\n      \"chosen_from\": [\"candidate_A_story_7\", \"candidate_B_story_7\"],\n      \"why\": \"This is the strongest history/auditability story and is clearly testable for prior-action visibility and append behavior. The extra follow-up visibility criterion was omitted to keep it atomic.\"\n    },\n    {\n      \"story_id\": \"8\",\n      \"chosen_from\": [\"candidate_A_story_8\", \"candidate_B_story_8\"],\n      \"why\": \"This story best satisfies the need to surface harmful content quickly and remains distinct from severity prioritization. The acceptance criteria focus on queue visibility and persistence until review.\"\n    },\n    {\n      \"story_id\": \"9\",\n      \"chosen_from\": [\"candidate_A_story_9\", \"candidate_B_story_9\"],\n      \"why\": \"This is the strongest policy-versioning story and keeps policy evolution testable without overlapping with generic review history. The saved-version criterion is the key differentiator.\"\n    },\n    {\n      \"story_id\": \"10\",\n      \"chosen_from\": [\"candidate_A_story_10\", \"candidate_B_story_10\"],\n      \"why\": \"This story cleanly covers escalation transparency and complements the ambiguity-trigger story without duplicating it. It provides independently testable reason visibility.\"\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an online community moderator, I want content to be flagged when it matches a configured risky moderation rule so that potentially harmful posts, comments, or reports enter review quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a post, comment, or report matches a configured risky moderation rule, when it is processed, then it is flagged for moderation review.\",\n        \"Given content does not match any configured risky moderation rule, when it is processed, then it is not flagged.\",\n        \"Given content is flagged, when the moderation queue is displayed, then the item appears in the queue with flagged status.\"\n      ],\n      \"nfrs\": [\n        \"The workflow should support high-volume content intake without blocking moderation queue visibility.\"\n      ]\n    },\n    {\n      \"user_story\": \"As an online community moderator, I want flagged items to be prioritized by severity so that the most harmful content is reviewed first.\",\n      ",
+      "usage": {
+        "prompt_tokens": 3805,
+        "completion_tokens": 2142,
+        "total_tokens": 5947
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 7212,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 7228,
+    "completion_tokens": 4902,
+    "total_tokens": 12130,
+    "latency_ms": 18145
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "The term 'configured risky moderation rule' lacks a clear reference to a specific data entity or matching logic, leading to condition ambiguity regarding when a flag actually occurs.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "There is quantitative and condition ambiguity regarding how 'severity' is measured and what thresholds trigger different priority levels.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 1,
+          "full_sentence": 5,
+          "estimable": 1
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 1,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 1,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "Severe condition ambiguity exists because 'contextual ambiguity' is a human cognitive state, not a defined system state. It is unclear if this is an automated system trigger or a manual moderator action.",
+        "overall": 1
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor referential ambiguity regarding whether an item can have multiple policy reasons if it violates multiple rules simultaneously.",
+        "overall": 4
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor referential ambiguity regarding what constitutes a valid 'moderation decision' (the specific enum values).",
+        "overall": 4
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "action"
+        ],
+        "rationale": "Scope and action ambiguity exist because 'triaged separately' does not define the system boundaries or the specific actions that differentiate the report flow from the standard flow.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor referential ambiguity regarding whether 'moderation actions' includes system-generated flags or only human decisions.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "temporal",
+          "quantitative"
+        ],
+        "rationale": "Severe temporal and quantitative ambiguity. 'Quickly' provides no measurable threshold for system performance or data propagation delays.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential",
+          "action"
+        ],
+        "rationale": "Referential ambiguity regarding what constitutes a 'policy update' and action ambiguity regarding how the system fetches or binds the 'current policy version' at the time of review.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Minor referential ambiguity regarding where the 'escalation reason' comes from (automated system vs manual input).",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 3.0,
+      "mean_conflict_free": 5.0,
+      "mean_unique": 4.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "The story clearly states the role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "The story focuses on a single capability: flagging content based on rules."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "The story contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "The feature provides clear value by accelerating the review of potentially harmful content."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of identifying risky content without dictating the technical matching mechanism."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The phrase 'configured risky moderation rule' is vague. It is unclear how rules are defined, matched, or managed."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "The story is grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be accurately estimated without defining the complexity and boundaries of the rule configuration and matching engine."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "The term 'configured risky moderation rule' lacks a clear reference to a specific data entity or matching logic, leading to condition ambiguity regarding when a flag actually occurs."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC represents a distinct logical condition (match, no match, queue visibility)."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing requires a concrete definition of what constitutes a 'configured risky moderation rule', which is currently missing."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The flagged status and queue visibility are clearly observable outcomes."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the basic flagging logic, but lacks criteria regarding rule evaluation failures or edge cases."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "The criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are all present and correctly formatted."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on the prioritization of flagged items."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous UI or technical details are included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Prioritizing severe content directly addresses the goal of reducing harmful exposure."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the desired outcome (prioritization) rather than the sorting algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The concept of 'severity' is undefined. It is unclear how severity is calculated, assigned, or ranked."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "The sentence is grammatically well-formed."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Estimation is impossible without knowing the logic, data sources, or algorithms used to determine 'severity'."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "There is quantitative and condition ambiguity regarding how 'severity' is measured and what thresholds trigger different priority levels."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 is essentially a restatement/explanation of the sorting behavior defined in AC1."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test sorting without a defined, measurable severity scale."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The order of items in the queue is easily observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to address what happens when items have identical severity scores (tie-breaking)."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC2 artificially fragments the sorting requirement established in AC1."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains all required elements of a user story."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single action: escalating ambiguous content."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Escalating edge cases aligns perfectly with the persona's need for clear handling of complex policies."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need (escalation) rather than how the system routes it."
+            },
+            "unambiguous": {
+              "score": 1,
+              "issue": "The phrase 'contextual ambiguity' is highly subjective and undefined. It is entirely unclear how a system detects this automatically or if it is a manual trigger."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 1,
+              "issue": "Cannot be estimated because the core trigger ('contextual ambiguity') lacks any technical or logical definition."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 1,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "Severe condition ambiguity exists because 'contextual ambiguity' is a human cognitive state, not a defined system state. It is unclear if this is an automated system trigger or a manual moderator action."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "The criteria represent distinct scenarios (ambiguous vs clear)."
+            },
+            "ac_testability": {
+              "score": 1,
+              "issue": "A tester cannot objectively determine if a system correctly identified 'ambiguous context' without strict, measurable parameters."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The escalation status is observable, but the trigger condition is not."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Does not define who it is escalated to, or how the system determines ambiguity."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially split."
+            }
+          },
+          "overall_story_score": 1
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on displaying the policy reason for a flag."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary design or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Showing the reason for a flag directly aids the moderator in making consistent decisions."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the information needed rather than how it is stored."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Generally clear, though it assumes a 1:1 mapping between a flag and a single policy reason, which might be an oversimplification."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Easily estimable assuming the policy reason is already captured during the flagging process (Story 1)."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor referential ambiguity regarding whether an item can have multiple policy reasons if it violates multiple rules simultaneously."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 are independent, but AC3 is just a pluralized version of AC1."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by checking the UI for the presence of the reason string."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The policy reason is clearly visible in the details view."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Does not address how to display multiple reasons if a post violates multiple policies."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC3 ('Given multiple items...') is filler and artificially fragments the basic requirement that reasons are item-specific."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single action: saving a moderation decision."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Essential for workflow management and clearing the queue."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user action and outcome, not the database update."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though the specific types of 'moderation decisions' (e.g., approve, delete, ban) are not enumerated."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Straightforward state change, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor referential ambiguity regarding what constitutes a valid 'moderation decision' (the specific enum values)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC tests a different aspect of the state change (marking, queue removal, persistence)."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "State changes and queue visibility are highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Outcomes are clearly visible in the UI."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Does not specify if a decision can be undone or edited."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct, necessary checks for the feature."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on routing reports differently from other content."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Separating user reports from auto-flagged content is a standard and valuable moderation practice."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the workflow separation rather than the underlying architecture."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The phrase 'triaged separately' and 'appropriate review flow' lack defined routing logic and domain boundaries. It is unclear if this means a separate UI, a different queue, or different permissions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining what a 'separate triage flow' entails technically and experientially."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "action"
+            ],
+            "ambiguity_explanation": "Scope and action ambiguity exist because 'triaged separately' does not define the system boundaries or the specific actions that differentiate the report flow from the standard flow."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct routing scenarios."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing is difficult without a concrete definition of what the 'report triage flow' actually is."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Assuming the flows are distinct in the UI, it is observable, but the ACs lack specificity."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not address what happens if a piece of content is both auto-flagged and user-reported."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing and appending to moderation history."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Viewing history is crucial for context-sensitive decision making."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for context, not the database schema."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though 'moderation actions' could be slightly more specific (e.g., does it include automated actions or just manual ones?)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Easily estimable as an audit log or history table feature."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor referential ambiguity regarding whether 'moderation actions' includes system-generated flags or only human decisions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Covers distinct states: existing history, appending new history, and empty state."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Highly testable by checking the UI against database records."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "History is clearly visible in the UI."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the necessary lifecycle of the history feature."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are well-structured and not fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on surfacing new items in the queue."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Fast surfacing of harmful content is critical for the platform's success metrics."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the outcome (surfacing quickly) rather than the push/pull mechanism."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'quickly' is highly ambiguous. There are no performance thresholds or SLAs defined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing if 'quickly' means real-time WebSockets, a 5-minute polling interval, or something else."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "temporal",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "Severe temporal and quantitative ambiguity. 'Quickly' provides no measurable threshold for system performance or data propagation delays."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1, AC2, and AC4 are independent. AC3 is filler."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test 'quickly' without a defined maximum latency threshold (e.g., < 2 seconds)."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visibility is observable, but the speed of that visibility is not defined."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks any measurable performance criteria."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC3 ('Given multiple new flagged items...') is filler and artificially fragments the requirement."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on linking policy versions to moderation reviews."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Versioning policies ensures historical accuracy and consistency, addressing a key constraint."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business need for versioning rather than database foreign keys."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "It is somewhat unclear how 'policy updates' are managed and propagated to the moderation interface."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation depends heavily on how the external policy management system integrates with the moderation tool."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential",
+              "action"
+            ],
+            "ambiguity_explanation": "Referential ambiguity regarding what constitutes a 'policy update' and action ambiguity regarding how the system fetches or binds the 'current policy version' at the time of review."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct temporal states (current review, saving, historical viewing)."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, provided there is a mechanism to simulate policy version changes."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Policy versions attached to records are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the core versioning logic, but doesn't address what happens to items already in the queue when a policy changes."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are well-structured and distinct."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on displaying the escalation reason."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Providing context for escalations directly helps moderators handle edge cases."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the information needed by the user."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though it relies on Story 3 which is highly ambiguous regarding how escalations happen."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Easily estimable as a UI display task, assuming the escalation reason data exists."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Minor referential ambiguity regarding where the 'escalation reason' comes from (automated system vs manual input)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 are independent. AC3 is filler."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by checking the UI."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The reason is clearly visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequate for the display requirement."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC3 ('Given multiple escalated items...') is filler and artificially fragments the requirement."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 5,
+          "issue": "There are no explicit contradictions between the stories in the set."
+        },
+        "unique": {
+          "score": 4,
+          "issue": "Story 4 and Story 10 are structurally identical but apply to different data fields (flag reason vs escalation reason). Story 8 overlaps slightly with Story 1 regarding queue visibility."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the 'As a... I want... so that...' template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist. Stories 2, 4, 5, and 8 depend entirely on the flagging mechanism introduced in Story 1. Story 10 depends on the escalation mechanism in Story 3."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist. The set does not define how moderation rules are created/managed, how severity is calculated, or how users are notified of decisions."
+        },
+        "set_overall_score": 3
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

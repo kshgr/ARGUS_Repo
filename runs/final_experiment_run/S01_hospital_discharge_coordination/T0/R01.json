@@ -1,0 +1,1302 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S01_hospital_discharge_coordination",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:20:55.773921+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S01_hospital_discharge_coordination",
+    "problem": {
+      "title": "Hospital Discharge Coordination Platform",
+      "problem_statement": "A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.",
+      "constraints": [
+        "insurance approval may be required before release",
+        "some patients need medication reconciliation and transport booking",
+        "documentation must be preserved for audits",
+        "bed-pressure can conflict with readiness checks"
+      ],
+      "stakeholder_notes": [
+        "discharge coordinators",
+        "attending physicians",
+        "nurses",
+        "insurance case managers",
+        "pharmacy staff",
+        "home-care agencies",
+        "patients and families"
+      ],
+      "extra": {
+        "industry": "Healthcare",
+        "difficulty": "high",
+        "problem_type": [
+          "workflow automation",
+          "compliance",
+          "multi-stakeholder coordination"
+        ],
+        "system_context": "A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers.",
+        "success_metrics": [
+          "reduce discharge delay",
+          "increase documentation completeness",
+          "reduce readmission risk",
+          "reduce manual coordination effort"
+        ],
+        "ambiguity_triggers": [
+          "what qualifies as discharge ready",
+          "who can mark approval complete",
+          "how urgent cases should be prioritized when documentation is incomplete"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P01",
+      "name": "Elena Petrova",
+      "description": "Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.",
+      "goals": [
+        "ensure timely discharge",
+        "maintain patient safety",
+        "meet compliance obligations",
+        "reduce avoidable bed occupancy"
+      ],
+      "constraints": [
+        "limited staff time",
+        "frequent last-minute clinical changes",
+        "high administrative load",
+        "strong audit expectations"
+      ],
+      "domain_context": {
+        "role": "Senior Discharge Coordinator",
+        "decision_style": "process-driven and escalation-oriented",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers structured workflows",
+          "trus ts documented approvals over verbal confirmation"
+        ],
+        "pain_points": [
+          "chasing approvals across teams",
+          "unclear ownership",
+          "poor visibility into bottlenecks"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a senior discharge coordinator, I want to mark a patient as discharge ready only after required readiness checks are completed so that discharge decisions stay safe and consistent.",
+      "acceptance_criteria": [
+        "Given a patient record with required readiness checks incomplete, When I attempt to mark the patient as discharge ready, Then the system prevents the status change.",
+        "Given a patient record with all required readiness checks completed, When I mark the patient as discharge ready, Then the system saves the discharge ready status.",
+        "Given a patient record is marked discharge ready, When I view the patient record, Then the discharge ready status is visible.",
+        "Given a discharge ready status change is saved, When I open the audit trail for the patient, Then the status change is recorded with the timestamp and user who made the change."
+      ],
+      "nfrs": [
+        "The discharge ready status change must be recorded for audit purposes."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior discharge coordinator, I want to track required discharge approvals so that I can see whether a patient is cleared for release.",
+      "acceptance_criteria": [
+        "Given a patient requires discharge approval, When the approval has not been completed, Then the patient record shows approval as pending.",
+        "Given an authorized approver completes the approval, When the approval is saved, Then the patient record shows approval as complete.",
+        "Given approval is complete, When I view the patient record, Then the approver identity and approval time are visible.",
+        "Given approval is updated, When I open the audit trail, Then the approval event is recorded."
+      ],
+      "nfrs": [
+        "Approval actions must be preserved for audit."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior discharge coordinator, I want to see whether insurance approval is required for a patient so that I can coordinate release timing correctly.",
+      "acceptance_criteria": [
+        "Given a patient discharge requires insurance approval, When I view the discharge record, Then the record shows insurance approval as required.",
+        "Given a patient discharge does not require insurance approval, When I view the discharge record, Then the record shows insurance approval as not required.",
+        "Given insurance approval is required, When the approval is still pending, Then the patient is not shown as fully cleared for release.",
+        "Given insurance approval is completed, When I view the discharge record, Then the approval completion is visible."
+      ],
+      "nfrs": [
+        "Insurance approval status must be visible in the discharge record."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior discharge coordinator, I want to identify patients who need medication reconciliation so that I can coordinate pharmacy work before discharge.",
+      "acceptance_criteria": [
+        "Given a patient requires medication reconciliation, When I view the discharge record, Then the medication reconciliation requirement is shown.",
+        "Given medication reconciliation is incomplete, When I view the patient discharge status, Then the patient is not shown as ready for discharge completion.",
+        "Given pharmacy completes medication reconciliation, When the update is saved, Then the patient record shows medication reconciliation as complete.",
+        "Given medication reconciliation is completed, When I open the audit trail, Then the completion event is recorded."
+      ],
+      "nfrs": [
+        "Medication reconciliation completion must be retained for audit."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior discharge coordinator, I want to book transport for patients who need it so that discharge can proceed without avoidable delays.",
+      "acceptance_criteria": [
+        "Given a patient requires transport booking, When I open the discharge record, Then transport booking is shown as required.",
+        "Given transport has not been booked, When I view the discharge workflow, Then the transport task is shown as incomplete.",
+        "Given transport booking is completed, When the booking is saved, Then the discharge record shows the transport task as complete.",
+        "Given transport booking is updated, When I open the audit trail, Then the booking event is recorded."
+      ],
+      "nfrs": [
+        "Transport booking actions must be recorded for audit."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior discharge coordinator, I want to see all outstanding discharge tasks in one place so that I can identify bottlenecks quickly.",
+      "acceptance_criteria": [
+        "Given a patient has outstanding discharge tasks, When I open the discharge workflow, Then the incomplete tasks are listed together.",
+        "Given a discharge task is completed, When I refresh the discharge workflow, Then the task is removed from the incomplete list.",
+        "Given multiple discharge tasks are incomplete, When I view the patient record, Then each incomplete task is shown with its current status.",
+        "Given a task status changes, When I open the audit trail, Then the task status change is recorded."
+      ],
+      "nfrs": [
+        "Task status changes must be auditable."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior discharge coordinator, I want to see the current owner of each discharge task so that I can avoid unclear ownership.",
+      "acceptance_criteria": [
+        "Given a discharge task has an assigned owner, When I view the patient discharge workflow, Then the owner is displayed for that task.",
+        "Given a discharge task is unassigned, When I view the patient discharge workflow, Then the task is shown as unassigned.",
+        "Given ownership of a discharge task changes, When the change is saved, Then the new owner is displayed in the workflow.",
+        "Given task ownership changes, When I open the audit trail, Then the ownership change is recorded."
+      ],
+      "nfrs": [
+        "Task ownership changes must be preserved for audit."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior discharge coordinator, I want to record and view discharge documentation so that audit expectations are met.",
+      "acceptance_criteria": [
+        "Given discharge documentation has been uploaded or entered, When I open the patient record, Then the documentation is visible.",
+        "Given discharge documentation is missing, When I view the patient discharge record, Then the missing documentation is identifiable.",
+        "Given documentation is added or updated, When the change is saved, Then the new version is associated with the patient record.",
+        "Given discharge documentation is added or updated, When I open the audit trail, Then the change is recorded."
+      ],
+      "nfrs": [
+        "Documentation must be preserved for audits."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior discharge coordinator, I want to flag a discharge delay with a reason so that I can communicate the blocker clearly.",
+      "acceptance_criteria": [
+        "Given a discharge cannot proceed, When I create a delay flag, Then I can enter a reason for the delay.",
+        "Given a delay flag is saved, When I view the patient discharge workflow, Then the patient is shown as delayed.",
+        "Given a delay flag exists, When the blocker is resolved, Then I can remove the delay flag.",
+        "Given a delay flag is created or removed, When I open the audit trail, Then the change is recorded."
+      ],
+      "nfrs": [
+        "Delay status changes must be retained for audit."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior discharge coordinator, I want to view discharge readiness blockers across patients so that I can prioritize escalation in a busy hospital.",
+      "acceptance_criteria": [
+        "Given multiple patients have discharge blockers, When I open the discharge coordination view, Then the blockers are listed by patient.",
+        "Given a patient has more than one blocker, When I view that patient in the coordination view, Then all blockers are shown.",
+        "Given a blocker is resolved, When I refresh the coordination view, Then the resolved blocker no longer appears.",
+        "Given a blocker status changes, When I open the audit trail, Then the blocker change is recorded."
+      ],
+      "nfrs": [
+        "The coordination view must support audit review of blocker changes."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S01_hospital_discharge_coordination",
+        "problem": {
+          "title": "Hospital Discharge Coordination Platform",
+          "problem_statement": "A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.",
+          "constraints": [
+            "insurance approval may be required before release",
+            "some patients need medication reconciliation and transport booking",
+            "documentation must be preserved for audits",
+            "bed-pressure can conflict with readiness checks"
+          ],
+          "stakeholder_notes": [
+            "discharge coordinators",
+            "attending physicians",
+            "nurses",
+            "insurance case managers",
+            "pharmacy staff",
+            "home-care agencies",
+            "patients and families"
+          ],
+          "success_metrics": [
+            "reduce discharge delay",
+            "increase documentation completeness",
+            "reduce readmission risk",
+            "reduce manual coordination effort"
+          ],
+          "ambiguity_triggers": [
+            "what qualifies as discharge ready",
+            "who can mark approval complete",
+            "how urgent cases should be prioritized when documentation is incomplete"
+          ],
+          "industry": "Healthcare",
+          "difficulty": "high",
+          "problem_type": [
+            "workflow automation",
+            "compliance",
+            "multi-stakeholder coordination"
+          ],
+          "system_context": "A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers."
+        },
+        "persona": {
+          "name": "Elena Petrova",
+          "description": "Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.",
+          "role": "Senior Discharge Coordinator",
+          "goals": [
+            "ensure timely discharge",
+            "maintain patient safety",
+            "meet compliance obligations",
+            "reduce avoidable bed occupancy"
+          ],
+          "constraints": [
+            "limited staff time",
+            "frequent last-minute clinical changes",
+            "high administrative load",
+            "strong audit expectations"
+          ],
+          "pain_points": [
+            "chasing approvals across teams",
+            "unclear ownership",
+            "poor visibility into bottlenecks"
+          ],
+          "decision_style": "process-driven and escalation-oriented",
+          "biases": [
+            "prefers structured workflows",
+            "trus ts documented approvals over verbal confirmation"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S01_hospital_discharge_coordination\",\n  \"problem\": {\n    \"title\": \"Hospital Discharge Coordination Platform\",\n    \"problem_statement\": \"A large urban hospital wants a platform that helps staff manage discharge readiness, approvals, downstream tasks, and delays without compromising safety or regulatory compliance.\",\n    \"constraints\": [\n      \"insurance approval may be required before release\",\n      \"some patients need medication reconciliation and transport booking\",\n      \"documentation must be preserved for audits\",\n      \"bed-pressure can conflict with readiness checks\"\n    ],\n    \"stakeholder_notes\": [\n      \"discharge coordinators\",\n      \"attending physicians\",\n      \"nurses\",\n      \"insurance case managers\",\n      \"pharmacy staff\",\n      \"home-care agencies\",\n      \"patients and families\"\n    ],\n    \"success_metrics\": [\n      \"reduce discharge delay\",\n      \"increase documentation completeness\",\n      \"reduce readmission risk\",\n      \"reduce manual coordination effort\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what qualifies as discharge ready\",\n      \"who can mark approval complete\",\n      \"how urgent cases should be prioritized when documentation is incomplete\"\n    ],\n    \"industry\": \"Healthcare\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"workflow automation\",\n      \"compliance\",\n      \"multi-stakeholder coordination\"\n    ],\n    \"system_context\": \"A tertiary hospital handles hundreds of patient discharges daily across clinicians, insurance teams, pharmacy staff, transport services, and home-care providers.\"\n  },\n  \"persona\": {\n    \"name\": \"Elena Petrova\",\n    \"description\": \"Senior discharge coordinator responsible for moving patients safely through discharge workflows in a busy tertiary hospital.\",\n    \"role\": \"Senior Discharge Coordinator\",\n    \"goals\": [\n      \"ensure timely discharge\",\n      \"maintain patient safety\",\n      \"meet compliance obligations\",\n      \"reduce avoidable bed occupancy\"\n    ],\n    \"constraints\": [\n      \"limited staff time\",\n      \"frequent last-minute clinical changes\",\n      \"high administrative load\",\n      \"strong audit expectations\"\n    ],\n    \"pain_points\": [\n      \"chasing approvals across teams\",\n      \"unclear ownership\",\n      \"poor visibility into bottlenecks\"\n    ],\n    \"decision_style\": \"process-driven and escalation-oriented\",\n    \"biases\": [\n      \"prefers structured workflows\",\n      \"trus ts documented approvals over verbal confirmation\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to mark a patient as discharge ready only after required readiness checks are completed so that discharge decisions stay safe and consistent.\",\n      \"acceptance_criteria\": [\n        \"Given a patient record with required readiness checks incomplete, When I attempt to mark the patient as discharge ready, Then the system prevents the status change.\",\n        \"Given a patient record with all required readiness checks completed, When I mark the patient as discharge ready, Then the system saves the discharge ready status.\",\n        \"Given a patient record is marked discharge ready, When I view the patient record, Then the discharge ready status is visible.\",\n        \"Given a discharge ready status change is saved, When I open the audit trail for the patient, Then the status change is recorded with the timestamp and user who made the change.\"\n      ],\n      \"nfrs\": [\n        \"The discharge ready status change must be recorded for audit purposes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to track required discharge approvals so that I can see whether a patient is cleared for release.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires discharge approval, When the approval has not been completed, Then the patient record shows approval as pending.\",\n        \"Given an authorized approver completes the approval, When the approval is saved, Then the patient record shows approval as complete.\",\n        \"Given approval is complete, When I view the patient record, Then the approver identity and approval time are visible.\",\n        \"Given approval is updated, When I open the audit trail, Then the approval event is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Approval actions must be preserved for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to see whether insurance approval is required for a patient so that I can coordinate release timing correctly.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge requires insurance approval, When I view the discharge record, Then the record shows insurance approval as required.\",\n        \"Given a patient discharge does not require insurance approval, When I view the discharge record, Then the record shows insurance approval as not required.\",\n        \"Given insurance approval is required, When the approval is still pending, Then the patient is not shown as fully cleared for release.\",\n        \"Given insurance approval is completed, When I view the discharge record, Then the approval completion is visible.\"\n      ],\n      \"nfrs\": [\n        \"Insurance approval status must be visible in the discharge record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to identify patients who need medication reconciliation so that I can coordinate pharmacy work before discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires medication reconciliation, When I view the discharge record, Then the medication reconciliation requirement is shown.\",\n        \"Given medication reconciliation is incomplete, When I view the patient discharge status, Then the patient is not shown as ready for discharge completion.\",\n        \"Given pharmacy completes medication reconciliation, When the update is saved, Then the patient record shows medication reconciliation as complete.\",\n        \"Given medication reconciliation is completed, When I open the audit trail, Then the completion event is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Medication reconciliation completion must be retained for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to book transport for patients who need it so that discharge can proceed without avoidable delays.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires transport booking, When I open the discharge record, Then transport booking is shown as required.\",\n        \"Given transport has not been booked, When I view the discharge workflow, Then the transport task is shown as incomplete.\",\n        \"Given transport booking is completed, When the booking is saved, Then the discharge record shows the transport task as complete.\",\n        \"Given transport booking is updated, When I open the audit trail, Then the booking event is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Transport booking actions must be recorded for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to see all outstanding discharge tasks in one place so that I can identify bottlenecks quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge tasks, When I open the discharge workflow, Then the incomplete tasks are listed together.\",\n        \"Given a discharge task is completed, When I refresh the discharge workflow, Then the task is removed from the incomplete list.\",\n        \"Given multiple discharge tasks are incomplete, When I view the patient record, Then each incomplete task is shown with its current status.\",\n        \"Given a task status changes, When I open the audit trail, Then the task status change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Task status changes must be auditable.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to see the current owner of each discharge task so that I can avoid unclear ownership.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge task has an assigned owner, When I view the patient discharge workflow, Then the owner is displayed for that task.\",\n        \"Given a discharge task is unassigned, When I view the patient discharge workflow, Then the task is shown as unassigned.\",\n        \"Given ownership of a discharge task changes, When the change is saved, Then the new owner is displayed in the workflow.\",\n        \"Given task ownership changes, When I open the audit trail, Then the ownership change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Task ownership changes must be preserved for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to record and view discharge documentation so that audit expectations are met.\",\n      \"acceptance_criteria\": [\n        \"Given discharge documentation has been uploaded or entered, When I open the patient record, Then the documentation is visible.\",\n        \"Given discharge documentation is missing, When I view the patient discharge record, Then the missing documentation is identifiable.\",\n        \"Given documentation is added or updated, When the change is saved, Then the new version is associated with the patient record.\",\n        \"Given discharge documentation is added or updated, When I open the audit trail, Then the change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Documentation must be preserved for audits.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to flag a discharge delay with a reason so that I can communicate the blocker clearly.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge cannot proceed, When I create a delay flag, Then I can enter a reason for the delay.\",\n        \"Given a delay flag is saved, When I view the patient discharge workflow, Then the patient is shown as delayed.\",\n        \"Given a delay flag exists, When the blocker is resolved, Then I can remove the delay flag.\",\n        \"Given a delay flag is created or removed, When I open the audit trail, Then the change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Delay status changes must be retained for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to view discharge readiness blockers across patients so that I can prioritize escalation in a busy hospital.\",\n      \"acceptance_criteria\": [\n        \"Given multiple patients have discharge blockers, When I open the discharge coordination view, Then the blockers are listed by patient.\",\n        \"Given a patient has more than one blocker, When I view that patient in the coordination view, Then all blockers are shown.\",\n        \"Given a blocker is resolved, When I refresh the coordination view, Then the resolved blocker no longer appears.\",\n        \"Given a blocker status changes, When I open the audit trail, Then the blocker change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"The coordination view must support audit review of blocker changes.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to mark a patient as discharge ready only after required readiness checks are completed so that discharge decisions stay safe and consistent.\",\n      \"acceptance_criteria\": [\n        \"Given a patient record with required readiness checks incomplete, When I attempt to mark the patient as discharge ready, Then the system prevents the status change.\",\n        \"Given a patient record with all required readiness checks completed, When I mark the patient as discharge ready, Then the system saves the discharge ready status.\",\n        \"Given a patient record is marked discharge ready, When I view the patient record, Then the discharge ready status is visible.\",\n        \"Given a discharge ready status change is saved, When I open the audit trail for the patient, Then the status change is recorded with the timestamp and user who made the change.\"\n      ],\n      \"nfrs\": [\n        \"The discharge ready status change must be recorded for audit purposes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to track required discharge approvals so that I can see whether a patient is cleared for release.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires discharge approval, When the approval has not been completed, Then the patient record shows approval as pending.\",\n        \"Given an authorized approver completes the approval, When the approval is saved, Then the patient record shows approval as complete.\",\n        \"Given approval is complete, When I view the patient record, Then the approver identity and approval time are visible.\",\n        \"Given approval is updated, When I open the audit trail, Then the approval event is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Approval actions must be preserved for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to see whether insurance approval is required for a patient so that I can coordinate release timing correctly.\",\n      \"acceptance_criteria\": [\n        \"Given a patient discharge requires insurance approval, When I view the discharge record, Then the record shows insurance approval as required.\",\n        \"Given a patient discharge does not require insurance approval, When I view the discharge record, Then the record shows insurance approval as not required.\",\n        \"Given insurance approval is required, When the approval is still pending, Then the patient is not shown as fully cleared for release.\",\n        \"Given insurance approval is completed, When I view the discharge record, Then the approval completion is visible.\"\n      ],\n      \"nfrs\": [\n        \"Insurance approval status must be visible in the discharge record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to identify patients who need medication reconciliation so that I can coordinate pharmacy work before discharge.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires medication reconciliation, When I view the discharge record, Then the medication reconciliation requirement is shown.\",\n        \"Given medication reconciliation is incomplete, When I view the patient discharge status, Then the patient is not shown as ready for discharge completion.\",\n        \"Given pharmacy completes medication reconciliation, When the update is saved, Then the patient record shows medication reconciliation as complete.\",\n        \"Given medication reconciliation is completed, When I open the audit trail, Then the completion event is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Medication reconciliation completion must be retained for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to book transport for patients who need it so that discharge can proceed without avoidable delays.\",\n      \"acceptance_criteria\": [\n        \"Given a patient requires transport booking, When I open the discharge record, Then transport booking is shown as required.\",\n        \"Given transport has not been booked, When I view the discharge workflow, Then the transport task is shown as incomplete.\",\n        \"Given transport booking is completed, When the booking is saved, Then the discharge record shows the transport task as complete.\",\n        \"Given transport booking is updated, When I open the audit trail, Then the booking event is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Transport booking actions must be recorded for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to see all outstanding discharge tasks in one place so that I can identify bottlenecks quickly.\",\n      \"acceptance_criteria\": [\n        \"Given a patient has outstanding discharge tasks, When I open the discharge workflow, Then the incomplete tasks are listed together.\",\n        \"Given a discharge task is completed, When I refresh the discharge workflow, Then the task is removed from the incomplete list.\",\n        \"Given multiple discharge tasks are incomplete, When I view the patient record, Then each incomplete task is shown with its current status.\",\n        \"Given a task status changes, When I open the audit trail, Then the task status change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Task status changes must be auditable.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to see the current owner of each discharge task so that I can avoid unclear ownership.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge task has an assigned owner, When I view the patient discharge workflow, Then the owner is displayed for that task.\",\n        \"Given a discharge task is unassigned, When I view the patient discharge workflow, Then the task is shown as unassigned.\",\n        \"Given ownership of a discharge task changes, When the change is saved, Then the new owner is displayed in the workflow.\",\n        \"Given task ownership changes, When I open the audit trail, Then the ownership change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Task ownership changes must be preserved for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to record and view discharge documentation so that audit expectations are met.\",\n      \"acceptance_criteria\": [\n        \"Given discharge documentation has been uploaded or entered, When I open the patient record, Then the documentation is visible.\",\n        \"Given discharge documentation is missing, When I view the patient discharge record, Then the missing documentation is identifiable.\",\n        \"Given documentation is added or updated, When the change is saved, Then the new version is associated with the patient record.\",\n        \"Given discharge documentation is added or updated, When I open the audit trail, Then the change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Documentation must be preserved for audits.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to flag a discharge delay with a reason so that I can communicate the blocker clearly.\",\n      \"acceptance_criteria\": [\n        \"Given a discharge cannot proceed, When I create a delay flag, Then I can enter a reason for the delay.\",\n        \"Given a delay flag is saved, When I view the patient discharge workflow, Then the patient is shown as delayed.\",\n        \"Given a delay flag exists, When the blocker is resolved, Then I can remove the delay flag.\",\n        \"Given a delay flag is created or removed, When I open the audit trail, Then the change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"Delay status changes must be retained for audit.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to view discharge readiness blockers across patients so that I can prioritize escalation in a busy hospital.\",\n      \"acceptance_criteria\": [\n        \"Given multiple patients have discharge blockers, When I open the discharge coordination view, Then the blockers are listed by patient.\",\n        \"Given a patient has more than one blocker, When I view that patient in the coordination view, Then all blockers are shown.\",\n        \"Given a blocker is resolved, When I refresh the coordination view, Then the resolved blocker no longer appears.\",\n        \"Given a blocker status changes, When I open the audit trail, Then the blocker change is recorded.\"\n      ],\n      \"nfrs\": [\n        \"The coordination view must support audit review of blocker changes.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a senior discharge coordinator, I want to mark a patient as discharge ready only after required readiness checks are completed so that discharge decisions stay safe and consistent.\",\n      \"acceptance_criteria\": [\n        \"Given a patient record with required readiness checks incomplete, When I attempt to mark the patient as discharge ready, Then the system prevents the status change.\",\n        \"Given a patient record with all required readiness checks completed, When I mark the patient as discharge ready, Then the system saves the discharge ready status.\",\n        \"Given a patient record is marked discharge ready, When I view the patient record, Then the discharge ready status is visible.\",\n        \"Given a discharge ready status change is saved, When I open the audit trail for the patient, Then the status change is recorded with the timestamp and user who made the change.\"\n      ],\n      \"nfrs\": [\n        \"The discharge ready status chan",
+      "usage": {
+        "prompt_tokens": 940,
+        "completion_tokens": 1690,
+        "total_tokens": 2630
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 7252,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 940,
+    "completion_tokens": 1690,
+    "total_tokens": 2630,
+    "latency_ms": 7252
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "The term 'required readiness checks' lacks definition, making it unclear what specific conditions must be met before the status can change.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "It is unclear what the 'required discharge approvals' are and who qualifies as an 'authorized approver' within the system.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "The condition triggering 'insurance approval is required' is not specified, leaving the system's evaluation logic ambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "The criteria for a patient requiring medication reconciliation are undefined, leaving the trigger logic ambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "scope"
+        ],
+        "rationale": "The action 'book transport' is highly ambiguous; it could mean a complex external integration with a transport vendor or a simple manual status update.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The definition of what constitutes a 'discharge task' across different departments is not strictly defined.",
+        "overall": 3
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "It is slightly unclear how a task gets an assigned owner in the first place, though viewing it is straightforward.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "referential"
+        ],
+        "rationale": "The term 'discharge documentation' is too broad; it does not specify what documents are required, supported, or how they are structured.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "It is slightly unclear if the 'reason' is selected from a predefined list or entered as free text.",
+        "overall": 4
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The term 'blockers' is not clearly distinguished from 'delay flags' (Story 9) or 'incomplete tasks' (Story 6).",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 2.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single action: marking a patient as discharge ready."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details and unnecessary narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for patient safety and process consistency."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than system design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Referential ambiguity: 'required readiness checks' are undefined data entities."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining the specific readiness checks and routing logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "The term 'required readiness checks' lacks definition, making it unclear what specific conditions must be met before the status can change."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC tests a distinct state or outcome."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test without knowing what constitutes a 'required readiness check'."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "System prevention, status visibility, and audit trails are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the story's intent well, assuming the checks are eventually defined."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on tracking approvals."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear value in tracking clearance for release."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user problem."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Referential ambiguity: 'required discharge approvals' and 'authorized approver' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Scope is undefined without knowing the types of approvals and authorization logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "It is unclear what the 'required discharge approvals' are and who qualifies as an 'authorized approver' within the system."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct testable conditions for pending and complete states."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test without defined approval types and authorized roles."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status changes and audit trails are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the tracking aspect of the story."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing the insurance approval requirement."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value for coordinating release timing."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Condition ambiguity: It is unclear how the system determines if insurance approval is required."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires clarification on the business logic for triggering insurance requirements."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "The condition triggering 'insurance approval is required' is not specified, leaving the system's evaluation logic ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions for required, not required, and pending states."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing depends on undefined logic for requiring insurance."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "UI indicators are observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers all states of the insurance requirement."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs are well-structured."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on identifying medication reconciliation needs."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear value for pharmacy coordination."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the workflow problem."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Condition ambiguity: How does the system know a patient needs medication reconciliation?"
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation depends on the complexity of identifying the requirement."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "The criteria for a patient requiring medication reconciliation are undefined, leaving the trigger logic ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct testable states."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Requires defined logic for the reconciliation requirement to be testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status visibility is clear."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the identification and completion states."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on transport booking."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a clear delay risk."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Action/Scope ambiguity: 'book transport' implies external integration, but ACs imply a manual task toggle."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing if this requires API integration with transport services or just a UI checkbox."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "scope"
+            ],
+            "ambiguity_explanation": "The action 'book transport' is highly ambiguous; it could mean a complex external integration with a transport vendor or a simple manual status update."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable as a manual toggle, but conflicts with the story text."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Task status is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "The story requires 'booking transport' (an action/integration), but the ACs only cover tracking a manual task status, leaving the core behavior uncovered."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs are not fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing outstanding tasks."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "High value for identifying bottlenecks."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of visibility."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Referential ambiguity: 'outstanding discharge tasks' is a broad term that needs specific entity definition."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Depends on how tasks are aggregated from different modules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The definition of what constitutes a 'discharge task' across different departments is not strictly defined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Minor overlap between listing tasks and showing their status."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once tasks are defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "List visibility is observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the aggregation of tasks."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "ACs are distinct."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing task ownership."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses unclear ownership pain point."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding how ownership is assigned, but the viewing aspect is clear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Straightforward to estimate assuming a standard assignment model."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "It is slightly unclear how a task gets an assigned owner in the first place, though viewing it is straightforward."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct states for assigned, unassigned, and changed."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Owner display is observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the viewing of ownership well."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No fragmentation."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Contains multiple verbs ('record and view') indicating separate workflows for data entry and retrieval."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Meets audit expectations."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on compliance needs."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Scope/Referential ambiguity: 'discharge documentation' data entities are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the types, formats, and volume of documentation."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'discharge documentation' is too broad; it does not specify what documents are required, supported, or how they are structured."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'missing documentation is identifiable' without predefined rules for what documentation is required."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visibility and versioning are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers recording and viewing, but lacks specificity."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No fragmentation."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on flagging a delay."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clear value for communication."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, minor ambiguity on predefined vs free-text reasons."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Small and scoped."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "It is slightly unclear if the 'reason' is selected from a predefined list or entered as free text."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct actions: create, view, remove."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Objectively testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Flag visibility is observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the lifecycle of a delay flag."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No fragmentation."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing blockers across patients."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "High value for prioritization."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Referential ambiguity: 'readiness blockers' overlaps with 'delay flags' and 'incomplete tasks'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Depends on the definition and aggregation logic of blockers."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'blockers' is not clearly distinguished from 'delay flags' (Story 9) or 'incomplete tasks' (Story 6)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Minor overlap between listing blockers by patient and showing all blockers for a patient."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable once 'blocker' is defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "List visibility is observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the cross-patient view."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No fragmentation."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Conceptual overlap and potential conflict between 'tasks', 'blockers', and 'delays' across stories."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Clear overlap in capability between tracking incomplete tasks (Story 6), delay flags (Story 9), and readiness blockers (Story 10)."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow a consistent template and structure."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: tracking approvals, tasks, and documentation depends on other roles inputting this data, which is missing from the set."
+        },
+        "complete": {
+          "score": 2,
+          "issue": "Major functional areas missing: The problem statement requires multi-stakeholder coordination, but stories only cover the discharge coordinator's read-only perspective. Input workflows for other stakeholders are missing."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

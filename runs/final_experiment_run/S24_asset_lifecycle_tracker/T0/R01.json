@@ -1,0 +1,1265 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S24_asset_lifecycle_tracker",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:33:28.495184+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S24_asset_lifecycle_tracker",
+    "problem": {
+      "title": "Enterprise Asset Lifecycle Tracker",
+      "problem_statement": "A large enterprise wants a system that tracks asset status, lifecycle events, maintenance schedules, and key reporting information across the estate.",
+      "constraints": [
+        "assets differ widely",
+        "data quality is uneven",
+        "site teams update records inconsistently",
+        "financial and operational views both matter"
+      ],
+      "stakeholder_notes": [
+        "asset managers",
+        "reliability engineers",
+        "finance",
+        "site operations teams"
+      ],
+      "extra": {
+        "industry": "Enterprise SaaS and IT",
+        "difficulty": "medium",
+        "problem_type": [
+          "asset management",
+          "maintenance tracking",
+          "reporting"
+        ],
+        "system_context": "The enterprise manages physical assets across sites, including equipment, devices, and facilities infrastructure with different maintenance and depreciation rules.",
+        "success_metrics": [
+          "better asset visibility",
+          "improved maintenance planning",
+          "fewer missing records",
+          "more reliable reporting"
+        ],
+        "ambiguity_triggers": [
+          "what asset states should exist",
+          "who owns master data quality",
+          "how operational and financial states align"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P24",
+      "name": "Daniela Rossi",
+      "description": "Asset reliability engineer working between maintenance operations and asset governance.",
+      "goals": [
+        "improve traceability",
+        "increase maintenance visibility",
+        "make the system practical for field use",
+        "reduce duplicate records"
+      ],
+      "constraints": [
+        "legacy records",
+        "mixed site maturity",
+        "multiple stakeholder needs"
+      ],
+      "domain_context": {
+        "role": "Asset Reliability Engineer",
+        "decision_style": "structured and lifecycle-aware",
+        "technical_level": "high",
+        "biases": [
+          "prefers systems that support field reality",
+          "wants clean asset hierarchies"
+        ],
+        "pain_points": [
+          "duplicate records",
+          "unclear ownership",
+          "poor history visibility"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to view an asset's current lifecycle status so that I can understand where it is in its lifecycle.",
+      "acceptance_criteria": [
+        "Given an asset has a recorded lifecycle status When I open the asset record Then the current lifecycle status is displayed.",
+        "Given an asset has no recorded lifecycle status When I open the asset record Then the lifecycle status field is shown as empty or unassigned.",
+        "Given a lifecycle status is updated on an asset When I refresh the asset record Then the latest lifecycle status is displayed."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to record lifecycle events for an asset so that its maintenance and governance history is traceable.",
+      "acceptance_criteria": [
+        "Given an asset record exists When I add a lifecycle event Then the event is saved to that asset's history.",
+        "Given a lifecycle event is saved When I view the asset history Then the event appears in the chronological event list.",
+        "Given a lifecycle event contains a date and event type When I save the event Then both fields are retained with the record.",
+        "Given an asset has multiple lifecycle events When I view the history Then each event remains associated with the same asset."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to see an asset's maintenance schedule so that I can plan upcoming work.",
+      "acceptance_criteria": [
+        "Given an asset has a maintenance schedule When I open the asset record Then the schedule is displayed.",
+        "Given an asset has no maintenance schedule When I open the asset record Then the maintenance schedule section is empty or marked as not assigned.",
+        "Given a maintenance schedule is updated When I refresh the asset record Then the updated schedule is shown.",
+        "Given an asset has scheduled maintenance information When I view the record Then the schedule is associated with the correct asset."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to see an asset's maintenance history so that I can assess what work has already been done.",
+      "acceptance_criteria": [
+        "Given maintenance work has been recorded for an asset When I open the asset history Then the maintenance entries are displayed.",
+        "Given maintenance entries exist for multiple assets When I view one asset record Then only that asset's maintenance history is shown.",
+        "Given a maintenance entry includes a date and description When I save it Then both values are visible in the history view.",
+        "Given a new maintenance entry is added When I refresh the asset history Then the new entry appears in the list."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to identify duplicate asset records so that I can reduce conflicting records in the estate.",
+      "acceptance_criteria": [
+        "Given two asset records share matching identifying details When I review duplicate indicators Then both records are flagged as potential duplicates.",
+        "Given an asset record is flagged as a potential duplicate When I open the record Then the duplicate indicator is visible.",
+        "Given records are not identified as duplicates When I review the asset list Then they are not flagged as duplicates.",
+        "Given duplicate records are flagged When I compare the records Then the system shows the records that are linked by the duplicate indicator."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to view an asset's parent and child relationships so that I can understand the asset hierarchy.",
+      "acceptance_criteria": [
+        "Given an asset has a parent asset When I open the asset record Then the parent asset is displayed.",
+        "Given an asset has child assets When I open the asset record Then the child assets are displayed.",
+        "Given an asset has no parent asset When I open the asset record Then the parent field is empty or marked as none.",
+        "Given I navigate from a parent asset to a child asset When the child asset record opens Then the relationship remains visible on the record."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to view an asset's site assignment so that I can confirm where the asset is located.",
+      "acceptance_criteria": [
+        "Given an asset is assigned to a site When I open the asset record Then the site assignment is displayed.",
+        "Given an asset has no site assignment When I open the asset record Then the site field is empty or marked as unassigned.",
+        "Given a site's assignment changes When I refresh the asset record Then the current site is shown.",
+        "Given multiple assets exist across sites When I view one asset record Then only that asset's site assignment is shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to view financial and operational attributes together so that I can work across maintenance and governance needs.",
+      "acceptance_criteria": [
+        "Given an asset has financial attributes and operational attributes When I open the asset record Then both sets of attributes are displayed.",
+        "Given an asset has only financial attributes When I open the asset record Then the missing operational attributes are shown as empty or unassigned.",
+        "Given an asset has only operational attributes When I open the asset record Then the missing financial attributes are shown as empty or unassigned.",
+        "Given an asset record is updated with a financial or operational attribute When I refresh the record Then the updated value is visible."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to see asset records with key reporting information so that I can support reliable reporting.",
+      "acceptance_criteria": [
+        "Given an asset record contains reporting fields When I open the record Then the reporting information is displayed.",
+        "Given a reporting field is missing for an asset When I open the record Then the missing field is shown as empty or unassigned.",
+        "Given reporting information is updated on an asset When I refresh the record Then the updated information is visible.",
+        "Given multiple assets are viewed in a list When I compare their records Then each asset shows its own reporting information."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As an Asset Reliability Engineer, I want to see who last updated an asset record so that I can understand record ownership and trace changes.",
+      "acceptance_criteria": [
+        "Given an asset record has been updated When I view the record history Then the last updated user is displayed.",
+        "Given an asset record has never been updated When I view the record history Then no last updated user is shown.",
+        "Given a new update is saved to an asset record When I refresh the history Then the most recent updater is shown.",
+        "Given multiple updates exist for the same asset When I view the history Then the update trail remains associated with that asset."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S24_asset_lifecycle_tracker",
+        "problem": {
+          "title": "Enterprise Asset Lifecycle Tracker",
+          "problem_statement": "A large enterprise wants a system that tracks asset status, lifecycle events, maintenance schedules, and key reporting information across the estate.",
+          "constraints": [
+            "assets differ widely",
+            "data quality is uneven",
+            "site teams update records inconsistently",
+            "financial and operational views both matter"
+          ],
+          "stakeholder_notes": [
+            "asset managers",
+            "reliability engineers",
+            "finance",
+            "site operations teams"
+          ],
+          "success_metrics": [
+            "better asset visibility",
+            "improved maintenance planning",
+            "fewer missing records",
+            "more reliable reporting"
+          ],
+          "ambiguity_triggers": [
+            "what asset states should exist",
+            "who owns master data quality",
+            "how operational and financial states align"
+          ],
+          "industry": "Enterprise SaaS and IT",
+          "difficulty": "medium",
+          "problem_type": [
+            "asset management",
+            "maintenance tracking",
+            "reporting"
+          ],
+          "system_context": "The enterprise manages physical assets across sites, including equipment, devices, and facilities infrastructure with different maintenance and depreciation rules."
+        },
+        "persona": {
+          "name": "Daniela Rossi",
+          "description": "Asset reliability engineer working between maintenance operations and asset governance.",
+          "role": "Asset Reliability Engineer",
+          "goals": [
+            "improve traceability",
+            "increase maintenance visibility",
+            "make the system practical for field use",
+            "reduce duplicate records"
+          ],
+          "constraints": [
+            "legacy records",
+            "mixed site maturity",
+            "multiple stakeholder needs"
+          ],
+          "pain_points": [
+            "duplicate records",
+            "unclear ownership",
+            "poor history visibility"
+          ],
+          "decision_style": "structured and lifecycle-aware",
+          "biases": [
+            "prefers systems that support field reality",
+            "wants clean asset hierarchies"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S24_asset_lifecycle_tracker\",\n  \"problem\": {\n    \"title\": \"Enterprise Asset Lifecycle Tracker\",\n    \"problem_statement\": \"A large enterprise wants a system that tracks asset status, lifecycle events, maintenance schedules, and key reporting information across the estate.\",\n    \"constraints\": [\n      \"assets differ widely\",\n      \"data quality is uneven\",\n      \"site teams update records inconsistently\",\n      \"financial and operational views both matter\"\n    ],\n    \"stakeholder_notes\": [\n      \"asset managers\",\n      \"reliability engineers\",\n      \"finance\",\n      \"site operations teams\"\n    ],\n    \"success_metrics\": [\n      \"better asset visibility\",\n      \"improved maintenance planning\",\n      \"fewer missing records\",\n      \"more reliable reporting\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what asset states should exist\",\n      \"who owns master data quality\",\n      \"how operational and financial states align\"\n    ],\n    \"industry\": \"Enterprise SaaS and IT\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"asset management\",\n      \"maintenance tracking\",\n      \"reporting\"\n    ],\n    \"system_context\": \"The enterprise manages physical assets across sites, including equipment, devices, and facilities infrastructure with different maintenance and depreciation rules.\"\n  },\n  \"persona\": {\n    \"name\": \"Daniela Rossi\",\n    \"description\": \"Asset reliability engineer working between maintenance operations and asset governance.\",\n    \"role\": \"Asset Reliability Engineer\",\n    \"goals\": [\n      \"improve traceability\",\n      \"increase maintenance visibility\",\n      \"make the system practical for field use\",\n      \"reduce duplicate records\"\n    ],\n    \"constraints\": [\n      \"legacy records\",\n      \"mixed site maturity\",\n      \"multiple stakeholder needs\"\n    ],\n    \"pain_points\": [\n      \"duplicate records\",\n      \"unclear ownership\",\n      \"poor history visibility\"\n    ],\n    \"decision_style\": \"structured and lifecycle-aware\",\n    \"biases\": [\n      \"prefers systems that support field reality\",\n      \"wants clean asset hierarchies\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to view an asset's current lifecycle status so that I can understand where it is in its lifecycle.\",\n      \"acceptance_criteria\": [\n        \"Given an asset has a recorded lifecycle status When I open the asset record Then the current lifecycle status is displayed.\",\n        \"Given an asset has no recorded lifecycle status When I open the asset record Then the lifecycle status field is shown as empty or unassigned.\",\n        \"Given a lifecycle status is updated on an asset When I refresh the asset record Then the latest lifecycle status is displayed.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to record lifecycle events for an asset so that its maintenance and governance history is traceable.\",\n      \"acceptance_criteria\": [\n        \"Given an asset record exists When I add a lifecycle event Then the event is saved to that asset's history.\",\n        \"Given a lifecycle event is saved When I view the asset history Then the event appears in the chronological event list.\",\n        \"Given a lifecycle event contains a date and event type When I save the event Then both fields are retained with the record.\",\n        \"Given an asset has multiple lifecycle events When I view the history Then each event remains associated with the same asset.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to see an asset's maintenance schedule so that I can plan upcoming work.\",\n      \"acceptance_criteria\": [\n        \"Given an asset has a maintenance schedule When I open the asset record Then the schedule is displayed.\",\n        \"Given an asset has no maintenance schedule When I open the asset record Then the maintenance schedule section is empty or marked as not assigned.\",\n        \"Given a maintenance schedule is updated When I refresh the asset record Then the updated schedule is shown.\",\n        \"Given an asset has scheduled maintenance information When I view the record Then the schedule is associated with the correct asset.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to see an asset's maintenance history so that I can assess what work has already been done.\",\n      \"acceptance_criteria\": [\n        \"Given maintenance work has been recorded for an asset When I open the asset history Then the maintenance entries are displayed.\",\n        \"Given maintenance entries exist for multiple assets When I view one asset record Then only that asset's maintenance history is shown.\",\n        \"Given a maintenance entry includes a date and description When I save it Then both values are visible in the history view.\",\n        \"Given a new maintenance entry is added When I refresh the asset history Then the new entry appears in the list.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to identify duplicate asset records so that I can reduce conflicting records in the estate.\",\n      \"acceptance_criteria\": [\n        \"Given two asset records share matching identifying details When I review duplicate indicators Then both records are flagged as potential duplicates.\",\n        \"Given an asset record is flagged as a potential duplicate When I open the record Then the duplicate indicator is visible.\",\n        \"Given records are not identified as duplicates When I review the asset list Then they are not flagged as duplicates.\",\n        \"Given duplicate records are flagged When I compare the records Then the system shows the records that are linked by the duplicate indicator.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to view an asset's parent and child relationships so that I can understand the asset hierarchy.\",\n      \"acceptance_criteria\": [\n        \"Given an asset has a parent asset When I open the asset record Then the parent asset is displayed.\",\n        \"Given an asset has child assets When I open the asset record Then the child assets are displayed.\",\n        \"Given an asset has no parent asset When I open the asset record Then the parent field is empty or marked as none.\",\n        \"Given I navigate from a parent asset to a child asset When the child asset record opens Then the relationship remains visible on the record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to view an asset's site assignment so that I can confirm where the asset is located.\",\n      \"acceptance_criteria\": [\n        \"Given an asset is assigned to a site When I open the asset record Then the site assignment is displayed.\",\n        \"Given an asset has no site assignment When I open the asset record Then the site field is empty or marked as unassigned.\",\n        \"Given a site's assignment changes When I refresh the asset record Then the current site is shown.\",\n        \"Given multiple assets exist across sites When I view one asset record Then only that asset's site assignment is shown.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to view financial and operational attributes together so that I can work across maintenance and governance needs.\",\n      \"acceptance_criteria\": [\n        \"Given an asset has financial attributes and operational attributes When I open the asset record Then both sets of attributes are displayed.\",\n        \"Given an asset has only financial attributes When I open the asset record Then the missing operational attributes are shown as empty or unassigned.\",\n        \"Given an asset has only operational attributes When I open the asset record Then the missing financial attributes are shown as empty or unassigned.\",\n        \"Given an asset record is updated with a financial or operational attribute When I refresh the record Then the updated value is visible.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to see asset records with key reporting information so that I can support reliable reporting.\",\n      \"acceptance_criteria\": [\n        \"Given an asset record contains reporting fields When I open the record Then the reporting information is displayed.\",\n        \"Given a reporting field is missing for an asset When I open the record Then the missing field is shown as empty or unassigned.\",\n        \"Given reporting information is updated on an asset When I refresh the record Then the updated information is visible.\",\n        \"Given multiple assets are viewed in a list When I compare their records Then each asset shows its own reporting information.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to see who last updated an asset record so that I can understand record ownership and trace changes.\",\n      \"acceptance_criteria\": [\n        \"Given an asset record has been updated When I view the record history Then the last updated user is displayed.\",\n        \"Given an asset record has never been updated When I view the record history Then no last updated user is shown.\",\n        \"Given a new update is saved to an asset record When I refresh the history Then the most recent updater is shown.\",\n        \"Given multiple updates exist for the same asset When I view the history Then the update trail remains associated with that asset.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to view an asset's current lifecycle status so that I can understand where it is in its lifecycle.\",\n      \"acceptance_criteria\": [\n        \"Given an asset has a recorded lifecycle status When I open the asset record Then the current lifecycle status is displayed.\",\n        \"Given an asset has no recorded lifecycle status When I open the asset record Then the lifecycle status field is shown as empty or unassigned.\",\n        \"Given a lifecycle status is updated on an asset When I refresh the asset record Then the latest lifecycle status is displayed.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to record lifecycle events for an asset so that its maintenance and governance history is traceable.\",\n      \"acceptance_criteria\": [\n        \"Given an asset record exists When I add a lifecycle event Then the event is saved to that asset's history.\",\n        \"Given a lifecycle event is saved When I view the asset history Then the event appears in the chronological event list.\",\n        \"Given a lifecycle event contains a date and event type When I save the event Then both fields are retained with the record.\",\n        \"Given an asset has multiple lifecycle events When I view the history Then each event remains associated with the same asset.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to see an asset's maintenance schedule so that I can plan upcoming work.\",\n      \"acceptance_criteria\": [\n        \"Given an asset has a maintenance schedule When I open the asset record Then the schedule is displayed.\",\n        \"Given an asset has no maintenance schedule When I open the asset record Then the maintenance schedule section is empty or marked as not assigned.\",\n        \"Given a maintenance schedule is updated When I refresh the asset record Then the updated schedule is shown.\",\n        \"Given an asset has scheduled maintenance information When I view the record Then the schedule is associated with the correct asset.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to see an asset's maintenance history so that I can assess what work has already been done.\",\n      \"acceptance_criteria\": [\n        \"Given maintenance work has been recorded for an asset When I open the asset history Then the maintenance entries are displayed.\",\n        \"Given maintenance entries exist for multiple assets When I view one asset record Then only that asset's maintenance history is shown.\",\n        \"Given a maintenance entry includes a date and description When I save it Then both values are visible in the history view.\",\n        \"Given a new maintenance entry is added When I refresh the asset history Then the new entry appears in the list.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to identify duplicate asset records so that I can reduce conflicting records in the estate.\",\n      \"acceptance_criteria\": [\n        \"Given two asset records share matching identifying details When I review duplicate indicators Then both records are flagged as potential duplicates.\",\n        \"Given an asset record is flagged as a potential duplicate When I open the record Then the duplicate indicator is visible.\",\n        \"Given records are not identified as duplicates When I review the asset list Then they are not flagged as duplicates.\",\n        \"Given duplicate records are flagged When I compare the records Then the system shows the records that are linked by the duplicate indicator.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to view an asset's parent and child relationships so that I can understand the asset hierarchy.\",\n      \"acceptance_criteria\": [\n        \"Given an asset has a parent asset When I open the asset record Then the parent asset is displayed.\",\n        \"Given an asset has child assets When I open the asset record Then the child assets are displayed.\",\n        \"Given an asset has no parent asset When I open the asset record Then the parent field is empty or marked as none.\",\n        \"Given I navigate from a parent asset to a child asset When the child asset record opens Then the relationship remains visible on the record.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to view an asset's site assignment so that I can confirm where the asset is located.\",\n      \"acceptance_criteria\": [\n        \"Given an asset is assigned to a site When I open the asset record Then the site assignment is displayed.\",\n        \"Given an asset has no site assignment When I open the asset record Then the site field is empty or marked as unassigned.\",\n        \"Given a site's assignment changes When I refresh the asset record Then the current site is shown.\",\n        \"Given multiple assets exist across sites When I view one asset record Then only that asset's site assignment is shown.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to view financial and operational attributes together so that I can work across maintenance and governance needs.\",\n      \"acceptance_criteria\": [\n        \"Given an asset has financial attributes and operational attributes When I open the asset record Then both sets of attributes are displayed.\",\n        \"Given an asset has only financial attributes When I open the asset record Then the missing operational attributes are shown as empty or unassigned.\",\n        \"Given an asset has only operational attributes When I open the asset record Then the missing financial attributes are shown as empty or unassigned.\",\n        \"Given an asset record is updated with a financial or operational attribute When I refresh the record Then the updated value is visible.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to see asset records with key reporting information so that I can support reliable reporting.\",\n      \"acceptance_criteria\": [\n        \"Given an asset record contains reporting fields When I open the record Then the reporting information is displayed.\",\n        \"Given a reporting field is missing for an asset When I open the record Then the missing field is shown as empty or unassigned.\",\n        \"Given reporting information is updated on an asset When I refresh the record Then the updated information is visible.\",\n        \"Given multiple assets are viewed in a list When I compare their records Then each asset shows its own reporting information.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to see who last updated an asset record so that I can understand record ownership and trace changes.\",\n      \"acceptance_criteria\": [\n        \"Given an asset record has been updated When I view the record history Then the last updated user is displayed.\",\n        \"Given an asset record has never been updated When I view the record history Then no last updated user is shown.\",\n        \"Given a new update is saved to an asset record When I refresh the history Then the most recent updater is shown.\",\n        \"Given multiple updates exist for the same asset When I view the history Then the update trail remains associated with that asset.\"\n      ],\n      \"nfrs\": []\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to view an asset's current lifecycle status so that I can understand where it is in its lifecycle.\",\n      \"acceptance_criteria\": [\n        \"Given an asset has a recorded lifecycle status When I open the asset record Then the current lifecycle status is displayed.\",\n        \"Given an asset has no recorded lifecycle status When I open the asset record Then the lifecycle status field is shown as empty or unassigned.\",\n        \"Given a lifecycle status is updated on an asset When I refresh the asset record Then the latest lifecycle status is displayed.\"\n      ],\n      \"nfrs\": []\n    },\n    {\n      \"user_story\": \"As an Asset Reliability Engineer, I want to record lifecycle events for an asset so that its maintenance and governance history is traceable.\",\n      \"acceptance_criteria\": [\n        \"Given an asset record exists When I add a lifecycle event Then the event is saved to that asset's history.\",\n     ",
+      "usage": {
+        "prompt_tokens": 876,
+        "completion_tokens": 1497,
+        "total_tokens": 2373
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6175,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 876,
+    "completion_tokens": 1497,
+    "total_tokens": 2373,
+    "latency_ms": 6175
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 4,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope",
+          "Referential"
+        ],
+        "rationale": "The specific 'lifecycle statuses' are undefined, which is a core ambiguity trigger regarding what asset states should exist.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The data entities and fields comprising a 'lifecycle event' are completely undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The structure, fields, and rules of a 'maintenance schedule' are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The boundary between 'maintenance history' and 'lifecycle events' (Story 2) is ambiguous, potentially leading to duplicate implementation.",
+        "overall": 3
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Scope"
+        ],
+        "rationale": "The conditions for 'matching identifying details' are completely undefined, leaving the duplicate detection logic ambiguous.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "It is slightly ambiguous whether the hierarchy view is limited to immediate parent/child or multi-level.",
+        "overall": 4
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement to view a site assignment is clear and unambiguous.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope",
+          "Referential"
+        ],
+        "rationale": "The specific 'financial and operational attributes' are undefined, which is a core ambiguity trigger for aligning these states.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 4,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The 'key reporting information' fields are completely undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement to see the last updated user is clear and unambiguous.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 4.0,
+      "mean_complete": 2.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing lifecycle status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 4,
+              "issue": "Rationale is slightly tautological ('understand where it is in its lifecycle')."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The specific 'lifecycle statuses' are undefined data entities."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining the valid lifecycle statuses."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The specific 'lifecycle statuses' are undefined, which is a core ambiguity trigger regarding what asset states should exist."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC3 is a trivial refresh scenario dependent on AC1."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot be objectively tested without a defined list of valid statuses."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Display of status is clearly observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the valid lifecycle statuses to be tested."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Splits basic display logic into trivial empty/refresh/display clauses."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on recording lifecycle events."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for traceability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The data entities comprising a 'lifecycle event' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing what data constitutes an event."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The data entities and fields comprising a 'lifecycle event' are completely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 are sequential steps of saving and then viewing."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot be tested without defined event structures and validation rules."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Saving and viewing events are observable actions."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing event types, required fields, and validation rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Highly fragmented descriptions of basic database save and view operations."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing the maintenance schedule."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for planning work."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The structure and fields of a 'maintenance schedule' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining the schedule data entities."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The structure, fields, and rules of a 'maintenance schedule' are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC4 is basic relational integrity; AC3 is a trivial refresh scenario."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot be tested without knowing the specific schedule fields to verify."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Display of the schedule is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Does not specify what schedule details or fields are shown."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Splits basic display logic into trivial empty/refresh/display clauses."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing maintenance history."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for assessing past work."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Boundary between 'maintenance history' and 'lifecycle events' is unclear."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Scope is somewhat clear but overlaps with Story 2."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The boundary between 'maintenance history' and 'lifecycle events' (Story 2) is ambiguous, potentially leading to duplicate implementation."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC2 is basic filtering; AC4 is a trivial refresh scenario."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, though exact fields of a maintenance entry are sparse."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Display of history is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definition of all fields in a maintenance entry beyond date and description."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Fragmented ways of describing a basic filtered list view."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on identifying duplicate records."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for data quality."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The logic for 'matching identifying details' is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without duplicate identification rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The conditions for 'matching identifying details' are completely undefined, leaving the duplicate detection logic ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct states of duplicate flagging."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot be tested without knowing the matching criteria."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Duplicate indicators are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual business rules for identifying duplication."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC3 and AC4 are somewhat redundant descriptions of the indicator."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing parent/child relationships."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for understanding hierarchy."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Hierarchy depth (single vs multi-level) is slightly unspecified."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, though depth clarification would help."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "It is slightly ambiguous whether the hierarchy view is limited to immediate parent/child or multi-level."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct relationship states."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable with parent/child data."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Display of relationships is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers basic relationship states well."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC1, AC2, and AC3 split basic relationship display into separate lines."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing site assignment."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for locating assets."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Site assignment is a clear and standard concept."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Highly estimable due to clear scope."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement to view a site assignment is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC4 is basic data integrity; AC3 is a trivial refresh scenario."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable with site data."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Display of site is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the necessary states for site assignment."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Splits basic display logic into trivial empty/refresh/display clauses."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing financial and operational attributes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses a core constraint regarding financial and operational views."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The specific 'financial and operational attributes' are undefined data entities."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the specific attributes."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The specific 'financial and operational attributes' are undefined, which is a core ambiguity trigger for aligning these states."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent distinct combinations of attributes."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot be tested without knowing the specific attributes to verify."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Display of attributes is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual attributes required."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC2 and AC3 are just inverse empty states."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing reporting information."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 4,
+              "issue": "Rationale is tautological ('support reliable reporting')."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The 'key reporting information' fields are undefined data entities."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the reporting fields."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The 'key reporting information' fields are completely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC4 is basic relational integrity."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot be tested without knowing the specific reporting fields."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Display of information is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing definition of the actual reporting fields."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Splits basic display logic into trivial empty/refresh/display clauses."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing the last updated user."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for tracing changes and ownership."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a clear user need."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "The concept of a last updated user is clear and standard."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Highly estimable due to clear scope."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement to see the last updated user is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC4 is basic data integrity; AC3 is a trivial refresh scenario."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by updating a record and checking the user."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Display of the user is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the necessary states for an audit trail."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Splits basic display logic into trivial empty/refresh/display clauses."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Overlap between lifecycle events (Story 2) and maintenance history (Story 4) creates potential conflicts in where data is logged."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant overlap in capability between Story 2 (lifecycle events) and Story 4 (maintenance history)."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories follow a consistent template and structure."
+        },
+        "independent": {
+          "score": 4,
+          "issue": "Mostly independent, though viewing history depends on the ability to record it."
+        },
+        "complete": {
+          "score": 2,
+          "issue": "Major functional areas missing: core CRUD for assets, handling of different asset types, and needs of other personas like finance and site ops."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

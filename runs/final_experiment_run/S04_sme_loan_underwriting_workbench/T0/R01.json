@@ -1,0 +1,1274 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S04_sme_loan_underwriting_workbench",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T15:28:05.083013+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S04_sme_loan_underwriting_workbench",
+    "problem": {
+      "title": "SME Loan Underwriting Workbench",
+      "problem_statement": "A digital lender wants a workbench that helps analysts assess eligibility faster, flags risk factors, and produces explainable decision support suitable for audit and compliance review.",
+      "constraints": [
+        "decisions must be explainable",
+        "manual overrides must be logged",
+        "input data quality varies",
+        "regulatory scrutiny is high"
+      ],
+      "stakeholder_notes": [
+        "credit analysts",
+        "risk managers",
+        "compliance officers",
+        "loan applicants"
+      ],
+      "extra": {
+        "industry": "FinTech",
+        "difficulty": "high",
+        "problem_type": [
+          "decision support",
+          "compliance",
+          "explainability"
+        ],
+        "system_context": "The lender evaluates small business applications using financial data, statements, bureau information, and manually submitted documents.",
+        "success_metrics": [
+          "faster underwriting turnaround",
+          "higher analyst consistency",
+          "lower default risk",
+          "improved audit readiness"
+        ],
+        "ambiguity_triggers": [
+          "what level of explainability is sufficient",
+          "how risk exceptions are treated",
+          "whether the system recommends or scores only"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P04",
+      "name": "Priya Sethi",
+      "description": "Senior risk analyst who underwrites SME lending products and works closely with policy and model teams.",
+      "goals": [
+        "improve risk clarity",
+        "support consistent decisions",
+        "maintain regulatory defensibility",
+        "speed up file review"
+      ],
+      "constraints": [
+        "tight review deadlines",
+        "noisy applicant data",
+        "frequent policy changes"
+      ],
+      "domain_context": {
+        "role": "Senior Risk Assessment Analyst",
+        "decision_style": "analytical and evidence-heavy",
+        "technical_level": "high",
+        "biases": [
+          "prefers transparent scoring logic",
+          "tends to favor caution on incomplete files"
+        ],
+        "pain_points": [
+          "inconsistent application packets",
+          "difficulty explaining borderline outcomes",
+          "manual note-writing"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a senior risk analyst, I want to view an SME application summary with financial data, bureau information, statements, and manually submitted documents so that I can assess the file without switching between sources.",
+      "acceptance_criteria": [
+        "Given an SME application is opened, When the workbench loads the file, Then the summary view shows the financial data, bureau information, statements, and manually submitted documents associated with that application.",
+        "Given a document or record is missing from the application packet, When I view the summary, Then the missing item is indicated as absent rather than displayed as complete.",
+        "Given I open a different SME application, When the new file is loaded, Then the summary updates to show only the information for the selected application."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior risk analyst, I want the workbench to flag risk factors in an SME application so that I can quickly identify issues that require closer review.",
+      "acceptance_criteria": [
+        "Given an SME application contains one or more risk factors, When the application is analyzed, Then the workbench displays the flagged risk factors on the file.",
+        "Given a risk factor is flagged, When I inspect it, Then the workbench shows the related application evidence that triggered the flag.",
+        "Given an SME application has no flagged risk factors, When the file is reviewed, Then the workbench indicates that no risk factors were identified."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior risk analyst, I want the workbench to provide explainable decision support so that I can defend underwriting outcomes during audit and compliance review.",
+      "acceptance_criteria": [
+        "Given a decision support output is shown for an SME application, When I review it, Then the workbench displays the reasons supporting the output.",
+        "Given I inspect a displayed reason, When I open its details, Then I can see the application evidence associated with that reason.",
+        "Given a decision support output is generated, When it is presented to me, Then the output remains tied to the specific application and is not shown without context."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior risk analyst, I want to see how borderline SME outcomes are explained so that I can handle difficult cases consistently.",
+      "acceptance_criteria": [
+        "Given an SME application produces a borderline outcome, When the outcome is displayed, Then the workbench shows the factors contributing to that borderline status.",
+        "Given a borderline outcome is shown, When I review the explanation, Then the workbench displays the evidence used to support the outcome.",
+        "Given I move from one borderline case to another, When I open the new case, Then the explanation updates to match the selected application."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior risk analyst, I want to record a manual override with a reason so that any exception to the workbench output is traceable.",
+      "acceptance_criteria": [
+        "Given I choose to override a workbench output, When I save the override, Then the override is stored with the application.",
+        "Given I save a manual override, When the action completes, Then I am required to provide a reason for the override.",
+        "Given a manual override has been saved, When the application is later reviewed, Then the override is visible as part of the application record."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior risk analyst, I want the workbench to log manual overrides so that compliance can review who changed a decision and why.",
+      "acceptance_criteria": [
+        "Given a manual override is saved, When the record is written, Then the workbench logs the override event.",
+        "Given an override event is logged, When I inspect the log entry, Then the entry shows the application, the override action, and the stated reason.",
+        "Given multiple overrides are made on the same application, When I review the log, Then each override appears as a separate logged event."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior risk analyst, I want inconsistent or incomplete applicant inputs to be highlighted so that I can account for noisy application packets during review.",
+      "acceptance_criteria": [
+        "Given the application packet contains inconsistent or incomplete inputs, When the file is analyzed, Then the workbench highlights the affected fields or sections.",
+        "Given a field is highlighted for quality concerns, When I inspect it, Then the workbench shows the specific issue detected in that field or section.",
+        "Given no inconsistent or incomplete inputs are detected, When the application is reviewed, Then no input quality highlights are shown."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior risk analyst, I want the workbench to support faster file review by presenting the most relevant underwriting information first so that I can work within tight review deadlines.",
+      "acceptance_criteria": [
+        "Given an SME application is opened, When the summary view is displayed, Then the most relevant underwriting information appears before less critical file content.",
+        "Given I review the application summary, When I scan the page, Then I can reach the key underwriting details without opening separate sections for each source.",
+        "Given the order of information changes between applications, When I open a different file, Then the displayed priority order reflects that file's underwriting content."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior risk analyst, I want the workbench to retain a consistent structure across SME applications so that I can make decisions more consistently.",
+      "acceptance_criteria": [
+        "Given I open two different SME applications, When I compare their workbench views, Then the same core sections appear in the same layout.",
+        "Given I navigate between applications, When the next file loads, Then the section labels remain consistent across files.",
+        "Given an application contains additional supporting information, When it is displayed, Then it appears within the existing workbench structure rather than replacing it."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a senior risk analyst, I want to review the evidence behind a recommendation or score so that I can understand how the underwriting support was derived.",
+      "acceptance_criteria": [
+        "Given the workbench presents a recommendation or score, When I select it, Then the supporting evidence is displayed.",
+        "Given the supporting evidence is displayed, When I inspect it, Then I can see which application inputs contributed to the recommendation or score.",
+        "Given a recommendation or score is associated with an SME application, When the file changes, Then the evidence view updates to the selected application."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S04_sme_loan_underwriting_workbench",
+        "problem": {
+          "title": "SME Loan Underwriting Workbench",
+          "problem_statement": "A digital lender wants a workbench that helps analysts assess eligibility faster, flags risk factors, and produces explainable decision support suitable for audit and compliance review.",
+          "constraints": [
+            "decisions must be explainable",
+            "manual overrides must be logged",
+            "input data quality varies",
+            "regulatory scrutiny is high"
+          ],
+          "stakeholder_notes": [
+            "credit analysts",
+            "risk managers",
+            "compliance officers",
+            "loan applicants"
+          ],
+          "success_metrics": [
+            "faster underwriting turnaround",
+            "higher analyst consistency",
+            "lower default risk",
+            "improved audit readiness"
+          ],
+          "ambiguity_triggers": [
+            "what level of explainability is sufficient",
+            "how risk exceptions are treated",
+            "whether the system recommends or scores only"
+          ],
+          "industry": "FinTech",
+          "difficulty": "high",
+          "problem_type": [
+            "decision support",
+            "compliance",
+            "explainability"
+          ],
+          "system_context": "The lender evaluates small business applications using financial data, statements, bureau information, and manually submitted documents."
+        },
+        "persona": {
+          "name": "Priya Sethi",
+          "description": "Senior risk analyst who underwrites SME lending products and works closely with policy and model teams.",
+          "role": "Senior Risk Assessment Analyst",
+          "goals": [
+            "improve risk clarity",
+            "support consistent decisions",
+            "maintain regulatory defensibility",
+            "speed up file review"
+          ],
+          "constraints": [
+            "tight review deadlines",
+            "noisy applicant data",
+            "frequent policy changes"
+          ],
+          "pain_points": [
+            "inconsistent application packets",
+            "difficulty explaining borderline outcomes",
+            "manual note-writing"
+          ],
+          "decision_style": "analytical and evidence-heavy",
+          "biases": [
+            "prefers transparent scoring logic",
+            "tends to favor caution on incomplete files"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S04_sme_loan_underwriting_workbench\",\n  \"problem\": {\n    \"title\": \"SME Loan Underwriting Workbench\",\n    \"problem_statement\": \"A digital lender wants a workbench that helps analysts assess eligibility faster, flags risk factors, and produces explainable decision support suitable for audit and compliance review.\",\n    \"constraints\": [\n      \"decisions must be explainable\",\n      \"manual overrides must be logged\",\n      \"input data quality varies\",\n      \"regulatory scrutiny is high\"\n    ],\n    \"stakeholder_notes\": [\n      \"credit analysts\",\n      \"risk managers\",\n      \"compliance officers\",\n      \"loan applicants\"\n    ],\n    \"success_metrics\": [\n      \"faster underwriting turnaround\",\n      \"higher analyst consistency\",\n      \"lower default risk\",\n      \"improved audit readiness\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what level of explainability is sufficient\",\n      \"how risk exceptions are treated\",\n      \"whether the system recommends or scores only\"\n    ],\n    \"industry\": \"FinTech\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"decision support\",\n      \"compliance\",\n      \"explainability\"\n    ],\n    \"system_context\": \"The lender evaluates small business applications using financial data, statements, bureau information, and manually submitted documents.\"\n  },\n  \"persona\": {\n    \"name\": \"Priya Sethi\",\n    \"description\": \"Senior risk analyst who underwrites SME lending products and works closely with policy and model teams.\",\n    \"role\": \"Senior Risk Assessment Analyst\",\n    \"goals\": [\n      \"improve risk clarity\",\n      \"support consistent decisions\",\n      \"maintain regulatory defensibility\",\n      \"speed up file review\"\n    ],\n    \"constraints\": [\n      \"tight review deadlines\",\n      \"noisy applicant data\",\n      \"frequent policy changes\"\n    ],\n    \"pain_points\": [\n      \"inconsistent application packets\",\n      \"difficulty explaining borderline outcomes\",\n      \"manual note-writing\"\n    ],\n    \"decision_style\": \"analytical and evidence-heavy\",\n    \"biases\": [\n      \"prefers transparent scoring logic\",\n      \"tends to favor caution on incomplete files\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a senior risk analyst, I want to view an SME application summary with financial data, bureau information, statements, and manually submitted documents so that I can assess the file without switching between sources.\",\n      \"acceptance_criteria\": [\n        \"Given an SME application is opened, When the workbench loads the file, Then the summary view shows the financial data, bureau information, statements, and manually submitted documents associated with that application.\",\n        \"Given a document or record is missing from the application packet, When I view the summary, Then the missing item is indicated as absent rather than displayed as complete.\",\n        \"Given I open a different SME application, When the new file is loaded, Then the summary updates to show only the information for the selected application.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to flag risk factors in an SME application so that I can quickly identify issues that require closer review.\",\n      \"acceptance_criteria\": [\n        \"Given an SME application contains one or more risk factors, When the application is analyzed, Then the workbench displays the flagged risk factors on the file.\",\n        \"Given a risk factor is flagged, When I inspect it, Then the workbench shows the related application evidence that triggered the flag.\",\n        \"Given an SME application has no flagged risk factors, When the file is reviewed, Then the workbench indicates that no risk factors were identified.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to provide explainable decision support so that I can defend underwriting outcomes during audit and compliance review.\",\n      \"acceptance_criteria\": [\n        \"Given a decision support output is shown for an SME application, When I review it, Then the workbench displays the reasons supporting the output.\",\n        \"Given I inspect a displayed reason, When I open its details, Then I can see the application evidence associated with that reason.\",\n        \"Given a decision support output is generated, When it is presented to me, Then the output remains tied to the specific application and is not shown without context.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want to see how borderline SME outcomes are explained so that I can handle difficult cases consistently.\",\n      \"acceptance_criteria\": [\n        \"Given an SME application produces a borderline outcome, When the outcome is displayed, Then the workbench shows the factors contributing to that borderline status.\",\n        \"Given a borderline outcome is shown, When I review the explanation, Then the workbench displays the evidence used to support the outcome.\",\n        \"Given I move from one borderline case to another, When I open the new case, Then the explanation updates to match the selected application.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want to record a manual override with a reason so that any exception to the workbench output is traceable.\",\n      \"acceptance_criteria\": [\n        \"Given I choose to override a workbench output, When I save the override, Then the override is stored with the application.\",\n        \"Given I save a manual override, When the action completes, Then I am required to provide a reason for the override.\",\n        \"Given a manual override has been saved, When the application is later reviewed, Then the override is visible as part of the application record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to log manual overrides so that compliance can review who changed a decision and why.\",\n      \"acceptance_criteria\": [\n        \"Given a manual override is saved, When the record is written, Then the workbench logs the override event.\",\n        \"Given an override event is logged, When I inspect the log entry, Then the entry shows the application, the override action, and the stated reason.\",\n        \"Given multiple overrides are made on the same application, When I review the log, Then each override appears as a separate logged event.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want inconsistent or incomplete applicant inputs to be highlighted so that I can account for noisy application packets during review.\",\n      \"acceptance_criteria\": [\n        \"Given the application packet contains inconsistent or incomplete inputs, When the file is analyzed, Then the workbench highlights the affected fields or sections.\",\n        \"Given a field is highlighted for quality concerns, When I inspect it, Then the workbench shows the specific issue detected in that field or section.\",\n        \"Given no inconsistent or incomplete inputs are detected, When the application is reviewed, Then no input quality highlights are shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to support faster file review by presenting the most relevant underwriting information first so that I can work within tight review deadlines.\",\n      \"acceptance_criteria\": [\n        \"Given an SME application is opened, When the summary view is displayed, Then the most relevant underwriting information appears before less critical file content.\",\n        \"Given I review the application summary, When I scan the page, Then I can reach the key underwriting details without opening separate sections for each source.\",\n        \"Given the order of information changes between applications, When I open a different file, Then the displayed priority order reflects that file's underwriting content.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to retain a consistent structure across SME applications so that I can make decisions more consistently.\",\n      \"acceptance_criteria\": [\n        \"Given I open two different SME applications, When I compare their workbench views, Then the same core sections appear in the same layout.\",\n        \"Given I navigate between applications, When the next file loads, Then the section labels remain consistent across files.\",\n        \"Given an application contains additional supporting information, When it is displayed, Then it appears within the existing workbench structure rather than replacing it.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want to review the evidence behind a recommendation or score so that I can understand how the underwriting support was derived.\",\n      \"acceptance_criteria\": [\n        \"Given the workbench presents a recommendation or score, When I select it, Then the supporting evidence is displayed.\",\n        \"Given the supporting evidence is displayed, When I inspect it, Then I can see which application inputs contributed to the recommendation or score.\",\n        \"Given a recommendation or score is associated with an SME application, When the file changes, Then the evidence view updates to the selected application.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want policy-driven changes in underwriting output to be visible so that I can work with frequent policy updates accurately.\",\n      \"acceptance_criteria\": [\n        \"Given an underwriting output is affected by a policy change, When the file is reviewed, Then the workbench shows that the output reflects the current policy.\",\n        \"Given a policy-driven difference exists between two reviews of the same application, When I compare them, Then the changed output is identifiable in the workbench.\",\n        \"Given no policy-driven change applies to an application, When I review the file, Then the output is shown without any policy change indicator.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a senior risk analyst, I want to view an SME application summary with financial data, bureau information, statements, and manually submitted documents so that I can assess the file without switching between sources.\",\n      \"acceptance_criteria\": [\n        \"Given an SME application is opened, When the workbench loads the file, Then the summary view shows the financial data, bureau information, statements, and manually submitted documents associated with that application.\",\n        \"Given a document or record is missing from the application packet, When I view the summary, Then the missing item is indicated as absent rather than displayed as complete.\",\n        \"Given I open a different SME application, When the new file is loaded, Then the summary updates to show only the information for the selected application.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to flag risk factors in an SME application so that I can quickly identify issues that require closer review.\",\n      \"acceptance_criteria\": [\n        \"Given an SME application contains one or more risk factors, When the application is analyzed, Then the workbench displays the flagged risk factors on the file.\",\n        \"Given a risk factor is flagged, When I inspect it, Then the workbench shows the related application evidence that triggered the flag.\",\n        \"Given an SME application has no flagged risk factors, When the file is reviewed, Then the workbench indicates that no risk factors were identified.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to provide explainable decision support so that I can defend underwriting outcomes during audit and compliance review.\",\n      \"acceptance_criteria\": [\n        \"Given a decision support output is shown for an SME application, When I review it, Then the workbench displays the reasons supporting the output.\",\n        \"Given I inspect a displayed reason, When I open its details, Then I can see the application evidence associated with that reason.\",\n        \"Given a decision support output is generated, When it is presented to me, Then the output remains tied to the specific application and is not shown without context.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want to see how borderline SME outcomes are explained so that I can handle difficult cases consistently.\",\n      \"acceptance_criteria\": [\n        \"Given an SME application produces a borderline outcome, When the outcome is displayed, Then the workbench shows the factors contributing to that borderline status.\",\n        \"Given a borderline outcome is shown, When I review the explanation, Then the workbench displays the evidence used to support the outcome.\",\n        \"Given I move from one borderline case to another, When I open the new case, Then the explanation updates to match the selected application.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want to record a manual override with a reason so that any exception to the workbench output is traceable.\",\n      \"acceptance_criteria\": [\n        \"Given I choose to override a workbench output, When I save the override, Then the override is stored with the application.\",\n        \"Given I save a manual override, When the action completes, Then I am required to provide a reason for the override.\",\n        \"Given a manual override has been saved, When the application is later reviewed, Then the override is visible as part of the application record.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to log manual overrides so that compliance can review who changed a decision and why.\",\n      \"acceptance_criteria\": [\n        \"Given a manual override is saved, When the record is written, Then the workbench logs the override event.\",\n        \"Given an override event is logged, When I inspect the log entry, Then the entry shows the application, the override action, and the stated reason.\",\n        \"Given multiple overrides are made on the same application, When I review the log, Then each override appears as a separate logged event.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want inconsistent or incomplete applicant inputs to be highlighted so that I can account for noisy application packets during review.\",\n      \"acceptance_criteria\": [\n        \"Given the application packet contains inconsistent or incomplete inputs, When the file is analyzed, Then the workbench highlights the affected fields or sections.\",\n        \"Given a field is highlighted for quality concerns, When I inspect it, Then the workbench shows the specific issue detected in that field or section.\",\n        \"Given no inconsistent or incomplete inputs are detected, When the application is reviewed, Then no input quality highlights are shown.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to support faster file review by presenting the most relevant underwriting information first so that I can work within tight review deadlines.\",\n      \"acceptance_criteria\": [\n        \"Given an SME application is opened, When the summary view is displayed, Then the most relevant underwriting information appears before less critical file content.\",\n        \"Given I review the application summary, When I scan the page, Then I can reach the key underwriting details without opening separate sections for each source.\",\n        \"Given the order of information changes between applications, When I open a different file, Then the displayed priority order reflects that file's underwriting content.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to retain a consistent structure across SME applications so that I can make decisions more consistently.\",\n      \"acceptance_criteria\": [\n        \"Given I open two different SME applications, When I compare their workbench views, Then the same core sections appear in the same layout.\",\n        \"Given I navigate between applications, When the next file loads, Then the section labels remain consistent across files.\",\n        \"Given an application contains additional supporting information, When it is displayed, Then it appears within the existing workbench structure rather than replacing it.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want to review the evidence behind a recommendation or score so that I can understand how the underwriting support was derived.\",\n      \"acceptance_criteria\": [\n        \"Given the workbench presents a recommendation or score, When I select it, Then the supporting evidence is displayed.\",\n        \"Given the supporting evidence is displayed, When I inspect it, Then I can see which application inputs contributed to the recommendation or score.\",\n        \"Given a recommendation or score is associated with an SME application, When the file changes, Then the evidence view updates to the selected application.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want policy-driven changes in underwriting output to be visible so that I can work with frequent policy updates accurately.\",\n      \"acceptance_criteria\": [\n        \"Given an underwriting output is affected by a policy change, When the file is reviewed, Then the workbench shows that the output reflects the current policy.\",\n        \"Given a policy-driven difference exists between two reviews of the same application, When I compare them, Then the changed output is identifiable in the workbench.\",\n        \"Given no policy-driven change applies to an application, When I review the file, Then the output is shown without any policy change indicator.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a senior risk analyst, I want to view an SME application summary with financial data, bureau information, statements, and manually submitted documents so that I can assess the file without switching between sources.\",\n      \"acceptance_criteria\": [\n        \"Given an SME application is opened, When the workbench loads the file, Then the summary view shows the financial data, bureau information, statements, and manually submitted documents associated with that application.\",\n        \"Given a document or record is missing from the application packet, When I view the summary, Then the missing item is indicated as absent rather than displayed as complete.\",\n        \"Given I open a different SME application, When the new file is loaded, Then the summary updates to show only the information for the selected application.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a senior risk analyst, I want the workbench to flag risk factors in an SME applica",
+      "usage": {
+        "prompt_tokens": 901,
+        "completion_tokens": 1531,
+        "total_tokens": 2432
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5787,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 901,
+    "completion_tokens": 1531,
+    "total_tokens": 2432,
+    "latency_ms": 5787
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 4,
+          "minimal": 4,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The specific types and boundaries of financial data, bureau information, and statements are not defined, leaving the scope of integration ambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Condition"
+        ],
+        "rationale": "The term 'risk factors' is undefined (referential ambiguity), and the conditions under which they are triggered are not specified.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Scope"
+        ],
+        "rationale": "The phrase 'explainable decision support' lacks specific boundaries, leaving the required depth and format of explainability ambiguous.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition"
+        ],
+        "rationale": "The term 'borderline' lacks quantitative thresholds, making the condition for triggering this specific explanation feature ambiguous.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "There is minor referential ambiguity regarding whether the override applies to a score, a recommendation, or a risk flag.",
+        "overall": 4
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Minor scope ambiguity on whether this log is a separate compliance dashboard view or just an audit trail in the database.",
+        "overall": 4
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Referential"
+        ],
+        "rationale": "The conditions that define 'inconsistent or incomplete' inputs are not specified, leading to divergent implementations of validation logic.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Condition",
+          "Temporal"
+        ],
+        "rationale": "The term 'most relevant' is subjective (referential), lacks defined conditions for prioritization, and 'faster' is an unmeasured temporal goal.",
+        "overall": 2
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 3,
+          "problem_oriented": 3,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The 'core sections' and what constitutes a 'consistent structure' are not defined, leaving the scope of the UI layout ambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Action",
+          "Referential"
+        ],
+        "rationale": "It is unclear whether the system provides a recommendation, a score, or both (Action/Referential), which fundamentally changes the system's logic and output.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 4,
+              "issue": "Aggregates multiple data sources into one view, but represents a single unified summary feature."
+            },
+            "minimal": {
+              "score": 4,
+              "issue": "Lists specific data types which borders on implementation detail, but is acceptable for context."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by reducing context switching."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to assess files efficiently."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The exact scope of 'financial data', 'bureau information', and 'statements' is undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Integration effort is difficult to estimate without knowing the specific data sources and formats."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The specific types and boundaries of financial data, bureau information, and statements are not defined, leaving the scope of integration ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC tests a distinct condition (display, missing items, updating)."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testing how a missing item is 'indicated as absent' requires a specific UI design decision."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visual updates and indicators are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers main scenarios but lacks error handling for failed data source loads."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on flagging risk factors."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the problem of identifying issues quickly."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the user need without dictating the technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The definition of 'risk factors' and the rules for flagging them are completely missing."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the complexity of the feature without knowing what constitutes a risk factor."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The term 'risk factors' is undefined (referential ambiguity), and the conditions under which they are triggered are not specified."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover distinct states (flagged, evidence, no flags)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Testers cannot objectively determine pass/fail without a defined list of risk factors and rules."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Flags and evidence are observable, though the format is unspecified."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks criteria for handling multiple overlapping risk factors."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct behavioral outcomes."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on providing explainable decision support."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative or technical design."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports the compliance and audit constraints."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to defend outcomes."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "'Explainable decision support' is highly vague; the required level of explainability is an explicit ambiguity trigger."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the explainability engine without defined boundaries and depth."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The phrase 'explainable decision support' lacks specific boundaries, leaving the required depth and format of explainability ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 are slightly sequential (display reasons, then open details)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "What constitutes a valid 'reason' or sufficient 'evidence' is undefined, making objective testing impossible."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Observability depends entirely on undefined UI/UX for the explanations."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define measurable thresholds for explainability as required by the constraints."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "AC1 and AC2 split the viewing of reasons and evidence into two steps."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on explaining borderline outcomes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Concise and free of implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the persona's pain point of explaining borderline outcomes."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on handling difficult cases consistently."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'borderline SME outcomes' lacks quantitative thresholds or definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the logic for borderline cases without defined thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The term 'borderline' lacks quantitative thresholds, making the condition for triggering this specific explanation feature ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct aspects of the borderline explanation feature."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'borderline' scenarios without defined metrics or score ranges."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Factors and evidence are observable when displayed."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not specify how borderline status is visually differentiated from normal status."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on recording a manual override."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly satisfies the constraint that manual overrides must be logged."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on traceability of exceptions."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding exactly which 'workbench output' is being overridden."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear action and data storage requirements make it estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "There is minor referential ambiguity regarding whether the override applies to a score, a recommendation, or a risk flag."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "ACs cover saving, validation (reason required), and visibility independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Clear, objective conditions for pass/fail."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Override visibility and validation prompts are highly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the core lifecycle of creating and viewing an override."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct rules and outcomes."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on logging overrides for compliance."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Concise and clear."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports audit readiness."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on compliance review needs."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though it heavily overlaps with Story 5."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard audit logging is easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Minor scope ambiguity on whether this log is a separate compliance dashboard view or just an audit trail in the database."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover logging, inspection, and multiple events independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Log entries and their contents are easily verifiable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Log entries are observable upon inspection."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Adequately covers the logging behavior."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and not fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on highlighting data quality issues."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical implementation details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint that input data quality varies."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on accounting for noisy application packets."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The rules defining 'inconsistent or incomplete' inputs are entirely missing."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate validation logic without knowing the specific rules for inconsistency."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The conditions that define 'inconsistent or incomplete' inputs are not specified, leading to divergent implementations of validation logic."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover highlighting, issue details, and negative paths independently."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Testers cannot objectively determine pass/fail without defined validation rules for the inputs."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Highlights and issue details are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks criteria on whether analysts can resolve or dismiss these highlights."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on prioritizing relevant information."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Concise and free of technical design."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports the goal of faster underwriting turnaround."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on working within tight deadlines."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The concept of 'most relevant underwriting information' is highly subjective and undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Dynamic prioritization logic cannot be estimated without specific business rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Condition",
+              "Temporal"
+            ],
+            "ambiguity_explanation": "The term 'most relevant' is subjective (referential), lacks defined conditions for prioritization, and 'faster' is an unmeasured temporal goal."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 overlap slightly regarding the presentation of key details."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test relevance or priority without a defined prioritization matrix."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Observability is compromised by the subjective nature of the ordering."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define how the system determines relevance."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "AC1 and AC2 describe the same visual outcome from slightly different angles."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on UI consistency."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Concise."
+            },
+            "conceptually_sound": {
+              "score": 3,
+              "issue": "Reads more like a global UI design constraint or non-functional requirement than a specific user feature."
+            },
+            "problem_oriented": {
+              "score": 3,
+              "issue": "Dictates UI layout consistency rather than solving a specific functional problem."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Terms like 'consistent structure' and 'core sections' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Hard to estimate a global UI constraint as a standalone user story."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The 'core sections' and what constitutes a 'consistent structure' are not defined, leaving the scope of the UI layout ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 are highly related aspects of UI consistency."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Subjective interpretation of 'consistent layout' makes strict testing difficult without wireframes."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Layout and labels are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not define what happens if an application lacks data for a 'core section'."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Splits layout consistency and label consistency into separate criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on reviewing evidence for a score/recommendation."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Concise and clear."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports the persona's bias for transparent scoring logic."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on understanding derived support."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Fails to resolve the explicit ambiguity trigger regarding whether the system recommends or scores only."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing if the system is building a recommendation engine, a scoring model, or both."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Action",
+              "Referential"
+            ],
+            "ambiguity_explanation": "It is unclear whether the system provides a recommendation, a score, or both (Action/Referential), which fundamentally changes the system's logic and output."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover selection, inspection, and context updating independently."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Depends entirely on unresolved system behavior regarding scores vs recommendations."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Evidence display is observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the basic interaction flow for viewing evidence."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and not fragmented."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Story 8 demands dynamic UI ordering based on relevance, which conflicts with Story 9's demand for a consistent, static UI structure across applications."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant feature bundling and overlap: Stories 5 and 6 duplicate override logging; Stories 3, 4, and 10 heavily overlap on explainability and evidence display."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard role-means-rationale template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: Story 6 relies on Story 5's override feature; Stories 4 and 10 depend on the decision support engine introduced in Story 3."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist: missing application ingestion, actual calculation of the score/decision, and routing to compliance."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": [
+      "Parsed 11 stories; truncating to 10."
+    ]
+  }
+}

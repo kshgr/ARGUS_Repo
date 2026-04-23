@@ -1,0 +1,1284 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S16_fleet_maintenance_planner",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:06:36.000541+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S16_fleet_maintenance_planner",
+    "problem": {
+      "title": "Fleet Preventive Maintenance Planner",
+      "problem_statement": "A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.",
+      "constraints": [
+        "vehicles have different duty cycles",
+        "servicing reduces delivery capacity",
+        "breakdowns create cascading delays",
+        "maintenance slots are limited"
+      ],
+      "stakeholder_notes": [
+        "fleet maintenance team",
+        "dispatch planners",
+        "drivers",
+        "operations managers"
+      ],
+      "extra": {
+        "industry": "Logistics",
+        "difficulty": "medium",
+        "problem_type": [
+          "maintenance scheduling",
+          "prediction",
+          "asset operations"
+        ],
+        "system_context": "The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records.",
+        "success_metrics": [
+          "lower unplanned downtime",
+          "better service scheduling",
+          "higher vehicle availability",
+          "reduced emergency repair cost"
+        ],
+        "ambiguity_triggers": [
+          "what risk threshold should trigger preventive work",
+          "how scheduling conflicts should be resolved",
+          "how much prediction confidence is enough"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P16",
+      "name": "Gareth Flynn",
+      "description": "Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.",
+      "goals": [
+        "prevent breakdowns",
+        "keep vehicles available",
+        "make schedules realistic",
+        "reduce reactive repairs"
+      ],
+      "constraints": [
+        "limited workshop capacity",
+        "tight route commitments",
+        "uneven sensor and data quality"
+      ],
+      "domain_context": {
+        "role": "Fleet Maintenance Supervisor",
+        "decision_style": "practical and uptime-focused",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers actionable alerts",
+          "values mechanic judgment alongside system suggestions"
+        ],
+        "pain_points": [
+          "reactive repairs",
+          "missed service windows",
+          "poor coordination with dispatch"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to identify vehicles that are due for preventive maintenance so that I can address likely issues before breakdowns occur.",
+      "acceptance_criteria": [
+        "Given a vehicle has mileage, service history, and breakdown records, When the planner evaluates the vehicle, Then it lists the vehicle as due or not due for preventive maintenance.",
+        "Given a vehicle is listed as due for preventive maintenance, When the maintenance team reviews the recommendation, Then the planner shows the vehicle identifier and the reason used for the recommendation.",
+        "Given a vehicle has no usable maintenance history or breakdown record, When the planner evaluates the vehicle, Then it does not mark the vehicle as due solely on missing information.",
+        "Given multiple vehicles are evaluated, When the planner produces the due list, Then the list is ordered by maintenance need priority."
+      ],
+      "nfrs": [
+        "The planner should use available mileage, service history, and breakdown records without requiring perfect data quality."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to recommend service timing that minimizes disruption to deliveries so that vehicle availability stays high.",
+      "acceptance_criteria": [
+        "Given a vehicle is due for service and has delivery commitments, When the planner recommends a service window, Then it proposes a time that reflects delivery disruption constraints.",
+        "Given a vehicle has multiple feasible service windows, When the planner generates recommendations, Then it ranks the windows by least operational disruption.",
+        "Given servicing would reduce delivery capacity during a critical route period, When the planner evaluates timing, Then it flags that period as unsuitable for preventive service.",
+        "Given the maintenance team opens a recommendation, When the planner displays it, Then it shows the proposed service timing and the operational reason for that choice."
+      ],
+      "nfrs": [
+        "The planner should support practical, uptime-focused scheduling decisions."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to surface limited workshop capacity when scheduling maintenance so that I do not overbook servicing slots.",
+      "acceptance_criteria": [
+        "Given workshop capacity is already allocated, When a new maintenance job is scheduled, Then the planner prevents the slot from exceeding available capacity.",
+        "Given multiple maintenance jobs compete for the same workshop slot, When the planner evaluates them, Then it shows which jobs can and cannot be accommodated.",
+        "Given no workshop slot is available for a due vehicle, When the planner is run, Then it marks the vehicle as awaiting capacity.",
+        "Given a maintenance slot is selected, When the planner saves the schedule, Then the booked slot is visible in the maintenance plan."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to flag vehicles with elevated breakdown risk so that I can prioritize preventive work on the highest-risk assets.",
+      "acceptance_criteria": [
+        "Given a vehicle has mileage, service history, and breakdown records, When the planner assesses risk, Then it assigns the vehicle a breakdown risk status.",
+        "Given a vehicle’s risk status changes, When the planner refreshes the assessment, Then the updated status is shown in the vehicle list.",
+        "Given a vehicle is flagged as elevated risk, When the maintenance team views the result, Then the planner shows the main factors behind the flag.",
+        "Given the input data quality is uneven, When the planner assesses risk, Then it still produces a risk status for vehicles with sufficient records."
+      ],
+      "nfrs": [
+        "The planner should provide actionable alerts rather than only raw risk signals."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to identify maintenance opportunities that fit available slots so that I can reduce emergency repairs without creating unnecessary disruption.",
+      "acceptance_criteria": [
+        "Given a vehicle is due for preventive maintenance and a workshop slot is available, When the planner runs scheduling, Then it proposes that vehicle for the available slot.",
+        "Given a vehicle is due for preventive maintenance but no slot is available, When the planner runs scheduling, Then it keeps the vehicle unscheduled and visible for later planning.",
+        "Given multiple due vehicles fit the same limited slot, When the planner evaluates them, Then it presents a ranked set of candidates for selection.",
+        "Given a vehicle is scheduled into a slot, When the plan is saved, Then the vehicle no longer appears as unscheduled for that slot."
+      ],
+      "nfrs": [
+        "The planner should prioritize preventive work that reduces unplanned downtime and emergency repair cost."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to show the operational impact of servicing a vehicle so that I can make realistic maintenance schedules.",
+      "acceptance_criteria": [
+        "Given a vehicle is selected for service, When the planner displays the recommendation, Then it shows the expected impact on delivery capacity.",
+        "Given a vehicle service would affect route operations, When the planner evaluates the schedule, Then it marks the operational impact as visible to the maintenance team and dispatch planners.",
+        "Given two service options differ in operational impact, When the planner compares them, Then it shows the lower-impact option first.",
+        "Given a schedule is finalized, When the plan is reviewed, Then the servicing impact remains visible on the booked maintenance entry."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to support mechanic judgment alongside system suggestions so that I can make final decisions based on workshop reality.",
+      "acceptance_criteria": [
+        "Given the planner has generated a maintenance recommendation, When a mechanic reviews it, Then the mechanic can accept or reject the suggestion.",
+        "Given a recommendation is rejected, When the mechanic records the decision, Then the schedule no longer shows the rejected recommendation as selected.",
+        "Given a recommendation is accepted, When the mechanic confirms it, Then the planned maintenance entry is updated to reflect that decision.",
+        "Given the maintenance team reviews a recommendation, When the planner shows it, Then it includes the system suggestion and the recorded workshop decision."
+      ],
+      "nfrs": [
+        "The planner should be usable by a team with moderate technical skill."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to group vehicles by duty cycle so that maintenance planning reflects how vans and trucks are actually used.",
+      "acceptance_criteria": [
+        "Given vehicles have different duty cycles, When the planner evaluates maintenance needs, Then it keeps the vehicles segmented by duty cycle.",
+        "Given a vehicle’s duty cycle changes, When the planner refreshes its assessment, Then the vehicle is reassigned to the updated duty cycle group.",
+        "Given maintenance needs are displayed, When the planner shows a vehicle list, Then it includes each vehicle’s duty cycle context.",
+        "Given vehicles in different duty cycles have different maintenance timing needs, When the planner ranks them, Then it does not treat all vehicles as having the same maintenance pattern."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to show pending maintenance and breakdown records together so that I can understand which vehicles need attention first.",
+      "acceptance_criteria": [
+        "Given a vehicle has both service history and breakdown records, When the planner displays the vehicle profile, Then both record types are visible together.",
+        "Given a vehicle has recent breakdown records, When the planner evaluates maintenance need, Then the breakdown history is included in the displayed reasoning.",
+        "Given a vehicle has no breakdown records, When the planner opens the vehicle profile, Then the breakdown section is shown as empty rather than hidden.",
+        "Given the maintenance team filters vehicles, When they choose vehicles with records, Then the list reflects the selected maintenance and breakdown record criteria."
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a fleet maintenance supervisor, I want the planner to keep dispatch planners informed of maintenance schedule changes so that route planning can adjust before disruptions occur.",
+      "acceptance_criteria": [
+        "Given a maintenance schedule is changed, When the change is saved, Then dispatch planners can see the updated maintenance timing.",
+        "Given a vehicle is newly scheduled for servicing, When the plan updates, Then the affected vehicle appears as unavailable for that period to dispatch planners.",
+        "Given a scheduled maintenance entry is moved, When the new schedule is confirmed, Then the previous maintenance slot is no longer shown as booked.",
+        "Given dispatch planners review the schedule, When they open the vehicle plan, Then they can see which vehicles are under maintenance and when."
+      ],
+      "nfrs": [
+        "The planner should support coordination between fleet maintenance and dispatch operations."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S16_fleet_maintenance_planner",
+        "problem": {
+          "title": "Fleet Preventive Maintenance Planner",
+          "problem_statement": "A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.",
+          "constraints": [
+            "vehicles have different duty cycles",
+            "servicing reduces delivery capacity",
+            "breakdowns create cascading delays",
+            "maintenance slots are limited"
+          ],
+          "stakeholder_notes": [
+            "fleet maintenance team",
+            "dispatch planners",
+            "drivers",
+            "operations managers"
+          ],
+          "success_metrics": [
+            "lower unplanned downtime",
+            "better service scheduling",
+            "higher vehicle availability",
+            "reduced emergency repair cost"
+          ],
+          "ambiguity_triggers": [
+            "what risk threshold should trigger preventive work",
+            "how scheduling conflicts should be resolved",
+            "how much prediction confidence is enough"
+          ],
+          "industry": "Logistics",
+          "difficulty": "medium",
+          "problem_type": [
+            "maintenance scheduling",
+            "prediction",
+            "asset operations"
+          ],
+          "system_context": "The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records."
+        },
+        "persona": {
+          "name": "Gareth Flynn",
+          "description": "Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.",
+          "role": "Fleet Maintenance Supervisor",
+          "goals": [
+            "prevent breakdowns",
+            "keep vehicles available",
+            "make schedules realistic",
+            "reduce reactive repairs"
+          ],
+          "constraints": [
+            "limited workshop capacity",
+            "tight route commitments",
+            "uneven sensor and data quality"
+          ],
+          "pain_points": [
+            "reactive repairs",
+            "missed service windows",
+            "poor coordination with dispatch"
+          ],
+          "decision_style": "practical and uptime-focused",
+          "biases": [
+            "prefers actionable alerts",
+            "values mechanic judgment alongside system suggestions"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S16_fleet_maintenance_planner\",\n  \"problem\": {\n    \"title\": \"Fleet Preventive Maintenance Planner\",\n    \"problem_statement\": \"A logistics firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.\",\n    \"constraints\": [\n      \"vehicles have different duty cycles\",\n      \"servicing reduces delivery capacity\",\n      \"breakdowns create cascading delays\",\n      \"maintenance slots are limited\"\n    ],\n    \"stakeholder_notes\": [\n      \"fleet maintenance team\",\n      \"dispatch planners\",\n      \"drivers\",\n      \"operations managers\"\n    ],\n    \"success_metrics\": [\n      \"lower unplanned downtime\",\n      \"better service scheduling\",\n      \"higher vehicle availability\",\n      \"reduced emergency repair cost\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what risk threshold should trigger preventive work\",\n      \"how scheduling conflicts should be resolved\",\n      \"how much prediction confidence is enough\"\n    ],\n    \"industry\": \"Logistics\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"maintenance scheduling\",\n      \"prediction\",\n      \"asset operations\"\n    ],\n    \"system_context\": \"The firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records.\"\n  },\n  \"persona\": {\n    \"name\": \"Gareth Flynn\",\n    \"description\": \"Fleet maintenance supervisor coordinating vehicle uptime across workshop and route operations.\",\n    \"role\": \"Fleet Maintenance Supervisor\",\n    \"goals\": [\n      \"prevent breakdowns\",\n      \"keep vehicles available\",\n      \"make schedules realistic\",\n      \"reduce reactive repairs\"\n    ],\n    \"constraints\": [\n      \"limited workshop capacity\",\n      \"tight route commitments\",\n      \"uneven sensor and data quality\"\n    ],\n    \"pain_points\": [\n      \"reactive repairs\",\n      \"missed service windows\",\n      \"poor coordination with dispatch\"\n    ],\n    \"decision_style\": \"practical and uptime-focused\",\n    \"biases\": [\n      \"prefers actionable alerts\",\n      \"values mechanic judgment alongside system suggestions\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to identify vehicles that are due for preventive maintenance so that I can address likely issues before breakdowns occur.\",\"acceptance_criteria\":[\"Given a vehicle has mileage, service history, and breakdown records, When the planner evaluates the vehicle, Then it lists the vehicle as due or not due for preventive maintenance.\",\"Given a vehicle is listed as due for preventive maintenance, When the maintenance team reviews the recommendation, Then the planner shows the vehicle identifier and the reason used for the recommendation.\",\"Given a vehicle has no usable maintenance history or breakdown record, When the planner evaluates the vehicle, Then it does not mark the vehicle as due solely on missing information.\",\"Given multiple vehicles are evaluated, When the planner produces the due list, Then the list is ordered by maintenance need priority.\"],\"nfrs\":[\"The planner should use available mileage, service history, and breakdown records without requiring perfect data quality.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to recommend service timing that minimizes disruption to deliveries so that vehicle availability stays high.\",\"acceptance_criteria\":[\"Given a vehicle is due for service and has delivery commitments, When the planner recommends a service window, Then it proposes a time that reflects delivery disruption constraints.\",\"Given a vehicle has multiple feasible service windows, When the planner generates recommendations, Then it ranks the windows by least operational disruption.\",\"Given servicing would reduce delivery capacity during a critical route period, When the planner evaluates timing, Then it flags that period as unsuitable for preventive service.\",\"Given the maintenance team opens a recommendation, When the planner displays it, Then it shows the proposed service timing and the operational reason for that choice.\"],\"nfrs\":[\"The planner should support practical, uptime-focused scheduling decisions.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to surface limited workshop capacity when scheduling maintenance so that I do not overbook servicing slots.\",\"acceptance_criteria\":[\"Given workshop capacity is already allocated, When a new maintenance job is scheduled, Then the planner prevents the slot from exceeding available capacity.\",\"Given multiple maintenance jobs compete for the same workshop slot, When the planner evaluates them, Then it shows which jobs can and cannot be accommodated.\",\"Given no workshop slot is available for a due vehicle, When the planner is run, Then it marks the vehicle as awaiting capacity.\",\"Given a maintenance slot is selected, When the planner saves the schedule, Then the booked slot is visible in the maintenance plan.\"],\"nfrs\":[]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to flag vehicles with elevated breakdown risk so that I can prioritize preventive work on the highest-risk assets.\",\"acceptance_criteria\":[\"Given a vehicle has mileage, service history, and breakdown records, When the planner assesses risk, Then it assigns the vehicle a breakdown risk status.\",\"Given a vehicle’s risk status changes, When the planner refreshes the assessment, Then the updated status is shown in the vehicle list.\",\"Given a vehicle is flagged as elevated risk, When the maintenance team views the result, Then the planner shows the main factors behind the flag.\",\"Given the input data quality is uneven, When the planner assesses risk, Then it still produces a risk status for vehicles with sufficient records.\"],\"nfrs\":[\"The planner should provide actionable alerts rather than only raw risk signals.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to identify maintenance opportunities that fit available slots so that I can reduce emergency repairs without creating unnecessary disruption.\",\"acceptance_criteria\":[\"Given a vehicle is due for preventive maintenance and a workshop slot is available, When the planner runs scheduling, Then it proposes that vehicle for the available slot.\",\"Given a vehicle is due for preventive maintenance but no slot is available, When the planner runs scheduling, Then it keeps the vehicle unscheduled and visible for later planning.\",\"Given multiple due vehicles fit the same limited slot, When the planner evaluates them, Then it presents a ranked set of candidates for selection.\",\"Given a vehicle is scheduled into a slot, When the plan is saved, Then the vehicle no longer appears as unscheduled for that slot.\"],\"nfrs\":[\"The planner should prioritize preventive work that reduces unplanned downtime and emergency repair cost.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to show the operational impact of servicing a vehicle so that I can make realistic maintenance schedules.\",\"acceptance_criteria\":[\"Given a vehicle is selected for service, When the planner displays the recommendation, Then it shows the expected impact on delivery capacity.\",\"Given a vehicle service would affect route operations, When the planner evaluates the schedule, Then it marks the operational impact as visible to the maintenance team and dispatch planners.\",\"Given two service options differ in operational impact, When the planner compares them, Then it shows the lower-impact option first.\",\"Given a schedule is finalized, When the plan is reviewed, Then the servicing impact remains visible on the booked maintenance entry.\"],\"nfrs\":[]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to support mechanic judgment alongside system suggestions so that I can make final decisions based on workshop reality.\",\"acceptance_criteria\":[\"Given the planner has generated a maintenance recommendation, When a mechanic reviews it, Then the mechanic can accept or reject the suggestion.\",\"Given a recommendation is rejected, When the mechanic records the decision, Then the schedule no longer shows the rejected recommendation as selected.\",\"Given a recommendation is accepted, When the mechanic confirms it, Then the planned maintenance entry is updated to reflect that decision.\",\"Given the maintenance team reviews a recommendation, When the planner shows it, Then it includes the system suggestion and the recorded workshop decision.\"],\"nfrs\":[\"The planner should be usable by a team with moderate technical skill.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to group vehicles by duty cycle so that maintenance planning reflects how vans and trucks are actually used.\",\"acceptance_criteria\":[\"Given vehicles have different duty cycles, When the planner evaluates maintenance needs, Then it keeps the vehicles segmented by duty cycle.\",\"Given a vehicle’s duty cycle changes, When the planner refreshes its assessment, Then the vehicle is reassigned to the updated duty cycle group.\",\"Given maintenance needs are displayed, When the planner shows a vehicle list, Then it includes each vehicle’s duty cycle context.\",\"Given vehicles in different duty cycles have different maintenance timing needs, When the planner ranks them, Then it does not treat all vehicles as having the same maintenance pattern.\"],\"nfrs\":[]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to show pending maintenance and breakdown records together so that I can understand which vehicles need attention first.\",\"acceptance_criteria\":[\"Given a vehicle has both service history and breakdown records, When the planner displays the vehicle profile, Then both record types are visible together.\",\"Given a vehicle has recent breakdown records, When the planner evaluates maintenance need, Then the breakdown history is included in the displayed reasoning.\",\"Given a vehicle has no breakdown records, When the planner opens the vehicle profile, Then the breakdown section is shown as empty rather than hidden.\",\"Given the maintenance team filters vehicles, When they choose vehicles with records, Then the list reflects the selected maintenance and breakdown record criteria.\"],\"nfrs\":[]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to keep dispatch planners informed of maintenance schedule changes so that route planning can adjust before disruptions occur.\",\"acceptance_criteria\":[\"Given a maintenance schedule is changed, When the change is saved, Then dispatch planners can see the updated maintenance timing.\",\"Given a vehicle is newly scheduled for servicing, When the plan updates, Then the affected vehicle appears as unavailable for that period to dispatch planners.\",\"Given a scheduled maintenance entry is moved, When the new schedule is confirmed, Then the previous maintenance slot is no longer shown as booked.\",\"Given dispatch planners review the schedule, When they open the vehicle plan, Then they can see which vehicles are under maintenance and when.\"],\"nfrs\":[\"The planner should support coordination between fleet maintenance and dispatch operations.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to identify vehicles that are due for preventive maintenance so that I can address likely issues before breakdowns occur.\",\"acceptance_criteria\":[\"Given a vehicle has mileage, service history, and breakdown records, When the planner evaluates the vehicle, Then it lists the vehicle as due or not due for preventive maintenance.\",\"Given a vehicle is listed as due for preventive maintenance, When the maintenance team reviews the recommendation, Then the planner shows the vehicle identifier and the reason used for the recommendation.\",\"Given a vehicle has no usable maintenance history or breakdown record, When the planner evaluates the vehicle, Then it does not mark the vehicle as due solely on missing information.\",\"Given multiple vehicles are evaluated, When the planner produces the due list, Then the list is ordered by maintenance need priority.\"],\"nfrs\":[\"The planner should use available mileage, service history, and breakdown records without requiring perfect data quality.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to recommend service timing that minimizes disruption to deliveries so that vehicle availability stays high.\",\"acceptance_criteria\":[\"Given a vehicle is due for service and has delivery commitments, When the planner recommends a service window, Then it proposes a time that reflects delivery disruption constraints.\",\"Given a vehicle has multiple feasible service windows, When the planner generates recommendations, Then it ranks the windows by least operational disruption.\",\"Given servicing would reduce delivery capacity during a critical route period, When the planner evaluates timing, Then it flags that period as unsuitable for preventive service.\",\"Given the maintenance team opens a recommendation, When the planner displays it, Then it shows the proposed service timing and the operational reason for that choice.\"],\"nfrs\":[\"The planner should support practical, uptime-focused scheduling decisions.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to surface limited workshop capacity when scheduling maintenance so that I do not overbook servicing slots.\",\"acceptance_criteria\":[\"Given workshop capacity is already allocated, When a new maintenance job is scheduled, Then the planner prevents the slot from exceeding available capacity.\",\"Given multiple maintenance jobs compete for the same workshop slot, When the planner evaluates them, Then it shows which jobs can and cannot be accommodated.\",\"Given no workshop slot is available for a due vehicle, When the planner is run, Then it marks the vehicle as awaiting capacity.\",\"Given a maintenance slot is selected, When the planner saves the schedule, Then the booked slot is visible in the maintenance plan.\"],\"nfrs\":[]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to flag vehicles with elevated breakdown risk so that I can prioritize preventive work on the highest-risk assets.\",\"acceptance_criteria\":[\"Given a vehicle has mileage, service history, and breakdown records, When the planner assesses risk, Then it assigns the vehicle a breakdown risk status.\",\"Given a vehicle’s risk status changes, When the planner refreshes the assessment, Then the updated status is shown in the vehicle list.\",\"Given a vehicle is flagged as elevated risk, When the maintenance team views the result, Then the planner shows the main factors behind the flag.\",\"Given the input data quality is uneven, When the planner assesses risk, Then it still produces a risk status for vehicles with sufficient records.\"],\"nfrs\":[\"The planner should provide actionable alerts rather than only raw risk signals.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to identify maintenance opportunities that fit available slots so that I can reduce emergency repairs without creating unnecessary disruption.\",\"acceptance_criteria\":[\"Given a vehicle is due for preventive maintenance and a workshop slot is available, When the planner runs scheduling, Then it proposes that vehicle for the available slot.\",\"Given a vehicle is due for preventive maintenance but no slot is available, When the planner runs scheduling, Then it keeps the vehicle unscheduled and visible for later planning.\",\"Given multiple due vehicles fit the same limited slot, When the planner evaluates them, Then it presents a ranked set of candidates for selection.\",\"Given a vehicle is scheduled into a slot, When the plan is saved, Then the vehicle no longer appears as unscheduled for that slot.\"],\"nfrs\":[\"The planner should prioritize preventive work that reduces unplanned downtime and emergency repair cost.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to show the operational impact of servicing a vehicle so that I can make realistic maintenance schedules.\",\"acceptance_criteria\":[\"Given a vehicle is selected for service, When the planner displays the recommendation, Then it shows the expected impact on delivery capacity.\",\"Given a vehicle service would affect route operations, When the planner evaluates the schedule, Then it marks the operational impact as visible to the maintenance team and dispatch planners.\",\"Given two service options differ in operational impact, When the planner compares them, Then it shows the lower-impact option first.\",\"Given a schedule is finalized, When the plan is reviewed, Then the servicing impact remains visible on the booked maintenance entry.\"],\"nfrs\":[]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to support mechanic judgment alongside system suggestions so that I can make final decisions based on workshop reality.\",\"acceptance_criteria\":[\"Given the planner has generated a maintenance recommendation, When a mechanic reviews it, Then the mechanic can accept or reject the suggestion.\",\"Given a recommendation is rejected, When the mechanic records the decision, Then the schedule no longer shows the rejected recommendation as selected.\",\"Given a recommendation is accepted, When the mechanic confirms it, Then the planned maintenance entry is updated to reflect that decision.\",\"Given the maintenance team reviews a recommendation, When the planner shows it, Then it includes the system suggestion and the recorded workshop decision.\"],\"nfrs\":[\"The planner should be usable by a team with moderate technical skill.\"]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to group vehicles by duty cycle so that maintenance planning reflects how vans and trucks are actually used.\",\"acceptance_criteria\":[\"Given vehicles have different duty cycles, When the planner evaluates maintenance needs, Then it keeps the vehicles segmented by duty cycle.\",\"Given a vehicle’s duty cycle changes, When the planner refreshes its assessment, Then the vehicle is reassigned to the updated duty cycle group.\",\"Given maintenance needs are displayed, When the planner shows a vehicle list, Then it includes each vehicle’s duty cycle context.\",\"Given vehicles in different duty cycles have different maintenance timing needs, When the planner ranks them, Then it does not treat all vehicles as having the same maintenance pattern.\"],\"nfrs\":[]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to show pending maintenance and breakdown records together so that I can understand which vehicles need attention first.\",\"acceptance_criteria\":[\"Given a vehicle has both service history and breakdown records, When the planner displays the vehicle profile, Then both record types are visible together.\",\"Given a vehicle has recent breakdown records, When the planner evaluates maintenance need, Then the breakdown history is included in the displayed reasoning.\",\"Given a vehicle has no breakdown records, When the planner opens the vehicle profile, Then the breakdown section is shown as empty rather than hidden.\",\"Given the maintenance team filters vehicles, When they choose vehicles with records, Then the list reflects the selected maintenance and breakdown record criteria.\"],\"nfrs\":[]},{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to keep dispatch planners informed of maintenance schedule changes so that route planning can adjust before disruptions occur.\",\"acceptance_criteria\":[\"Given a maintenance schedule is changed, When the change is saved, Then dispatch planners can see the updated maintenance timing.\",\"Given a vehicle is newly scheduled for servicing, When the plan updates, Then the affected vehicle appears as unavailable for that period to dispatch planners.\",\"Given a scheduled maintenance entry is moved, When the new schedule is confirmed, Then the previous maintenance slot is no longer shown as booked.\",\"Given dispatch planners review the schedule, When they open the vehicle plan, Then they can see which vehicles are under maintenance and when.\"],\"nfrs\":[\"The planner should support coordination between fleet maintenance and dispatch operations.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a fleet maintenance supervisor, I want the planner to identify vehicles that are due for preventive maintenance so that I can address likely issues before breakdowns occur.\",\"acceptance_criteria\":[\"Given a vehicle has mileage, service history, and breakdown records, When the planner evaluates the vehicle, Then it lists the vehicle as due or not due for preventive maintenance.\",\"Given a vehicle is listed as due for preventive maintenance, When the maintenance team reviews the recommendation, Then the planner shows the vehicle identifier and the reason used for the recommendation.\",\"Given a vehicle has no usable maintenance history or breakdown record, When the planner evaluates the vehicle, Then it does not mark the vehicle as due solely on missing information.\",\"Given multiple vehicles are evaluated, When the planner produces the due list, Then the list is ordered by maintenance need priority.\"],\"nfrs\":[\"The planner should use available mileage, service hi",
+      "usage": {
+        "prompt_tokens": 876,
+        "completion_tokens": 1629,
+        "total_tokens": 2505
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 7958,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 876,
+    "completion_tokens": 1629,
+    "total_tokens": 2505,
+    "latency_ms": 7958
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Quantitative"
+        ],
+        "rationale": "The condition for a vehicle being 'due' for maintenance is undefined, lacking specific quantitative risk thresholds or triggers.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Scope"
+        ],
+        "rationale": "The phrase 'minimizes disruption' lacks measurable constraints or quantitative definitions for what constitutes disruption to deliveries.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "Minor ambiguity regarding how 'workshop capacity' is measured (e.g., labor hours, physical bays, or mechanic availability).",
+        "overall": 4
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Quantitative"
+        ],
+        "rationale": "The threshold for 'elevated breakdown risk' is undefined, making the condition for flagging a vehicle highly ambiguous.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The definition of a maintenance opportunity 'fitting' a slot is ambiguous regarding whether it refers to time duration, mechanic skill requirements, or physical space.",
+        "overall": 3
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential",
+          "Quantitative"
+        ],
+        "rationale": "The term 'operational impact' is highly vague and lacks a quantitative metric (e.g., lost delivery hours, revenue) to measure or compare options.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Action"
+        ],
+        "rationale": "Minor ambiguity in 'support mechanic judgment', though the acceptance criteria clarify this means accepting or rejecting suggestions.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "The term 'duty cycle' is not defined. It is unclear if this is a predefined category or a dynamically calculated metric based on usage.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The story clearly specifies displaying existing maintenance and breakdown records together without ambiguous terms.",
+        "overall": 5
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Action"
+        ],
+        "rationale": "Minor ambiguity in 'keep dispatch planners informed' regarding whether this implies active notifications or passive dashboard visibility, though ACs imply visibility.",
+        "overall": 4
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "The story clearly includes a role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: identifying vehicles due for maintenance."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details or extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "The feature provides clear value by enabling proactive maintenance."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than specifying the underlying prediction algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The condition 'due for preventive maintenance' is highly ambiguous without defined risk thresholds or mileage triggers."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correctly structured."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the specific logic, data inputs, and thresholds required to determine if a vehicle is 'due'."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The condition for a vehicle being 'due' for maintenance is undefined, lacking specific quantitative risk thresholds or triggers."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion tests a distinct scenario (standard evaluation, missing data, multiple vehicles)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Terms like 'maintenance need priority' and 'due' lack measurable definitions, making objective pass/fail testing impossible."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The expected outputs (lists, reasons, ordering) are clearly visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual logic, thresholds, or data combinations that result in a 'due' status."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct behaviors rather than fragmented steps of a single flow."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present and correctly formatted."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: recommending service timing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes technical design details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear business value by maintaining vehicle availability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the scheduling problem without dictating the optimization solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The phrase 'minimizes disruption' lacks measurable constraints or quantitative definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct and complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "An optimization feature cannot be estimated without defined constraints, variables, and disruption metrics."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Scope"
+            ],
+            "ambiguity_explanation": "The phrase 'minimizes disruption' lacks measurable constraints or quantitative definitions for what constitutes disruption to deliveries."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct scheduling scenarios and constraints."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Phrases like 'reflects delivery disruption constraints' and 'least operational disruption' are not objectively testable without formulas."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "System outputs (proposed times, rankings, flags) are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely lacks definitions of the constraints and metrics used to calculate disruption."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured with role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on surfacing workshop capacity limits."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Prevents overbooking, providing clear operational value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the capacity problem rather than database locks or UI design."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding how 'workshop capacity' is measured (e.g., hours vs. physical bays)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard capacity checking is estimable, though the exact unit of capacity needs minor clarification."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "Minor ambiguity regarding how 'workshop capacity' is measured (e.g., labor hours, physical bays, or mechanic availability)."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion tests a different capacity scenario (exceeding, competing, unavailable, booked)."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Clear conditions, though the exact unit of 'capacity' is implicit."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "System states (preventing slots, marking awaiting capacity) are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the main capacity scenarios well, missing only the definition of the capacity unit."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and not fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: flagging breakdown risk."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Free of technical jargon and implementation specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the goal of reducing reactive repairs."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Describes the need for risk assessment without dictating the predictive model."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The threshold for 'elevated breakdown risk' is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the risk calculation algorithm and required data thresholds."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The threshold for 'elevated breakdown risk' is undefined, making the condition for flagging a vehicle highly ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct aspects of risk assessment and display."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Terms like 'sufficient records' and 'breakdown risk status' lack measurable thresholds for testing."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Status updates and main factors are observable in the UI."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the core risk calculation logic and data quality thresholds."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are independent and not artificially split."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template perfectly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on matching due vehicles to available slots."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Does not include unnecessary UI or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value by optimizing workshop utilization."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the scheduling outcome rather than the matching algorithm."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Ambiguity exists around what defines a maintenance opportunity 'fitting' a slot (duration vs. skill vs. space)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation is hindered by the lack of definition for how vehicles are ranked when competing for a slot."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The definition of a maintenance opportunity 'fitting' a slot is ambiguous regarding whether it refers to time duration, mechanic skill requirements, or physical space."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct matching and ranking scenarios."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "The ranking logic in AC3 is undefined, making it difficult to test objectively."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Proposals, rankings, and visibility states are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks the specific rules for how competing vehicles are ranked for a single slot."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not fragmented."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: showing operational impact."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps supervisors make informed, realistic schedules."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for visibility into impact without dictating the calculation method."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'operational impact' is highly vague and lacks a quantitative metric."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing how operational impact is calculated or integrated with route data."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "The term 'operational impact' is highly vague and lacks a quantitative metric (e.g., lost delivery hours, revenue) to measure or compare options."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct display and comparison scenarios."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Expected impact on delivery capacity' is not mathematically or logically defined for testing."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The display of impact and comparisons are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely lacks the definition of how operational impact is calculated."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and not fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured with role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single workflow: overriding or accepting system suggestions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides critical human-in-the-loop control over automated suggestions."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for control rather than UI specifics."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity in 'support mechanic judgment', but ACs clearly define this as accept/reject actions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear state changes (accept/reject) make this easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Action"
+            ],
+            "ambiguity_explanation": "Minor ambiguity in 'support mechanic judgment', though the acceptance criteria clarify this means accepting or rejecting suggestions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct states: review, reject, accept, and history display."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Accept/reject actions and their resulting state changes are highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "State changes and recorded decisions are clearly visible in the UI."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the full lifecycle of the mechanic judgment workflow."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are independent and not fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on grouping vehicles by duty cycle."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Ensures maintenance logic reflects real-world usage patterns."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the business rule requirement rather than database schema."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The term 'duty cycle' is not defined. It is unclear if this is a predefined category or dynamically calculated."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation requires clarification on how duty cycles are defined and assigned."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "The term 'duty cycle' is not defined. It is unclear if this is a predefined category or a dynamically calculated metric based on usage."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover segmentation, reassignment, display, and ranking logic."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Testing that the planner 'does not treat all vehicles as having the same maintenance pattern' is vague and lacks specific expected outcomes."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Grouping and context display are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing definitions of the specific duty cycles and their corresponding maintenance rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and not fragmented."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template perfectly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single UI capability: displaying combined records."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary design or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by giving a holistic view of vehicle health."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user's need for combined information."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and specific regarding what data needs to be shown together."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "A straightforward data aggregation and display task that is easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The story clearly specifies displaying existing maintenance and breakdown records together without ambiguous terms."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct display, reasoning, empty state, and filtering scenarios."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Presence or absence of specific records in the UI is highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "All expected outcomes are directly visible in the user interface."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Thoroughly covers the display requirements for combined records."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are independent and not fragmented."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: cross-role visibility of schedules."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes technical implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Solves the pain point of poor coordination with dispatch."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the communication need rather than specifying an API or notification system."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity in 'keep informed' (active vs passive), but ACs clarify it means visibility."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear visibility rules make this estimable, assuming the dispatch system integration points are known."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Action"
+            ],
+            "ambiguity_explanation": "Minor ambiguity in 'keep dispatch planners informed' regarding whether this implies active notifications or passive dashboard visibility, though ACs imply visibility."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct schedule change events (new, moved, reviewed)."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Visibility of specific vehicle statuses to specific roles is highly testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The availability status of vehicles is clearly observable to dispatch planners."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the necessary lifecycle events for schedule visibility."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and not fragmented."
+            }
+          },
+          "overall_story_score": 4
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Overlapping scheduling goals between minimizing disruption (Story 2) and fitting available slots (Story 5) may conflict without a unified scheduling algorithm."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant overlap in scheduling capabilities across Stories 2, 3, and 5, which artificially bundle different constraints of the same core scheduling feature."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard Connextra template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist: scheduling (Story 5) depends on identifying due vehicles (Story 1), capacity (Story 3), and disruption logic (Story 2)."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Important functional gaps exist, specifically the definitions of risk thresholds, disruption metrics, and integration with dispatch data."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,1474 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S26_crop_disease_detection_workflow",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:41:41.531833+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S26_crop_disease_detection_workflow",
+    "problem": {
+      "title": "Crop Disease Early Detection Workflow",
+      "problem_statement": "An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.",
+      "constraints": [
+        "image signals may be noisy",
+        "false alarms waste inspection effort",
+        "disease spread speed varies",
+        "field access may be limited"
+      ],
+      "stakeholder_notes": [
+        "agronomists",
+        "field scouts",
+        "farm managers",
+        "operations leadership"
+      ],
+      "extra": {
+        "industry": "Agriculture",
+        "difficulty": "high",
+        "problem_type": [
+          "detection",
+          "alerting",
+          "inspection workflow"
+        ],
+        "system_context": "The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review.",
+        "success_metrics": [
+          "earlier detection",
+          "better inspection prioritization",
+          "reduced crop loss",
+          "clear action tracking"
+        ],
+        "ambiguity_triggers": [
+          "what confidence should trigger field inspection",
+          "how severity should be ranked",
+          "when treatment recommendations should be included"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P26",
+      "name": "Lucia Romero",
+      "description": "Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.",
+      "goals": [
+        "detect outbreaks earlier",
+        "use inspections efficiently",
+        "avoid unnecessary interventions",
+        "preserve response traceability"
+      ],
+      "constraints": [
+        "large field coverage",
+        "limited scout availability",
+        "weather-dependent access"
+      ],
+      "domain_context": {
+        "role": "Lead Agronomist",
+        "decision_style": "evidence-sensitive and precautionary",
+        "technical_level": "high",
+        "biases": [
+          "prefers confidence-linked alerts",
+          "trusts agronomist verification on borderline signals"
+        ],
+        "pain_points": [
+          "late outbreak recognition",
+          "noisy signals",
+          "poor follow-up traceability"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.",
+      "acceptance_criteria": [
+        "Given drone imagery or a mobile scouting report shows a possible disease signal, when the workflow evaluates the input, then it creates a possible outbreak flag for agronomist review.",
+        "Given the workflow receives multiple signals for the same field, when it evaluates them, then it associates the signals to the same field flag.",
+        "Given the input signal is noisy, when the workflow evaluates it, then it preserves the flag for review rather than automatically treating it as confirmed disease."
+      ],
+      "nfrs": [
+        "The workflow should support large field coverage."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.",
+      "acceptance_criteria": [
+        "Given multiple field flags are open, when the workflow ranks them, then it orders the flags for inspection priority.",
+        "Given field flags have different levels of urgency, when the workflow ranks them, then higher-urgency flags appear above lower-urgency flags.",
+        "Given a flag has no supporting evidence, when the workflow ranks it, then it is not placed above flags with stronger evidence."
+      ],
+      "nfrs": [
+        "The workflow should support limited scout availability."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.",
+      "acceptance_criteria": [
+        "Given a possible outbreak flag is created with confidence information, when the workflow determines priority, then it uses the confidence information as part of the ranking.",
+        "Given two flags have the same field severity, when one has higher confidence than the other, then the higher-confidence flag is prioritized first.",
+        "Given a flag has low confidence, when the workflow displays it, then it remains distinguishable as needing verification rather than being treated as confirmed disease."
+      ],
+      "nfrs": [
+        "The workflow should minimize wasted inspection effort from false alarms."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.",
+      "acceptance_criteria": [
+        "Given a flag is borderline, when the workflow routes it for review, then it assigns the flag to agronomist verification.",
+        "Given an agronomist reviews a borderline flag, when they record a decision, then the workflow stores the review outcome with the flag.",
+        "Given a borderline flag is verified by an agronomist, when the verification is completed, then the flag status changes from pending review to verified or dismissed."
+      ],
+      "nfrs": [
+        "The workflow should support evidence-sensitive review of uncertain signals."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.",
+      "acceptance_criteria": [
+        "Given a field cannot be accessed, when an inspection task is created, then the task records that access is limited.",
+        "Given an inspection task is marked as access-limited, when scouts view the task, then they can see the access limitation before attempting the visit.",
+        "Given access becomes available later, when the task is updated, then the access-limited status can be changed to available."
+      ],
+      "nfrs": [
+        "The workflow should operate under weather-dependent access constraints."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.",
+      "acceptance_criteria": [
+        "Given a field flag has severity information, when the workflow displays the flag, then it shows a severity rank for that field.",
+        "Given two flagged fields have different severity ranks, when they are listed together, then the more severe field appears above the less severe field.",
+        "Given a field severity changes after new evidence arrives, when the workflow is refreshed, then the updated severity rank is shown."
+      ],
+      "nfrs": [
+        "The workflow should support prioritization based on disease spread differences."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.",
+      "acceptance_criteria": [
+        "Given a field is confirmed as diseased and marked high priority, when the workflow generates the case view, then it includes treatment recommendations.",
+        "Given a field is not confirmed, when the case view is generated, then treatment recommendations are not shown as final action.",
+        "Given treatment recommendations are present, when the case is reviewed, then the recommendations are attached to the same field case record."
+      ],
+      "nfrs": [
+        "The workflow should preserve response traceability."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.",
+      "acceptance_criteria": [
+        "Given an action is taken on a field flag, when it is recorded, then the workflow stores the action against that flag.",
+        "Given multiple actions are taken on the same flag, when the case is viewed, then the actions appear in the order they were recorded.",
+        "Given no action has been taken on a flag, when the case is viewed, then the workflow shows that the response is still open."
+      ],
+      "nfrs": [
+        "The workflow should provide clear action tracking."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.",
+      "acceptance_criteria": [
+        "Given a field flag exists, when the case is viewed, then its current status is visible.",
+        "Given a scout completes an inspection, when the inspection is saved, then the flag status updates to inspected.",
+        "Given an agronomist resolves a case, when the resolution is saved, then the flag status updates to resolved."
+      ],
+      "nfrs": [
+        "The workflow should support clear operational visibility for leadership."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.",
+      "acceptance_criteria": [
+        "Given a field scout is assigned to a flagged field, when they submit a mobile scouting report, then the report is attached to that field flag.",
+        "Given a scouting report includes field observations, when it is saved, then the observations are available for agronomist review.",
+        "Given a scouting report is submitted for a field with an open flag, when the workflow updates, then the report is linked to the same case record."
+      ],
+      "nfrs": [
+        "The workflow should support mobile scouting reports as a core input."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S26_crop_disease_detection_workflow",
+        "problem": {
+          "title": "Crop Disease Early Detection Workflow",
+          "problem_statement": "An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.",
+          "constraints": [
+            "image signals may be noisy",
+            "false alarms waste inspection effort",
+            "disease spread speed varies",
+            "field access may be limited"
+          ],
+          "stakeholder_notes": [
+            "agronomists",
+            "field scouts",
+            "farm managers",
+            "operations leadership"
+          ],
+          "success_metrics": [
+            "earlier detection",
+            "better inspection prioritization",
+            "reduced crop loss",
+            "clear action tracking"
+          ],
+          "ambiguity_triggers": [
+            "what confidence should trigger field inspection",
+            "how severity should be ranked",
+            "when treatment recommendations should be included"
+          ],
+          "industry": "Agriculture",
+          "difficulty": "high",
+          "problem_type": [
+            "detection",
+            "alerting",
+            "inspection workflow"
+          ],
+          "system_context": "The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review."
+        },
+        "persona": {
+          "name": "Lucia Romero",
+          "description": "Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.",
+          "role": "Lead Agronomist",
+          "goals": [
+            "detect outbreaks earlier",
+            "use inspections efficiently",
+            "avoid unnecessary interventions",
+            "preserve response traceability"
+          ],
+          "constraints": [
+            "large field coverage",
+            "limited scout availability",
+            "weather-dependent access"
+          ],
+          "pain_points": [
+            "late outbreak recognition",
+            "noisy signals",
+            "poor follow-up traceability"
+          ],
+          "decision_style": "evidence-sensitive and precautionary",
+          "biases": [
+            "prefers confidence-linked alerts",
+            "trusts agronomist verification on borderline signals"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S26_crop_disease_detection_workflow\",\n  \"problem\": {\n    \"title\": \"Crop Disease Early Detection Workflow\",\n    \"problem_statement\": \"An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.\",\n    \"constraints\": [\n      \"image signals may be noisy\",\n      \"false alarms waste inspection effort\",\n      \"disease spread speed varies\",\n      \"field access may be limited\"\n    ],\n    \"stakeholder_notes\": [\n      \"agronomists\",\n      \"field scouts\",\n      \"farm managers\",\n      \"operations leadership\"\n    ],\n    \"success_metrics\": [\n      \"earlier detection\",\n      \"better inspection prioritization\",\n      \"reduced crop loss\",\n      \"clear action tracking\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what confidence should trigger field inspection\",\n      \"how severity should be ranked\",\n      \"when treatment recommendations should be included\"\n    ],\n    \"industry\": \"Agriculture\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"detection\",\n      \"alerting\",\n      \"inspection workflow\"\n    ],\n    \"system_context\": \"The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review.\"\n  },\n  \"persona\": {\n    \"name\": \"Lucia Romero\",\n    \"description\": \"Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.\",\n    \"role\": \"Lead Agronomist\",\n    \"goals\": [\n      \"detect outbreaks earlier\",\n      \"use inspections efficiently\",\n      \"avoid unnecessary interventions\",\n      \"preserve response traceability\"\n    ],\n    \"constraints\": [\n      \"large field coverage\",\n      \"limited scout availability\",\n      \"weather-dependent access\"\n    ],\n    \"pain_points\": [\n      \"late outbreak recognition\",\n      \"noisy signals\",\n      \"poor follow-up traceability\"\n    ],\n    \"decision_style\": \"evidence-sensitive and precautionary\",\n    \"biases\": [\n      \"prefers confidence-linked alerts\",\n      \"trusts agronomist verification on borderline signals\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, When the workflow evaluates the input, Then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, When it evaluates them, Then it associates the signals to the same field flag.\",\"Given the input signal is noisy, When the workflow evaluates it, Then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are open, When the workflow ranks them, Then it orders the flags for inspection priority.\",\"Given field flags have different levels of urgency, When the workflow ranks them, Then higher-urgency flags appear above lower-urgency flags.\",\"Given a flag has no supporting evidence, When the workflow ranks it, Then it is not placed above flags with stronger evidence.\"],\"nfrs\":[\"The workflow should support limited scout availability.\"]},{\"user_story\":\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\",\"acceptance_criteria\":[\"Given a possible outbreak flag is created with confidence information, When the workflow determines priority, Then it uses the confidence information as part of the ranking.\",\"Given two flags have the same field severity, When one has higher confidence than the other, Then the higher-confidence flag is prioritized first.\",\"Given a flag has low confidence, When the workflow displays it, Then it remains distinguishable as needing verification rather than being treated as confirmed disease.\"],\"nfrs\":[\"The workflow should minimize wasted inspection effort from false alarms.\"]},{\"user_story\":\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\",\"acceptance_criteria\":[\"Given a flag is borderline, When the workflow routes it for review, Then it assigns the flag to agronomist verification.\",\"Given an agronomist reviews a borderline flag, When they record a decision, Then the workflow stores the review outcome with the flag.\",\"Given a borderline flag is verified by an agronomist, When the verification is completed, Then the flag status changes from pending review to verified or dismissed.\"],\"nfrs\":[\"The workflow should support evidence-sensitive review of uncertain signals.\"]},{\"user_story\":\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\",\"acceptance_criteria\":[\"Given a field cannot be accessed, When an inspection task is created, Then the task records that access is limited.\",\"Given an inspection task is marked as access-limited, When scouts view the task, Then they can see the access limitation before attempting the visit.\",\"Given access becomes available later, When the task is updated, Then the access-limited status can be changed to available.\"],\"nfrs\":[\"The workflow should operate under weather-dependent access constraints.\"]},{\"user_story\":\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\",\"acceptance_criteria\":[\"Given a field flag has severity information, When the workflow displays the flag, Then it shows a severity rank for that field.\",\"Given two flagged fields have different severity ranks, When they are listed together, Then the more severe field appears above the less severe field.\",\"Given a field severity changes after new evidence arrives, When the workflow is refreshed, Then the updated severity rank is shown.\"],\"nfrs\":[\"The workflow should support prioritization based on disease spread differences.\"]},{\"user_story\":\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\",\"acceptance_criteria\":[\"Given a field is confirmed as diseased and marked high priority, When the workflow generates the case view, Then it includes treatment recommendations.\",\"Given a field is not confirmed, When the case view is generated, Then treatment recommendations are not shown as final action.\",\"Given treatment recommendations are present, When the case is reviewed, Then the recommendations are attached to the same field case record.\"],\"nfrs\":[\"The workflow should preserve response traceability.\"]},{\"user_story\":\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\",\"acceptance_criteria\":[\"Given an action is taken on a field flag, When it is recorded, Then the workflow stores the action against that flag.\",\"Given multiple actions are taken on the same flag, When the case is viewed, Then the actions appear in the order they were recorded.\",\"Given no action has been taken on a flag, When the case is viewed, Then the workflow shows that the response is still open.\"],\"nfrs\":[\"The workflow should provide clear action tracking.\"]},{\"user_story\":\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\",\"acceptance_criteria\":[\"Given a field flag exists, When the case is viewed, Then its current status is visible.\",\"Given a scout completes an inspection, When the inspection is saved, Then the flag status updates to inspected.\",\"Given an agronomist resolves a case, When the resolution is saved, Then the flag status updates to resolved.\"],\"nfrs\":[\"The workflow should support clear operational visibility for leadership.\"]},{\"user_story\":\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\",\"acceptance_criteria\":[\"Given a field scout is assigned to a flagged field, When they submit a mobile scouting report, Then the report is attached to that field flag.\",\"Given a scouting report includes field observations, When it is saved, Then the observations are available for agronomist review.\",\"Given a scouting report is submitted for a field with an open flag, When the workflow updates, Then the report is linked to the same case record.\"],\"nfrs\":[\"The workflow should support mobile scouting reports as a core input.\"]},{\"user_story\":\"As an operations leader, I want the workflow to preserve a clear record of outbreak detection, prioritization, and response so that I can monitor how effectively the process is working.\",\"acceptance_criteria\":[\"Given a field flag moves through detection, prioritization, and response, When the case is viewed, Then the workflow shows the recorded steps.\",\"Given an action is recorded on a case, When the case history is opened, Then the action remains visible in the record.\",\"Given a case is updated by different stakeholders, When the record is reviewed, Then the workflow retains the sequence of updates for that case.\"],\"nfrs\":[\"The workflow should maintain traceable case history.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, When the workflow evaluates the input, Then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, When it evaluates them, Then it associates the signals to the same field flag.\",\"Given the input signal is noisy, When the workflow evaluates it, Then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are open, When the workflow ranks them, Then it orders the flags for inspection priority.\",\"Given field flags have different levels of urgency, When the workflow ranks them, Then higher-urgency flags appear above lower-urgency flags.\",\"Given a flag has no supporting evidence, When the workflow ranks it, Then it is not placed above flags with stronger evidence.\"],\"nfrs\":[\"The workflow should support limited scout availability.\"]},{\"user_story\":\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\",\"acceptance_criteria\":[\"Given a possible outbreak flag is created with confidence information, When the workflow determines priority, Then it uses the confidence information as part of the ranking.\",\"Given two flags have the same field severity, When one has higher confidence than the other, Then the higher-confidence flag is prioritized first.\",\"Given a flag has low confidence, When the workflow displays it, Then it remains distinguishable as needing verification rather than being treated as confirmed disease.\"],\"nfrs\":[\"The workflow should minimize wasted inspection effort from false alarms.\"]},{\"user_story\":\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\",\"acceptance_criteria\":[\"Given a flag is borderline, When the workflow routes it for review, Then it assigns the flag to agronomist verification.\",\"Given an agronomist reviews a borderline flag, When they record a decision, Then the workflow stores the review outcome with the flag.\",\"Given a borderline flag is verified by an agronomist, When the verification is completed, Then the flag status changes from pending review to verified or dismissed.\"],\"nfrs\":[\"The workflow should support evidence-sensitive review of uncertain signals.\"]},{\"user_story\":\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\",\"acceptance_criteria\":[\"Given a field cannot be accessed, When an inspection task is created, Then the task records that access is limited.\",\"Given an inspection task is marked as access-limited, When scouts view the task, Then they can see the access limitation before attempting the visit.\",\"Given access becomes available later, When the task is updated, Then the access-limited status can be changed to available.\"],\"nfrs\":[\"The workflow should operate under weather-dependent access constraints.\"]},{\"user_story\":\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\",\"acceptance_criteria\":[\"Given a field flag has severity information, When the workflow displays the flag, Then it shows a severity rank for that field.\",\"Given two flagged fields have different severity ranks, When they are listed together, Then the more severe field appears above the less severe field.\",\"Given a field severity changes after new evidence arrives, When the workflow is refreshed, Then the updated severity rank is shown.\"],\"nfrs\":[\"The workflow should support prioritization based on disease spread differences.\"]},{\"user_story\":\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\",\"acceptance_criteria\":[\"Given a field is confirmed as diseased and marked high priority, When the workflow generates the case view, Then it includes treatment recommendations.\",\"Given a field is not confirmed, When the case view is generated, Then treatment recommendations are not shown as final action.\",\"Given treatment recommendations are present, When the case is reviewed, Then the recommendations are attached to the same field case record.\"],\"nfrs\":[\"The workflow should preserve response traceability.\"]},{\"user_story\":\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\",\"acceptance_criteria\":[\"Given an action is taken on a field flag, When it is recorded, Then the workflow stores the action against that flag.\",\"Given multiple actions are taken on the same flag, When the case is viewed, Then the actions appear in the order they were recorded.\",\"Given no action has been taken on a flag, When the case is viewed, Then the workflow shows that the response is still open.\"],\"nfrs\":[\"The workflow should provide clear action tracking.\"]},{\"user_story\":\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\",\"acceptance_criteria\":[\"Given a field flag exists, When the case is viewed, Then its current status is visible.\",\"Given a scout completes an inspection, When the inspection is saved, Then the flag status updates to inspected.\",\"Given an agronomist resolves a case, When the resolution is saved, Then the flag status updates to resolved.\"],\"nfrs\":[\"The workflow should support clear operational visibility for leadership.\"]},{\"user_story\":\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\",\"acceptance_criteria\":[\"Given a field scout is assigned to a flagged field, When they submit a mobile scouting report, Then the report is attached to that field flag.\",\"Given a scouting report includes field observations, When it is saved, Then the observations are available for agronomist review.\",\"Given a scouting report is submitted for a field with an open flag, When the workflow updates, Then the report is linked to the same case record.\"],\"nfrs\":[\"The workflow should support mobile scouting reports as a core input.\"]},{\"user_story\":\"As an operations leader, I want the workflow to preserve a clear record of outbreak detection, prioritization, and response so that I can monitor how effectively the process is working.\",\"acceptance_criteria\":[\"Given a field flag moves through detection, prioritization, and response, When the case is viewed, Then the workflow shows the recorded steps.\",\"Given an action is recorded on a case, When the case history is opened, Then the action remains visible in the record.\",\"Given a case is updated by different stakeholders, When the record is reviewed, Then the workflow retains the sequence of updates for that case.\"],\"nfrs\":[\"The workflow should maintain traceable case history.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, When the workflow evaluates the input, Then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, When it evaluates them, Then it associates the signals to the same field flag.\",\"Given the input signal is noisy, When the workflow evaluates it, Then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are o",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 1475,
+        "total_tokens": 2362
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6460,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S26_crop_disease_detection_workflow",
+        "problem": {
+          "title": "Crop Disease Early Detection Workflow",
+          "problem_statement": "An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.",
+          "constraints": [
+            "image signals may be noisy",
+            "false alarms waste inspection effort",
+            "disease spread speed varies",
+            "field access may be limited"
+          ],
+          "stakeholder_notes": [
+            "agronomists",
+            "field scouts",
+            "farm managers",
+            "operations leadership"
+          ],
+          "success_metrics": [
+            "earlier detection",
+            "better inspection prioritization",
+            "reduced crop loss",
+            "clear action tracking"
+          ],
+          "ambiguity_triggers": [
+            "what confidence should trigger field inspection",
+            "how severity should be ranked",
+            "when treatment recommendations should be included"
+          ],
+          "industry": "Agriculture",
+          "difficulty": "high",
+          "problem_type": [
+            "detection",
+            "alerting",
+            "inspection workflow"
+          ],
+          "system_context": "The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review."
+        },
+        "persona": {
+          "name": "Lucia Romero",
+          "description": "Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.",
+          "role": "Lead Agronomist",
+          "goals": [
+            "detect outbreaks earlier",
+            "use inspections efficiently",
+            "avoid unnecessary interventions",
+            "preserve response traceability"
+          ],
+          "constraints": [
+            "large field coverage",
+            "limited scout availability",
+            "weather-dependent access"
+          ],
+          "pain_points": [
+            "late outbreak recognition",
+            "noisy signals",
+            "poor follow-up traceability"
+          ],
+          "decision_style": "evidence-sensitive and precautionary",
+          "biases": [
+            "prefers confidence-linked alerts",
+            "trusts agronomist verification on borderline signals"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, When the workflow evaluates the input, Then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, When it evaluates them, Then it associates the signals to the same field flag.\",\"Given the input signal is noisy, When the workflow evaluates it, Then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are open, When the workflow ranks them, Then it orders the flags for inspection priority.\",\"Given field flags have different levels of urgency, When the workflow ranks them, Then higher-urgency flags appear above lower-urgency flags.\",\"Given a flag has no supporting evidence, When the workflow ranks it, Then it is not placed above flags with stronger evidence.\"],\"nfrs\":[\"The workflow should support limited scout availability.\"]},{\"user_story\":\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\",\"acceptance_criteria\":[\"Given a possible outbreak flag is created with confidence information, When the workflow determines priority, Then it uses the confidence information as part of the ranking.\",\"Given two flags have the same field severity, When one has higher confidence than the other, Then the higher-confidence flag is prioritized first.\",\"Given a flag has low confidence, When the workflow displays it, Then it remains distinguishable as needing verification rather than being treated as confirmed disease.\"],\"nfrs\":[\"The workflow should minimize wasted inspection effort from false alarms.\"]},{\"user_story\":\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\",\"acceptance_criteria\":[\"Given a flag is borderline, When the workflow routes it for review, Then it assigns the flag to agronomist verification.\",\"Given an agronomist reviews a borderline flag, When they record a decision, Then the workflow stores the review outcome with the flag.\",\"Given a borderline flag is verified by an agronomist, When the verification is completed, Then the flag status changes from pending review to verified or dismissed.\"],\"nfrs\":[\"The workflow should support evidence-sensitive review of uncertain signals.\"]},{\"user_story\":\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\",\"acceptance_criteria\":[\"Given a field cannot be accessed, When an inspection task is created, Then the task records that access is limited.\",\"Given an inspection task is marked as access-limited, When scouts view the task, Then they can see the access limitation before attempting the visit.\",\"Given access becomes available later, When the task is updated, Then the access-limited status can be changed to available.\"],\"nfrs\":[\"The workflow should operate under weather-dependent access constraints.\"]},{\"user_story\":\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\",\"acceptance_criteria\":[\"Given a field flag has severity information, When the workflow displays the flag, Then it shows a severity rank for that field.\",\"Given two flagged fields have different severity ranks, When they are listed together, Then the more severe field appears above the less severe field.\",\"Given a field severity changes after new evidence arrives, When the workflow is refreshed, Then the updated severity rank is shown.\"],\"nfrs\":[\"The workflow should support prioritization based on disease spread differences.\"]},{\"user_story\":\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\",\"acceptance_criteria\":[\"Given a field is confirmed as diseased and marked high priority, When the workflow generates the case view, Then it includes treatment recommendations.\",\"Given a field is not confirmed, When the case view is generated, Then treatment recommendations are not shown as final action.\",\"Given treatment recommendations are present, When the case is reviewed, Then the recommendations are attached to the same field case record.\"],\"nfrs\":[\"The workflow should preserve response traceability.\"]},{\"user_story\":\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\",\"acceptance_criteria\":[\"Given an action is taken on a field flag, When it is recorded, Then the workflow stores the action against that flag.\",\"Given multiple actions are taken on the same flag, When the case is viewed, Then the actions appear in the order they were recorded.\",\"Given no action has been taken on a flag, When the case is viewed, Then the workflow shows that the response is still open.\"],\"nfrs\":[\"The workflow should provide clear action tracking.\"]},{\"user_story\":\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\",\"acceptance_criteria\":[\"Given a field flag exists, When the case is viewed, Then its current status is visible.\",\"Given a scout completes an inspection, When the inspection is saved, Then the flag status updates to inspected.\",\"Given an agronomist resolves a case, When the resolution is saved, Then the flag status updates to resolved.\"],\"nfrs\":[\"The workflow should support clear operational visibility for leadership.\"]},{\"user_story\":\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\",\"acceptance_criteria\":[\"Given a field scout is assigned to a flagged field, When they submit a mobile scouting report, Then the report is attached to that field flag.\",\"Given a scouting report includes field observations, When it is saved, Then the observations are available for agronomist review.\",\"Given a scouting report is submitted for a field with an open flag, When the workflow updates, Then the report is linked to the same case record.\"],\"nfrs\":[\"The workflow should support mobile scouting reports as a core input.\"]},{\"user_story\":\"As an operations leader, I want the workflow to preserve a clear record of outbreak detection, prioritization, and response so that I can monitor how effectively the process is working.\",\"acceptance_criteria\":[\"Given a field flag moves through detection, prioritization, and response, When the case is viewed, Then the workflow shows the recorded steps.\",\"Given an action is recorded on a case, When the case history is opened, Then the action remains visible in the record.\",\"Given a case is updated by different stakeholders, When the record is reviewed, Then the workflow retains the sequence of updates for that case.\"],\"nfrs\":[\"The workflow should maintain traceable case history.\"]}]}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S26_crop_disease_detection_workflow\",\n  \"problem\": {\n    \"title\": \"Crop Disease Early Detection Workflow\",\n    \"problem_statement\": \"An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.\",\n    \"constraints\": [\n      \"image signals may be noisy\",\n      \"false alarms waste inspection effort\",\n      \"disease spread speed varies\",\n      \"field access may be limited\"\n    ],\n    \"stakeholder_notes\": [\n      \"agronomists\",\n      \"field scouts\",\n      \"farm managers\",\n      \"operations leadership\"\n    ],\n    \"success_metrics\": [\n      \"earlier detection\",\n      \"better inspection prioritization\",\n      \"reduced crop loss\",\n      \"clear action tracking\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what confidence should trigger field inspection\",\n      \"how severity should be ranked\",\n      \"when treatment recommendations should be included\"\n    ],\n    \"industry\": \"Agriculture\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"detection\",\n      \"alerting\",\n      \"inspection workflow\"\n    ],\n    \"system_context\": \"The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review.\"\n  },\n  \"persona\": {\n    \"name\": \"Lucia Romero\",\n    \"description\": \"Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.\",\n    \"role\": \"Lead Agronomist\",\n    \"goals\": [\n      \"detect outbreaks earlier\",\n      \"use inspections efficiently\",\n      \"avoid unnecessary interventions\",\n      \"preserve response traceability\"\n    ],\n    \"constraints\": [\n      \"large field coverage\",\n      \"limited scout availability\",\n      \"weather-dependent access\"\n    ],\n    \"pain_points\": [\n      \"late outbreak recognition\",\n      \"noisy signals\",\n      \"poor follow-up traceability\"\n    ],\n    \"decision_style\": \"evidence-sensitive and precautionary\",\n    \"biases\": [\n      \"prefers confidence-linked alerts\",\n      \"trusts agronomist verification on borderline signals\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\\\",\\\"acceptance_criteria\\\":[\\\"Given drone imagery or a mobile scouting report shows a possible disease signal, When the workflow evaluates the input, Then it creates a possible outbreak flag for agronomist review.\\\",\\\"Given the workflow receives multiple signals for the same field, When it evaluates them, Then it associates the signals to the same field flag.\\\",\\\"Given the input signal is noisy, When the workflow evaluates it, Then it preserves the flag for review rather than automatically treating it as confirmed disease.\\\"],\\\"nfrs\\\":[\\\"The workflow should support large field coverage.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple field flags are open, When the workflow ranks them, Then it orders the flags for inspection priority.\\\",\\\"Given field flags have different levels of urgency, When the workflow ranks them, Then higher-urgency flags appear above lower-urgency flags.\\\",\\\"Given a flag has no supporting evidence, When the workflow ranks it, Then it is not placed above flags with stronger evidence.\\\"],\\\"nfrs\\\":[\\\"The workflow should support limited scout availability.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\\\",\\\"acceptance_criteria\\\":[\\\"Given a possible outbreak flag is created with confidence information, When the workflow determines priority, Then it uses the confidence information as part of the ranking.\\\",\\\"Given two flags have the same field severity, When one has higher confidence than the other, Then the higher-confidence flag is prioritized first.\\\",\\\"Given a flag has low confidence, When the workflow displays it, Then it remains distinguishable as needing verification rather than being treated as confirmed disease.\\\"],\\\"nfrs\\\":[\\\"The workflow should minimize wasted inspection effort from false alarms.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\\\",\\\"acceptance_criteria\\\":[\\\"Given a flag is borderline, When the workflow routes it for review, Then it assigns the flag to agronomist verification.\\\",\\\"Given an agronomist reviews a borderline flag, When they record a decision, Then the workflow stores the review outcome with the flag.\\\",\\\"Given a borderline flag is verified by an agronomist, When the verification is completed, Then the flag status changes from pending review to verified or dismissed.\\\"],\\\"nfrs\\\":[\\\"The workflow should support evidence-sensitive review of uncertain signals.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field cannot be accessed, When an inspection task is created, Then the task records that access is limited.\\\",\\\"Given an inspection task is marked as access-limited, When scouts view the task, Then they can see the access limitation before attempting the visit.\\\",\\\"Given access becomes available later, When the task is updated, Then the access-limited status can be changed to available.\\\"],\\\"nfrs\\\":[\\\"The workflow should operate under weather-dependent access constraints.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field flag has severity information, When the workflow displays the flag, Then it shows a severity rank for that field.\\\",\\\"Given two flagged fields have different severity ranks, When they are listed together, Then the more severe field appears above the less severe field.\\\",\\\"Given a field severity changes after new evidence arrives, When the workflow is refreshed, Then the updated severity rank is shown.\\\"],\\\"nfrs\\\":[\\\"The workflow should support prioritization based on disease spread differences.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field is confirmed as diseased and marked high priority, When the workflow generates the case view, Then it includes treatment recommendations.\\\",\\\"Given a field is not confirmed, When the case view is generated, Then treatment recommendations are not shown as final action.\\\",\\\"Given treatment recommendations are present, When the case is reviewed, Then the recommendations are attached to the same field case record.\\\"],\\\"nfrs\\\":[\\\"The workflow should preserve response traceability.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\\\",\\\"acceptance_criteria\\\":[\\\"Given an action is taken on a field flag, When it is recorded, Then the workflow stores the action against that flag.\\\",\\\"Given multiple actions are taken on the same flag, When the case is viewed, Then the actions appear in the order they were recorded.\\\",\\\"Given no action has been taken on a flag, When the case is viewed, Then the workflow shows that the response is still open.\\\"],\\\"nfrs\\\":[\\\"The workflow should provide clear action tracking.\\\"]},{\\\"user_story\\\":\\\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field flag exists, When the case is viewed, Then its current status is visible.\\\",\\\"Given a scout completes an inspection, When the inspection is saved, Then the flag status updates to inspected.\\\",\\\"Given an agronomist resolves a case, When the resolution is saved, Then the flag status updates to resolved.\\\"],\\\"nfrs\\\":[\\\"The workflow should support clear operational visibility for leadership.\\\"]},{\\\"user_story\\\":\\\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field scout is assigned to a flagged field, When they submit a mobile scouting report, Then the report is attached to that field flag.\\\",\\\"Given a scouting report includes field observations, When it is saved, Then the observations are available for agronomist review.\\\",\\\"Given a scouting report is submitted for a field with an open flag, When the workflow updates, Then the report is linked to the same case record.\\\"],\\\"nfrs\\\":[\\\"The workflow should support mobile scouting reports as a core input.\\\"]},{\\\"user_story\\\":\\\"As an operations leader, I want the workflow to preserve a clear record of outbreak detection, prioritization, and response so that I can monitor how effectively the process is working.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field flag moves through detection, prioritization, and response, When the case is viewed, Then the workflow shows the recorded steps.\\\",\\\"Given an action is recorded on a case, When the case history is opened, Then the action remains visible in the record.\\\",\\\"Given a case is updated by different stakeholders, When the record is reviewed, Then the workflow retains the sequence of updates for that case.\\\"],\\\"nfrs\\\":[\\\"The workflow should maintain traceable case history.\\\"]}]}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, when the workflow evaluates the input, then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, when it evaluates them, then it associates the signals to the same field flag.\",\"Given the input signal is noisy, when the workflow evaluates it, then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are open, when the workflow ranks them, then it orders the flags for inspection priority.\",\"Given field flags have different levels of urgency, when the workflow ranks them, then higher-urgency flags appear above lower-urgency flags.\",\"Given a flag has no supporting evidence, when the workflow ranks it, then it is not placed above flags with stronger evidence.\"],\"nfrs\":[\"The workflow should support limited scout availability.\"]},{\"user_story\":\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\",\"acceptance_criteria\":[\"Given a possible outbreak flag is created with confidence information, when the workflow determines priority, then it uses the confidence information as part of the ranking.\",\"Given two flags have the same field severity, when one has higher confidence than the other, then the higher-confidence flag is prioritized first.\",\"Given a flag has low confidence, when the workflow displays it, then it remains distinguishable as needing verification rather than being treated as confirmed disease.\"],\"nfrs\":[\"The workflow should minimize wasted inspection effort from false alarms.\"]},{\"user_story\":\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\",\"acceptance_criteria\":[\"Given a flag is borderline, when the workflow routes it for review, then it assigns the flag to agronomist verification.\",\"Given an agronomist reviews a borderline flag, when they record a decision, then the workflow stores the review outcome with the flag.\",\"Given a borderline flag is verified by an agronomist, when the verification is completed, then the flag status changes from pending review to verified or dismissed.\"],\"nfrs\":[\"The workflow should support evidence-sensitive review of uncertain signals.\"]},{\"user_story\":\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\",\"acceptance_criteria\":[\"Given a field cannot be accessed, when an inspection task is created, then the task records that access is limited.\",\"Given an inspection task is marked as access-limited, when scouts view the task, then they can see the access limitation before attempting the visit.\",\"Given access becomes available later, when the task is updated, then the access-limited status can be changed to available.\"],\"nfrs\":[\"The workflow should operate under weather-dependent access constraints.\"]},{\"user_story\":\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\",\"acceptance_criteria\":[\"Given a field flag has severity information, when the workflow displays the flag, then it shows a severity rank for that field.\",\"Given two flagged fields have different severity ranks, when they are listed together, then the more severe field appears above the less severe field.\",\"Given a field severity changes after new evidence arrives, when the workflow is refreshed, then the updated severity rank is shown.\"],\"nfrs\":[\"The workflow should support prioritization based on disease spread differences.\"]},{\"user_story\":\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\",\"acceptance_criteria\":[\"Given a field is confirmed as diseased and marked high priority, when the workflow generates the case view, then it includes treatment recommendations.\",\"Given a field is not confirmed, when the case view is generated, then treatment recommendations are not shown as final action.\",\"Given treatment recommendations are present, when the case is reviewed, then the recommendations are attached to the same field case record.\"],\"nfrs\":[\"The workflow should preserve response traceability.\"]},{\"user_story\":\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\",\"acceptance_criteria\":[\"Given an action is taken on a field flag, when it is recorded, then the workflow stores the action against that flag.\",\"Given multiple actions are taken on the same flag, when the case is viewed, then the actions appear in the order they were recorded.\",\"Given no action has been taken on a flag, when the case is viewed, then the workflow shows that the response is still open.\"],\"nfrs\":[\"The workflow should provide clear action tracking.\"]},{\"user_story\":\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\",\"acceptance_criteria\":[\"Given a field flag exists, when the case is viewed, then its current status is visible.\",\"Given a scout completes an inspection, when the inspection is saved, then the flag status updates to inspected.\",\"Given an agronomist resolves a case, when the resolution is saved, then the flag status updates to resolved.\"],\"nfrs\":[\"The workflow should support clear operational visibility for leadership.\"]},{\"user_story\":\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\",\"acceptance_criteria\":[\"Given a field scout is assigned to a flagged field, when they submit a mobile scouting report, then the report is attached to that field flag.\",\"Given a scouting report includes field observations, when it is saved, then the observations are available for agronomist review.\",\"Given a scouting report is submitted for a field with an open flag, when the workflow updates, then the report is linked to the same case record.\"],\"nfrs\":[\"The workflow should support mobile scouting reports as a core input.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, when the workflow evaluates the input, then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, when it evaluates them, then it associates the signals to the same field flag.\",\"Given the input signal is noisy, when the workflow evaluates it, then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are open, when the workflow ranks them, then it orders the flags for inspection priority.\",\"Given field flags have different levels of urgency, when the workflow ranks them, then higher-urgency flags appear above lower-urgency flags.\",\"Given a flag has no supporting evidence, when the workflow ranks it, then it is not placed above flags with stronger evidence.\"],\"nfrs\":[\"The workflow should support limited scout availability.\"]},{\"user_story\":\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\",\"acceptance_criteria\":[\"Given a possible outbreak flag is created with confidence information, when the workflow determines priority, then it uses the confidence information as part of the ranking.\",\"Given two flags have the same field severity, when one has higher confidence than the other, then the higher-confidence flag is prioritized first.\",\"Given a flag has low confidence, when the workflow displays it, then it remains distinguishable as needing verification rather than being treated as confirmed disease.\"],\"nfrs\":[\"The workflow should minimize wasted inspection effort from false alarms.\"]},{\"user_story\":\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\",\"acceptance_criteria\":[\"Given a flag is borderline, when the workflow routes it for review, then it assigns the flag to agronomist verification.\",\"Given an agronomist reviews a borderline flag, when they record a decision, then the workflow stores the review outcome with the flag.\",\"Given a borderline flag is verified by an agronomist, when the verification is completed, then the flag status changes from pending review to verified or dismissed.\"],\"nfrs\":[\"The workflow should support evidence-sensitive review of uncertain signals.\"]},{\"user_story\":\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\",\"acceptance_criteria\":[\"Given a field cannot be accessed, when an inspection task is created, then the task records that access is limited.\",\"Given an inspection task is marked as access-limited, when scouts view the task, then they can see the access limitation before attempting the visit.\",\"Given access becomes available later, when the task is updated, then the access-limited status can be changed to available.\"],\"nfrs\":[\"The workflow should operate under weather-dependent access constraints.\"]},{\"user_story\":\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\",\"acceptance_criteria\":[\"Given a field flag has severity information, when the workflow displays the flag, then it shows a severity rank for that field.\",\"Given two flagged fields have different severity ranks, when they are listed together, then the more severe field appears above the less severe field.\",\"Given a field severity changes after new evidence arrives, when the workflow is refreshed, then the updated severity rank is shown.\"],\"nfrs\":[\"The workflow should support prioritization based on disease spread differences.\"]},{\"user_story\":\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\",\"acceptance_criteria\":[\"Given a field is confirmed as diseased and marked high priority, when the workflow generates the case view, then it includes treatment recommendations.\",\"Given a field is not confirmed, when the case view is generated, then treatment recommendations are not shown as final action.\",\"Given treatment recommendations are present, when the case is reviewed, then the recommendations are attached to the same field case record.\"],\"nfrs\":[\"The workflow should preserve response traceability.\"]},{\"user_story\":\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\",\"acceptance_criteria\":[\"Given an action is taken on a field flag, when it is recorded, then the workflow stores the action against that flag.\",\"Given multiple actions are taken on the same flag, when the case is viewed, then the actions appear in the order they were recorded.\",\"Given no action has been taken on a flag, when the case is viewed, then the workflow shows that the response is still open.\"],\"nfrs\":[\"The workflow should provide clear action tracking.\"]},{\"user_story\":\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\",\"acceptance_criteria\":[\"Given a field flag exists, when the case is viewed, then its current status is visible.\",\"Given a scout completes an inspection, when the inspection is saved, then the flag status updates to inspected.\",\"Given an agronomist resolves a case, when the resolution is saved, then the flag status updates to resolved.\"],\"nfrs\":[\"The workflow should support clear operational visibility for leadership.\"]},{\"user_story\":\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\",\"acceptance_criteria\":[\"Given a field scout is assigned to a flagged field, when they submit a mobile scouting report, then the report is attached to that field flag.\",\"Given a scouting report includes field observations, when it is saved, then the observations are available for agronomist review.\",\"Given a scouting report is submitted for a field with an open flag, when the workflow updates, then the report is linked to the same case record.\"],\"nfrs\":[\"The workflow should support mobile scouting reports as a core input.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, when the workflow evaluates the input, then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, when it evaluates them, then it associates the signals to the same field flag.\",\"Given the input signal is noisy, when the workflow evaluates it, then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are o",
+      "usage": {
+        "prompt_tokens": 2480,
+        "completion_tokens": 1336,
+        "total_tokens": 3816
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4641,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S26_crop_disease_detection_workflow",
+        "problem": {
+          "title": "Crop Disease Early Detection Workflow",
+          "problem_statement": "An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.",
+          "constraints": [
+            "image signals may be noisy",
+            "false alarms waste inspection effort",
+            "disease spread speed varies",
+            "field access may be limited"
+          ],
+          "stakeholder_notes": [
+            "agronomists",
+            "field scouts",
+            "farm managers",
+            "operations leadership"
+          ],
+          "success_metrics": [
+            "earlier detection",
+            "better inspection prioritization",
+            "reduced crop loss",
+            "clear action tracking"
+          ],
+          "ambiguity_triggers": [
+            "what confidence should trigger field inspection",
+            "how severity should be ranked",
+            "when treatment recommendations should be included"
+          ],
+          "industry": "Agriculture",
+          "difficulty": "high",
+          "problem_type": [
+            "detection",
+            "alerting",
+            "inspection workflow"
+          ],
+          "system_context": "The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review."
+        },
+        "persona": {
+          "name": "Lucia Romero",
+          "description": "Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.",
+          "role": "Lead Agronomist",
+          "goals": [
+            "detect outbreaks earlier",
+            "use inspections efficiently",
+            "avoid unnecessary interventions",
+            "preserve response traceability"
+          ],
+          "constraints": [
+            "large field coverage",
+            "limited scout availability",
+            "weather-dependent access"
+          ],
+          "pain_points": [
+            "late outbreak recognition",
+            "noisy signals",
+            "poor follow-up traceability"
+          ],
+          "decision_style": "evidence-sensitive and precautionary",
+          "biases": [
+            "prefers confidence-linked alerts",
+            "trusts agronomist verification on borderline signals"
+          ],
+          "technical_level": "high",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, When the workflow evaluates the input, Then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, When it evaluates them, Then it associates the signals to the same field flag.\",\"Given the input signal is noisy, When the workflow evaluates it, Then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are open, When the workflow ranks them, Then it orders the flags for inspection priority.\",\"Given field flags have different levels of urgency, When the workflow ranks them, Then higher-urgency flags appear above lower-urgency flags.\",\"Given a flag has no supporting evidence, When the workflow ranks it, Then it is not placed above flags with stronger evidence.\"],\"nfrs\":[\"The workflow should support limited scout availability.\"]},{\"user_story\":\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\",\"acceptance_criteria\":[\"Given a possible outbreak flag is created with confidence information, When the workflow determines priority, Then it uses the confidence information as part of the ranking.\",\"Given two flags have the same field severity, When one has higher confidence than the other, Then the higher-confidence flag is prioritized first.\",\"Given a flag has low confidence, When the workflow displays it, Then it remains distinguishable as needing verification rather than being treated as confirmed disease.\"],\"nfrs\":[\"The workflow should minimize wasted inspection effort from false alarms.\"]},{\"user_story\":\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\",\"acceptance_criteria\":[\"Given a flag is borderline, When the workflow routes it for review, Then it assigns the flag to agronomist verification.\",\"Given an agronomist reviews a borderline flag, When they record a decision, Then the workflow stores the review outcome with the flag.\",\"Given a borderline flag is verified by an agronomist, When the verification is completed, Then the flag status changes from pending review to verified or dismissed.\"],\"nfrs\":[\"The workflow should support evidence-sensitive review of uncertain signals.\"]},{\"user_story\":\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\",\"acceptance_criteria\":[\"Given a field cannot be accessed, When an inspection task is created, Then the task records that access is limited.\",\"Given an inspection task is marked as access-limited, When scouts view the task, Then they can see the access limitation before attempting the visit.\",\"Given access becomes available later, When the task is updated, Then the access-limited status can be changed to available.\"],\"nfrs\":[\"The workflow should operate under weather-dependent access constraints.\"]},{\"user_story\":\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\",\"acceptance_criteria\":[\"Given a field flag has severity information, When the workflow displays the flag, Then it shows a severity rank for that field.\",\"Given two flagged fields have different severity ranks, When they are listed together, Then the more severe field appears above the less severe field.\",\"Given a field severity changes after new evidence arrives, When the workflow is refreshed, Then the updated severity rank is shown.\"],\"nfrs\":[\"The workflow should support prioritization based on disease spread differences.\"]},{\"user_story\":\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\",\"acceptance_criteria\":[\"Given a field is confirmed as diseased and marked high priority, When the workflow generates the case view, Then it includes treatment recommendations.\",\"Given a field is not confirmed, When the case view is generated, Then treatment recommendations are not shown as final action.\",\"Given treatment recommendations are present, When the case is reviewed, Then the recommendations are attached to the same field case record.\"],\"nfrs\":[\"The workflow should preserve response traceability.\"]},{\"user_story\":\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\",\"acceptance_criteria\":[\"Given an action is taken on a field flag, When it is recorded, Then the workflow stores the action against that flag.\",\"Given multiple actions are taken on the same flag, When the case is viewed, Then the actions appear in the order they were recorded.\",\"Given no action has been taken on a flag, When the case is viewed, Then the workflow shows that the response is still open.\"],\"nfrs\":[\"The workflow should provide clear action tracking.\"]},{\"user_story\":\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\",\"acceptance_criteria\":[\"Given a field flag exists, When the case is viewed, Then its current status is visible.\",\"Given a scout completes an inspection, When the inspection is saved, Then the flag status updates to inspected.\",\"Given an agronomist resolves a case, When the resolution is saved, Then the flag status updates to resolved.\"],\"nfrs\":[\"The workflow should support clear operational visibility for leadership.\"]},{\"user_story\":\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\",\"acceptance_criteria\":[\"Given a field scout is assigned to a flagged field, When they submit a mobile scouting report, Then the report is attached to that field flag.\",\"Given a scouting report includes field observations, When it is saved, Then the observations are available for agronomist review.\",\"Given a scouting report is submitted for a field with an open flag, When the workflow updates, Then the report is linked to the same case record.\"],\"nfrs\":[\"The workflow should support mobile scouting reports as a core input.\"]},{\"user_story\":\"As an operations leader, I want the workflow to preserve a clear record of outbreak detection, prioritization, and response so that I can monitor how effectively the process is working.\",\"acceptance_criteria\":[\"Given a field flag moves through detection, prioritization, and response, When the case is viewed, Then the workflow shows the recorded steps.\",\"Given an action is recorded on a case, When the case history is opened, Then the action remains visible in the record.\",\"Given a case is updated by different stakeholders, When the record is reviewed, Then the workflow retains the sequence of updates for that case.\"],\"nfrs\":[\"The workflow should maintain traceable case history.\"]}]}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, when the workflow evaluates the input, then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, when it evaluates them, then it associates the signals to the same field flag.\",\"Given the input signal is noisy, when the workflow evaluates it, then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are open, when the workflow ranks them, then it orders the flags for inspection priority.\",\"Given field flags have different levels of urgency, when the workflow ranks them, then higher-urgency flags appear above lower-urgency flags.\",\"Given a flag has no supporting evidence, when the workflow ranks it, then it is not placed above flags with stronger evidence.\"],\"nfrs\":[\"The workflow should support limited scout availability.\"]},{\"user_story\":\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\",\"acceptance_criteria\":[\"Given a possible outbreak flag is created with confidence information, when the workflow determines priority, then it uses the confidence information as part of the ranking.\",\"Given two flags have the same field severity, when one has higher confidence than the other, then the higher-confidence flag is prioritized first.\",\"Given a flag has low confidence, when the workflow displays it, then it remains distinguishable as needing verification rather than being treated as confirmed disease.\"],\"nfrs\":[\"The workflow should minimize wasted inspection effort from false alarms.\"]},{\"user_story\":\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\",\"acceptance_criteria\":[\"Given a flag is borderline, when the workflow routes it for review, then it assigns the flag to agronomist verification.\",\"Given an agronomist reviews a borderline flag, when they record a decision, then the workflow stores the review outcome with the flag.\",\"Given a borderline flag is verified by an agronomist, when the verification is completed, then the flag status changes from pending review to verified or dismissed.\"],\"nfrs\":[\"The workflow should support evidence-sensitive review of uncertain signals.\"]},{\"user_story\":\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\",\"acceptance_criteria\":[\"Given a field cannot be accessed, when an inspection task is created, then the task records that access is limited.\",\"Given an inspection task is marked as access-limited, when scouts view the task, then they can see the access limitation before attempting the visit.\",\"Given access becomes available later, when the task is updated, then the access-limited status can be changed to available.\"],\"nfrs\":[\"The workflow should operate under weather-dependent access constraints.\"]},{\"user_story\":\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\",\"acceptance_criteria\":[\"Given a field flag has severity information, when the workflow displays the flag, then it shows a severity rank for that field.\",\"Given two flagged fields have different severity ranks, when they are listed together, then the more severe field appears above the less severe field.\",\"Given a field severity changes after new evidence arrives, when the workflow is refreshed, then the updated severity rank is shown.\"],\"nfrs\":[\"The workflow should support prioritization based on disease spread differences.\"]},{\"user_story\":\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\",\"acceptance_criteria\":[\"Given a field is confirmed as diseased and marked high priority, when the workflow generates the case view, then it includes treatment recommendations.\",\"Given a field is not confirmed, when the case view is generated, then treatment recommendations are not shown as final action.\",\"Given treatment recommendations are present, when the case is reviewed, then the recommendations are attached to the same field case record.\"],\"nfrs\":[\"The workflow should preserve response traceability.\"]},{\"user_story\":\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\",\"acceptance_criteria\":[\"Given an action is taken on a field flag, when it is recorded, then the workflow stores the action against that flag.\",\"Given multiple actions are taken on the same flag, when the case is viewed, then the actions appear in the order they were recorded.\",\"Given no action has been taken on a flag, when the case is viewed, then the workflow shows that the response is still open.\"],\"nfrs\":[\"The workflow should provide clear action tracking.\"]},{\"user_story\":\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\",\"acceptance_criteria\":[\"Given a field flag exists, when the case is viewed, then its current status is visible.\",\"Given a scout completes an inspection, when the inspection is saved, then the flag status updates to inspected.\",\"Given an agronomist resolves a case, when the resolution is saved, then the flag status updates to resolved.\"],\"nfrs\":[\"The workflow should support clear operational visibility for leadership.\"]},{\"user_story\":\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\",\"acceptance_criteria\":[\"Given a field scout is assigned to a flagged field, when they submit a mobile scouting report, then the report is attached to that field flag.\",\"Given a scouting report includes field observations, when it is saved, then the observations are available for agronomist review.\",\"Given a scouting report is submitted for a field with an open flag, when the workflow updates, then the report is linked to the same case record.\"],\"nfrs\":[\"The workflow should support mobile scouting reports as a core input.\"]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S26_crop_disease_detection_workflow\",\n  \"problem\": {\n    \"title\": \"Crop Disease Early Detection Workflow\",\n    \"problem_statement\": \"An agribusiness wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.\",\n    \"constraints\": [\n      \"image signals may be noisy\",\n      \"false alarms waste inspection effort\",\n      \"disease spread speed varies\",\n      \"field access may be limited\"\n    ],\n    \"stakeholder_notes\": [\n      \"agronomists\",\n      \"field scouts\",\n      \"farm managers\",\n      \"operations leadership\"\n    ],\n    \"success_metrics\": [\n      \"earlier detection\",\n      \"better inspection prioritization\",\n      \"reduced crop loss\",\n      \"clear action tracking\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what confidence should trigger field inspection\",\n      \"how severity should be ranked\",\n      \"when treatment recommendations should be included\"\n    ],\n    \"industry\": \"Agriculture\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"detection\",\n      \"alerting\",\n      \"inspection workflow\"\n    ],\n    \"system_context\": \"The business monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review.\"\n  },\n  \"persona\": {\n    \"name\": \"Lucia Romero\",\n    \"description\": \"Lead agronomist combining field expertise with remote monitoring to manage disease risk at scale.\",\n    \"role\": \"Lead Agronomist\",\n    \"goals\": [\n      \"detect outbreaks earlier\",\n      \"use inspections efficiently\",\n      \"avoid unnecessary interventions\",\n      \"preserve response traceability\"\n    ],\n    \"constraints\": [\n      \"large field coverage\",\n      \"limited scout availability\",\n      \"weather-dependent access\"\n    ],\n    \"pain_points\": [\n      \"late outbreak recognition\",\n      \"noisy signals\",\n      \"poor follow-up traceability\"\n    ],\n    \"decision_style\": \"evidence-sensitive and precautionary\",\n    \"biases\": [\n      \"prefers confidence-linked alerts\",\n      \"trusts agronomist verification on borderline signals\"\n    ],\n    \"technical_level\": \"high\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\\\",\\\"acceptance_criteria\\\":[\\\"Given drone imagery or a mobile scouting report shows a possible disease signal, When the workflow evaluates the input, Then it creates a possible outbreak flag for agronomist review.\\\",\\\"Given the workflow receives multiple signals for the same field, When it evaluates them, Then it associates the signals to the same field flag.\\\",\\\"Given the input signal is noisy, When the workflow evaluates it, Then it preserves the flag for review rather than automatically treating it as confirmed disease.\\\"],\\\"nfrs\\\":[\\\"The workflow should support large field coverage.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple field flags are open, When the workflow ranks them, Then it orders the flags for inspection priority.\\\",\\\"Given field flags have different levels of urgency, When the workflow ranks them, Then higher-urgency flags appear above lower-urgency flags.\\\",\\\"Given a flag has no supporting evidence, When the workflow ranks it, Then it is not placed above flags with stronger evidence.\\\"],\\\"nfrs\\\":[\\\"The workflow should support limited scout availability.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\\\",\\\"acceptance_criteria\\\":[\\\"Given a possible outbreak flag is created with confidence information, When the workflow determines priority, Then it uses the confidence information as part of the ranking.\\\",\\\"Given two flags have the same field severity, When one has higher confidence than the other, Then the higher-confidence flag is prioritized first.\\\",\\\"Given a flag has low confidence, When the workflow displays it, Then it remains distinguishable as needing verification rather than being treated as confirmed disease.\\\"],\\\"nfrs\\\":[\\\"The workflow should minimize wasted inspection effort from false alarms.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\\\",\\\"acceptance_criteria\\\":[\\\"Given a flag is borderline, When the workflow routes it for review, Then it assigns the flag to agronomist verification.\\\",\\\"Given an agronomist reviews a borderline flag, When they record a decision, Then the workflow stores the review outcome with the flag.\\\",\\\"Given a borderline flag is verified by an agronomist, When the verification is completed, Then the flag status changes from pending review to verified or dismissed.\\\"],\\\"nfrs\\\":[\\\"The workflow should support evidence-sensitive review of uncertain signals.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field cannot be accessed, When an inspection task is created, Then the task records that access is limited.\\\",\\\"Given an inspection task is marked as access-limited, When scouts view the task, Then they can see the access limitation before attempting the visit.\\\",\\\"Given access becomes available later, When the task is updated, Then the access-limited status can be changed to available.\\\"],\\\"nfrs\\\":[\\\"The workflow should operate under weather-dependent access constraints.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field flag has severity information, When the workflow displays the flag, Then it shows a severity rank for that field.\\\",\\\"Given two flagged fields have different severity ranks, When they are listed together, Then the more severe field appears above the less severe field.\\\",\\\"Given a field severity changes after new evidence arrives, When the workflow is refreshed, Then the updated severity rank is shown.\\\"],\\\"nfrs\\\":[\\\"The workflow should support prioritization based on disease spread differences.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field is confirmed as diseased and marked high priority, When the workflow generates the case view, Then it includes treatment recommendations.\\\",\\\"Given a field is not confirmed, When the case view is generated, Then treatment recommendations are not shown as final action.\\\",\\\"Given treatment recommendations are present, When the case is reviewed, Then the recommendations are attached to the same field case record.\\\"],\\\"nfrs\\\":[\\\"The workflow should preserve response traceability.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\\\",\\\"acceptance_criteria\\\":[\\\"Given an action is taken on a field flag, When it is recorded, Then the workflow stores the action against that flag.\\\",\\\"Given multiple actions are taken on the same flag, When the case is viewed, Then the actions appear in the order they were recorded.\\\",\\\"Given no action has been taken on a flag, When the case is viewed, Then the workflow shows that the response is still open.\\\"],\\\"nfrs\\\":[\\\"The workflow should provide clear action tracking.\\\"]},{\\\"user_story\\\":\\\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field flag exists, When the case is viewed, Then its current status is visible.\\\",\\\"Given a scout completes an inspection, When the inspection is saved, Then the flag status updates to inspected.\\\",\\\"Given an agronomist resolves a case, When the resolution is saved, Then the flag status updates to resolved.\\\"],\\\"nfrs\\\":[\\\"The workflow should support clear operational visibility for leadership.\\\"]},{\\\"user_story\\\":\\\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field scout is assigned to a flagged field, When they submit a mobile scouting report, Then the report is attached to that field flag.\\\",\\\"Given a scouting report includes field observations, When it is saved, Then the observations are available for agronomist review.\\\",\\\"Given a scouting report is submitted for a field with an open flag, When the workflow updates, Then the report is linked to the same case record.\\\"],\\\"nfrs\\\":[\\\"The workflow should support mobile scouting reports as a core input.\\\"]},{\\\"user_story\\\":\\\"As an operations leader, I want the workflow to preserve a clear record of outbreak detection, prioritization, and response so that I can monitor how effectively the process is working.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field flag moves through detection, prioritization, and response, When the case is viewed, Then the workflow shows the recorded steps.\\\",\\\"Given an action is recorded on a case, When the case history is opened, Then the action remains visible in the record.\\\",\\\"Given a case is updated by different stakeholders, When the record is reviewed, Then the workflow retains the sequence of updates for that case.\\\"],\\\"nfrs\\\":[\\\"The workflow should maintain traceable case history.\\\"]}]}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\\\",\\\"acceptance_criteria\\\":[\\\"Given drone imagery or a mobile scouting report shows a possible disease signal, when the workflow evaluates the input, then it creates a possible outbreak flag for agronomist review.\\\",\\\"Given the workflow receives multiple signals for the same field, when it evaluates them, then it associates the signals to the same field flag.\\\",\\\"Given the input signal is noisy, when the workflow evaluates it, then it preserves the flag for review rather than automatically treating it as confirmed disease.\\\"],\\\"nfrs\\\":[\\\"The workflow should support large field coverage.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\\\",\\\"acceptance_criteria\\\":[\\\"Given multiple field flags are open, when the workflow ranks them, then it orders the flags for inspection priority.\\\",\\\"Given field flags have different levels of urgency, when the workflow ranks them, then higher-urgency flags appear above lower-urgency flags.\\\",\\\"Given a flag has no supporting evidence, when the workflow ranks it, then it is not placed above flags with stronger evidence.\\\"],\\\"nfrs\\\":[\\\"The workflow should support limited scout availability.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\\\",\\\"acceptance_criteria\\\":[\\\"Given a possible outbreak flag is created with confidence information, when the workflow determines priority, then it uses the confidence information as part of the ranking.\\\",\\\"Given two flags have the same field severity, when one has higher confidence than the other, then the higher-confidence flag is prioritized first.\\\",\\\"Given a flag has low confidence, when the workflow displays it, then it remains distinguishable as needing verification rather than being treated as confirmed disease.\\\"],\\\"nfrs\\\":[\\\"The workflow should minimize wasted inspection effort from false alarms.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\\\",\\\"acceptance_criteria\\\":[\\\"Given a flag is borderline, when the workflow routes it for review, then it assigns the flag to agronomist verification.\\\",\\\"Given an agronomist reviews a borderline flag, when they record a decision, then the workflow stores the review outcome with the flag.\\\",\\\"Given a borderline flag is verified by an agronomist, when the verification is completed, then the flag status changes from pending review to verified or dismissed.\\\"],\\\"nfrs\\\":[\\\"The workflow should support evidence-sensitive review of uncertain signals.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field cannot be accessed, when an inspection task is created, then the task records that access is limited.\\\",\\\"Given an inspection task is marked as access-limited, when scouts view the task, then they can see the access limitation before attempting the visit.\\\",\\\"Given access becomes available later, when the task is updated, then the access-limited status can be changed to available.\\\"],\\\"nfrs\\\":[\\\"The workflow should operate under weather-dependent access constraints.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field flag has severity information, when the workflow displays the flag, then it shows a severity rank for that field.\\\",\\\"Given two flagged fields have different severity ranks, when they are listed together, then the more severe field appears above the less severe field.\\\",\\\"Given a field severity changes after new evidence arrives, when the workflow is refreshed, then the updated severity rank is shown.\\\"],\\\"nfrs\\\":[\\\"The workflow should support prioritization based on disease spread differences.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field is confirmed as diseased and marked high priority, when the workflow generates the case view, then it includes treatment recommendations.\\\",\\\"Given a field is not confirmed, when the case view is generated, then treatment recommendations are not shown as final action.\\\",\\\"Given treatment recommendations are present, when the case is reviewed, then the recommendations are attached to the same field case record.\\\"],\\\"nfrs\\\":[\\\"The workflow should preserve response traceability.\\\"]},{\\\"user_story\\\":\\\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\\\",\\\"acceptance_criteria\\\":[\\\"Given an action is taken on a field flag, when it is recorded, then the workflow stores the action against that flag.\\\",\\\"Given multiple actions are taken on the same flag, when the case is viewed, then the actions appear in the order they were recorded.\\\",\\\"Given no action has been taken on a flag, when the case is viewed, then the workflow shows that the response is still open.\\\"],\\\"nfrs\\\":[\\\"The workflow should provide clear action tracking.\\\"]},{\\\"user_story\\\":\\\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field flag exists, when the case is viewed, then its current status is visible.\\\",\\\"Given a scout completes an inspection, when the inspection is saved, then the flag status updates to inspected.\\\",\\\"Given an agronomist resolves a case, when the resolution is saved, then the flag status updates to resolved.\\\"],\\\"nfrs\\\":[\\\"The workflow should support clear operational visibility for leadership.\\\"]},{\\\"user_story\\\":\\\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\\\",\\\"acceptance_criteria\\\":[\\\"Given a field scout is assigned to a flagged field, when they submit a mobile scouting report, then the report is attached to that field flag.\\\",\\\"Given a scouting report includes field observations, when it is saved, then the observations are available for agronomist review.\\\",\\\"Given a scouting report is submitted for a field with an open flag, when the workflow updates, then the report is linked to the same case record.\\\"],\\\"nfrs\\\":[\\\"The workflow should support mobile scouting reports as a core input.\\\"]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, when the workflow evaluates the input, then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, when it evaluates them, then it associates the signals to the same field flag.\",\"Given the input signal is noisy, when the workflow evaluates it, then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are open, when the workflow ranks them, then it orders the flags for inspection priority.\",\"Given field flags have different levels of urgency, when the workflow ranks them, then higher-urgency flags appear above lower-urgency flags.\",\"Given a flag has no supporting evidence, when the workflow ranks it, then it is not placed above flags with stronger evidence.\"],\"nfrs\":[\"The workflow should support limited scout availability.\"]},{\"user_story\":\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\",\"acceptance_criteria\":[\"Given a possible outbreak flag is created with confidence information, when the workflow determines priority, then it uses the confidence information as part of the ranking.\",\"Given two flags have the same field severity, when one has higher confidence than the other, then the higher-confidence flag is prioritized first.\",\"Given a flag has low confidence, when the workflow displays it, then it remains distinguishable as needing verification rather than being treated as confirmed disease.\"],\"nfrs\":[\"The workflow should minimize wasted inspection effort from false alarms.\"]},{\"user_story\":\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\",\"acceptance_criteria\":[\"Given a flag is borderline, when the workflow routes it for review, then it assigns the flag to agronomist verification.\",\"Given an agronomist reviews a borderline flag, when they record a decision, then the workflow stores the review outcome with the flag.\",\"Given a borderline flag is verified by an agronomist, when the verification is completed, then the flag status changes from pending review to verified or dismissed.\"],\"nfrs\":[\"The workflow should support evidence-sensitive review of uncertain signals.\"]},{\"user_story\":\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\",\"acceptance_criteria\":[\"Given a field cannot be accessed, when an inspection task is created, then the task records that access is limited.\",\"Given an inspection task is marked as access-limited, when scouts view the task, then they can see the access limitation before attempting the visit.\",\"Given access becomes available later, when the task is updated, then the access-limited status can be changed to available.\"],\"nfrs\":[\"The workflow should operate under weather-dependent access constraints.\"]},{\"user_story\":\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\",\"acceptance_criteria\":[\"Given a field flag has severity information, when the workflow displays the flag, then it shows a severity rank for that field.\",\"Given two flagged fields have different severity ranks, when they are listed together, then the more severe field appears above the less severe field.\",\"Given a field severity changes after new evidence arrives, when the workflow is refreshed, then the updated severity rank is shown.\"],\"nfrs\":[\"The workflow should support prioritization based on disease spread differences.\"]},{\"user_story\":\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\",\"acceptance_criteria\":[\"Given a field is confirmed as diseased and marked high priority, when the workflow generates the case view, then it includes treatment recommendations.\",\"Given a field is not confirmed, when the case view is generated, then treatment recommendations are not shown as final action.\",\"Given treatment recommendations are present, when the case is reviewed, then the recommendations are attached to the same field case record.\"],\"nfrs\":[\"The workflow should preserve response traceability.\"]},{\"user_story\":\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\",\"acceptance_criteria\":[\"Given an action is taken on a field flag, when it is recorded, then the workflow stores the action against that flag.\",\"Given multiple actions are taken on the same flag, when the case is viewed, then the actions appear in the order they were recorded.\",\"Given no action has been taken on a flag, when the case is viewed, then the workflow shows that the response is still open.\"],\"nfrs\":[\"The workflow should provide clear action tracking.\"]},{\"user_story\":\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\",\"acceptance_criteria\":[\"Given a field flag exists, when the case is viewed, then its current status is visible.\",\"Given a scout completes an inspection, when the inspection is saved, then the flag status updates to inspected.\",\"Given an agronomist resolves a case, when the resolution is saved, then the flag status updates to resolved.\"],\"nfrs\":[\"The workflow should support clear operational visibility for leadership.\"]},{\"user_story\":\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\",\"acceptance_criteria\":[\"Given a field scout is assigned to a flagged field, when they submit a mobile scouting report, then the report is attached to that field flag.\",\"Given a scouting report includes field observations, when it is saved, then the observations are available for agronomist review.\",\"Given a scouting report is submitted for a field with an open flag, when the workflow updates, then the report is linked to the same case record.\"],\"nfrs\":[\"The workflow should support mobile scouting reports as a core input.\"]}],\"aggregation_rationale\":[{\"story_id\":\"1\",\"chosen_from\":[\"candidate_A_story_1\",\"candidate_B_story_1\"],\"why\":\"Kept as the clearest atomic story for early detection from drone imagery and scouting reports. The two candidates were effectively identical.\"},{\"story_id\":\"2\",\"chosen_from\":[\"candidate_A_story_2\",\"candidate_B_story_2\"],\"why\":\"Kept the strongest standalone story for inspection prioritization based on urgency and evidence. The candidates overlapped substantially.\"},{\"story_id\":\"3\",\"chosen_from\":[\"candidate_A_story_3\",\"candidate_B_story_3\"],\"why\":\"Retained because confidence-linked alerting is a distinct and testable prioritization rule. It overlaps with prioritization but adds the specific false-alarm reduction requirement.\"},{\"story_id\":\"4\",\"chosen_from\":[\"candidate_A_story_4\",\"candidate_B_story_4\"],\"why\":\"Kept the borderline-signal verification workflow because it is independently testable and distinct from general prioritization. The duplicate candidates were merged without change.\"},{\"story_id\":\"5\",\"chosen_from\":[\"candidate_A_story_5\",\"candidate_B_story_5\"],\"why\":\"Retained the access-limitation tracking story because field access constraints are a separate operational need. Both sources were equivalent.\"},{\"story_id\":\"6\",\"chosen_from\":[\"candidate_A_story_6\",\"candidate_B_story_6\"],\"why\":\"Kept the severity ranking story because it cleanly addresses disease seriousness as a separate ordering dimension. The candidates matched closely.\"},{\"story_id\":\"7\",\"chosen_from\":[\"candidate_A_story_7\",\"candidate_B_story_7\"],\"why\":\"Retained treatment recommendations for confirmed high-priority cases since it is the only story that moves from detection to action. The duplicates were merged as-is.\"},{\"story_id\":\"8\",\"chosen_from\":[\"candidate_A_story_8\",\"candidate_B_story_8\"],\"why\":\"Kept the action-tracking story because traceability is a distinct workflow requirement and testable independently. The two versions were duplicates.\"},{\"story_id\":\"9\",\"chosen_from\":[\"candidate_A_story_9\",\"candidate_B_story_9\"],\"why\":\"Kept the field-flag status visibility story for operational transparency. It overlaps with action tracking but remains a separate user-visible status requirement.\"},{\"story_id\":\"10\",\"chosen_from\":[\"candidate_A_story_10\",\"candidate_B_story_10\"],\"why\":\"Retained mobile scouting report submission because it is a core input channel and independently testable. The candidates were identical.\"}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, when the workflow evaluates the input, then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, when it evaluates them, then it associates the signals to the same field flag.\",\"Given the input signal is noisy, when the workflow evaluates it, then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are open, when the workflow ranks them, then it orders the flags for inspection priority.\",\"Given field flags have different levels of urgency, when the workflow ranks them, then higher-urgency flags appear above lower-urgency flags.\",\"Given a flag has no supporting evidence, when the workflow ranks it, then it is not placed above flags with stronger evidence.\"],\"nfrs\":[\"The workflow should support limited scout availability.\"]},{\"user_story\":\"As a lead agronomist, I want inspection priority to reflect confidence-linked alerts so that false alarms do not waste inspection effort.\",\"acceptance_criteria\":[\"Given a possible outbreak flag is created with confidence information, when the workflow determines priority, then it uses the confidence information as part of the ranking.\",\"Given two flags have the same field severity, when one has higher confidence than the other, then the higher-confidence flag is prioritized first.\",\"Given a flag has low confidence, when the workflow displays it, then it remains distinguishable as needing verification rather than being treated as confirmed disease.\"],\"nfrs\":[\"The workflow should minimize wasted inspection effort from false alarms.\"]},{\"user_story\":\"As a lead agronomist, I want agronomist verification for borderline signals so that uncertain cases can be reviewed before action is taken.\",\"acceptance_criteria\":[\"Given a flag is borderline, when the workflow routes it for review, then it assigns the flag to agronomist verification.\",\"Given an agronomist reviews a borderline flag, when they record a decision, then the workflow stores the review outcome with the flag.\",\"Given a borderline flag is verified by an agronomist, when the verification is completed, then the flag status changes from pending review to verified or dismissed.\"],\"nfrs\":[\"The workflow should support evidence-sensitive review of uncertain signals.\"]},{\"user_story\":\"As a lead agronomist, I want field access limitations to be recorded on inspection tasks so that scout dispatch respects weather-dependent access.\",\"acceptance_criteria\":[\"Given a field cannot be accessed, when an inspection task is created, then the task records that access is limited.\",\"Given an inspection task is marked as access-limited, when scouts view the task, then they can see the access limitation before attempting the visit.\",\"Given access becomes available later, when the task is updated, then the access-limited status can be changed to available.\"],\"nfrs\":[\"The workflow should operate under weather-dependent access constraints.\"]},{\"user_story\":\"As a lead agronomist, I want disease severity to be ranked for each flagged field so that I can focus attention on the most serious cases.\",\"acceptance_criteria\":[\"Given a field flag has severity information, when the workflow displays the flag, then it shows a severity rank for that field.\",\"Given two flagged fields have different severity ranks, when they are listed together, then the more severe field appears above the less severe field.\",\"Given a field severity changes after new evidence arrives, when the workflow is refreshed, then the updated severity rank is shown.\"],\"nfrs\":[\"The workflow should support prioritization based on disease spread differences.\"]},{\"user_story\":\"As a lead agronomist, I want treatment recommendations to be included for high-priority confirmed cases so that response can move from detection to action.\",\"acceptance_criteria\":[\"Given a field is confirmed as diseased and marked high priority, when the workflow generates the case view, then it includes treatment recommendations.\",\"Given a field is not confirmed, when the case view is generated, then treatment recommendations are not shown as final action.\",\"Given treatment recommendations are present, when the case is reviewed, then the recommendations are attached to the same field case record.\"],\"nfrs\":[\"The workflow should preserve response traceability.\"]},{\"user_story\":\"As a lead agronomist, I want actions taken in response to a field flag to be tracked so that I can preserve response traceability.\",\"acceptance_criteria\":[\"Given an action is taken on a field flag, when it is recorded, then the workflow stores the action against that flag.\",\"Given multiple actions are taken on the same flag, when the case is viewed, then the actions appear in the order they were recorded.\",\"Given no action has been taken on a flag, when the case is viewed, then the workflow shows that the response is still open.\"],\"nfrs\":[\"The workflow should provide clear action tracking.\"]},{\"user_story\":\"As a farm manager, I want the current status of each field flag to be visible so that I can tell whether an issue is open, under review, inspected, or resolved.\",\"acceptance_criteria\":[\"Given a field flag exists, when the case is viewed, then its current status is visible.\",\"Given a scout completes an inspection, when the inspection is saved, then the flag status updates to inspected.\",\"Given an agronomist resolves a case, when the resolution is saved, then the flag status updates to resolved.\"],\"nfrs\":[\"The workflow should support clear operational visibility for leadership.\"]},{\"user_story\":\"As a field scout, I want to submit mobile scouting reports for flagged fields so that my observations can update the workflow.\",\"acceptance_criteria\":[\"Given a field scout is assigned to a flagged field, when they submit a mobile scouting report, then the report is attached to that field flag.\",\"Given a scouting report includes field observations, when it is saved, then the observations are available for agronomist review.\",\"Given a scouting report is submitted for a field with an open flag, when the workflow updates, then the report is linked to the same case record.\"],\"nfrs\":[\"The workflow should support mobile scouting reports as a core input.\"]}],\"aggregation_rationale\":[{\"story_id\":\"1\",\"chosen_from\":[\"candidate_A_story_1\",\"candidate_B_story_1\"],\"why\":\"Kept as the clearest atomic story for early detection from drone imagery and scouting reports. The two candidates were effectively identical.\"},{\"story_id\":\"2\",\"chosen_from\":[\"candidate_A_story_2\",\"candidate_B_story_2\"],\"why\":\"Kept the strongest standalone story for inspection prioritization based on urgency and evidence. The candidates overlapped substantially.\"},{\"story_id\":\"3\",\"chosen_from\":[\"candidate_A_story_3\",\"candidate_B_story_3\"],\"why\":\"Retained because confidence-linked alerting is a distinct and testable prioritization rule. It overlaps with prioritization but adds the specific false-alarm reduction requirement.\"},{\"story_id\":\"4\",\"chosen_from\":[\"candidate_A_story_4\",\"candidate_B_story_4\"],\"why\":\"Kept the borderline-signal verification workflow because it is independently testable and distinct from general prioritization. The duplicate candidates were merged without change.\"},{\"story_id\":\"5\",\"chosen_from\":[\"candidate_A_story_5\",\"candidate_B_story_5\"],\"why\":\"Retained the access-limitation tracking story because field access constraints are a separate operational need. Both sources were equivalent.\"},{\"story_id\":\"6\",\"chosen_from\":[\"candidate_A_story_6\",\"candidate_B_story_6\"],\"why\":\"Kept the severity ranking story because it cleanly addresses disease seriousness as a separate ordering dimension. The candidates matched closely.\"},{\"story_id\":\"7\",\"chosen_from\":[\"candidate_A_story_7\",\"candidate_B_story_7\"],\"why\":\"Retained treatment recommendations for confirmed high-priority cases since it is the only story that moves from detection to action. The duplicates were merged as-is.\"},{\"story_id\":\"8\",\"chosen_from\":[\"candidate_A_story_8\",\"candidate_B_story_8\"],\"why\":\"Kept the action-tracking story because traceability is a distinct workflow requirement and testable independently. The two versions were duplicates.\"},{\"story_id\":\"9\",\"chosen_from\":[\"candidate_A_story_9\",\"candidate_B_story_9\"],\"why\":\"Kept the field-flag status visibility story for operational transparency. It overlaps with action tracking but remains a separate user-visible status requirement.\"},{\"story_id\":\"10\",\"chosen_from\":[\"candidate_A_story_10\",\"candidate_B_story_10\"],\"why\":\"Retained mobile scouting report submission because it is a core input channel and independently testable. The candidates were identical.\"}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a lead agronomist, I want the workflow to flag possible disease outbreaks from drone imagery and mobile scouting reports so that I can detect risks earlier.\",\"acceptance_criteria\":[\"Given drone imagery or a mobile scouting report shows a possible disease signal, when the workflow evaluates the input, then it creates a possible outbreak flag for agronomist review.\",\"Given the workflow receives multiple signals for the same field, when it evaluates them, then it associates the signals to the same field flag.\",\"Given the input signal is noisy, when the workflow evaluates it, then it preserves the flag for review rather than automatically treating it as confirmed disease.\"],\"nfrs\":[\"The workflow should support large field coverage.\"]},{\"user_story\":\"As a lead agronomist, I want possible outbreaks to be prioritized for inspection so that limited scout availability is used on the most urgent fields first.\",\"acceptance_criteria\":[\"Given multiple field flags are o",
+      "usage": {
+        "prompt_tokens": 3857,
+        "completion_tokens": 1844,
+        "total_tokens": 5701
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5934,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 7224,
+    "completion_tokens": 4655,
+    "total_tokens": 11879,
+    "latency_ms": 17035
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 2,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "The conditions for what constitutes a 'possible disease signal' and a 'noisy' signal are highly subjective and undefined, leading to divergent implementations.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The quantitative metrics for 'urgency' and the conditions for 'stronger evidence' are missing, making the ranking logic ambiguous.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "Quantitative ambiguity exists regarding what constitutes 'high' or 'low' confidence, and how it mathematically affects ranking.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "condition",
+          "quantitative"
+        ],
+        "rationale": "The condition for routing depends entirely on a 'borderline' quantitative threshold that is not defined.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "Minor ambiguity around how a field is determined to be 'cannot be accessed' (manual vs automated), but intent is clear.",
+        "overall": 4
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "referential"
+        ],
+        "rationale": "Quantitative ambiguity exists because 'severity rank' lacks a defined scale or calculation method.",
+        "overall": 2
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "scope"
+        ],
+        "rationale": "Scope and referential ambiguity exist regarding where 'treatment recommendations' originate, drastically altering implementation size.",
+        "overall": 2
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "Minor scope ambiguity regarding exactly which actions are logged, but standard audit trail patterns apply.",
+        "overall": 4
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "No significant ambiguity detected; statuses and transitions are clear.",
+        "overall": 5
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "Referential ambiguity exists regarding the exact data payload of a 'mobile scouting report'.",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Fully satisfies the role-means-rationale template."
+            },
+            "atomic": {
+              "score": 2,
+              "issue": "Combines multiple external integrations (drone imagery and mobile scouting reports) which require distinct handling."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details or extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Clearly expresses a feature that provides real value to the agronomist."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need of detecting risks rather than specifying the technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'possible disease signal' and 'noisy' lack defined thresholds or criteria."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Core domain boundaries are undefined; it is impossible to estimate without knowing how signals are evaluated or what constitutes 'noisy'."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "The conditions for what constitutes a 'possible disease signal' and a 'noisy' signal are highly subjective and undefined, leading to divergent implementations."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion represents a distinct scenario (creation, aggregation, noise handling)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'possible disease signal' or 'noisy' without measurable thresholds."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The creation and association of flags are observable system state changes."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks criteria defining the actual evaluation logic or thresholds for signal detection."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria do not artificially decompose a single behavior."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured with role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on the prioritization of outbreaks."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value by optimizing scout availability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem of prioritization without dictating the sorting algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'urgency' and 'stronger evidence' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the rules, variables, and logic for calculating 'urgency'."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The quantitative metrics for 'urgency' and the conditions for 'stronger evidence' are missing, making the ranking logic ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 overlap significantly, both describing the basic ordering by urgency."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Urgency levels and evidence strength lack measurable definitions, making them untestable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The ordering of flags is a clearly visible output."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define how urgency is calculated or what constitutes evidence."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC1 and AC2 fragment the single behavior of sorting by urgency."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template perfectly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on integrating confidence into priority."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of false alarms wasting effort."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for confidence-linked alerts."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The scale and thresholds for 'confidence information' and 'low confidence' are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing how confidence is calculated, scaled, and weighted against urgency."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "Quantitative ambiguity exists regarding what constitutes 'high' or 'low' confidence, and how it mathematically affects ranking."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria cover distinct aspects: ranking inclusion, tie-breaking, and visual distinction."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test tie-breaking or visual distinction without defined confidence thresholds."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visual distinction and ordering are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the actual logic of how confidence is weighted against other priority factors."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct behavioral conditions."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single workflow step: verification routing."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Keeps to the essential requirements."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides a clear mechanism for handling uncertainty."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the workflow need rather than system design."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The term 'borderline signals' is highly ambiguous without a defined threshold."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without defining the mathematical or logical boundaries of a 'borderline' signal."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "condition",
+              "quantitative"
+            ],
+            "ambiguity_explanation": "The condition for routing depends entirely on a 'borderline' quantitative threshold that is not defined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Routing, recording decisions, and status changes are distinct testable conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively trigger the 'borderline' condition during testing without a threshold."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Assignments and status changes are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the workflow well, but lacks the definition of the trigger condition."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No artificial fragmentation detected."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured user story."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on recording access limitations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint of weather-dependent access."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for scout dispatch."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though 'access limitations' could be slightly broad in implementation."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Straightforward state management feature, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "Minor ambiguity around how a field is determined to be 'cannot be accessed' (manual vs automated), but intent is clear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Creation, visibility, and updating are distinct conditions."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by toggling access states."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "State changes are visible to the scout."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the lifecycle of the access limitation status."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not fragmented."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the standard template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on severity ranking."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value by focusing attention on serious cases."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of triage."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The calculation and scale for 'disease severity' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate the effort without knowing how severity is derived from the data."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "referential"
+            ],
+            "ambiguity_explanation": "Quantitative ambiguity exists because 'severity rank' lacks a defined scale or calculation method."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Display, sorting, and updating are distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test sorting by severity without a defined severity scale."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Ranks and ordering are observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing the logic for how severity is actually determined."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and not fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on attaching treatment recommendations."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Moves the workflow from detection to actionable response."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for actionable advice."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The source of 'treatment recommendations' is undefined (manual entry vs automated knowledge base)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing if this requires building a recommendation engine or just a text field."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "scope"
+            ],
+            "ambiguity_explanation": "Scope and referential ambiguity exist regarding where 'treatment recommendations' originate, drastically altering implementation size."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Inclusion, exclusion, and attachment are distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test the generation of recommendations without knowing their source."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Presence or absence of recommendations is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely fails to specify how recommendations are generated or inputted."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on action tracking."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the pain point of poor follow-up traceability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on traceability."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Actions taken' is slightly broad but standard for an activity log."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard activity logging feature, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "Minor scope ambiguity regarding exactly which actions are logged, but standard audit trail patterns apply."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Recording, ordering, and empty states are distinct conditions."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by performing actions and checking the log."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The log is clearly visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the core requirements of an activity log."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "No fragmentation."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Properly structured."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on status visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear operational oversight value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need for status visibility."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and specific statuses are mentioned."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Clear state transitions, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "No significant ambiguity detected; statuses and transitions are clear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Visibility and specific state transitions are distinct."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "State transitions are objectively testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Status is explicitly visible."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the main lifecycle statuses mentioned."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not fragmented."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Follows the template."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on submitting scouting reports."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Allows field data to update the central workflow."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on data submission."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "The contents of 'mobile scouting reports' are not fully detailed."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Requires assumptions about the data schema of the scouting report."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "Referential ambiguity exists regarding the exact data payload of a 'mobile scouting report'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 overlap heavily, both describing linking the report to the flag/case."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testable, though the exact data being saved is undefined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The attachment of the report is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing details on what specific observations are captured."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1 and AC3 artificially fragment the single behavior of linking a report to a case."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Stories 2, 3, and 6 all introduce different prioritization/ranking rules (urgency, confidence, severity) without defining how they interact, creating potential sorting conflicts."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Stories 2, 3, and 6 bundle and overlap the prioritization and ranking capabilities significantly."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies exist: ranking depends on flag creation, treatment depends on severity/confirmation, and verification depends on flag generation."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist regarding core domain boundaries: data ingestion methods, signal thresholds, severity calculations, and recommendation sources are missing."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

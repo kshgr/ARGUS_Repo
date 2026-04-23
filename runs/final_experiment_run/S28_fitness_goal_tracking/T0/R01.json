@@ -1,0 +1,1280 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S28_fitness_goal_tracking",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:45:36.726728+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S28_fitness_goal_tracking",
+    "problem": {
+      "title": "Fitness Goal Tracking and Motivation Feature",
+      "problem_statement": "A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.",
+      "constraints": [
+        "motivation patterns differ greatly",
+        "notifications can feel intrusive",
+        "goal difficulty affects retention",
+        "mobile interaction must remain simple"
+      ],
+      "stakeholder_notes": [
+        "users",
+        "product team",
+        "growth team",
+        "support"
+      ],
+      "extra": {
+        "industry": "Consumer Apps",
+        "difficulty": "low",
+        "problem_type": [
+          "engagement",
+          "personalization",
+          "nudging"
+        ],
+        "system_context": "The app helps users log workouts, set targets, and maintain healthy habits over time.",
+        "success_metrics": [
+          "higher weekly engagement",
+          "better goal completion",
+          "improved retention",
+          "positive user sentiment"
+        ],
+        "ambiguity_triggers": [
+          "what should trigger adaptive goal adjustment",
+          "what tone reminders should use",
+          "how much personalization is too much"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P28",
+      "name": "Hannah Clarke",
+      "description": "Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.",
+      "goals": [
+        "build habit consistency",
+        "keep motivation positive",
+        "improve retention",
+        "maintain low-friction UX"
+      ],
+      "constraints": [
+        "limited notification budget",
+        "broad user diversity",
+        "simple mobile UX requirements"
+      ],
+      "domain_context": {
+        "role": "Consumer Fitness Product Manager",
+        "decision_style": "behavioral and empathy-driven",
+        "technical_level": "moderate",
+        "biases": [
+          "prefers supportive language",
+          "values small wins and streaks"
+        ],
+        "pain_points": [
+          "users dropping off",
+          "one-size-fits-all goals",
+          "notification fatigue"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a consumer fitness app user, I want to see my progress toward my fitness goal so that I can understand how close I am to reaching it.",
+      "acceptance_criteria": [
+        "Given I have an active fitness goal, When I open the goal tracking view, Then I see my current progress toward that goal.",
+        "Given I have logged workouts, When the goal tracking view is displayed, Then the logged workouts are reflected in my progress.",
+        "Given I have no logged workouts, When I open the goal tracking view, Then I see my goal with zero recorded progress."
+      ],
+      "nfrs": [
+        "The progress view should be simple to use on mobile."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to set a fitness target so that I can work toward a specific goal over time.",
+      "acceptance_criteria": [
+        "Given I am on the goal setup flow, When I enter a fitness target and save it, Then the app stores the target as my active goal.",
+        "Given I have saved an active goal, When I revisit the goal setup flow, Then I can see the goal I previously set.",
+        "Given I am setting a goal, When I complete the flow, Then I can do so without leaving the mobile app."
+      ],
+      "nfrs": [
+        "The goal setup flow should keep mobile interaction simple."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want my goal to adapt when appropriate so that it stays realistic as my activity changes.",
+      "acceptance_criteria": [
+        "Given I have an active goal and my recent workout activity is available, When the app determines an adjustment is appropriate, Then it updates the goal target.",
+        "Given my goal target is updated, When I open the goal view, Then I see the updated target reflected there.",
+        "Given the app does not determine an adjustment is appropriate, When I review my goal, Then my target remains unchanged."
+      ],
+      "nfrs": [
+        "Goal adjustments should be applied without adding extra steps for the user."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to receive supportive reminders about my goal so that I stay motivated without feeling pressured.",
+      "acceptance_criteria": [
+        "Given I have an active goal, When the app sends a reminder, Then the reminder uses supportive language.",
+        "Given I have notification settings enabled, When a reminder is sent, Then I receive it through the app's notification channel.",
+        "Given I have disabled reminders, When the app evaluates reminder delivery, Then no reminder is sent to me."
+      ],
+      "nfrs": [
+        "Reminders should avoid intrusive notification behavior."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to see small wins and streaks so that I feel encouraged by my consistency.",
+      "acceptance_criteria": [
+        "Given I have logged workouts on consecutive days, When I view my progress, Then I see my streak displayed.",
+        "Given I complete a workout that contributes to my goal, When the app updates my progress, Then the update is shown as a small win.",
+        "Given I have not maintained a streak, When I view my progress, Then I still see my recent workout contributions."
+      ],
+      "nfrs": [
+        "The encouragement view should support positive user sentiment."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to log my workouts so that my goal progress stays accurate.",
+      "acceptance_criteria": [
+        "Given I am on the workout logging flow, When I enter a workout and save it, Then the workout is recorded in the app.",
+        "Given I have saved a workout, When I view my goal progress, Then the workout is included in the progress calculation.",
+        "Given I have not saved a workout, When I exit the logging flow, Then no workout is added to my record."
+      ],
+      "nfrs": [
+        "Workout logging should remain low-friction on mobile."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to review my goal history so that I can understand how my target has changed over time.",
+      "acceptance_criteria": [
+        "Given I have had one or more goal updates, When I open my goal history, Then I can see the previous target values.",
+        "Given my goal has never been updated, When I open my goal history, Then I see only my current active goal.",
+        "Given I view goal history on mobile, When the history is displayed, Then the information is readable without extra navigation steps."
+      ],
+      "nfrs": [
+        "Goal history should be easy to scan on a mobile screen."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to control reminder notifications so that I can avoid notification fatigue.",
+      "acceptance_criteria": [
+        "Given I am in notification settings, When I disable goal reminders, Then the app stops sending goal reminders to me.",
+        "Given I am in notification settings, When I enable goal reminders, Then the app may send goal reminders to me.",
+        "Given I change my reminder setting, When I leave notification settings, Then my choice is saved."
+      ],
+      "nfrs": [
+        "Notification controls should support limited notification budgets."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to receive progress updates in a positive tone so that I feel encouraged to continue.",
+      "acceptance_criteria": [
+        "Given the app generates a progress update, When the message is shown, Then the wording is supportive.",
+        "Given the app generates a progress update, When the message is shown, Then the wording does not imply guilt.",
+        "Given I have made partial progress toward my goal, When the app shows the update, Then it acknowledges the progress without negative language."
+      ],
+      "nfrs": [
+        "Progress messaging should preserve positive user sentiment."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a consumer fitness app user, I want to see my active goal status clearly so that I can quickly understand what I am working toward.",
+      "acceptance_criteria": [
+        "Given I have an active goal, When I open the goal screen, Then I can identify the current goal status at a glance.",
+        "Given I have no active goal, When I open the goal screen, Then I see that no goal is currently set.",
+        "Given I switch between screens in the app, When I return to the goal screen, Then the active goal status remains consistent."
+      ],
+      "nfrs": [
+        "Goal status should be presented with low-friction mobile UX."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S28_fitness_goal_tracking",
+        "problem": {
+          "title": "Fitness Goal Tracking and Motivation Feature",
+          "problem_statement": "A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.",
+          "constraints": [
+            "motivation patterns differ greatly",
+            "notifications can feel intrusive",
+            "goal difficulty affects retention",
+            "mobile interaction must remain simple"
+          ],
+          "stakeholder_notes": [
+            "users",
+            "product team",
+            "growth team",
+            "support"
+          ],
+          "success_metrics": [
+            "higher weekly engagement",
+            "better goal completion",
+            "improved retention",
+            "positive user sentiment"
+          ],
+          "ambiguity_triggers": [
+            "what should trigger adaptive goal adjustment",
+            "what tone reminders should use",
+            "how much personalization is too much"
+          ],
+          "industry": "Consumer Apps",
+          "difficulty": "low",
+          "problem_type": [
+            "engagement",
+            "personalization",
+            "nudging"
+          ],
+          "system_context": "The app helps users log workouts, set targets, and maintain healthy habits over time."
+        },
+        "persona": {
+          "name": "Hannah Clarke",
+          "description": "Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.",
+          "role": "Consumer Fitness Product Manager",
+          "goals": [
+            "build habit consistency",
+            "keep motivation positive",
+            "improve retention",
+            "maintain low-friction UX"
+          ],
+          "constraints": [
+            "limited notification budget",
+            "broad user diversity",
+            "simple mobile UX requirements"
+          ],
+          "pain_points": [
+            "users dropping off",
+            "one-size-fits-all goals",
+            "notification fatigue"
+          ],
+          "decision_style": "behavioral and empathy-driven",
+          "biases": [
+            "prefers supportive language",
+            "values small wins and streaks"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S28_fitness_goal_tracking\",\n  \"problem\": {\n    \"title\": \"Fitness Goal Tracking and Motivation Feature\",\n    \"problem_statement\": \"A consumer fitness app wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.\",\n    \"constraints\": [\n      \"motivation patterns differ greatly\",\n      \"notifications can feel intrusive\",\n      \"goal difficulty affects retention\",\n      \"mobile interaction must remain simple\"\n    ],\n    \"stakeholder_notes\": [\n      \"users\",\n      \"product team\",\n      \"growth team\",\n      \"support\"\n    ],\n    \"success_metrics\": [\n      \"higher weekly engagement\",\n      \"better goal completion\",\n      \"improved retention\",\n      \"positive user sentiment\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what should trigger adaptive goal adjustment\",\n      \"what tone reminders should use\",\n      \"how much personalization is too much\"\n    ],\n    \"industry\": \"Consumer Apps\",\n    \"difficulty\": \"low\",\n    \"problem_type\": [\n      \"engagement\",\n      \"personalization\",\n      \"nudging\"\n    ],\n    \"system_context\": \"The app helps users log workouts, set targets, and maintain healthy habits over time.\"\n  },\n  \"persona\": {\n    \"name\": \"Hannah Clarke\",\n    \"description\": \"Consumer fitness product manager focused on long-term behavior change rather than short-lived spikes.\",\n    \"role\": \"Consumer Fitness Product Manager\",\n    \"goals\": [\n      \"build habit consistency\",\n      \"keep motivation positive\",\n      \"improve retention\",\n      \"maintain low-friction UX\"\n    ],\n    \"constraints\": [\n      \"limited notification budget\",\n      \"broad user diversity\",\n      \"simple mobile UX requirements\"\n    ],\n    \"pain_points\": [\n      \"users dropping off\",\n      \"one-size-fits-all goals\",\n      \"notification fatigue\"\n    ],\n    \"decision_style\": \"behavioral and empathy-driven\",\n    \"biases\": [\n      \"prefers supportive language\",\n      \"values small wins and streaks\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see my progress toward my fitness goal so that I can understand how close I am to reaching it.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active fitness goal, When I open the goal tracking view, Then I see my current progress toward that goal.\",\n        \"Given I have logged workouts, When the goal tracking view is displayed, Then the logged workouts are reflected in my progress.\",\n        \"Given I have no logged workouts, When I open the goal tracking view, Then I see my goal with zero recorded progress.\"\n      ],\n      \"nfrs\": [\n        \"The progress view should be simple to use on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to set a fitness target so that I can work toward a specific goal over time.\",\n      \"acceptance_criteria\": [\n        \"Given I am on the goal setup flow, When I enter a fitness target and save it, Then the app stores the target as my active goal.\",\n        \"Given I have saved an active goal, When I revisit the goal setup flow, Then I can see the goal I previously set.\",\n        \"Given I am setting a goal, When I complete the flow, Then I can do so without leaving the mobile app.\"\n      ],\n      \"nfrs\": [\n        \"The goal setup flow should keep mobile interaction simple.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want my goal to adapt when appropriate so that it stays realistic as my activity changes.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active goal and my recent workout activity is available, When the app determines an adjustment is appropriate, Then it updates the goal target.\",\n        \"Given my goal target is updated, When I open the goal view, Then I see the updated target reflected there.\",\n        \"Given the app does not determine an adjustment is appropriate, When I review my goal, Then my target remains unchanged.\"\n      ],\n      \"nfrs\": [\n        \"Goal adjustments should be applied without adding extra steps for the user.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to receive supportive reminders about my goal so that I stay motivated without feeling pressured.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active goal, When the app sends a reminder, Then the reminder uses supportive language.\",\n        \"Given I have notification settings enabled, When a reminder is sent, Then I receive it through the app's notification channel.\",\n        \"Given I have disabled reminders, When the app evaluates reminder delivery, Then no reminder is sent to me.\"\n      ],\n      \"nfrs\": [\n        \"Reminders should avoid intrusive notification behavior.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see small wins and streaks so that I feel encouraged by my consistency.\",\n      \"acceptance_criteria\": [\n        \"Given I have logged workouts on consecutive days, When I view my progress, Then I see my streak displayed.\",\n        \"Given I complete a workout that contributes to my goal, When the app updates my progress, Then the update is shown as a small win.\",\n        \"Given I have not maintained a streak, When I view my progress, Then I still see my recent workout contributions.\"\n      ],\n      \"nfrs\": [\n        \"The encouragement view should support positive user sentiment.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to log my workouts so that my goal progress stays accurate.\",\n      \"acceptance_criteria\": [\n        \"Given I am on the workout logging flow, When I enter a workout and save it, Then the workout is recorded in the app.\",\n        \"Given I have saved a workout, When I view my goal progress, Then the workout is included in the progress calculation.\",\n        \"Given I have not saved a workout, When I exit the logging flow, Then no workout is added to my record.\"\n      ],\n      \"nfrs\": [\n        \"Workout logging should remain low-friction on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to review my goal history so that I can understand how my target has changed over time.\",\n      \"acceptance_criteria\": [\n        \"Given I have had one or more goal updates, When I open my goal history, Then I can see the previous target values.\",\n        \"Given my goal has never been updated, When I open my goal history, Then I see only my current active goal.\",\n        \"Given I view goal history on mobile, When the history is displayed, Then the information is readable without extra navigation steps.\"\n      ],\n      \"nfrs\": [\n        \"Goal history should be easy to scan on a mobile screen.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to control reminder notifications so that I can avoid notification fatigue.\",\n      \"acceptance_criteria\": [\n        \"Given I am in notification settings, When I disable goal reminders, Then the app stops sending goal reminders to me.\",\n        \"Given I am in notification settings, When I enable goal reminders, Then the app may send goal reminders to me.\",\n        \"Given I change my reminder setting, When I leave notification settings, Then my choice is saved.\"\n      ],\n      \"nfrs\": [\n        \"Notification controls should support limited notification budgets.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to receive progress updates in a positive tone so that I feel encouraged to continue.\",\n      \"acceptance_criteria\": [\n        \"Given the app generates a progress update, When the message is shown, Then the wording is supportive.\",\n        \"Given the app generates a progress update, When the message is shown, Then the wording does not imply guilt.\",\n        \"Given I have made partial progress toward my goal, When the app shows the update, Then it acknowledges the progress without negative language.\"\n      ],\n      \"nfrs\": [\n        \"Progress messaging should preserve positive user sentiment.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see my active goal status clearly so that I can quickly understand what I am working toward.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active goal, When I open the goal screen, Then I can identify the current goal status at a glance.\",\n        \"Given I have no active goal, When I open the goal screen, Then I see that no goal is currently set.\",\n        \"Given I switch between screens in the app, When I return to the goal screen, Then the active goal status remains consistent.\"\n      ],\n      \"nfrs\": [\n        \"Goal status should be presented with low-friction mobile UX.\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see my progress toward my fitness goal so that I can understand how close I am to reaching it.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active fitness goal, When I open the goal tracking view, Then I see my current progress toward that goal.\",\n        \"Given I have logged workouts, When the goal tracking view is displayed, Then the logged workouts are reflected in my progress.\",\n        \"Given I have no logged workouts, When I open the goal tracking view, Then I see my goal with zero recorded progress.\"\n      ],\n      \"nfrs\": [\n        \"The progress view should be simple to use on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to set a fitness target so that I can work toward a specific goal over time.\",\n      \"acceptance_criteria\": [\n        \"Given I am on the goal setup flow, When I enter a fitness target and save it, Then the app stores the target as my active goal.\",\n        \"Given I have saved an active goal, When I revisit the goal setup flow, Then I can see the goal I previously set.\",\n        \"Given I am setting a goal, When I complete the flow, Then I can do so without leaving the mobile app.\"\n      ],\n      \"nfrs\": [\n        \"The goal setup flow should keep mobile interaction simple.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want my goal to adapt when appropriate so that it stays realistic as my activity changes.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active goal and my recent workout activity is available, When the app determines an adjustment is appropriate, Then it updates the goal target.\",\n        \"Given my goal target is updated, When I open the goal view, Then I see the updated target reflected there.\",\n        \"Given the app does not determine an adjustment is appropriate, When I review my goal, Then my target remains unchanged.\"\n      ],\n      \"nfrs\": [\n        \"Goal adjustments should be applied without adding extra steps for the user.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to receive supportive reminders about my goal so that I stay motivated without feeling pressured.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active goal, When the app sends a reminder, Then the reminder uses supportive language.\",\n        \"Given I have notification settings enabled, When a reminder is sent, Then I receive it through the app's notification channel.\",\n        \"Given I have disabled reminders, When the app evaluates reminder delivery, Then no reminder is sent to me.\"\n      ],\n      \"nfrs\": [\n        \"Reminders should avoid intrusive notification behavior.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see small wins and streaks so that I feel encouraged by my consistency.\",\n      \"acceptance_criteria\": [\n        \"Given I have logged workouts on consecutive days, When I view my progress, Then I see my streak displayed.\",\n        \"Given I complete a workout that contributes to my goal, When the app updates my progress, Then the update is shown as a small win.\",\n        \"Given I have not maintained a streak, When I view my progress, Then I still see my recent workout contributions.\"\n      ],\n      \"nfrs\": [\n        \"The encouragement view should support positive user sentiment.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to log my workouts so that my goal progress stays accurate.\",\n      \"acceptance_criteria\": [\n        \"Given I am on the workout logging flow, When I enter a workout and save it, Then the workout is recorded in the app.\",\n        \"Given I have saved a workout, When I view my goal progress, Then the workout is included in the progress calculation.\",\n        \"Given I have not saved a workout, When I exit the logging flow, Then no workout is added to my record.\"\n      ],\n      \"nfrs\": [\n        \"Workout logging should remain low-friction on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to review my goal history so that I can understand how my target has changed over time.\",\n      \"acceptance_criteria\": [\n        \"Given I have had one or more goal updates, When I open my goal history, Then I can see the previous target values.\",\n        \"Given my goal has never been updated, When I open my goal history, Then I see only my current active goal.\",\n        \"Given I view goal history on mobile, When the history is displayed, Then the information is readable without extra navigation steps.\"\n      ],\n      \"nfrs\": [\n        \"Goal history should be easy to scan on a mobile screen.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to control reminder notifications so that I can avoid notification fatigue.\",\n      \"acceptance_criteria\": [\n        \"Given I am in notification settings, When I disable goal reminders, Then the app stops sending goal reminders to me.\",\n        \"Given I am in notification settings, When I enable goal reminders, Then the app may send goal reminders to me.\",\n        \"Given I change my reminder setting, When I leave notification settings, Then my choice is saved.\"\n      ],\n      \"nfrs\": [\n        \"Notification controls should support limited notification budgets.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to receive progress updates in a positive tone so that I feel encouraged to continue.\",\n      \"acceptance_criteria\": [\n        \"Given the app generates a progress update, When the message is shown, Then the wording is supportive.\",\n        \"Given the app generates a progress update, When the message is shown, Then the wording does not imply guilt.\",\n        \"Given I have made partial progress toward my goal, When the app shows the update, Then it acknowledges the progress without negative language.\"\n      ],\n      \"nfrs\": [\n        \"Progress messaging should preserve positive user sentiment.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see my active goal status clearly so that I can quickly understand what I am working toward.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active goal, When I open the goal screen, Then I can identify the current goal status at a glance.\",\n        \"Given I have no active goal, When I open the goal screen, Then I see that no goal is currently set.\",\n        \"Given I switch between screens in the app, When I return to the goal screen, Then the active goal status remains consistent.\"\n      ],\n      \"nfrs\": [\n        \"Goal status should be presented with low-friction mobile UX.\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to see my progress toward my fitness goal so that I can understand how close I am to reaching it.\",\n      \"acceptance_criteria\": [\n        \"Given I have an active fitness goal, When I open the goal tracking view, Then I see my current progress toward that goal.\",\n        \"Given I have logged workouts, When the goal tracking view is displayed, Then the logged workouts are reflected in my progress.\",\n        \"Given I have no logged workouts, When I open the goal tracking view, Then I see my goal with zero recorded progress.\"\n      ],\n      \"nfrs\": [\n        \"The progress view should be simple to use on mobile.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a consumer fitness app user, I want to set a fitness target so that I can work toward a specific goal over time.\",\n      \"acceptance_criteria\": [\n        \"Given I am on the goal setup flow, When I enter a fitness target and save it, Then the app stores th",
+      "usage": {
+        "prompt_tokens": 875,
+        "completion_tokens": 1466,
+        "total_tokens": 2341
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5875,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 875,
+    "completion_tokens": 1466,
+    "total_tokens": 2341,
+    "latency_ms": 5875
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The term 'progress' is slightly broad and could refer to various metrics.",
+        "overall": 4
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The core domain boundary of what constitutes a 'fitness target' is completely undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Quantitative"
+        ],
+        "rationale": "It is entirely unclear what triggers an adaptation and by how much the goal should change.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Condition",
+          "Referential"
+        ],
+        "rationale": "The timing of reminders (condition) and the definition of 'supportive' (referential) are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 3,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Quantitative",
+          "Condition"
+        ],
+        "rationale": "The rules defining a 'streak' (e.g., timeframes) and a 'small win' are missing.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The exact data fields for a 'workout' are not specified.",
+        "overall": 4
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "Scope"
+        ],
+        "rationale": "The depth and format of the 'history' are slightly ambiguous.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement is clear and unambiguous.",
+        "overall": 5
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "Terms like 'positive tone' and 'supportive' lack objective definitions.",
+        "overall": 2
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "Referential"
+        ],
+        "rationale": "The phrase 'at a glance' is subjective and open to interpretation.",
+        "overall": 3
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale clearly."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing progress."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value to the user."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States a user need without dictating UI design."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity regarding the exact format of 'progress' (e.g., percentage vs. raw numbers)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, though specific progress metrics are assumed."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The term 'progress' is slightly broad and could refer to various metrics."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC1 and AC2 overlap slightly in defining progress visibility."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "The term 'reflected' in AC2 is slightly vague for testing."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Expected system state is visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers basic states but lacks edge cases."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are mostly distinct."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single action: setting a target."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Essential for a goal-tracking app."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need, not the technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Severe scope ambiguity: 'fitness target' lacks definition of data entities (e.g., steps, calories, distance)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the supported target types and data structures."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The core domain boundary of what constitutes a 'fitness target' is completely undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC tests a distinct condition."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "AC3 'without leaving the mobile app' is slightly vague."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Saved goals are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to specify what parameters make up a valid target."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially split."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on goal adaptation."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the problem statement's need for adaptive targets."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the need without defining the algorithm."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Severe condition and quantitative ambiguity: 'adapt when appropriate' lacks triggers and thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Impossible to estimate without the specific adaptation logic and rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Quantitative"
+            ],
+            "ambiguity_explanation": "It is entirely unclear what triggers an adaptation and by how much the goal should change."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct scenarios for adaptation."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot objectively test 'when the app determines an adjustment is appropriate'."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Updated target is visible, but the reason is not."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Completely missing the business rules for adaptation."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct outcomes."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on receiving reminders."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the motivation constraint."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user feeling, not implementation."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Condition and referential ambiguity: lacks triggers for reminders and a definition of 'supportive'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the scheduling logic and content rules."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Condition",
+              "Referential"
+            ],
+            "ambiguity_explanation": "The timing of reminders (condition) and the definition of 'supportive' (referential) are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct conditions."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "'Supportive language' is subjective and not objectively testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Notifications are observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing scheduling triggers and frequency limits."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Combines 'small wins' and 'streaks', which require different tracking mechanisms."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra narrative."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Encourages consistency."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user encouragement."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Quantitative and condition ambiguity: 'small wins' and 'streaks' lack specific thresholds and rules."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without exact definitions of what constitutes a win or a streak."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Quantitative",
+              "Condition"
+            ],
+            "ambiguity_explanation": "The rules defining a 'streak' (e.g., timeframes) and a 'small win' are missing."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct scenarios."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Vague definitions make it hard to test what qualifies as a small win."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visual updates are mentioned."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing rules for streak maintenance and win qualification."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on logging workouts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Core functionality for a fitness app."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the need clearly."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor scope ambiguity regarding what specific workout details are logged."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard CRUD operation, easily estimable despite minor data entity ambiguity."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The exact data fields for a 'workout' are not specified."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct testable conditions."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Clear pass/fail conditions."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Recorded workouts and progress updates are visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers basic logging but lacks validation rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially split."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing history."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides context on goal changes."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user understanding."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, minor ambiguity on how far back history goes."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Straightforward history view, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "Scope"
+            ],
+            "ambiguity_explanation": "The depth and format of the 'history' are slightly ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct states."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "AC3 'readable without extra navigation' is slightly subjective."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "History is visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers basic states."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on notification control."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses notification fatigue constraint."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user control."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear toggle functionality."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Simple settings toggle, highly estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct toggle states."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Objectively testable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Settings changes are observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers enable, disable, and save states."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on progress update tone."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extra details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Aligns with persona's empathy-driven style."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user feeling."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Referential ambiguity: 'positive tone' and 'does not imply guilt' are highly subjective."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate implementation of subjective tone without specific copy guidelines."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "Terms like 'positive tone' and 'supportive' lack objective definitions."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC2 overlap heavily, stating the same requirement positively and negatively."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Subjective criteria cannot be objectively tested."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Messages are visible."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Lacks concrete copy rules or examples."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Splits the concept of a positive tone across multiple redundant ACs."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on viewing goal status."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI specifics."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear user value."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user understanding."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "Referential ambiguity: 'clearly' and 'at a glance' are subjective."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimable, but UI requirements for 'at a glance' are vague."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "Referential"
+            ],
+            "ambiguity_explanation": "The phrase 'at a glance' is subjective and open to interpretation."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Distinct states."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "'At a glance' is not objectively testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Status is visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers basic states."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct."
+            }
+          },
+          "overall_story_score": 3
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Overlapping capabilities between progress/status (Stories 1 & 10) and reminders/updates (Stories 4 & 9) may cause conflicting implementations."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Significant overlap between Story 1 and Story 10, as well as Story 4 and Story 9."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Strong hidden dependencies: almost all stories require the 'active goal' entity introduced in Story 2."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist regarding the actual adaptation logic, data entities for targets, and workout types."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

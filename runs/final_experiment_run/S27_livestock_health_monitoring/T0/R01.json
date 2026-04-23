@@ -1,0 +1,1282 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S27_livestock_health_monitoring",
+    "topology_id": "T0",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:42:00.285815+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S27_livestock_health_monitoring",
+    "problem": {
+      "title": "Livestock Health Monitoring Dashboard",
+      "problem_statement": "A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.",
+      "constraints": [
+        "sensor data can be noisy or missing",
+        "animals differ in baseline behavior",
+        "staff time for review is limited",
+        "over-alerting leads to ignored warnings"
+      ],
+      "stakeholder_notes": [
+        "livestock supervisors",
+        "veterinarians",
+        "farm hands",
+        "owners"
+      ],
+      "extra": {
+        "industry": "Agriculture",
+        "difficulty": "medium",
+        "problem_type": [
+          "anomaly detection",
+          "monitoring",
+          "alerts"
+        ],
+        "system_context": "The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior.",
+        "success_metrics": [
+          "faster issue detection",
+          "reduced preventable illness impact",
+          "better herd visibility",
+          "higher intervention efficiency"
+        ],
+        "ambiguity_triggers": [
+          "what qualifies as abnormal",
+          "how individual baselines should be handled",
+          "when vet escalation is necessary"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P27",
+      "name": "Sean McBride",
+      "description": "Livestock health supervisor focused on early intervention and practical signal quality across the herd.",
+      "goals": [
+        "protect animal welfare",
+        "detect issues early",
+        "get fewer but better alerts",
+        "track follow-up clearly"
+      ],
+      "constraints": [
+        "limited review time",
+        "sensor inconsistency",
+        "seasonal behavior changes"
+      ],
+      "domain_context": {
+        "role": "Livestock Health Supervisor",
+        "decision_style": "observational and intervention-minded",
+        "technical_level": "low to moderate",
+        "biases": [
+          "prefers fewer high-quality alerts",
+          "values context around anomaly signals"
+        ],
+        "pain_points": [
+          "late issue recognition",
+          "alarm fatigue",
+          "difficulty tracking follow-up"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a livestock health supervisor I want the dashboard to highlight animals with potential health anomalies so that I can spot issues early.",
+      "acceptance_criteria": [
+        "Given wearable sensor and manual observation inputs are available When the dashboard is opened Then it displays a list of animals flagged for potential health anomalies",
+        "Given an animal is flagged for potential health anomalies When the dashboard shows the flag Then the animal is visibly distinguished from unflagged animals",
+        "Given an animal is not flagged for potential health anomalies When the dashboard is refreshed Then it remains in the unflagged state",
+        "Given multiple animals are flagged When the dashboard is viewed Then the flagged animals are grouped or listed in a way that is easy to review"
+      ],
+      "nfrs": [
+        "The dashboard should present anomaly flags in a way that supports limited review time"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor I want to see context for each anomaly flag so that I can judge whether the alert is credible.",
+      "acceptance_criteria": [
+        "Given an animal is flagged When the supervisor opens the flag details Then the dashboard shows the sensor or observation signals that contributed to the flag",
+        "Given an animal is flagged When the supervisor opens the flag details Then the dashboard shows whether the signal came from movement, temperature, feeding behavior, or manual observation",
+        "Given an animal is flagged When the supervisor opens the flag details Then the dashboard shows the recent context needed to review the alert",
+        "Given a flag has insufficient supporting signal When the supervisor views the flag Then the dashboard indicates that the signal quality is incomplete or limited"
+      ],
+      "nfrs": [
+        "The dashboard should provide enough context to support observational and intervention-minded review"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor I want the dashboard to account for each animal's baseline behavior so that normal individual differences do not create unnecessary alerts.",
+      "acceptance_criteria": [
+        "Given an animal has a known baseline When new sensor or observation input is evaluated Then the dashboard compares the input against that animal's baseline",
+        "Given two animals have different baselines When the dashboard evaluates their behavior Then each animal is assessed using its own baseline",
+        "Given a behavior matches an animal's baseline When the dashboard refreshes Then the animal is not newly flagged for that behavior alone",
+        "Given baseline information is unavailable for an animal When the dashboard evaluates that animal Then the dashboard does not present the animal as having a personalized baseline"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor I want the dashboard to suppress low-confidence alerts so that I receive fewer but better alerts.",
+      "acceptance_criteria": [
+        "Given sensor data is noisy or missing When the dashboard evaluates potential anomalies Then low-confidence situations are not shown as high-priority alerts",
+        "Given multiple weak signals indicate the same issue When the dashboard evaluates them Then the dashboard does not create separate alerts for each weak signal",
+        "Given an alert is generated When it is displayed Then its priority reflects the confidence of the supporting signals",
+        "Given an input lacks enough support to justify an alert When the dashboard evaluates it Then no alert is shown for that input"
+      ],
+      "nfrs": [
+        "The alerting behavior should reduce alarm fatigue"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor I want the dashboard to support herd-level risk visibility so that I can manage animal health proactively across the herd.",
+      "acceptance_criteria": [
+        "Given the dashboard is opened When the herd summary is shown Then it displays herd-level health risk status",
+        "Given multiple animals are flagged When the herd summary is shown Then the dashboard indicates that the risk is affecting more than one animal",
+        "Given the herd summary is viewed When the supervisor reviews it Then the dashboard distinguishes herd-level risk from individual animal flags",
+        "Given herd-level risk changes When the dashboard refreshes Then the updated herd status is shown"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor I want the dashboard to show the animal's recent movement, temperature, and feeding behavior so that I can understand the anomaly in context.",
+      "acceptance_criteria": [
+        "Given an animal is selected When the detail view opens Then the dashboard shows recent movement information for that animal",
+        "Given an animal is selected When the detail view opens Then the dashboard shows recent temperature information for that animal",
+        "Given an animal is selected When the detail view opens Then the dashboard shows recent feeding behavior information for that animal",
+        "Given an animal has a visible anomaly When the detail view is opened Then the recent behavior shown is associated with that same animal"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor I want to record follow-up actions for a flagged animal so that I can track intervention clearly.",
+      "acceptance_criteria": [
+        "Given an animal is flagged When the supervisor records a follow-up action Then the action is saved against that animal",
+        "Given a follow-up action has been recorded When the animal is viewed again Then the recorded action is visible in the follow-up history",
+        "Given a follow-up action is saved When the dashboard refreshes Then the action remains associated with the same animal",
+        "Given a supervisor enters follow-up notes When the notes are saved Then the notes are available for later review"
+      ],
+      "nfrs": [
+        "Follow-up records should remain available for later review"
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor I want to mark a flagged animal as needing veterinary attention so that I can escalate cases that need expert review.",
+      "acceptance_criteria": [
+        "Given an animal is flagged When the supervisor marks it for veterinary attention Then the animal is shown as escalated",
+        "Given an animal is marked for veterinary attention When the dashboard is viewed Then the escalation status is visible on that animal",
+        "Given an animal is not marked for veterinary attention When the dashboard is viewed Then it is not shown as escalated",
+        "Given an animal has been escalated When the supervisor returns later Then the escalation status is still present"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor I want the dashboard to show missing or incomplete sensor data so that I can avoid over-trusting unreliable signals.",
+      "acceptance_criteria": [
+        "Given sensor data is missing for an animal When the dashboard evaluates that animal Then the missing sensor data is shown as missing",
+        "Given sensor data is incomplete When the dashboard evaluates that animal Then the dashboard indicates that the input is incomplete",
+        "Given an anomaly assessment relies on incomplete input When the dashboard displays the result Then the incomplete input is visible in the assessment context",
+        "Given sensor data is unavailable for a period When the dashboard refreshes Then the gap remains visible rather than being displayed as normal data"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a livestock health supervisor I want to review only the most relevant alerts first so that I can use my limited time effectively.",
+      "acceptance_criteria": [
+        "Given multiple alerts are present When the alert list is shown Then the alerts are ordered by relevance or priority",
+        "Given a higher-priority alert and a lower-priority alert exist When the list is displayed Then the higher-priority alert appears before the lower-priority alert",
+        "Given an alert has low relevance When the supervisor reviews the list Then the alert is shown after more relevant alerts",
+        "Given the alert list is refreshed When new alerts are added Then the ordering is updated"
+      ],
+      "nfrs": [],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S27_livestock_health_monitoring",
+        "problem": {
+          "title": "Livestock Health Monitoring Dashboard",
+          "problem_statement": "A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.",
+          "constraints": [
+            "sensor data can be noisy or missing",
+            "animals differ in baseline behavior",
+            "staff time for review is limited",
+            "over-alerting leads to ignored warnings"
+          ],
+          "stakeholder_notes": [
+            "livestock supervisors",
+            "veterinarians",
+            "farm hands",
+            "owners"
+          ],
+          "success_metrics": [
+            "faster issue detection",
+            "reduced preventable illness impact",
+            "better herd visibility",
+            "higher intervention efficiency"
+          ],
+          "ambiguity_triggers": [
+            "what qualifies as abnormal",
+            "how individual baselines should be handled",
+            "when vet escalation is necessary"
+          ],
+          "industry": "Agriculture",
+          "difficulty": "medium",
+          "problem_type": [
+            "anomaly detection",
+            "monitoring",
+            "alerts"
+          ],
+          "system_context": "The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior."
+        },
+        "persona": {
+          "name": "Sean McBride",
+          "description": "Livestock health supervisor focused on early intervention and practical signal quality across the herd.",
+          "role": "Livestock Health Supervisor",
+          "goals": [
+            "protect animal welfare",
+            "detect issues early",
+            "get fewer but better alerts",
+            "track follow-up clearly"
+          ],
+          "constraints": [
+            "limited review time",
+            "sensor inconsistency",
+            "seasonal behavior changes"
+          ],
+          "pain_points": [
+            "late issue recognition",
+            "alarm fatigue",
+            "difficulty tracking follow-up"
+          ],
+          "decision_style": "observational and intervention-minded",
+          "biases": [
+            "prefers fewer high-quality alerts",
+            "values context around anomaly signals"
+          ],
+          "technical_level": "low to moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S27_livestock_health_monitoring\",\n  \"problem\": {\n    \"title\": \"Livestock Health Monitoring Dashboard\",\n    \"problem_statement\": \"A livestock operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.\",\n    \"constraints\": [\n      \"sensor data can be noisy or missing\",\n      \"animals differ in baseline behavior\",\n      \"staff time for review is limited\",\n      \"over-alerting leads to ignored warnings\"\n    ],\n    \"stakeholder_notes\": [\n      \"livestock supervisors\",\n      \"veterinarians\",\n      \"farm hands\",\n      \"owners\"\n    ],\n    \"success_metrics\": [\n      \"faster issue detection\",\n      \"reduced preventable illness impact\",\n      \"better herd visibility\",\n      \"higher intervention efficiency\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what qualifies as abnormal\",\n      \"how individual baselines should be handled\",\n      \"when vet escalation is necessary\"\n    ],\n    \"industry\": \"Agriculture\",\n    \"difficulty\": \"medium\",\n    \"problem_type\": [\n      \"anomaly detection\",\n      \"monitoring\",\n      \"alerts\"\n    ],\n    \"system_context\": \"The operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior.\"\n  },\n  \"persona\": {\n    \"name\": \"Sean McBride\",\n    \"description\": \"Livestock health supervisor focused on early intervention and practical signal quality across the herd.\",\n    \"role\": \"Livestock Health Supervisor\",\n    \"goals\": [\n      \"protect animal welfare\",\n      \"detect issues early\",\n      \"get fewer but better alerts\",\n      \"track follow-up clearly\"\n    ],\n    \"constraints\": [\n      \"limited review time\",\n      \"sensor inconsistency\",\n      \"seasonal behavior changes\"\n    ],\n    \"pain_points\": [\n      \"late issue recognition\",\n      \"alarm fatigue\",\n      \"difficulty tracking follow-up\"\n    ],\n    \"decision_style\": \"observational and intervention-minded\",\n    \"biases\": [\n      \"prefers fewer high-quality alerts\",\n      \"values context around anomaly signals\"\n    ],\n    \"technical_level\": \"low to moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to highlight animals with potential health anomalies so that I can spot issues early.\",\n      \"acceptance_criteria\": [\n        \"Given wearable sensor and manual observation inputs are available When the dashboard is opened Then it displays a list of animals flagged for potential health anomalies\",\n        \"Given an animal is flagged for potential health anomalies When the dashboard shows the flag Then the animal is visibly distinguished from unflagged animals\",\n        \"Given an animal is not flagged for potential health anomalies When the dashboard is refreshed Then it remains in the unflagged state\",\n        \"Given multiple animals are flagged When the dashboard is viewed Then the flagged animals are grouped or listed in a way that is easy to review\"\n      ],\n      \"nfrs\": [\n        \"The dashboard should present anomaly flags in a way that supports limited review time\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want to see context for each anomaly flag so that I can judge whether the alert is credible.\",\n      \"acceptance_criteria\": [\n        \"Given an animal is flagged When the supervisor opens the flag details Then the dashboard shows the sensor or observation signals that contributed to the flag\",\n        \"Given an animal is flagged When the supervisor opens the flag details Then the dashboard shows whether the signal came from movement, temperature, feeding behavior, or manual observation\",\n        \"Given an animal is flagged When the supervisor opens the flag details Then the dashboard shows the recent context needed to review the alert\",\n        \"Given a flag has insufficient supporting signal When the supervisor views the flag Then the dashboard indicates that the signal quality is incomplete or limited\"\n      ],\n      \"nfrs\": [\n        \"The dashboard should provide enough context to support observational and intervention-minded review\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to account for each animal's baseline behavior so that normal individual differences do not create unnecessary alerts.\",\n      \"acceptance_criteria\": [\n        \"Given an animal has a known baseline When new sensor or observation input is evaluated Then the dashboard compares the input against that animal's baseline\",\n        \"Given two animals have different baselines When the dashboard evaluates their behavior Then each animal is assessed using its own baseline\",\n        \"Given a behavior matches an animal's baseline When the dashboard refreshes Then the animal is not newly flagged for that behavior alone\",\n        \"Given baseline information is unavailable for an animal When the dashboard evaluates that animal Then the dashboard does not present the animal as having a personalized baseline\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to suppress low-confidence alerts so that I receive fewer but better alerts.\",\n      \"acceptance_criteria\": [\n        \"Given sensor data is noisy or missing When the dashboard evaluates potential anomalies Then low-confidence situations are not shown as high-priority alerts\",\n        \"Given multiple weak signals indicate the same issue When the dashboard evaluates them Then the dashboard does not create separate alerts for each weak signal\",\n        \"Given an alert is generated When it is displayed Then its priority reflects the confidence of the supporting signals\",\n        \"Given an input lacks enough support to justify an alert When the dashboard evaluates it Then no alert is shown for that input\"\n      ],\n      \"nfrs\": [\n        \"The alerting behavior should reduce alarm fatigue\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to support herd-level risk visibility so that I can manage animal health proactively across the herd.\",\n      \"acceptance_criteria\": [\n        \"Given the dashboard is opened When the herd summary is shown Then it displays herd-level health risk status\",\n        \"Given multiple animals are flagged When the herd summary is shown Then the dashboard indicates that the risk is affecting more than one animal\",\n        \"Given the herd summary is viewed When the supervisor reviews it Then the dashboard distinguishes herd-level risk from individual animal flags\",\n        \"Given herd-level risk changes When the dashboard refreshes Then the updated herd status is shown\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to show the animal's recent movement, temperature, and feeding behavior so that I can understand the anomaly in context.\",\n      \"acceptance_criteria\": [\n        \"Given an animal is selected When the detail view opens Then the dashboard shows recent movement information for that animal\",\n        \"Given an animal is selected When the detail view opens Then the dashboard shows recent temperature information for that animal\",\n        \"Given an animal is selected When the detail view opens Then the dashboard shows recent feeding behavior information for that animal\",\n        \"Given an animal has a visible anomaly When the detail view is opened Then the recent behavior shown is associated with that same animal\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want to record follow-up actions for a flagged animal so that I can track intervention clearly.\",\n      \"acceptance_criteria\": [\n        \"Given an animal is flagged When the supervisor records a follow-up action Then the action is saved against that animal\",\n        \"Given a follow-up action has been recorded When the animal is viewed again Then the recorded action is visible in the follow-up history\",\n        \"Given a follow-up action is saved When the dashboard refreshes Then the action remains associated with the same animal\",\n        \"Given a supervisor enters follow-up notes When the notes are saved Then the notes are available for later review\"\n      ],\n      \"nfrs\": [\n        \"Follow-up records should remain available for later review\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want to mark a flagged animal as needing veterinary attention so that I can escalate cases that need expert review.\",\n      \"acceptance_criteria\": [\n        \"Given an animal is flagged When the supervisor marks it for veterinary attention Then the animal is shown as escalated\",\n        \"Given an animal is marked for veterinary attention When the dashboard is viewed Then the escalation status is visible on that animal\",\n        \"Given an animal is not marked for veterinary attention When the dashboard is viewed Then it is not shown as escalated\",\n        \"Given an animal has been escalated When the supervisor returns later Then the escalation status is still present\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to show missing or incomplete sensor data so that I can avoid over-trusting unreliable signals.\",\n      \"acceptance_criteria\": [\n        \"Given sensor data is missing for an animal When the dashboard evaluates that animal Then the missing sensor data is shown as missing\",\n        \"Given sensor data is incomplete When the dashboard evaluates that animal Then the dashboard indicates that the input is incomplete\",\n        \"Given an anomaly assessment relies on incomplete input When the dashboard displays the result Then the incomplete input is visible in the assessment context\",\n        \"Given sensor data is unavailable for a period When the dashboard refreshes Then the gap remains visible rather than being displayed as normal data\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want to review only the most relevant alerts first so that I can use my limited time effectively.\",\n      \"acceptance_criteria\": [\n        \"Given multiple alerts are present When the alert list is shown Then the alerts are ordered by relevance or priority\",\n        \"Given a higher-priority alert and a lower-priority alert exist When the list is displayed Then the higher-priority alert appears before the lower-priority alert\",\n        \"Given an alert has low relevance When the supervisor reviews the list Then the alert is shown after more relevant alerts\",\n        \"Given the alert list is refreshed When new alerts are added Then the ordering is updated\"\n      ]\n    }\n  ]\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to highlight animals with potential health anomalies so that I can spot issues early.\",\n      \"acceptance_criteria\": [\n        \"Given wearable sensor and manual observation inputs are available When the dashboard is opened Then it displays a list of animals flagged for potential health anomalies\",\n        \"Given an animal is flagged for potential health anomalies When the dashboard shows the flag Then the animal is visibly distinguished from unflagged animals\",\n        \"Given an animal is not flagged for potential health anomalies When the dashboard is refreshed Then it remains in the unflagged state\",\n        \"Given multiple animals are flagged When the dashboard is viewed Then the flagged animals are grouped or listed in a way that is easy to review\"\n      ],\n      \"nfrs\": [\n        \"The dashboard should present anomaly flags in a way that supports limited review time\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want to see context for each anomaly flag so that I can judge whether the alert is credible.\",\n      \"acceptance_criteria\": [\n        \"Given an animal is flagged When the supervisor opens the flag details Then the dashboard shows the sensor or observation signals that contributed to the flag\",\n        \"Given an animal is flagged When the supervisor opens the flag details Then the dashboard shows whether the signal came from movement, temperature, feeding behavior, or manual observation\",\n        \"Given an animal is flagged When the supervisor opens the flag details Then the dashboard shows the recent context needed to review the alert\",\n        \"Given a flag has insufficient supporting signal When the supervisor views the flag Then the dashboard indicates that the signal quality is incomplete or limited\"\n      ],\n      \"nfrs\": [\n        \"The dashboard should provide enough context to support observational and intervention-minded review\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to account for each animal's baseline behavior so that normal individual differences do not create unnecessary alerts.\",\n      \"acceptance_criteria\": [\n        \"Given an animal has a known baseline When new sensor or observation input is evaluated Then the dashboard compares the input against that animal's baseline\",\n        \"Given two animals have different baselines When the dashboard evaluates their behavior Then each animal is assessed using its own baseline\",\n        \"Given a behavior matches an animal's baseline When the dashboard refreshes Then the animal is not newly flagged for that behavior alone\",\n        \"Given baseline information is unavailable for an animal When the dashboard evaluates that animal Then the dashboard does not present the animal as having a personalized baseline\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to suppress low-confidence alerts so that I receive fewer but better alerts.\",\n      \"acceptance_criteria\": [\n        \"Given sensor data is noisy or missing When the dashboard evaluates potential anomalies Then low-confidence situations are not shown as high-priority alerts\",\n        \"Given multiple weak signals indicate the same issue When the dashboard evaluates them Then the dashboard does not create separate alerts for each weak signal\",\n        \"Given an alert is generated When it is displayed Then its priority reflects the confidence of the supporting signals\",\n        \"Given an input lacks enough support to justify an alert When the dashboard evaluates it Then no alert is shown for that input\"\n      ],\n      \"nfrs\": [\n        \"The alerting behavior should reduce alarm fatigue\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to support herd-level risk visibility so that I can manage animal health proactively across the herd.\",\n      \"acceptance_criteria\": [\n        \"Given the dashboard is opened When the herd summary is shown Then it displays herd-level health risk status\",\n        \"Given multiple animals are flagged When the herd summary is shown Then the dashboard indicates that the risk is affecting more than one animal\",\n        \"Given the herd summary is viewed When the supervisor reviews it Then the dashboard distinguishes herd-level risk from individual animal flags\",\n        \"Given herd-level risk changes When the dashboard refreshes Then the updated herd status is shown\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to show the animal's recent movement, temperature, and feeding behavior so that I can understand the anomaly in context.\",\n      \"acceptance_criteria\": [\n        \"Given an animal is selected When the detail view opens Then the dashboard shows recent movement information for that animal\",\n        \"Given an animal is selected When the detail view opens Then the dashboard shows recent temperature information for that animal\",\n        \"Given an animal is selected When the detail view opens Then the dashboard shows recent feeding behavior information for that animal\",\n        \"Given an animal has a visible anomaly When the detail view is opened Then the recent behavior shown is associated with that same animal\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want to record follow-up actions for a flagged animal so that I can track intervention clearly.\",\n      \"acceptance_criteria\": [\n        \"Given an animal is flagged When the supervisor records a follow-up action Then the action is saved against that animal\",\n        \"Given a follow-up action has been recorded When the animal is viewed again Then the recorded action is visible in the follow-up history\",\n        \"Given a follow-up action is saved When the dashboard refreshes Then the action remains associated with the same animal\",\n        \"Given a supervisor enters follow-up notes When the notes are saved Then the notes are available for later review\"\n      ],\n      \"nfrs\": [\n        \"Follow-up records should remain available for later review\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want to mark a flagged animal as needing veterinary attention so that I can escalate cases that need expert review.\",\n      \"acceptance_criteria\": [\n        \"Given an animal is flagged When the supervisor marks it for veterinary attention Then the animal is shown as escalated\",\n        \"Given an animal is marked for veterinary attention When the dashboard is viewed Then the escalation status is visible on that animal\",\n        \"Given an animal is not marked for veterinary attention When the dashboard is viewed Then it is not shown as escalated\",\n        \"Given an animal has been escalated When the supervisor returns later Then the escalation status is still present\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to show missing or incomplete sensor data so that I can avoid over-trusting unreliable signals.\",\n      \"acceptance_criteria\": [\n        \"Given sensor data is missing for an animal When the dashboard evaluates that animal Then the missing sensor data is shown as missing\",\n        \"Given sensor data is incomplete When the dashboard evaluates that animal Then the dashboard indicates that the input is incomplete\",\n        \"Given an anomaly assessment relies on incomplete input When the dashboard displays the result Then the incomplete input is visible in the assessment context\",\n        \"Given sensor data is unavailable for a period When the dashboard refreshes Then the gap remains visible rather than being displayed as normal data\"\n      ]\n    },\n    {\n      \"user_story\": \"As a livestock health supervisor I want to review only the most relevant alerts first so that I can use my limited time effectively.\",\n      \"acceptance_criteria\": [\n        \"Given multiple alerts are present When the alert list is shown Then the alerts are ordered by relevance or priority\",\n        \"Given a higher-priority alert and a lower-priority alert exist When the list is displayed Then the higher-priority alert appears before the lower-priority alert\",\n        \"Given an alert has low relevance When the supervisor reviews the list Then the alert is shown after more relevant alerts\",\n        \"Given the alert list is refreshed When new alerts are added Then the ordering is updated\"\n      ]\n    }\n  ]\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a livestock health supervisor I want the dashboard to highlight animals with potential health anomalies so that I can spot issues early.\",\n      \"acceptance_criteria\": [\n        \"Given wearable sensor and manual observation inputs are available When the dashboard is opened Then it displays a list of animals flagged for potential health anomalies\",\n        \"Given an animal is flagged for potential health anomalies When the dashboard shows the flag Then the animal is visibly distinguished from unflagged animals\",\n        \"Given an animal is not flagged for potential health anomalies When the dashboard is refreshed Then it remains in the unflagged state\",\n        \"Given multiple animals are flagged When the dashboard is viewed Then the flagged animals are grouped or listed in a way that is easy to review\"\n      ],\n      \"nfrs\": [\n        \"The dashboard should present anomaly flags in a way that supports limited review time\"\n      ]\n    },\n   ",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 1606,
+        "total_tokens": 2493
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 6555,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 887,
+    "completion_tokens": 1606,
+    "total_tokens": 2493,
+    "latency_ms": 6555
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "referential",
+          "condition"
+        ],
+        "rationale": "The term 'potential health anomalies' lacks a clear definition or threshold, leaving the core trigger condition undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 3
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "The term 'context' is broad and does not specify exactly which data points or timeframes are included.",
+        "overall": 3
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "action",
+          "condition"
+        ],
+        "rationale": "The logic for calculating an animal's 'baseline behavior' and the threshold for deviating from it are undefined.",
+        "overall": 2
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 3,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "There are no defined thresholds for what constitutes a 'low-confidence' alert or a 'weak signal'.",
+        "overall": 2
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "scope",
+          "condition"
+        ],
+        "rationale": "The concept of 'herd-level risk' lacks a definition of how individual anomalies aggregate into a herd status.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 3,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "temporal"
+        ],
+        "rationale": "The term 'recent' does not specify a time window (e.g., 24 hours, 7 days), which affects data retrieval.",
+        "overall": 3
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 3,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "scope"
+        ],
+        "rationale": "The specific types or fields of 'follow-up actions' are not enumerated, though it implies a text note.",
+        "overall": 3
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "Clear and unambiguous.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 4,
+          "ac_observability": 4,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "condition"
+        ],
+        "rationale": "The technical distinction between 'missing' and 'incomplete' data is slightly vague but manageable.",
+        "overall": 4
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 4,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 1
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "condition"
+        ],
+        "rationale": "The criteria for determining 'relevance' or 'priority' are not defined, leaving the sorting logic ambiguous.",
+        "overall": 2
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 2.0,
+      "mean_conflict_free": 3.0,
+      "mean_unique": 2.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 2.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: highlighting anomalies."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for early issue detection."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need rather than technical solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The core domain boundary 'potential health anomalies' is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without a clear definition of what constitutes an anomaly."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "referential",
+              "condition"
+            ],
+            "ambiguity_explanation": "The term 'potential health anomalies' lacks a clear definition or threshold, leaving the core trigger condition undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC3 is a trivial negative case of AC2 rather than a distinct testable condition."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "The phrase 'easy to review' in AC4 is subjective and untestable, and anomalies are undefined."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visual distinction of flagged animals is an observable state change."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the conditions or thresholds that trigger the anomaly flag."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably grouped, though slightly repetitive around the flagged state."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: showing context for a flag."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes unnecessary UI or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for judging alert credibility."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user's need for context."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The term 'context' is broad and lacks specific boundaries."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation is difficult without knowing exactly what data points constitute 'context'."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "The term 'context' is broad and does not specify exactly which data points or timeframes are included."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria represent mostly distinct aspects of the context view."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "AC3 requires showing 'recent context needed', which is vague and difficult to test objectively."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Displaying signal sources and quality is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Does not fully define all elements that make up the required context."
+            },
+            "ac_non_fragmentation": {
+              "score": 3,
+              "issue": "AC1 and AC2 overlap heavily in defining the display of the signal source."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: baseline comparison."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the problem of normal individual differences causing false alerts."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of unnecessary alerts."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The logic for calculating and applying 'baseline behavior' is completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing how baselines are established, stored, and compared."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "action",
+              "condition"
+            ],
+            "ambiguity_explanation": "The logic for calculating an animal's 'baseline behavior' and the threshold for deviating from it are undefined."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover distinct scenarios (has baseline, different baselines, no baseline)."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test baseline comparison without defined mathematical thresholds or logic."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "The dashboard compares data, but the observable output of this specific comparison is vague."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing critical criteria on how baselines are initialized or updated over time."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: suppressing low-confidence alerts."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint of over-alerting."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on alert quality rather than filtering algorithms."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Terms like 'low-confidence' and 'weak signals' lack measurable thresholds."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Confidence scoring logic is undefined, making estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "There are no defined thresholds for what constitutes a 'low-confidence' alert or a 'weak signal'."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Covers different aspects of confidence handling."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Lack of measurable thresholds for confidence levels makes pass/fail determination subjective."
+            },
+            "ac_observability": {
+              "score": 3,
+              "issue": "Priority reflects confidence, but the exact observable UI change is not specified."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing definitions and rules for calculating signal strength."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct rules rather than fragments."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: herd-level risk visibility."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides value for proactive herd management."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for high-level visibility."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The concept of 'herd-level risk' lacks a definition of how individual anomalies aggregate."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot estimate without knowing the risk aggregation logic."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "scope",
+              "condition"
+            ],
+            "ambiguity_explanation": "The concept of 'herd-level risk' lacks a definition of how individual anomalies aggregate into a herd status."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Criteria cover distinct views and states of the herd summary."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test herd risk status without a defined formula or threshold."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "The display of herd status is an observable outcome."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the underlying logic for how herd risk is calculated."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria are reasonably distinct."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 3,
+              "issue": "Bundles multiple data types (movement, temperature, feeding), though they belong to one view."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides necessary context for understanding anomalies."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on user understanding."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The term 'recent' does not specify a time window."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Time window for 'recent' is needed to estimate data querying requirements."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "temporal"
+            ],
+            "ambiguity_explanation": "The term 'recent' does not specify a time window (e.g., 24 hours, 7 days), which affects data retrieval."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1, AC2, and AC3 are just different fields on the exact same view."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot objectively test 'recent' without a defined timeframe."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Data display is observable."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Lacks definition of the timeframe for the data."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially fragments the display of three data types into three separate criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: recording follow-up actions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Solves the pain point of difficulty tracking follow-up."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on tracking intervention."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity on what specific data fields a 'follow-up action' entails."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Standard CRUD functionality, easily estimable despite minor scope ambiguity."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "scope"
+            ],
+            "ambiguity_explanation": "The specific types or fields of 'follow-up actions' are not enumerated, though it implies a text note."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 3,
+              "issue": "AC1 and AC3 are essentially the same persistence requirement."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Saving and viewing notes is easily testable."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Notes are visible in history."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers basic creation and retrieval."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "AC1, AC2, and AC4 overlap heavily in describing the basic act of saving and viewing a note."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: marking for veterinary attention."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for escalation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need to escalate cases."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and unambiguous."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Highly estimable, though fragmented ACs slightly obscure the testing scope."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "Clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1, AC2, and AC4 all describe the exact same state persistence and visibility."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable boolean flag."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Escalation status is clearly visible."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Adequately covers the toggle functionality."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "Highly fragmented; one simple toggle is split into four repetitive criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: showing data quality issues."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint of noisy/missing sensor data."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on avoiding over-trusting unreliable signals."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Minor ambiguity between 'missing' and 'incomplete' data definitions."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Clear enough to estimate UI indicators for data gaps."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "condition"
+            ],
+            "ambiguity_explanation": "The technical distinction between 'missing' and 'incomplete' data is slightly vague but manageable."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "Covers distinct states: missing, incomplete, and historical gaps."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Can objectively test the display of data states."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Data states are visibly indicated."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Covers the primary data quality issues mentioned."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Criteria represent distinct scenarios."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single feature: sorting alerts by relevance."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint of limited staff review time."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on time efficiency."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "The criteria for determining 'most relevant' or 'priority' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Sorting logic is undefined, making estimation impossible."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "condition"
+            ],
+            "ambiguity_explanation": "The criteria for determining 'relevance' or 'priority' are not defined, leaving the sorting logic ambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC1, AC2, and AC3 describe the exact same sorting behavior in different words."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot test sorting without defined relevance rules or measurable outputs."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "List ordering is an observable state."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Missing the actual sorting logic and rules."
+            },
+            "ac_non_fragmentation": {
+              "score": 1,
+              "issue": "Extremely fragmented; one sorting rule is rewritten three times."
+            }
+          },
+          "overall_story_score": 2
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 3,
+          "issue": "Overlap between Story 2 and Story 6 regarding context and recent behavior creates potential implementation conflicts."
+        },
+        "unique": {
+          "score": 2,
+          "issue": "Story 2 and Story 6 overlap significantly on displaying context. Story 4 and Story 10 overlap on priority/relevance concepts."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories consistently follow the standard user story template."
+        },
+        "independent": {
+          "score": 2,
+          "issue": "Almost all stories have a strong hidden dependency on the 'flagged animal' concept introduced in Story 1."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Missing core functionality like sensor data ingestion, baseline initialization, and user authentication."
+        },
+        "set_overall_score": 2
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}

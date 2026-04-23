@@ -1,0 +1,1781 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "title": "Hospital Discharge Coordination Platform",
+      "industry": "Healthcare",
+      "difficulty": "high",
+      "problem_type": "workflow automation, compliance, multi-stakeholder coordination",
+      "system_context": "A large urban hospital handles hundreds of patient discharges each day. Discharge planning requires coordination among clinicians, insurance teams, pharmacy staff, transport services, and external home-care providers.",
+      "core_problem": "The hospital wants a platform that helps staff manage discharge readiness, track required approvals, coordinate downstream tasks, and reduce avoidable discharge delays without compromising patient safety or regulatory compliance.",
+      "stakeholders": [
+        "discharge coordinators",
+        "attending physicians",
+        "nurses",
+        "insurance case managers",
+        "pharmacy staff",
+        "home-care agencies",
+        "patients and families"
+      ],
+      "constraints": [
+        "some patients require insurance approval before release",
+        "certain discharges require medication reconciliation and transport booking",
+        "documentation must be preserved for audits",
+        "urgent bed availability pressures may conflict with readiness checks"
+      ],
+      "success_metrics": [
+        "reduced average discharge delay",
+        "higher documentation completeness",
+        "lower readmission risk caused by poor handoff",
+        "less manual follow-up by coordinators"
+      ],
+      "ambiguity_triggers": [
+        "what qualifies as discharge ready",
+        "who has final authority to mark approval complete",
+        "how urgent cases should be prioritized when documentation is incomplete"
+      ],
+      "persona": {
+        "persona_id": "P01",
+        "name": "Elena Petrova",
+        "role": "Senior Discharge Coordinator",
+        "background": "Elena has spent 14 years managing discharge operations in tertiary hospitals and is known for keeping processes moving under pressure.",
+        "decision_style": "process-driven, risk-aware, escalation-oriented",
+        "priorities": [
+          "patient safety",
+          "regulatory compliance",
+          "timely bed turnover"
+        ],
+        "biases": [
+          "prefers structured workflows over flexible exceptions",
+          "trusts documented approvals more than verbal confirmation"
+        ],
+        "constraints": [
+          "limited staff time",
+          "frequent last-minute changes from clinicians",
+          "high administrative load"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "chasing approvals across teams",
+          "unclear ownership of tasks",
+          "poor visibility into bottlenecks"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S02",
+      "title": "Telemedicine Intake and Triage System",
+      "industry": "Healthcare",
+      "difficulty": "medium",
+      "problem_type": "prioritization, scheduling, decision support",
+      "system_context": "A telemedicine provider serves patients across multiple regions and receives appointment requests through web, mobile, and call center channels.",
+      "core_problem": "The provider wants a triage system that categorizes incoming cases by urgency, routes them to the right specialty, and schedules virtual consultations appropriately while minimizing wait times.",
+      "stakeholders": [
+        "triage nurses",
+        "telehealth physicians",
+        "patients",
+        "operations managers",
+        "customer support staff"
+      ],
+      "constraints": [
+        "clinical emergencies must be redirected safely",
+        "specialist availability changes throughout the day",
+        "patients may submit incomplete symptom descriptions",
+        "regional operating hours differ"
+      ],
+      "success_metrics": [
+        "reduced wait time for urgent cases",
+        "improved routing accuracy",
+        "lower manual rescheduling rate",
+        "higher patient satisfaction"
+      ],
+      "ambiguity_triggers": [
+        "what constitutes urgent versus routine",
+        "how incomplete submissions should be handled",
+        "whether the system should auto-book or recommend slots"
+      ],
+      "persona": {
+        "persona_id": "P02",
+        "name": "Nadia O'Brien",
+        "role": "Telehealth Nurse Supervisor",
+        "background": "Nadia oversees triage quality and staffing for a fast-growing virtual care network.",
+        "decision_style": "safety-first, pragmatic, throughput-conscious",
+        "priorities": [
+          "clinical safety",
+          "rapid routing",
+          "clear escalation paths"
+        ],
+        "biases": [
+          "skeptical of over-automation in symptom interpretation",
+          "prefers human review for edge cases"
+        ],
+        "constraints": [
+          "limited specialist capacity",
+          "high volume spikes during evenings",
+          "variable patient input quality"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "misrouted appointments",
+          "urgent cases hidden in vague descriptions",
+          "manual triage overload"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S03",
+      "title": "Multi-Site Medication Inventory Tracker",
+      "industry": "Healthcare",
+      "difficulty": "medium",
+      "problem_type": "inventory management, alerting, forecasting",
+      "system_context": "A hospital group operates several pharmacies and treatment centers that share medication stock under strict storage and expiry controls.",
+      "core_problem": "The organization wants a system to track stock levels, flag soon-to-expire medications, identify shortage risks, and recommend transfers or reorder actions across locations.",
+      "stakeholders": [
+        "pharmacy managers",
+        "procurement staff",
+        "clinical teams",
+        "site administrators"
+      ],
+      "constraints": [
+        "controlled drugs have stricter handling rules",
+        "expiration dates must be tracked accurately",
+        "inter-site transfers require approval",
+        "emergency stock must be protected"
+      ],
+      "success_metrics": [
+        "lower wastage from expiry",
+        "fewer stockouts",
+        "faster replenishment decisions",
+        "better visibility across sites"
+      ],
+      "ambiguity_triggers": [
+        "what stock threshold should trigger action",
+        "whether recommendations should be automatic or advisory",
+        "how emergency reserve stock is defined"
+      ],
+      "persona": {
+        "persona_id": "P03",
+        "name": "Marcus Doyle",
+        "role": "Pharmacy Operations Manager",
+        "background": "Marcus manages medication supply reliability across a regional care network.",
+        "decision_style": "data-driven, compliance-conscious, efficiency-focused",
+        "priorities": [
+          "patient availability of critical drugs",
+          "inventory accuracy",
+          "waste reduction"
+        ],
+        "biases": [
+          "prefers conservative reorder rules",
+          "dislikes black-box forecasting"
+        ],
+        "constraints": [
+          "budget pressure",
+          "regulatory requirements",
+          "uneven demand patterns"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "fragmented stock visibility",
+          "manual expiry tracking",
+          "late shortage discovery"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S04",
+      "title": "SME Loan Underwriting Workbench",
+      "industry": "FinTech",
+      "difficulty": "high",
+      "problem_type": "decision support, compliance, explainability",
+      "system_context": "A digital lender evaluates small business loan applications using financial data, bank statements, bureau information, and manually submitted documents.",
+      "core_problem": "The lender wants a workbench that helps analysts assess eligibility faster, flags risk factors, and produces explainable decision support suitable for audit and compliance review.",
+      "stakeholders": [
+        "credit analysts",
+        "risk managers",
+        "compliance officers",
+        "loan applicants"
+      ],
+      "constraints": [
+        "decisions must be explainable",
+        "manual overrides must be logged",
+        "input data quality varies",
+        "regulatory scrutiny is high"
+      ],
+      "success_metrics": [
+        "faster underwriting turnaround",
+        "higher analyst consistency",
+        "lower default rate",
+        "improved audit readiness"
+      ],
+      "ambiguity_triggers": [
+        "what level of explainability is sufficient",
+        "how risk exceptions should be treated",
+        "whether the system recommends or scores only"
+      ],
+      "persona": {
+        "persona_id": "P04",
+        "name": "Priya Sethi",
+        "role": "Senior Risk Assessment Analyst",
+        "background": "Priya has underwritten SME lending products for eight years and works closely with policy and model teams.",
+        "decision_style": "analytical, skeptical, evidence-heavy",
+        "priorities": [
+          "risk clarity",
+          "consistent decision rationale",
+          "regulatory defensibility"
+        ],
+        "biases": [
+          "prefers transparent scoring logic over complex models",
+          "tends to favor caution on incomplete files"
+        ],
+        "constraints": [
+          "tight review deadlines",
+          "noisy applicant data",
+          "policy changes"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "inconsistent application packets",
+          "difficulty explaining borderline outcomes",
+          "manual note-writing"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S05",
+      "title": "Real-Time Fraud Monitoring Dashboard",
+      "industry": "FinTech",
+      "difficulty": "high",
+      "problem_type": "real-time monitoring, alerting, incident workflow",
+      "system_context": "A payment processor monitors millions of card and account-to-account transactions daily across multiple geographies.",
+      "core_problem": "The company wants a dashboard that surfaces suspicious activity in real time, prioritizes alerts, supports analyst investigation, and tracks escalation outcomes.",
+      "stakeholders": [
+        "fraud analysts",
+        "fraud operations lead",
+        "customer support",
+        "compliance teams"
+      ],
+      "constraints": [
+        "alert fatigue is already a problem",
+        "false positives can disrupt legitimate customers",
+        "investigations require evidence trails",
+        "high-risk patterns evolve quickly"
+      ],
+      "success_metrics": [
+        "faster time to detect fraud",
+        "reduced false positive rate",
+        "better analyst throughput",
+        "clear escalation history"
+      ],
+      "ambiguity_triggers": [
+        "what severity model should be used",
+        "when alerts should auto-escalate",
+        "what evidence is enough to close an alert"
+      ],
+      "persona": {
+        "persona_id": "P05",
+        "name": "Jonas Weber",
+        "role": "Fraud Monitoring Lead",
+        "background": "Jonas runs a cross-border fraud operations team focused on balancing protection with customer experience.",
+        "decision_style": "fast-paced, evidence-oriented, triage-driven",
+        "priorities": [
+          "signal quality",
+          "response speed",
+          "analyst efficiency"
+        ],
+        "biases": [
+          "prefers ranked alert queues",
+          "distrusts systems that cannot justify prioritization"
+        ],
+        "constraints": [
+          "limited analyst headcount",
+          "24/7 coverage needs",
+          "rapidly changing fraud patterns"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "too many low-value alerts",
+          "weak case traceability",
+          "manual handoffs between shifts"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S06",
+      "title": "Personal Budgeting and Cashflow Forecast App",
+      "industry": "FinTech",
+      "difficulty": "low",
+      "problem_type": "classification, forecasting, consumer guidance",
+      "system_context": "A consumer finance app connects to users' bank accounts and card providers to help them understand spending behavior.",
+      "core_problem": "The product team wants a feature that categorizes transactions, predicts shortfalls before month-end, and gives users actionable nudges without overwhelming them.",
+      "stakeholders": [
+        "end users",
+        "product managers",
+        "data analysts",
+        "customer support"
+      ],
+      "constraints": [
+        "transaction labels can be noisy",
+        "users may dislike intrusive notifications",
+        "forecast confidence may vary",
+        "privacy expectations are high"
+      ],
+      "success_metrics": [
+        "higher budgeting engagement",
+        "fewer missed bills",
+        "better transaction categorization accuracy",
+        "lower churn"
+      ],
+      "ambiguity_triggers": [
+        "what counts as helpful nudging",
+        "how often forecasts should refresh",
+        "what confidence threshold is needed before warning users"
+      ],
+      "persona": {
+        "persona_id": "P06",
+        "name": "Chloe Bennett",
+        "role": "Consumer Fintech Product Manager",
+        "background": "Chloe leads retention-focused features in a mobile-first money management app.",
+        "decision_style": "user-centric, experiment-driven, simplicity-focused",
+        "priorities": [
+          "clarity",
+          "habit formation",
+          "trust"
+        ],
+        "biases": [
+          "favors lightweight experiences over feature-heavy screens",
+          "prefers advisory language over authoritarian alerts"
+        ],
+        "constraints": [
+          "mobile UI limits",
+          "mixed data quality",
+          "high sensitivity around finances"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "users ignoring notifications",
+          "confusing budget categories",
+          "drop-off after onboarding"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S07",
+      "title": "Digital Permit Application Portal",
+      "industry": "GovTech",
+      "difficulty": "medium",
+      "problem_type": "workflow routing, SLA tracking, transparency",
+      "system_context": "A municipal government processes permits for construction, events, signage, and other regulated activities through several internal departments.",
+      "core_problem": "The city wants a portal that digitizes submission, routes applications to the correct departments, tracks review status, and reduces applicant confusion about delays.",
+      "stakeholders": [
+        "licensing officers",
+        "planning department reviewers",
+        "applicants",
+        "city administrators"
+      ],
+      "constraints": [
+        "different permit types have different review paths",
+        "applicants often submit incomplete documents",
+        "public transparency expectations are high",
+        "service-level targets differ by permit category"
+      ],
+      "success_metrics": [
+        "faster permit processing",
+        "fewer incomplete submissions",
+        "better applicant visibility",
+        "reduced manual coordination"
+      ],
+      "ambiguity_triggers": [
+        "what counts as complete submission",
+        "how status updates should be phrased for the public",
+        "who owns cross-department bottlenecks"
+      ],
+      "persona": {
+        "persona_id": "P07",
+        "name": "Helen Murphy",
+        "role": "Municipal Licensing Officer",
+        "background": "Helen manages permit workflows and public queries in a busy local authority office.",
+        "decision_style": "procedural, fairness-oriented, service-minded",
+        "priorities": [
+          "consistency",
+          "traceability",
+          "citizen clarity"
+        ],
+        "biases": [
+          "prefers standardized review steps",
+          "is cautious about applicant self-service without validation"
+        ],
+        "constraints": [
+          "legacy departmental processes",
+          "seasonal surges in applications",
+          "public accountability"
+        ],
+        "technical_level": "low to moderate",
+        "pain_points": [
+          "missing documents",
+          "citizens calling for updates repeatedly",
+          "opaque internal handoffs"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S08",
+      "title": "Public Grants Evaluation and Allocation System",
+      "industry": "GovTech",
+      "difficulty": "high",
+      "problem_type": "scoring, fairness, auditability",
+      "system_context": "A national agency administers grants for community innovation projects and receives large numbers of applications during short funding windows.",
+      "core_problem": "The agency wants a system that supports application review, scoring against program criteria, duplicate detection, and final allocation decisions with strong audit trails.",
+      "stakeholders": [
+        "program directors",
+        "review panel members",
+        "finance teams",
+        "applicants",
+        "auditors"
+      ],
+      "constraints": [
+        "scoring criteria may include qualitative judgment",
+        "conflict-of-interest handling is required",
+        "duplicate or near-duplicate applications occur",
+        "awards must be defensible publicly"
+      ],
+      "success_metrics": [
+        "faster review cycles",
+        "more consistent scoring",
+        "better audit readiness",
+        "reduced duplicate funding risk"
+      ],
+      "ambiguity_triggers": [
+        "how qualitative criteria should be normalized",
+        "when to flag possible duplicates",
+        "how panel disagreement should be resolved"
+      ],
+      "persona": {
+        "persona_id": "P08",
+        "name": "David Kelleher",
+        "role": "Grants Program Director",
+        "background": "David runs competitive funding programs and must balance fairness, policy intent, and scrutiny from oversight bodies.",
+        "decision_style": "policy-led, fairness-sensitive, documentation-heavy",
+        "priorities": [
+          "transparency",
+          "equity",
+          "defensible outcomes"
+        ],
+        "biases": [
+          "wants strong review structure",
+          "dislikes opaque recommendation engines"
+        ],
+        "constraints": [
+          "short decision windows",
+          "high public visibility",
+          "multiple reviewer perspectives"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "inconsistent scoring",
+          "manual duplicate checks",
+          "time-consuming reporting"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S09",
+      "title": "Emergency Field Response Coordination Tool",
+      "industry": "GovTech",
+      "difficulty": "high",
+      "problem_type": "dispatch, resource allocation, situational awareness",
+      "system_context": "A disaster management authority coordinates field teams during storms, floods, and infrastructure failures across multiple districts.",
+      "core_problem": "The authority wants a system that helps triage incidents, assign teams based on proximity and capability, and provide a live view of response progress.",
+      "stakeholders": [
+        "incident coordinators",
+        "field teams",
+        "regional supervisors",
+        "partner agencies"
+      ],
+      "constraints": [
+        "situations evolve quickly",
+        "communications may be unreliable",
+        "resource availability changes in real time",
+        "public safety risk is high"
+      ],
+      "success_metrics": [
+        "faster dispatch",
+        "better resource utilization",
+        "clear field status visibility",
+        "reduced duplicate deployments"
+      ],
+      "ambiguity_triggers": [
+        "how severity should be defined",
+        "when manual override should take precedence over suggested assignment",
+        "how conflicting incident updates are resolved"
+      ],
+      "persona": {
+        "persona_id": "P09",
+        "name": "Sofia Almeida",
+        "role": "Disaster Response Coordinator",
+        "background": "Sofia oversees multi-agency response operations and regularly works under incomplete information.",
+        "decision_style": "decisive, triage-oriented, resilient",
+        "priorities": [
+          "speed",
+          "safety",
+          "clarity of field deployment"
+        ],
+        "biases": [
+          "values live operational visibility above polished reporting",
+          "prefers systems that allow quick manual intervention"
+        ],
+        "constraints": [
+          "time pressure",
+          "patchy connectivity",
+          "cross-agency coordination"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "duplicate dispatches",
+          "unclear resource status",
+          "late escalation of severe incidents"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S10",
+      "title": "Adaptive Learning Recommendation Engine",
+      "industry": "EdTech",
+      "difficulty": "medium",
+      "problem_type": "personalization, analytics, progression",
+      "system_context": "An online learning platform serves secondary school students with practice exercises, quizzes, and lesson content across multiple subjects.",
+      "core_problem": "The platform wants to personalize content difficulty and revision suggestions based on student performance without making recommendations feel arbitrary or discouraging.",
+      "stakeholders": [
+        "students",
+        "teachers",
+        "curriculum designers",
+        "product managers"
+      ],
+      "constraints": [
+        "curriculum coverage must remain aligned",
+        "students progress at uneven rates",
+        "teacher trust is important",
+        "recommendations must avoid demotivating weaker learners"
+      ],
+      "success_metrics": [
+        "improved completion rates",
+        "better mastery progression",
+        "higher student engagement",
+        "teacher adoption"
+      ],
+      "ambiguity_triggers": [
+        "how mastery should be defined",
+        "when to increase difficulty",
+        "how much control teachers should have over recommendations"
+      ],
+      "persona": {
+        "persona_id": "P10",
+        "name": "Amina Rahman",
+        "role": "Curriculum Designer",
+        "background": "Amina designs digital learning paths and cares deeply about pedagogy and learner confidence.",
+        "decision_style": "pedagogy-led, student-sensitive, structured",
+        "priorities": [
+          "learning progression",
+          "student confidence",
+          "curriculum integrity"
+        ],
+        "biases": [
+          "prefers explainable recommendation logic",
+          "is wary of gamification overshadowing learning goals"
+        ],
+        "constraints": [
+          "mixed student ability levels",
+          "teacher expectations",
+          "subject-specific sequencing rules"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "students getting stuck too long",
+          "recommendations that feel random",
+          "weak teacher visibility into adaptation"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S11",
+      "title": "University Exam Scheduling Optimizer",
+      "industry": "EdTech",
+      "difficulty": "high",
+      "problem_type": "scheduling, conflict resolution, resource planning",
+      "system_context": "A university must schedule end-of-semester exams across many modules, rooms, and cohorts while avoiding student clashes and capacity issues.",
+      "core_problem": "The university wants a scheduling system that proposes feasible exam timetables, highlights conflicts, and helps administrators manage exceptions efficiently.",
+      "stakeholders": [
+        "academic operations",
+        "students",
+        "module coordinators",
+        "room scheduling staff"
+      ],
+      "constraints": [
+        "some students take modules across departments",
+        "room capacity and accessibility matter",
+        "certain exams require special setups",
+        "late changes create cascade effects"
+      ],
+      "success_metrics": [
+        "fewer exam clashes",
+        "better room utilization",
+        "faster timetable creation",
+        "reduced manual rework"
+      ],
+      "ambiguity_triggers": [
+        "how near-clashes should be handled",
+        "what level of optimization is acceptable versus perfect",
+        "who approves exception handling"
+      ],
+      "persona": {
+        "persona_id": "P11",
+        "name": "Liam O'Sullivan",
+        "role": "Academic Operations Manager",
+        "background": "Liam coordinates complex semester timetables and is accountable for fairness and operational smoothness.",
+        "decision_style": "constraint-aware, optimization-minded, exception-conscious",
+        "priorities": [
+          "conflict avoidance",
+          "operational feasibility",
+          "clear exception management"
+        ],
+        "biases": [
+          "prefers reliable feasible schedules over theoretically optimal but fragile ones",
+          "values admin override capability"
+        ],
+        "constraints": [
+          "many moving parts",
+          "short turnaround windows",
+          "dependency on accurate enrollment data"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "hidden student clashes",
+          "room bottlenecks",
+          "late instructor requests"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S12",
+      "title": "Student Internship Matching Portal",
+      "industry": "EdTech",
+      "difficulty": "medium",
+      "problem_type": "matching, stakeholder coordination, workflow",
+      "system_context": "A university career office supports students applying to internships while receiving opportunity listings and requirements from partner employers.",
+      "core_problem": "The office wants a portal that matches students to suitable opportunities, helps track applications, and improves employer-student fit.",
+      "stakeholders": [
+        "students",
+        "career advisors",
+        "employers",
+        "faculty coordinators"
+      ],
+      "constraints": [
+        "some employers have strict eligibility criteria",
+        "students may have incomplete profiles",
+        "advisor capacity is limited",
+        "fit includes both skills and preferences"
+      ],
+      "success_metrics": [
+        "higher placement rate",
+        "better internship fit",
+        "less manual shortlisting",
+        "improved employer satisfaction"
+      ],
+      "ambiguity_triggers": [
+        "how fit should be scored",
+        "whether student preference or employer requirement should dominate",
+        "how advisor intervention should work"
+      ],
+      "persona": {
+        "persona_id": "P12",
+        "name": "Eva Novak",
+        "role": "Career Services Director",
+        "background": "Eva leads employability initiatives and works to improve outcomes for both students and employer partners.",
+        "decision_style": "outcome-focused, balanced, advisory",
+        "priorities": [
+          "match quality",
+          "student opportunity access",
+          "employer trust"
+        ],
+        "biases": [
+          "prefers transparent match reasoning",
+          "wants humans involved in borderline cases"
+        ],
+        "constraints": [
+          "limited advisor time",
+          "uneven student preparedness",
+          "time-sensitive employer deadlines"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "manual matching effort",
+          "students applying blindly",
+          "poor visibility into application progress"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S13",
+      "title": "Returns Approval and Restocking Workflow",
+      "industry": "E-commerce",
+      "difficulty": "medium",
+      "problem_type": "workflow automation, fraud checks, operations",
+      "system_context": "An online retailer receives a large volume of returns across apparel, electronics, and home goods, each with different refund and inspection policies.",
+      "core_problem": "The retailer wants a returns system that streamlines approval, identifies suspicious patterns, and routes returned items to restock, repair, or disposal.",
+      "stakeholders": [
+        "returns operations staff",
+        "customer service",
+        "warehouse teams",
+        "fraud analysts",
+        "customers"
+      ],
+      "constraints": [
+        "policies vary by category and seller",
+        "return fraud is growing",
+        "inspection outcomes are inconsistent",
+        "refund speed affects satisfaction"
+      ],
+      "success_metrics": [
+        "faster returns turnaround",
+        "lower return fraud losses",
+        "better restocking decisions",
+        "higher customer satisfaction"
+      ],
+      "ambiguity_triggers": [
+        "what behavior should trigger suspicion",
+        "when refunds should be issued before inspection",
+        "how item condition categories should be defined"
+      ],
+      "persona": {
+        "persona_id": "P13",
+        "name": "Rosa Jimenez",
+        "role": "Returns Operations Head",
+        "background": "Rosa manages end-to-end post-purchase operations and must balance customer goodwill with loss prevention.",
+        "decision_style": "efficiency-first, policy-aware, exception-sensitive",
+        "priorities": [
+          "speed",
+          "fraud control",
+          "inventory recovery"
+        ],
+        "biases": [
+          "prefers automated routing for standard cases",
+          "wants suspicious patterns escalated quickly"
+        ],
+        "constraints": [
+          "high volume variability",
+          "warehouse bottlenecks",
+          "different merchant rules"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "manual exception handling",
+          "unclear refund timing",
+          "poor visibility into item disposition"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S14",
+      "title": "Dynamic Pricing Assistant for Online Retail",
+      "industry": "E-commerce",
+      "difficulty": "medium",
+      "problem_type": "pricing optimization, forecasting, decision support",
+      "system_context": "An online retailer adjusts prices based on inventory, promotions, seasonality, and competitor behavior across thousands of SKUs.",
+      "core_problem": "The revenue team wants a pricing assistant that recommends changes based on demand and stock conditions while avoiding erratic or brand-damaging behavior.",
+      "stakeholders": [
+        "pricing analysts",
+        "merchandising team",
+        "marketing team",
+        "finance"
+      ],
+      "constraints": [
+        "brand perception matters",
+        "frequent price swings can confuse customers",
+        "inventory depletion risk varies by category",
+        "promo calendars influence demand"
+      ],
+      "success_metrics": [
+        "higher margin",
+        "better sell-through",
+        "improved inventory balance",
+        "fewer pricing errors"
+      ],
+      "ambiguity_triggers": [
+        "what price movement frequency is acceptable",
+        "how strongly competitor pricing should influence decisions",
+        "when recommendations should require approval"
+      ],
+      "persona": {
+        "persona_id": "P14",
+        "name": "Oliver Grant",
+        "role": "Revenue Optimization Lead",
+        "background": "Oliver owns pricing strategy for a fast-moving e-commerce catalog with diverse seasonal demand patterns.",
+        "decision_style": "commercial, analytical, guardrail-oriented",
+        "priorities": [
+          "margin protection",
+          "stock efficiency",
+          "pricing consistency"
+        ],
+        "biases": [
+          "prefers recommendation systems over auto-execution",
+          "dislikes extreme algorithmic volatility"
+        ],
+        "constraints": [
+          "large SKU count",
+          "cross-team dependencies",
+          "competitive pressure"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "manual spreadsheet pricing",
+          "slow reaction to stock changes",
+          "inconsistent override decisions"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S15",
+      "title": "Marketplace Buyer-Seller Dispute Console",
+      "industry": "E-commerce",
+      "difficulty": "high",
+      "problem_type": "case management, evidence workflow, trust and safety",
+      "system_context": "A marketplace platform hosts third-party merchants and must resolve disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements.",
+      "core_problem": "The trust and safety team wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.",
+      "stakeholders": [
+        "trust and safety agents",
+        "buyers",
+        "sellers",
+        "legal and policy teams"
+      ],
+      "constraints": [
+        "evidence may be partial or contradictory",
+        "response times affect user trust",
+        "policy rules vary by category and region",
+        "high-value cases need stronger oversight"
+      ],
+      "success_metrics": [
+        "faster dispute resolution",
+        "better decision consistency",
+        "higher user trust",
+        "clear audit history"
+      ],
+      "ambiguity_triggers": [
+        "what evidence is sufficient",
+        "how high-value disputes should differ from standard ones",
+        "when automated policy suggestions should be overridden"
+      ],
+      "persona": {
+        "persona_id": "P15",
+        "name": "Tara Singh",
+        "role": "Trust and Safety Manager",
+        "background": "Tara manages policy enforcement and dispute quality on a growing multi-vendor commerce platform.",
+        "decision_style": "evidence-led, fairness-sensitive, policy-grounded",
+        "priorities": [
+          "consistency",
+          "fair outcomes",
+          "traceability"
+        ],
+        "biases": [
+          "wants strong evidence organization",
+          "prefers nuanced escalation for edge cases"
+        ],
+        "constraints": [
+          "high ticket volume",
+          "policy complexity",
+          "cross-border variations"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "messy case evidence",
+          "inconsistent agent decisions",
+          "slow escalations"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S16",
+      "title": "Fleet Preventive Maintenance Planner",
+      "industry": "Logistics",
+      "difficulty": "medium",
+      "problem_type": "maintenance scheduling, prediction, asset operations",
+      "system_context": "A logistics firm operates vans and trucks across regional delivery routes and tracks mileage, service history, and breakdown records.",
+      "core_problem": "The firm wants a planner that predicts maintenance needs, schedules servicing with minimal disruption, and helps reduce unplanned breakdowns.",
+      "stakeholders": [
+        "fleet maintenance team",
+        "dispatch planners",
+        "drivers",
+        "operations managers"
+      ],
+      "constraints": [
+        "vehicles have different duty cycles",
+        "servicing reduces delivery capacity",
+        "breakdowns create cascading delays",
+        "maintenance slots are limited"
+      ],
+      "success_metrics": [
+        "lower unplanned downtime",
+        "better service scheduling",
+        "higher vehicle availability",
+        "reduced emergency repair cost"
+      ],
+      "ambiguity_triggers": [
+        "what risk threshold should trigger preventive work",
+        "how scheduling conflicts with active routes should be resolved",
+        "how much prediction confidence is enough"
+      ],
+      "persona": {
+        "persona_id": "P16",
+        "name": "Gareth Flynn",
+        "role": "Fleet Maintenance Supervisor",
+        "background": "Gareth manages vehicle uptime and coordinates between workshops and route operations.",
+        "decision_style": "practical, uptime-focused, tradeoff-aware",
+        "priorities": [
+          "preventing breakdowns",
+          "keeping vehicles available",
+          "scheduling realism"
+        ],
+        "biases": [
+          "prefers actionable alerts over raw dashboards",
+          "values mechanic judgment alongside system suggestions"
+        ],
+        "constraints": [
+          "limited workshop capacity",
+          "tight route commitments",
+          "uneven sensor/data quality"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "reactive repairs",
+          "service windows missed",
+          "poor coordination with dispatch"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S17",
+      "title": "Last-Mile Route Planning Assistant",
+      "industry": "Logistics",
+      "difficulty": "high",
+      "problem_type": "optimization, routing, workforce constraints",
+      "system_context": "A same-day delivery company assigns hundreds of orders daily to drivers operating under time windows, labor rules, and changing traffic conditions.",
+      "core_problem": "The company wants a planning assistant that proposes efficient routes while balancing promised delivery windows, traffic risk, and driver shift constraints.",
+      "stakeholders": [
+        "route planners",
+        "drivers",
+        "operations managers",
+        "customers"
+      ],
+      "constraints": [
+        "traffic conditions change rapidly",
+        "customer windows vary in strictness",
+        "driver shift compliance matters",
+        "manual replanning is time-consuming"
+      ],
+      "success_metrics": [
+        "lower late delivery rate",
+        "better route efficiency",
+        "higher planner productivity",
+        "lower driver overtime"
+      ],
+      "ambiguity_triggers": [
+        "how hard customer windows should be treated",
+        "when routes should auto-reoptimize",
+        "how route fairness across drivers should be measured"
+      ],
+      "persona": {
+        "persona_id": "P17",
+        "name": "Mei Chen",
+        "role": "Delivery Operations Planner",
+        "background": "Mei manages daily dispatch planning and continuously adjusts routes when disruptions occur.",
+        "decision_style": "optimization-minded, responsive, exception-aware",
+        "priorities": [
+          "on-time delivery",
+          "route efficiency",
+          "operational flexibility"
+        ],
+        "biases": [
+          "likes suggestion engines but wants fast override tools",
+          "prefers route plans that remain stable unless truly needed"
+        ],
+        "constraints": [
+          "volatile demand",
+          "driver fatigue limits",
+          "constant traffic changes"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "manual replanning",
+          "late disruption response",
+          "customer dissatisfaction from missed windows"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S18",
+      "title": "Cold Chain Shipment Monitoring Platform",
+      "industry": "Logistics",
+      "difficulty": "high",
+      "problem_type": "monitoring, alerts, compliance traceability",
+      "system_context": "A cold-chain logistics operator transports pharmaceuticals and perishable goods requiring strict temperature controls and audit-ready shipment records.",
+      "core_problem": "The operator wants a platform that monitors shipment conditions in near real time, alerts teams to excursions, and preserves logs for compliance review.",
+      "stakeholders": [
+        "compliance officers",
+        "operations teams",
+        "warehouse staff",
+        "customers"
+      ],
+      "constraints": [
+        "sensor data may arrive late",
+        "temperature excursions have different severity levels",
+        "audit trails are mandatory",
+        "shipment context matters when deciding intervention"
+      ],
+      "success_metrics": [
+        "faster exception response",
+        "lower spoilage/loss",
+        "better compliance reporting",
+        "higher customer confidence"
+      ],
+      "ambiguity_triggers": [
+        "what excursion threshold is severe",
+        "when to trigger customer notification",
+        "how delayed sensor readings should be interpreted"
+      ],
+      "persona": {
+        "persona_id": "P18",
+        "name": "Isabel Costa",
+        "role": "Supply Chain Compliance Officer",
+        "background": "Isabel is responsible for ensuring traceability and compliance across regulated shipment flows.",
+        "decision_style": "compliance-led, evidence-oriented, detail-focused",
+        "priorities": [
+          "traceability",
+          "rapid intervention",
+          "regulatory defensibility"
+        ],
+        "biases": [
+          "prefers explicit thresholds and audit logs",
+          "is cautious about suppressing alerts"
+        ],
+        "constraints": [
+          "mixed hardware reliability",
+          "strict customer standards",
+          "cross-border handling complexity"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "unclear alert severity",
+          "fragmented records",
+          "late issue discovery"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S19",
+      "title": "Smart Grid Load Balancing Workbench",
+      "industry": "Energy and Utilities",
+      "difficulty": "high",
+      "problem_type": "forecasting, balancing, operational decision support",
+      "system_context": "A regional utility manages demand across urban and industrial zones while integrating intermittent renewable sources into the grid.",
+      "core_problem": "The utility wants a workbench that helps operators forecast load, identify emerging imbalances, and choose balancing actions with minimal disruption.",
+      "stakeholders": [
+        "grid operators",
+        "control room engineers",
+        "network planners",
+        "regulatory reporting teams"
+      ],
+      "constraints": [
+        "renewable output is variable",
+        "load spikes can emerge quickly",
+        "operator trust in recommendations matters",
+        "service stability is critical"
+      ],
+      "success_metrics": [
+        "fewer balancing incidents",
+        "better forecast accuracy",
+        "faster operator response",
+        "reduced manual stress"
+      ],
+      "ambiguity_triggers": [
+        "what level of forecast error is actionable",
+        "how far ahead planning should optimize",
+        "when suggested actions should require operator confirmation"
+      ],
+      "persona": {
+        "persona_id": "P19",
+        "name": "Karl Andersson",
+        "role": "Grid Operations Engineer",
+        "background": "Karl works in a control room environment and is responsible for stable network operations under changing load conditions.",
+        "decision_style": "cautious, systems-oriented, resilience-focused",
+        "priorities": [
+          "grid stability",
+          "operator confidence",
+          "timely intervention"
+        ],
+        "biases": [
+          "prefers transparent operational recommendations",
+          "dislikes automation that acts without oversight"
+        ],
+        "constraints": [
+          "real-time pressure",
+          "high impact of mistakes",
+          "complex data feeds"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "fragmented situational awareness",
+          "unclear forecast confidence",
+          "slow decision support"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S20",
+      "title": "Renewable Energy Credit Tracking System",
+      "industry": "Energy and Utilities",
+      "difficulty": "medium",
+      "problem_type": "tracking, reporting, sustainability accounting",
+      "system_context": "A multi-site enterprise purchases renewable energy and tracks associated credits and offsets for sustainability commitments and reporting.",
+      "core_problem": "The sustainability team wants a system that tracks credits across facilities, links them to consumption and reporting periods, and reduces manual reconciliation work.",
+      "stakeholders": [
+        "sustainability analysts",
+        "finance teams",
+        "facility managers",
+        "executive reporting stakeholders"
+      ],
+      "constraints": [
+        "data comes from multiple suppliers",
+        "reporting periods vary",
+        "double-counting must be avoided",
+        "auditability matters for claims"
+      ],
+      "success_metrics": [
+        "faster sustainability reporting",
+        "better traceability of credits",
+        "lower reconciliation effort",
+        "reduced reporting errors"
+      ],
+      "ambiguity_triggers": [
+        "how credits should be allocated across sites",
+        "what evidence is enough for claims",
+        "how partial-period matching should work"
+      ],
+      "persona": {
+        "persona_id": "P20",
+        "name": "Nora Fitzgerald",
+        "role": "Sustainability Analyst",
+        "background": "Nora manages sustainability data and supports reporting for internal and external commitments.",
+        "decision_style": "methodical, traceability-focused, reporting-oriented",
+        "priorities": [
+          "accuracy",
+          "auditability",
+          "timely reporting"
+        ],
+        "biases": [
+          "prefers clear lineage of every reported figure",
+          "dislikes manual spreadsheet consolidation"
+        ],
+        "constraints": [
+          "messy supplier data",
+          "tight reporting deadlines",
+          "cross-functional data dependencies"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "manual reconciliation",
+          "uncertain data provenance",
+          "difficulty defending reported numbers"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S21",
+      "title": "Utility Outage Incident Management Console",
+      "industry": "Energy and Utilities",
+      "difficulty": "high",
+      "problem_type": "incident management, dispatch, communication",
+      "system_context": "A utility receives outage reports from customers, sensors, and field teams and must coordinate diagnosis, crew dispatch, and public updates.",
+      "core_problem": "The utility wants a console that unifies outage intake, prioritizes incidents, supports technician dispatch, and improves communication with affected customers.",
+      "stakeholders": [
+        "incident managers",
+        "field crews",
+        "customer service",
+        "network operations"
+      ],
+      "constraints": [
+        "duplicate reports are common",
+        "true root cause may be unclear early on",
+        "high-priority customers may need special handling",
+        "public updates must be timely but accurate"
+      ],
+      "success_metrics": [
+        "faster restoration coordination",
+        "better incident prioritization",
+        "fewer duplicate dispatches",
+        "improved customer communication quality"
+      ],
+      "ambiguity_triggers": [
+        "how to merge duplicate reports",
+        "when estimated restoration times should be shown",
+        "what criteria define priority service incidents"
+      ],
+      "persona": {
+        "persona_id": "P21",
+        "name": "Patrick Hughes",
+        "role": "Utility Incident Manager",
+        "background": "Patrick coordinates outage response and balances field realities with customer expectations.",
+        "decision_style": "triage-based, communication-aware, operational",
+        "priorities": [
+          "restoration speed",
+          "clear prioritization",
+          "credible public updates"
+        ],
+        "biases": [
+          "prefers one unified incident view",
+          "is cautious about publishing optimistic ETAs"
+        ],
+        "constraints": [
+          "uncertain field conditions",
+          "call center pressure",
+          "critical infrastructure dependencies"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "duplicate outage noise",
+          "weak crew visibility",
+          "mismatched customer messaging"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S22",
+      "title": "Enterprise IT Service Desk Prioritization",
+      "industry": "Enterprise SaaS and IT",
+      "difficulty": "medium",
+      "problem_type": "ticket routing, prioritization, SLA management",
+      "system_context": "An internal IT service desk supports employees across business units and receives incidents and requests through email, chat, and forms.",
+      "core_problem": "The IT organization wants a system that classifies tickets, prioritizes them by urgency and business impact, and routes them to the right resolver groups.",
+      "stakeholders": [
+        "service desk agents",
+        "resolver teams",
+        "employees",
+        "ITSM managers"
+      ],
+      "constraints": [
+        "ticket descriptions are inconsistent",
+        "business impact may be unclear at submission time",
+        "multiple teams own overlapping areas",
+        "SLA breaches damage trust"
+      ],
+      "success_metrics": [
+        "faster first response",
+        "better routing accuracy",
+        "fewer SLA breaches",
+        "higher employee satisfaction"
+      ],
+      "ambiguity_triggers": [
+        "how urgency and impact should combine",
+        "whether users can self-set priority",
+        "how unresolved ownership conflicts should be handled"
+      ],
+      "persona": {
+        "persona_id": "P22",
+        "name": "Samir Kapoor",
+        "role": "ITSM Process Owner",
+        "background": "Samir owns incident and request management processes across a global enterprise environment.",
+        "decision_style": "process-heavy, efficiency-minded, service-quality focused",
+        "priorities": [
+          "routing accuracy",
+          "SLA health",
+          "clear ownership"
+        ],
+        "biases": [
+          "prefers strong categorization standards",
+          "wants measurable prioritization logic"
+        ],
+        "constraints": [
+          "varied intake channels",
+          "incomplete tickets",
+          "distributed support teams"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "misrouted tickets",
+          "subjective priority setting",
+          "slow reassignment chains"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S23",
+      "title": "Software Release Approval Gate",
+      "industry": "Enterprise SaaS and IT",
+      "difficulty": "high",
+      "problem_type": "release governance, compliance, workflow",
+      "system_context": "A software organization ships updates frequently but must ensure release readiness across testing, security review, change approval, and rollback planning.",
+      "core_problem": "The release team wants a gatekeeping workflow that consolidates evidence from testing and compliance checks and makes release readiness easier to assess.",
+      "stakeholders": [
+        "release managers",
+        "engineering leads",
+        "QA",
+        "security reviewers",
+        "change advisory stakeholders"
+      ],
+      "constraints": [
+        "evidence comes from multiple tools",
+        "release urgency may pressure review discipline",
+        "some changes are low risk while others are sensitive",
+        "approvals must be traceable"
+      ],
+      "success_metrics": [
+        "faster release readiness decisions",
+        "better auditability",
+        "fewer incomplete releases",
+        "lower manual coordination overhead"
+      ],
+      "ambiguity_triggers": [
+        "what constitutes release-ready",
+        "which checks are mandatory versus advisory",
+        "when emergency changes can bypass standard flow"
+      ],
+      "persona": {
+        "persona_id": "P23",
+        "name": "Marta Silva",
+        "role": "DevOps Release Manager",
+        "background": "Marta coordinates release processes across engineering and governance teams in a high-change environment.",
+        "decision_style": "control-oriented, evidence-based, throughput-conscious",
+        "priorities": [
+          "safe delivery",
+          "clear readiness evidence",
+          "efficient approvals"
+        ],
+        "biases": [
+          "prefers explicit gate criteria",
+          "is skeptical of manual sign-off chasing"
+        ],
+        "constraints": [
+          "many tool integrations",
+          "release pressure",
+          "mixed risk levels"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "scattered release evidence",
+          "unclear approval status",
+          "last-minute surprises"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S24",
+      "title": "Enterprise Asset Lifecycle Tracker",
+      "industry": "Enterprise SaaS and IT",
+      "difficulty": "medium",
+      "problem_type": "asset management, maintenance tracking, reporting",
+      "system_context": "A large enterprise manages physical assets across sites, including equipment, devices, and facilities infrastructure with different maintenance and depreciation rules.",
+      "core_problem": "The organization wants a system that tracks asset status, lifecycle events, maintenance schedules, and key reporting information across the estate.",
+      "stakeholders": [
+        "asset managers",
+        "reliability engineers",
+        "finance",
+        "site operations teams"
+      ],
+      "constraints": [
+        "assets differ widely in type and importance",
+        "data quality is uneven",
+        "site teams update records inconsistently",
+        "financial and operational views both matter"
+      ],
+      "success_metrics": [
+        "better asset visibility",
+        "improved maintenance planning",
+        "fewer missing records",
+        "more reliable reporting"
+      ],
+      "ambiguity_triggers": [
+        "what asset states should exist",
+        "who owns master data quality",
+        "how operational and financial lifecycle states should align"
+      ],
+      "persona": {
+        "persona_id": "P24",
+        "name": "Daniela Rossi",
+        "role": "Asset Reliability Engineer",
+        "background": "Daniela works between maintenance operations and asset governance to improve equipment performance and visibility.",
+        "decision_style": "structured, lifecycle-aware, reliability-focused",
+        "priorities": [
+          "asset traceability",
+          "maintenance visibility",
+          "practical usability"
+        ],
+        "biases": [
+          "prefers systems that support field reality rather than just reporting",
+          "wants clean asset hierarchies"
+        ],
+        "constraints": [
+          "legacy records",
+          "mixed site maturity",
+          "multiple stakeholder needs"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "duplicate asset records",
+          "unclear ownership",
+          "poor maintenance history visibility"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S25",
+      "title": "Irrigation Planning Assistant",
+      "industry": "Agriculture",
+      "difficulty": "medium",
+      "problem_type": "resource optimization, forecasting, scheduling",
+      "system_context": "A commercial farm manages irrigation across multiple fields with different crops, soil conditions, and water availability constraints.",
+      "core_problem": "The farm wants an assistant that recommends irrigation timing and quantity using weather forecasts, soil moisture, and crop stage information.",
+      "stakeholders": [
+        "farm operations manager",
+        "field supervisors",
+        "irrigation technicians",
+        "owners"
+      ],
+      "constraints": [
+        "water is limited",
+        "weather forecasts are imperfect",
+        "fields have different priorities",
+        "operational schedules affect when irrigation can happen"
+      ],
+      "success_metrics": [
+        "better water efficiency",
+        "healthier crops",
+        "reduced manual guesswork",
+        "fewer irrigation misses"
+      ],
+      "ambiguity_triggers": [
+        "how conservative recommendations should be under uncertain forecasts",
+        "how crop priority should influence allocation",
+        "when manual field judgment should override system advice"
+      ],
+      "persona": {
+        "persona_id": "P25",
+        "name": "Harjit Gill",
+        "role": "Farm Operations Manager",
+        "background": "Harjit coordinates irrigation and field execution for a diversified farm under tight water constraints.",
+        "decision_style": "practical, resource-aware, seasonally adaptive",
+        "priorities": [
+          "water efficiency",
+          "crop health",
+          "operational simplicity"
+        ],
+        "biases": [
+          "prefers recommendations that are easy to act on in the field",
+          "trusts field observations strongly"
+        ],
+        "constraints": [
+          "limited labor windows",
+          "forecast uncertainty",
+          "equipment availability"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "guesswork in irrigation timing",
+          "uneven field needs",
+          "wasted water"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S26",
+      "title": "Crop Disease Early Detection Workflow",
+      "industry": "Agriculture",
+      "difficulty": "high",
+      "problem_type": "detection, alerting, inspection workflow",
+      "system_context": "An agribusiness monitors crop health across large fields using drone imagery, mobile scouting reports, and agronomist review.",
+      "core_problem": "The business wants a workflow that flags possible disease outbreaks early, prioritizes inspections, and tracks actions taken in response.",
+      "stakeholders": [
+        "agronomists",
+        "field scouts",
+        "farm managers",
+        "operations leadership"
+      ],
+      "constraints": [
+        "image signals may be noisy",
+        "false alarms waste inspection effort",
+        "disease spread speed varies",
+        "field access may be limited"
+      ],
+      "success_metrics": [
+        "earlier detection",
+        "better inspection prioritization",
+        "reduced crop loss",
+        "clear action tracking"
+      ],
+      "ambiguity_triggers": [
+        "what confidence should trigger field inspection",
+        "how severity should be ranked",
+        "when treatment recommendations should be included"
+      ],
+      "persona": {
+        "persona_id": "P26",
+        "name": "Lucia Romero",
+        "role": "Lead Agronomist",
+        "background": "Lucia combines field expertise with remote monitoring tools to manage disease risk across production cycles.",
+        "decision_style": "evidence-sensitive, field-grounded, precautionary",
+        "priorities": [
+          "early detection",
+          "inspection efficiency",
+          "avoiding unnecessary intervention"
+        ],
+        "biases": [
+          "prefers confidence-linked alerts",
+          "trusts agronomist verification before action on borderline signals"
+        ],
+        "constraints": [
+          "large field coverage",
+          "limited scout availability",
+          "weather-dependent access"
+        ],
+        "technical_level": "high",
+        "pain_points": [
+          "late outbreak recognition",
+          "too many noisy signals",
+          "poor follow-up traceability"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S27",
+      "title": "Livestock Health Monitoring Dashboard",
+      "industry": "Agriculture",
+      "difficulty": "medium",
+      "problem_type": "anomaly detection, monitoring, alerts",
+      "system_context": "A livestock operation uses wearable sensors and manual observations to monitor cattle movement, temperature, and feeding behavior.",
+      "core_problem": "The operation wants a dashboard that highlights health anomalies, supports early intervention, and helps staff manage herd-level risk more proactively.",
+      "stakeholders": [
+        "livestock supervisors",
+        "veterinarians",
+        "farm hands",
+        "owners"
+      ],
+      "constraints": [
+        "sensor data can be noisy or missing",
+        "animals differ in baseline behavior",
+        "staff time for review is limited",
+        "over-alerting leads to ignored warnings"
+      ],
+      "success_metrics": [
+        "faster health issue detection",
+        "reduced preventable illness impact",
+        "better herd visibility",
+        "higher intervention efficiency"
+      ],
+      "ambiguity_triggers": [
+        "what qualifies as abnormal",
+        "how individual baselines should be handled",
+        "when vet escalation is necessary"
+      ],
+      "persona": {
+        "persona_id": "P27",
+        "name": "Sean McBride",
+        "role": "Livestock Health Supervisor",
+        "background": "Sean oversees herd health and coordinates with vets when signs of stress or illness appear.",
+        "decision_style": "observational, practical, intervention-minded",
+        "priorities": [
+          "animal welfare",
+          "early intervention",
+          "usable alerts"
+        ],
+        "biases": [
+          "prefers fewer high-quality alerts",
+          "values context around anomaly signals"
+        ],
+        "constraints": [
+          "limited review time",
+          "sensor inconsistency",
+          "seasonal behavior changes"
+        ],
+        "technical_level": "low to moderate",
+        "pain_points": [
+          "late issue recognition",
+          "alarm fatigue",
+          "difficulty tracking follow-up actions"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S28",
+      "title": "Fitness Goal Tracking and Motivation Feature",
+      "industry": "Consumer Apps",
+      "difficulty": "low",
+      "problem_type": "engagement, personalization, nudging",
+      "system_context": "A consumer fitness app helps users log workouts, set targets, and maintain healthy habits over time.",
+      "core_problem": "The product team wants a feature that tracks progress toward fitness goals, adapts targets where appropriate, and motivates users without creating pressure or guilt.",
+      "stakeholders": [
+        "users",
+        "product team",
+        "growth team",
+        "support"
+      ],
+      "constraints": [
+        "motivation patterns differ greatly between users",
+        "notifications can feel intrusive",
+        "goal difficulty affects retention",
+        "mobile interaction must remain simple"
+      ],
+      "success_metrics": [
+        "higher weekly engagement",
+        "better goal completion",
+        "improved retention",
+        "positive user sentiment"
+      ],
+      "ambiguity_triggers": [
+        "what should trigger adaptive goal adjustment",
+        "what tone reminders should use",
+        "how much personalization is too much"
+      ],
+      "persona": {
+        "persona_id": "P28",
+        "name": "Hannah Clarke",
+        "role": "Consumer Fitness Product Manager",
+        "background": "Hannah focuses on long-term behavior change rather than short-lived activity spikes.",
+        "decision_style": "behavioral, user-empathy driven, experimentation-friendly",
+        "priorities": [
+          "habit consistency",
+          "positive motivation",
+          "retention"
+        ],
+        "biases": [
+          "prefers supportive language over competitive pressure",
+          "values small wins and streaks"
+        ],
+        "constraints": [
+          "limited notification budget",
+          "broad user diversity",
+          "simple mobile UX requirements"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "users dropping off after initial enthusiasm",
+          "one-size-fits-all goals",
+          "notification fatigue"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S29",
+      "title": "Community Content Moderation Workflow",
+      "industry": "Consumer Apps",
+      "difficulty": "high",
+      "problem_type": "moderation, triage, policy enforcement",
+      "system_context": "A social community platform receives high volumes of posts, comments, and reports and must enforce content rules while minimizing harmful exposure.",
+      "core_problem": "The moderation team wants a workflow that flags risky content, prioritizes review, and escalates edge cases while maintaining policy consistency.",
+      "stakeholders": [
+        "moderators",
+        "policy team",
+        "users",
+        "trust and safety leadership"
+      ],
+      "constraints": [
+        "context affects interpretation heavily",
+        "false positives can frustrate users",
+        "harmful content may spread quickly",
+        "policies evolve over time"
+      ],
+      "success_metrics": [
+        "faster harmful content review",
+        "better triage precision",
+        "more consistent policy application",
+        "lower moderator overload"
+      ],
+      "ambiguity_triggers": [
+        "what content should be auto-flagged versus queued normally",
+        "how severity should be ranked",
+        "when contextual ambiguity requires escalation"
+      ],
+      "persona": {
+        "persona_id": "P29",
+        "name": "Aarav Menon",
+        "role": "Online Community Moderator",
+        "background": "Aarav works in high-volume trust and safety operations and deals with nuanced policy edge cases daily.",
+        "decision_style": "policy-guided, context-sensitive, triage-focused",
+        "priorities": [
+          "user safety",
+          "consistency",
+          "review efficiency"
+        ],
+        "biases": [
+          "prefers transparent escalation rules",
+          "is wary of simplistic keyword-based flagging"
+        ],
+        "constraints": [
+          "high queue volumes",
+          "emotional toll of review work",
+          "policy ambiguity in edge cases"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "backlog growth",
+          "unclear edge-case handling",
+          "inconsistent moderation outcomes"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S30",
+      "title": "Habit Formation Reminder and Nudge Engine",
+      "industry": "Consumer Apps",
+      "difficulty": "medium",
+      "problem_type": "behavioral nudging, scheduling, personalization",
+      "system_context": "A habit-building app helps users commit to routines such as reading, meditation, hydration, and language learning.",
+      "core_problem": "The product team wants a nudge engine that schedules reminders and encouragement based on user patterns while avoiding annoyance and dropout.",
+      "stakeholders": [
+        "users",
+        "behavioral design team",
+        "product managers",
+        "growth analysts"
+      ],
+      "constraints": [
+        "habit types vary widely",
+        "user motivation changes over time",
+        "badly timed nudges reduce trust",
+        "overpersonalization may feel invasive"
+      ],
+      "success_metrics": [
+        "higher habit streak retention",
+        "better completion rate",
+        "lower notification opt-out rate",
+        "improved perceived usefulness"
+      ],
+      "ambiguity_triggers": [
+        "how reminder timing should adapt",
+        "what counts as supportive versus nagging",
+        "how the system should respond to repeated missed habits"
+      ],
+      "persona": {
+        "persona_id": "P30",
+        "name": "Mila Petrović",
+        "role": "Behavioral Science Product Lead",
+        "background": "Mila designs digital interventions intended to support sustainable user routines over long periods.",
+        "decision_style": "behavioral, iterative, nuance-aware",
+        "priorities": [
+          "long-term adherence",
+          "gentle accountability",
+          "personal relevance"
+        ],
+        "biases": [
+          "favors subtle adaptive nudges over rigid schedules",
+          "prefers evidence-backed behavioral interventions"
+        ],
+        "constraints": [
+          "user attention limits",
+          "subjective motivation levels",
+          "notification fatigue risk"
+        ],
+        "technical_level": "moderate",
+        "pain_points": [
+          "streak drop-off",
+          "poor reminder timing",
+          "generic nudges losing impact"
+        ]
+      }
+    }
+  ]
+}

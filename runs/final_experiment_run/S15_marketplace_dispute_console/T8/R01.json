@@ -1,0 +1,1465 @@
+{
+  "run_id": {
+    "experiment_id": "final_experiment_run",
+    "scenario_id": "S15_marketplace_dispute_console",
+    "topology_id": "T8",
+    "replicate_id": "R01",
+    "created_at_utc": "2026-03-19T16:06:18.634892+00:00"
+  },
+  "scenario": {
+    "scenario_id": "S15_marketplace_dispute_console",
+    "problem": {
+      "title": "Marketplace Buyer-Seller Dispute Console",
+      "problem_statement": "A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.",
+      "constraints": [
+        "evidence may be partial or contradictory",
+        "response times affect user trust",
+        "policy rules vary by category and region",
+        "high-value cases need stronger oversight"
+      ],
+      "stakeholder_notes": [
+        "trust and safety agents",
+        "buyers",
+        "sellers",
+        "legal and policy teams"
+      ],
+      "extra": {
+        "industry": "E-commerce",
+        "difficulty": "high",
+        "problem_type": [
+          "case management",
+          "evidence workflow",
+          "trust and safety"
+        ],
+        "system_context": "The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements.",
+        "success_metrics": [
+          "faster dispute resolution",
+          "better decision consistency",
+          "higher user trust",
+          "clear audit history"
+        ],
+        "ambiguity_triggers": [
+          "what evidence is sufficient",
+          "how high-value disputes differ from standard ones",
+          "when policy suggestions should be overridden"
+        ]
+      }
+    },
+    "persona": {
+      "persona_id": "P15",
+      "name": "Tara Singh",
+      "description": "Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.",
+      "goals": [
+        "increase consistency",
+        "support fair outcomes",
+        "improve traceability",
+        "reduce slow escalations"
+      ],
+      "constraints": [
+        "high ticket volume",
+        "policy complexity",
+        "cross-border variations"
+      ],
+      "domain_context": {
+        "role": "Trust and Safety Manager",
+        "decision_style": "evidence-led and fairness-sensitive",
+        "technical_level": "moderate",
+        "biases": [
+          "wants strong evidence organization",
+          "prefers nuanced escalation for edge cases"
+        ],
+        "pain_points": [
+          "messy case evidence",
+          "inconsistent decisions",
+          "slow escalations"
+        ]
+      }
+    }
+  },
+  "stories": [
+    {
+      "user_story": "As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.",
+      "acceptance_criteria": [
+        "Given a dispute case exists in the queue when I open the console then I can see the case identifier, dispute type, buyer, seller, and current status.",
+        "Given multiple dispute cases are in the queue when I view the list then I can distinguish cases by dispute type and status.",
+        "Given a case status changes when I return to the queue then the updated status is visible."
+      ],
+      "nfrs": [
+        "The queue should support high ticket volume without preventing case review.",
+        "Case details should load with response times that support timely dispute handling."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.",
+      "acceptance_criteria": [
+        "Given a dispute case has uploaded evidence when I open the case then I can see the evidence grouped within the case.",
+        "Given evidence items are present when I review the case then I can view each item with its recorded source or type.",
+        "Given multiple evidence items exist when I inspect the case then I can distinguish evidence that supports each party's claim."
+      ],
+      "nfrs": [
+        "The evidence view should support messy case evidence without losing attachments or case context."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.",
+      "acceptance_criteria": [
+        "Given a case contains partial evidence when I open the evidence view then the available evidence is shown without requiring a complete set.",
+        "Given a case contains contradictory evidence when I review the case then both conflicting items remain visible.",
+        "Given evidence is incomplete when I assess the case then the console does not show the case as complete based on evidence alone."
+      ],
+      "nfrs": [
+        "The console should preserve an audit history of the evidence reviewed for the case."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.",
+      "acceptance_criteria": [
+        "Given a dispute case has a category and region when I open policy guidance then the guidance shown matches that category and region.",
+        "Given I switch to a different case with a different category or region when the case loads then the policy guidance updates accordingly.",
+        "Given policy guidance is displayed when I review the case then I can see which category and region the guidance is based on."
+      ],
+      "nfrs": [
+        "Policy guidance should be available in a way that supports cross-border variations."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.",
+      "acceptance_criteria": [
+        "Given a dispute case is identified as high-value when I open the case then the case is visibly marked for stronger oversight.",
+        "Given a high-value case is assigned when I review the case then the oversight marker remains attached to the case.",
+        "Given a standard-value case is opened when I review the case then it is not marked as requiring stronger oversight."
+      ],
+      "nfrs": [
+        "High-value case handling should be traceable in the audit history."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.",
+      "acceptance_criteria": [
+        "Given a case needs additional review when I trigger escalation then the case moves to an escalated state.",
+        "Given a case is escalated when I reopen the case then the escalated state is visible.",
+        "Given a case is not escalated when I review it then it is not shown as escalated."
+      ],
+      "nfrs": [
+        "The escalation flow should support reduced delay for slow escalations."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.",
+      "acceptance_criteria": [
+        "Given a policy suggestion is shown when I choose to override it then I can submit an override reason with the case.",
+        "Given an override has been submitted when I revisit the case then the override and reason are visible in the case history.",
+        "Given a policy suggestion is not overridden when I review the case then the original suggestion remains visible."
+      ],
+      "nfrs": [
+        "Override actions should be retained in a clear audit history."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.",
+      "acceptance_criteria": [
+        "Given a dispute case is ready for resolution when I submit a decision then the case status changes to reflect the decision.",
+        "Given a decision has been submitted when I reopen the case then the recorded decision is visible.",
+        "Given a decision is not yet submitted when I review the case then no final resolution state is shown."
+      ],
+      "nfrs": [
+        "Decision recording should support consistency across similar disputes."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.",
+      "acceptance_criteria": [
+        "Given a dispute case has activity when I open the audit history then I can see prior case actions in chronological order.",
+        "Given evidence review, escalation, or decision actions occurred when I inspect the audit history then each action is recorded.",
+        "Given a case has no prior activity when I open the audit history then the audit history is empty."
+      ],
+      "nfrs": [
+        "Audit history should be clear enough to support legal and policy review."
+      ],
+      "ambiguity_flags": []
+    },
+    {
+      "user_story": "As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.",
+      "acceptance_criteria": [
+        "Given the dispute queue is visible when I apply a dispute type filter then only cases of that type remain in view.",
+        "Given the dispute queue is visible when I apply a status filter then only cases with that status remain in view.",
+        "Given multiple filters are applied when I review the queue then the visible cases match the selected filter combination."
+      ],
+      "nfrs": [
+        "Filtering should support high ticket volume without making the queue unusable."
+      ],
+      "ambiguity_flags": []
+    }
+  ],
+  "conversation_log": [
+    {
+      "attempt": 0,
+      "step_idx": 1,
+      "label": "gen",
+      "agent": "generator",
+      "role": "generator",
+      "input_payload": {
+        "scenario_id": "S15_marketplace_dispute_console",
+        "problem": {
+          "title": "Marketplace Buyer-Seller Dispute Console",
+          "problem_statement": "A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.",
+          "constraints": [
+            "evidence may be partial or contradictory",
+            "response times affect user trust",
+            "policy rules vary by category and region",
+            "high-value cases need stronger oversight"
+          ],
+          "stakeholder_notes": [
+            "trust and safety agents",
+            "buyers",
+            "sellers",
+            "legal and policy teams"
+          ],
+          "success_metrics": [
+            "faster dispute resolution",
+            "better decision consistency",
+            "higher user trust",
+            "clear audit history"
+          ],
+          "ambiguity_triggers": [
+            "what evidence is sufficient",
+            "how high-value disputes differ from standard ones",
+            "when policy suggestions should be overridden"
+          ],
+          "industry": "E-commerce",
+          "difficulty": "high",
+          "problem_type": [
+            "case management",
+            "evidence workflow",
+            "trust and safety"
+          ],
+          "system_context": "The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements."
+        },
+        "persona": {
+          "name": "Tara Singh",
+          "description": "Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.",
+          "role": "Trust and Safety Manager",
+          "goals": [
+            "increase consistency",
+            "support fair outcomes",
+            "improve traceability",
+            "reduce slow escalations"
+          ],
+          "constraints": [
+            "high ticket volume",
+            "policy complexity",
+            "cross-border variations"
+          ],
+          "pain_points": [
+            "messy case evidence",
+            "inconsistent decisions",
+            "slow escalations"
+          ],
+          "decision_style": "evidence-led and fairness-sensitive",
+          "biases": [
+            "wants strong evidence organization",
+            "prefers nuanced escalation for edge cases"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10
+      },
+      "system_prompt": "You are an expert product manager and requirements engineer.\n\nYour task is to generate high-quality user stories from the provided scenario context and persona.\n\nYou will receive a JSON payload containing:\n- scenario_id\n- problem:\n  - title\n  - problem_statement\n  - constraints\n  - stakeholder_notes\n- persona:\n  - name\n  - description\n  - role\n  - goals\n  - constraints\n  - pain_points\n- stories_n\n\nInstructions:\n- Use only the provided payload.\n- Generate exactly stories_n user stories, ordered by relevance.\n- Each story must be written in the format:\n  \"As a ... I want ... so that ...\"\n- Each story must describe a single capability only.\n- Each story must include 3 to 6 acceptance criteria.\n- Each acceptance criterion must:\n  - be independently testable\n  - describe observable behavior or state change\n  - follow the format \"Given ... When ... Then ...\"\n  - avoid vague outcomes\n  - avoid splitting one scenario across multiple criteria\n- Use success_metrics, ambiguity_triggers, decision_style, and biases when relevant to improve clarity, prioritization, and realism, but do not invent missing requirements.\n- Include NFRs only where they are clearly justified by the context.\n- Prefer concrete domain terms from the input over generic placeholders like \"data\", \"process\", or \"system information\".\n- Do not invent thresholds, policies, actors, integrations, or constraints that are not present in the input.\n- Do not include commentary, rationale, critique, ambiguity notes, or explanations.\n\nReturn valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ]\n}\n\nRules:\n- No markdown\n- No code fences\n- No comments\n- No extra keys\n- If the input is missing essential problem or persona information, return:\n  { \"stories\": [] }\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S15_marketplace_dispute_console\",\n  \"problem\": {\n    \"title\": \"Marketplace Buyer-Seller Dispute Console\",\n    \"problem_statement\": \"A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.\",\n    \"constraints\": [\n      \"evidence may be partial or contradictory\",\n      \"response times affect user trust\",\n      \"policy rules vary by category and region\",\n      \"high-value cases need stronger oversight\"\n    ],\n    \"stakeholder_notes\": [\n      \"trust and safety agents\",\n      \"buyers\",\n      \"sellers\",\n      \"legal and policy teams\"\n    ],\n    \"success_metrics\": [\n      \"faster dispute resolution\",\n      \"better decision consistency\",\n      \"higher user trust\",\n      \"clear audit history\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what evidence is sufficient\",\n      \"how high-value disputes differ from standard ones\",\n      \"when policy suggestions should be overridden\"\n    ],\n    \"industry\": \"E-commerce\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"case management\",\n      \"evidence workflow\",\n      \"trust and safety\"\n    ],\n    \"system_context\": \"The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements.\"\n  },\n  \"persona\": {\n    \"name\": \"Tara Singh\",\n    \"description\": \"Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.\",\n    \"role\": \"Trust and Safety Manager\",\n    \"goals\": [\n      \"increase consistency\",\n      \"support fair outcomes\",\n      \"improve traceability\",\n      \"reduce slow escalations\"\n    ],\n    \"constraints\": [\n      \"high ticket volume\",\n      \"policy complexity\",\n      \"cross-border variations\"\n    ],\n    \"pain_points\": [\n      \"messy case evidence\",\n      \"inconsistent decisions\",\n      \"slow escalations\"\n    ],\n    \"decision_style\": \"evidence-led and fairness-sensitive\",\n    \"biases\": [\n      \"wants strong evidence organization\",\n      \"prefers nuanced escalation for edge cases\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\"acceptance_criteria\":[\"Given a dispute case exists in the queue When I open the console Then I can see the case identifier, dispute type, buyer, seller, and current status.\",\"Given multiple dispute cases are in the queue When I sort or scan the list Then I can distinguish cases by dispute type and status.\",\"Given a case is assigned to a Trust and Safety agent When the case changes status Then the updated status is visible in the queue.\"],\"nfrs\":[\"The queue should support high ticket volume without preventing case review.\",\"Case details should load with response times that support timely dispute handling.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\"acceptance_criteria\":[\"Given a dispute case has uploaded evidence When I open the case Then I can see the evidence grouped within the case.\",\"Given evidence items are present When I review the case Then I can view each item with its source or type as recorded in the case.\",\"Given multiple evidence items exist When I inspect the case Then I can distinguish evidence that supports each party's claim.\"],\"nfrs\":[\"The evidence view should support messy case evidence without losing attachments or case context.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\",\"acceptance_criteria\":[\"Given a case contains partial evidence When I open the evidence view Then the available evidence is shown without requiring a complete set.\",\"Given a case contains contradictory evidence When I review the case Then both conflicting items remain visible.\",\"Given evidence is incomplete When I assess the case Then the console does not hide missing evidence behind a completed state.\"],\"nfrs\":[\"The console should preserve an audit history of the evidence reviewed for the case.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\",\"acceptance_criteria\":[\"Given a dispute case has a category and region When I open policy guidance Then the guidance shown matches that category and region.\",\"Given I switch to a different case with a different category or region When the case loads Then the policy guidance updates accordingly.\",\"Given policy guidance is displayed When I review the case Then I can see which category and region the guidance is based on.\"],\"nfrs\":[\"Policy guidance should be available in a way that supports cross-border variations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\",\"acceptance_criteria\":[\"Given a dispute case is identified as high-value When I open the case Then the case is visibly marked for stronger oversight.\",\"Given a high-value case is assigned When I review the case Then the oversight marker remains attached to the case.\",\"Given a standard-value case is opened When I review the case Then it is not marked as requiring stronger oversight.\"],\"nfrs\":[\"High-value case handling should be traceable in the audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\",\"acceptance_criteria\":[\"Given a case needs additional review When I trigger escalation Then the case moves to an escalated state.\",\"Given a case is escalated When I reopen the case Then the escalated state is visible.\",\"Given a case is not escalated When I review it Then escalation is not shown as already completed.\"],\"nfrs\":[\"The escalation flow should support reduced delay for slow escalations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\",\"acceptance_criteria\":[\"Given a policy suggestion is shown When I choose to override it Then I can submit an override reason with the case.\",\"Given an override has been submitted When I revisit the case Then the override and reason are visible in the case history.\",\"Given a policy suggestion is not overridden When I review the case Then the original suggestion remains visible.\"],\"nfrs\":[\"Override actions should be retained in a clear audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\",\"acceptance_criteria\":[\"Given a dispute case is ready for resolution When I submit a decision Then the case status changes to reflect the decision.\",\"Given a decision has been submitted When I reopen the case Then the recorded decision is visible.\",\"Given a decision is not yet submitted When I review the case Then no final resolution state is shown.\"],\"nfrs\":[\"Decision recording should support consistency across similar disputes.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\",\"acceptance_criteria\":[\"Given a dispute case has activity When I open the audit history Then I can see prior case actions in chronological order.\",\"Given evidence review, escalation, or decision actions occurred When I inspect the audit history Then each action is recorded.\",\"Given a case has no prior activity When I open the audit history Then the audit history is empty rather than populated with unrelated records.\"],\"nfrs\":[\"Audit history should be clear enough to support legal and policy review.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\",\"acceptance_criteria\":[\"Given the dispute queue is visible When I apply a dispute type filter Then only cases of that type remain in view.\",\"Given the dispute queue is visible When I apply a status filter Then only cases with that status remain in view.\",\"Given multiple filters are applied When I review the queue Then the visible cases match the selected filter combination.\"],\"nfrs\":[\"Filtering should support high ticket volume without making the queue unusable.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\"acceptance_criteria\":[\"Given a dispute case exists in the queue When I open the console Then I can see the case identifier, dispute type, buyer, seller, and current status.\",\"Given multiple dispute cases are in the queue When I sort or scan the list Then I can distinguish cases by dispute type and status.\",\"Given a case is assigned to a Trust and Safety agent When the case changes status Then the updated status is visible in the queue.\"],\"nfrs\":[\"The queue should support high ticket volume without preventing case review.\",\"Case details should load with response times that support timely dispute handling.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\"acceptance_criteria\":[\"Given a dispute case has uploaded evidence When I open the case Then I can see the evidence grouped within the case.\",\"Given evidence items are present When I review the case Then I can view each item with its source or type as recorded in the case.\",\"Given multiple evidence items exist When I inspect the case Then I can distinguish evidence that supports each party's claim.\"],\"nfrs\":[\"The evidence view should support messy case evidence without losing attachments or case context.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\",\"acceptance_criteria\":[\"Given a case contains partial evidence When I open the evidence view Then the available evidence is shown without requiring a complete set.\",\"Given a case contains contradictory evidence When I review the case Then both conflicting items remain visible.\",\"Given evidence is incomplete When I assess the case Then the console does not hide missing evidence behind a completed state.\"],\"nfrs\":[\"The console should preserve an audit history of the evidence reviewed for the case.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\",\"acceptance_criteria\":[\"Given a dispute case has a category and region When I open policy guidance Then the guidance shown matches that category and region.\",\"Given I switch to a different case with a different category or region When the case loads Then the policy guidance updates accordingly.\",\"Given policy guidance is displayed When I review the case Then I can see which category and region the guidance is based on.\"],\"nfrs\":[\"Policy guidance should be available in a way that supports cross-border variations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\",\"acceptance_criteria\":[\"Given a dispute case is identified as high-value When I open the case Then the case is visibly marked for stronger oversight.\",\"Given a high-value case is assigned When I review the case Then the oversight marker remains attached to the case.\",\"Given a standard-value case is opened When I review the case Then it is not marked as requiring stronger oversight.\"],\"nfrs\":[\"High-value case handling should be traceable in the audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\",\"acceptance_criteria\":[\"Given a case needs additional review When I trigger escalation Then the case moves to an escalated state.\",\"Given a case is escalated When I reopen the case Then the escalated state is visible.\",\"Given a case is not escalated When I review it Then escalation is not shown as already completed.\"],\"nfrs\":[\"The escalation flow should support reduced delay for slow escalations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\",\"acceptance_criteria\":[\"Given a policy suggestion is shown When I choose to override it Then I can submit an override reason with the case.\",\"Given an override has been submitted When I revisit the case Then the override and reason are visible in the case history.\",\"Given a policy suggestion is not overridden When I review the case Then the original suggestion remains visible.\"],\"nfrs\":[\"Override actions should be retained in a clear audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\",\"acceptance_criteria\":[\"Given a dispute case is ready for resolution When I submit a decision Then the case status changes to reflect the decision.\",\"Given a decision has been submitted When I reopen the case Then the recorded decision is visible.\",\"Given a decision is not yet submitted When I review the case Then no final resolution state is shown.\"],\"nfrs\":[\"Decision recording should support consistency across similar disputes.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\",\"acceptance_criteria\":[\"Given a dispute case has activity When I open the audit history Then I can see prior case actions in chronological order.\",\"Given evidence review, escalation, or decision actions occurred When I inspect the audit history Then each action is recorded.\",\"Given a case has no prior activity When I open the audit history Then the audit history is empty rather than populated with unrelated records.\"],\"nfrs\":[\"Audit history should be clear enough to support legal and policy review.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\",\"acceptance_criteria\":[\"Given the dispute queue is visible When I apply a dispute type filter Then only cases of that type remain in view.\",\"Given the dispute queue is visible When I apply a status filter Then only cases with that status remain in view.\",\"Given multiple filters are applied When I review the queue Then the visible cases match the selected filter combination.\"],\"nfrs\":[\"Filtering should support high ticket volume without making the queue unusable.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\"acceptance_criteria\":[\"Given a dispute case exists in the queue When I open the console Then I can see the case identifier, dispute type, buyer, seller, and current status.\",\"Given multiple dispute cases are in the queue When I sort or scan the list Then I can distinguish cases by dispute type and status.\",\"Given a case is assigned to a Trust and Safety agent When the case changes status Then the updated status is visible in the queue.\"],\"nfrs\":[\"The queue should support high ticket volume without preventing case review.\",\"Case details should load with response times that support timely dispute handling.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\"acceptance_criteria\":[\"Given a dispute case has uploaded evidence W",
+      "usage": {
+        "prompt_tokens": 895,
+        "completion_tokens": 1263,
+        "total_tokens": 2158
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 5669,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 2,
+      "label": "refiner",
+      "agent": "refiner",
+      "role": "refiner",
+      "input_payload": {
+        "scenario_id": "S15_marketplace_dispute_console",
+        "problem": {
+          "title": "Marketplace Buyer-Seller Dispute Console",
+          "problem_statement": "A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.",
+          "constraints": [
+            "evidence may be partial or contradictory",
+            "response times affect user trust",
+            "policy rules vary by category and region",
+            "high-value cases need stronger oversight"
+          ],
+          "stakeholder_notes": [
+            "trust and safety agents",
+            "buyers",
+            "sellers",
+            "legal and policy teams"
+          ],
+          "success_metrics": [
+            "faster dispute resolution",
+            "better decision consistency",
+            "higher user trust",
+            "clear audit history"
+          ],
+          "ambiguity_triggers": [
+            "what evidence is sufficient",
+            "how high-value disputes differ from standard ones",
+            "when policy suggestions should be overridden"
+          ],
+          "industry": "E-commerce",
+          "difficulty": "high",
+          "problem_type": [
+            "case management",
+            "evidence workflow",
+            "trust and safety"
+          ],
+          "system_context": "The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements."
+        },
+        "persona": {
+          "name": "Tara Singh",
+          "description": "Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.",
+          "role": "Trust and Safety Manager",
+          "goals": [
+            "increase consistency",
+            "support fair outcomes",
+            "improve traceability",
+            "reduce slow escalations"
+          ],
+          "constraints": [
+            "high ticket volume",
+            "policy complexity",
+            "cross-border variations"
+          ],
+          "pain_points": [
+            "messy case evidence",
+            "inconsistent decisions",
+            "slow escalations"
+          ],
+          "decision_style": "evidence-led and fairness-sensitive",
+          "biases": [
+            "wants strong evidence organization",
+            "prefers nuanced escalation for edge cases"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "artifact": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\"acceptance_criteria\":[\"Given a dispute case exists in the queue When I open the console Then I can see the case identifier, dispute type, buyer, seller, and current status.\",\"Given multiple dispute cases are in the queue When I sort or scan the list Then I can distinguish cases by dispute type and status.\",\"Given a case is assigned to a Trust and Safety agent When the case changes status Then the updated status is visible in the queue.\"],\"nfrs\":[\"The queue should support high ticket volume without preventing case review.\",\"Case details should load with response times that support timely dispute handling.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\"acceptance_criteria\":[\"Given a dispute case has uploaded evidence When I open the case Then I can see the evidence grouped within the case.\",\"Given evidence items are present When I review the case Then I can view each item with its source or type as recorded in the case.\",\"Given multiple evidence items exist When I inspect the case Then I can distinguish evidence that supports each party's claim.\"],\"nfrs\":[\"The evidence view should support messy case evidence without losing attachments or case context.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\",\"acceptance_criteria\":[\"Given a case contains partial evidence When I open the evidence view Then the available evidence is shown without requiring a complete set.\",\"Given a case contains contradictory evidence When I review the case Then both conflicting items remain visible.\",\"Given evidence is incomplete When I assess the case Then the console does not hide missing evidence behind a completed state.\"],\"nfrs\":[\"The console should preserve an audit history of the evidence reviewed for the case.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\",\"acceptance_criteria\":[\"Given a dispute case has a category and region When I open policy guidance Then the guidance shown matches that category and region.\",\"Given I switch to a different case with a different category or region When the case loads Then the policy guidance updates accordingly.\",\"Given policy guidance is displayed When I review the case Then I can see which category and region the guidance is based on.\"],\"nfrs\":[\"Policy guidance should be available in a way that supports cross-border variations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\",\"acceptance_criteria\":[\"Given a dispute case is identified as high-value When I open the case Then the case is visibly marked for stronger oversight.\",\"Given a high-value case is assigned When I review the case Then the oversight marker remains attached to the case.\",\"Given a standard-value case is opened When I review the case Then it is not marked as requiring stronger oversight.\"],\"nfrs\":[\"High-value case handling should be traceable in the audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\",\"acceptance_criteria\":[\"Given a case needs additional review When I trigger escalation Then the case moves to an escalated state.\",\"Given a case is escalated When I reopen the case Then the escalated state is visible.\",\"Given a case is not escalated When I review it Then escalation is not shown as already completed.\"],\"nfrs\":[\"The escalation flow should support reduced delay for slow escalations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\",\"acceptance_criteria\":[\"Given a policy suggestion is shown When I choose to override it Then I can submit an override reason with the case.\",\"Given an override has been submitted When I revisit the case Then the override and reason are visible in the case history.\",\"Given a policy suggestion is not overridden When I review the case Then the original suggestion remains visible.\"],\"nfrs\":[\"Override actions should be retained in a clear audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\",\"acceptance_criteria\":[\"Given a dispute case is ready for resolution When I submit a decision Then the case status changes to reflect the decision.\",\"Given a decision has been submitted When I reopen the case Then the recorded decision is visible.\",\"Given a decision is not yet submitted When I review the case Then no final resolution state is shown.\"],\"nfrs\":[\"Decision recording should support consistency across similar disputes.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\",\"acceptance_criteria\":[\"Given a dispute case has activity When I open the audit history Then I can see prior case actions in chronological order.\",\"Given evidence review, escalation, or decision actions occurred When I inspect the audit history Then each action is recorded.\",\"Given a case has no prior activity When I open the audit history Then the audit history is empty rather than populated with unrelated records.\"],\"nfrs\":[\"Audit history should be clear enough to support legal and policy review.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\",\"acceptance_criteria\":[\"Given the dispute queue is visible When I apply a dispute type filter Then only cases of that type remain in view.\",\"Given the dispute queue is visible When I apply a status filter Then only cases with that status remain in view.\",\"Given multiple filters are applied When I review the queue Then the visible cases match the selected filter combination.\"],\"nfrs\":[\"Filtering should support high ticket volume without making the queue unusable.\"]}]}",
+        "critique": null
+      },
+      "system_prompt": "You are a Requirements Engineering editor. Revise user stories strictly based on the provided critique.\n\n- When a story remains under-specified after critique, narrow it rather than keeping broad undefined scope.\n\nHard constraints:\n- Use the critique to improve precision, atomicity, scope boundaries, and testability, but do not output critique, commentary, or ambiguity notes.\n- Preserve original intent—do not add new capabilities or expand scope beyond what is implied.\n- Only add implementation details if explicitly stated in the original story.\n- Maintain the same number of stories (N); do not add or remove stories unless instructed.\n- Each story must describe a single capability. If a story contains multiple, split only if it doesn’t create new features; otherwise, narrow the story’s focus.\n- Acceptance criteria must be independently testable. Do not split a single scenario into multiple criteria connected only by \"And\" steps.\n- For performance/timing requirements (e.g., \"real-time\", \"fast\"), quantify only if explicit values are present. Use verifiable constraints (e.g., \"within X seconds\") only if X is specified. Otherwise, remove unverifiable timing claims.\n- Do not introduce domain assumptions.\n\nOutput Format:\n- Return output as strict JSON conforming exactly to the schema:\n  {\n    \"stories\": [\n      {\n        \"user_story\": string,\n        \"acceptance_criteria\": [string, ...],\n        \"nfrs\": [string, ...]\n      }\n    ]\n  }\n- Preserve order of input stories in output.\n- All fields required with correct types: 'acceptance_criteria', 'nfrs' as arrays; 'user_story' as string.\n- All arrays must be present (may be empty, but with valid content).\n- Exclude malformed or empty acceptance criteria from output; do not include validation or error feedback.\n- Do not omit stories unless specifically instructed, regardless of input quality.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S15_marketplace_dispute_console\",\n  \"problem\": {\n    \"title\": \"Marketplace Buyer-Seller Dispute Console\",\n    \"problem_statement\": \"A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.\",\n    \"constraints\": [\n      \"evidence may be partial or contradictory\",\n      \"response times affect user trust\",\n      \"policy rules vary by category and region\",\n      \"high-value cases need stronger oversight\"\n    ],\n    \"stakeholder_notes\": [\n      \"trust and safety agents\",\n      \"buyers\",\n      \"sellers\",\n      \"legal and policy teams\"\n    ],\n    \"success_metrics\": [\n      \"faster dispute resolution\",\n      \"better decision consistency\",\n      \"higher user trust\",\n      \"clear audit history\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what evidence is sufficient\",\n      \"how high-value disputes differ from standard ones\",\n      \"when policy suggestions should be overridden\"\n    ],\n    \"industry\": \"E-commerce\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"case management\",\n      \"evidence workflow\",\n      \"trust and safety\"\n    ],\n    \"system_context\": \"The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements.\"\n  },\n  \"persona\": {\n    \"name\": \"Tara Singh\",\n    \"description\": \"Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.\",\n    \"role\": \"Trust and Safety Manager\",\n    \"goals\": [\n      \"increase consistency\",\n      \"support fair outcomes\",\n      \"improve traceability\",\n      \"reduce slow escalations\"\n    ],\n    \"constraints\": [\n      \"high ticket volume\",\n      \"policy complexity\",\n      \"cross-border variations\"\n    ],\n    \"pain_points\": [\n      \"messy case evidence\",\n      \"inconsistent decisions\",\n      \"slow escalations\"\n    ],\n    \"decision_style\": \"evidence-led and fairness-sensitive\",\n    \"biases\": [\n      \"wants strong evidence organization\",\n      \"prefers nuanced escalation for edge cases\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"artifact\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case exists in the queue When I open the console Then I can see the case identifier, dispute type, buyer, seller, and current status.\\\",\\\"Given multiple dispute cases are in the queue When I sort or scan the list Then I can distinguish cases by dispute type and status.\\\",\\\"Given a case is assigned to a Trust and Safety agent When the case changes status Then the updated status is visible in the queue.\\\"],\\\"nfrs\\\":[\\\"The queue should support high ticket volume without preventing case review.\\\",\\\"Case details should load with response times that support timely dispute handling.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case has uploaded evidence When I open the case Then I can see the evidence grouped within the case.\\\",\\\"Given evidence items are present When I review the case Then I can view each item with its source or type as recorded in the case.\\\",\\\"Given multiple evidence items exist When I inspect the case Then I can distinguish evidence that supports each party's claim.\\\"],\\\"nfrs\\\":[\\\"The evidence view should support messy case evidence without losing attachments or case context.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\\\",\\\"acceptance_criteria\\\":[\\\"Given a case contains partial evidence When I open the evidence view Then the available evidence is shown without requiring a complete set.\\\",\\\"Given a case contains contradictory evidence When I review the case Then both conflicting items remain visible.\\\",\\\"Given evidence is incomplete When I assess the case Then the console does not hide missing evidence behind a completed state.\\\"],\\\"nfrs\\\":[\\\"The console should preserve an audit history of the evidence reviewed for the case.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case has a category and region When I open policy guidance Then the guidance shown matches that category and region.\\\",\\\"Given I switch to a different case with a different category or region When the case loads Then the policy guidance updates accordingly.\\\",\\\"Given policy guidance is displayed When I review the case Then I can see which category and region the guidance is based on.\\\"],\\\"nfrs\\\":[\\\"Policy guidance should be available in a way that supports cross-border variations.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case is identified as high-value When I open the case Then the case is visibly marked for stronger oversight.\\\",\\\"Given a high-value case is assigned When I review the case Then the oversight marker remains attached to the case.\\\",\\\"Given a standard-value case is opened When I review the case Then it is not marked as requiring stronger oversight.\\\"],\\\"nfrs\\\":[\\\"High-value case handling should be traceable in the audit history.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\\\",\\\"acceptance_criteria\\\":[\\\"Given a case needs additional review When I trigger escalation Then the case moves to an escalated state.\\\",\\\"Given a case is escalated When I reopen the case Then the escalated state is visible.\\\",\\\"Given a case is not escalated When I review it Then escalation is not shown as already completed.\\\"],\\\"nfrs\\\":[\\\"The escalation flow should support reduced delay for slow escalations.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a policy suggestion is shown When I choose to override it Then I can submit an override reason with the case.\\\",\\\"Given an override has been submitted When I revisit the case Then the override and reason are visible in the case history.\\\",\\\"Given a policy suggestion is not overridden When I review the case Then the original suggestion remains visible.\\\"],\\\"nfrs\\\":[\\\"Override actions should be retained in a clear audit history.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case is ready for resolution When I submit a decision Then the case status changes to reflect the decision.\\\",\\\"Given a decision has been submitted When I reopen the case Then the recorded decision is visible.\\\",\\\"Given a decision is not yet submitted When I review the case Then no final resolution state is shown.\\\"],\\\"nfrs\\\":[\\\"Decision recording should support consistency across similar disputes.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case has activity When I open the audit history Then I can see prior case actions in chronological order.\\\",\\\"Given evidence review, escalation, or decision actions occurred When I inspect the audit history Then each action is recorded.\\\",\\\"Given a case has no prior activity When I open the audit history Then the audit history is empty rather than populated with unrelated records.\\\"],\\\"nfrs\\\":[\\\"Audit history should be clear enough to support legal and policy review.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\\\",\\\"acceptance_criteria\\\":[\\\"Given the dispute queue is visible When I apply a dispute type filter Then only cases of that type remain in view.\\\",\\\"Given the dispute queue is visible When I apply a status filter Then only cases with that status remain in view.\\\",\\\"Given multiple filters are applied When I review the queue Then the visible cases match the selected filter combination.\\\"],\\\"nfrs\\\":[\\\"Filtering should support high ticket volume without making the queue unusable.\\\"]}]}\",\n  \"critique\": null\n}\n",
+      "raw_output": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\"acceptance_criteria\":[\"Given a dispute case exists in the queue when I open the console then I can see the case identifier, dispute type, buyer, seller, and current status.\",\"Given multiple dispute cases are in the queue when I view the list then I can distinguish cases by dispute type and status.\",\"Given a case status changes when I return to the queue then the updated status is visible.\"],\"nfrs\":[\"The queue should support high ticket volume without preventing case review.\",\"Case details should load with response times that support timely dispute handling.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\"acceptance_criteria\":[\"Given a dispute case has uploaded evidence when I open the case then I can see the evidence grouped within the case.\",\"Given evidence items are present when I review the case then I can view each item with its recorded source or type.\",\"Given multiple evidence items exist when I inspect the case then I can distinguish evidence that supports each party's claim.\"],\"nfrs\":[\"The evidence view should support messy case evidence without losing attachments or case context.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\",\"acceptance_criteria\":[\"Given a case contains partial evidence when I open the evidence view then the available evidence is shown without requiring a complete set.\",\"Given a case contains contradictory evidence when I review the case then both conflicting items remain visible.\",\"Given evidence is incomplete when I assess the case then the console does not show the case as complete based on evidence alone.\"],\"nfrs\":[\"The console should preserve an audit history of the evidence reviewed for the case.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\",\"acceptance_criteria\":[\"Given a dispute case has a category and region when I open policy guidance then the guidance shown matches that category and region.\",\"Given I switch to a different case with a different category or region when the case loads then the policy guidance updates accordingly.\",\"Given policy guidance is displayed when I review the case then I can see which category and region the guidance is based on.\"],\"nfrs\":[\"Policy guidance should be available in a way that supports cross-border variations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\",\"acceptance_criteria\":[\"Given a dispute case is identified as high-value when I open the case then the case is visibly marked for stronger oversight.\",\"Given a high-value case is assigned when I review the case then the oversight marker remains attached to the case.\",\"Given a standard-value case is opened when I review the case then it is not marked as requiring stronger oversight.\"],\"nfrs\":[\"High-value case handling should be traceable in the audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\",\"acceptance_criteria\":[\"Given a case needs additional review when I trigger escalation then the case moves to an escalated state.\",\"Given a case is escalated when I reopen the case then the escalated state is visible.\",\"Given a case is not escalated when I review it then it is not shown as escalated.\"],\"nfrs\":[\"The escalation flow should support reduced delay for slow escalations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\",\"acceptance_criteria\":[\"Given a policy suggestion is shown when I choose to override it then I can submit an override reason with the case.\",\"Given an override has been submitted when I revisit the case then the override and reason are visible in the case history.\",\"Given a policy suggestion is not overridden when I review the case then the original suggestion remains visible.\"],\"nfrs\":[\"Override actions should be retained in a clear audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\",\"acceptance_criteria\":[\"Given a dispute case is ready for resolution when I submit a decision then the case status changes to reflect the decision.\",\"Given a decision has been submitted when I reopen the case then the recorded decision is visible.\",\"Given a decision is not yet submitted when I review the case then no final resolution state is shown.\"],\"nfrs\":[\"Decision recording should support consistency across similar disputes.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\",\"acceptance_criteria\":[\"Given a dispute case has activity when I open the audit history then I can see prior case actions in chronological order.\",\"Given evidence review, escalation, or decision actions occurred when I inspect the audit history then each action is recorded.\",\"Given a case has no prior activity when I open the audit history then the audit history is empty.\"],\"nfrs\":[\"Audit history should be clear enough to support legal and policy review.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\",\"acceptance_criteria\":[\"Given the dispute queue is visible when I apply a dispute type filter then only cases of that type remain in view.\",\"Given the dispute queue is visible when I apply a status filter then only cases with that status remain in view.\",\"Given multiple filters are applied when I review the queue then the visible cases match the selected filter combination.\"],\"nfrs\":[\"Filtering should support high ticket volume without making the queue unusable.\"]}]}",
+      "parsed_output": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\"acceptance_criteria\":[\"Given a dispute case exists in the queue when I open the console then I can see the case identifier, dispute type, buyer, seller, and current status.\",\"Given multiple dispute cases are in the queue when I view the list then I can distinguish cases by dispute type and status.\",\"Given a case status changes when I return to the queue then the updated status is visible.\"],\"nfrs\":[\"The queue should support high ticket volume without preventing case review.\",\"Case details should load with response times that support timely dispute handling.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\"acceptance_criteria\":[\"Given a dispute case has uploaded evidence when I open the case then I can see the evidence grouped within the case.\",\"Given evidence items are present when I review the case then I can view each item with its recorded source or type.\",\"Given multiple evidence items exist when I inspect the case then I can distinguish evidence that supports each party's claim.\"],\"nfrs\":[\"The evidence view should support messy case evidence without losing attachments or case context.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\",\"acceptance_criteria\":[\"Given a case contains partial evidence when I open the evidence view then the available evidence is shown without requiring a complete set.\",\"Given a case contains contradictory evidence when I review the case then both conflicting items remain visible.\",\"Given evidence is incomplete when I assess the case then the console does not show the case as complete based on evidence alone.\"],\"nfrs\":[\"The console should preserve an audit history of the evidence reviewed for the case.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\",\"acceptance_criteria\":[\"Given a dispute case has a category and region when I open policy guidance then the guidance shown matches that category and region.\",\"Given I switch to a different case with a different category or region when the case loads then the policy guidance updates accordingly.\",\"Given policy guidance is displayed when I review the case then I can see which category and region the guidance is based on.\"],\"nfrs\":[\"Policy guidance should be available in a way that supports cross-border variations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\",\"acceptance_criteria\":[\"Given a dispute case is identified as high-value when I open the case then the case is visibly marked for stronger oversight.\",\"Given a high-value case is assigned when I review the case then the oversight marker remains attached to the case.\",\"Given a standard-value case is opened when I review the case then it is not marked as requiring stronger oversight.\"],\"nfrs\":[\"High-value case handling should be traceable in the audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\",\"acceptance_criteria\":[\"Given a case needs additional review when I trigger escalation then the case moves to an escalated state.\",\"Given a case is escalated when I reopen the case then the escalated state is visible.\",\"Given a case is not escalated when I review it then it is not shown as escalated.\"],\"nfrs\":[\"The escalation flow should support reduced delay for slow escalations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\",\"acceptance_criteria\":[\"Given a policy suggestion is shown when I choose to override it then I can submit an override reason with the case.\",\"Given an override has been submitted when I revisit the case then the override and reason are visible in the case history.\",\"Given a policy suggestion is not overridden when I review the case then the original suggestion remains visible.\"],\"nfrs\":[\"Override actions should be retained in a clear audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\",\"acceptance_criteria\":[\"Given a dispute case is ready for resolution when I submit a decision then the case status changes to reflect the decision.\",\"Given a decision has been submitted when I reopen the case then the recorded decision is visible.\",\"Given a decision is not yet submitted when I review the case then no final resolution state is shown.\"],\"nfrs\":[\"Decision recording should support consistency across similar disputes.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\",\"acceptance_criteria\":[\"Given a dispute case has activity when I open the audit history then I can see prior case actions in chronological order.\",\"Given evidence review, escalation, or decision actions occurred when I inspect the audit history then each action is recorded.\",\"Given a case has no prior activity when I open the audit history then the audit history is empty.\"],\"nfrs\":[\"Audit history should be clear enough to support legal and policy review.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\",\"acceptance_criteria\":[\"Given the dispute queue is visible when I apply a dispute type filter then only cases of that type remain in view.\",\"Given the dispute queue is visible when I apply a status filter then only cases with that status remain in view.\",\"Given multiple filters are applied when I review the queue then the visible cases match the selected filter combination.\"],\"nfrs\":[\"Filtering should support high ticket volume without making the queue unusable.\"]}]}",
+      "output_preview": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\"acceptance_criteria\":[\"Given a dispute case exists in the queue when I open the console then I can see the case identifier, dispute type, buyer, seller, and current status.\",\"Given multiple dispute cases are in the queue when I view the list then I can distinguish cases by dispute type and status.\",\"Given a case status changes when I return to the queue then the updated status is visible.\"],\"nfrs\":[\"The queue should support high ticket volume without preventing case review.\",\"Case details should load with response times that support timely dispute handling.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\"acceptance_criteria\":[\"Given a dispute case has uploaded evidence when I open the case then I can see the evidence ",
+      "usage": {
+        "prompt_tokens": 2266,
+        "completion_tokens": 1245,
+        "total_tokens": 3511
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4642,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    },
+    {
+      "attempt": 0,
+      "step_idx": 3,
+      "label": "agg",
+      "agent": "aggregator",
+      "role": "aggregator",
+      "input_payload": {
+        "scenario_id": "S15_marketplace_dispute_console",
+        "problem": {
+          "title": "Marketplace Buyer-Seller Dispute Console",
+          "problem_statement": "A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.",
+          "constraints": [
+            "evidence may be partial or contradictory",
+            "response times affect user trust",
+            "policy rules vary by category and region",
+            "high-value cases need stronger oversight"
+          ],
+          "stakeholder_notes": [
+            "trust and safety agents",
+            "buyers",
+            "sellers",
+            "legal and policy teams"
+          ],
+          "success_metrics": [
+            "faster dispute resolution",
+            "better decision consistency",
+            "higher user trust",
+            "clear audit history"
+          ],
+          "ambiguity_triggers": [
+            "what evidence is sufficient",
+            "how high-value disputes differ from standard ones",
+            "when policy suggestions should be overridden"
+          ],
+          "industry": "E-commerce",
+          "difficulty": "high",
+          "problem_type": [
+            "case management",
+            "evidence workflow",
+            "trust and safety"
+          ],
+          "system_context": "The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements."
+        },
+        "persona": {
+          "name": "Tara Singh",
+          "description": "Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.",
+          "role": "Trust and Safety Manager",
+          "goals": [
+            "increase consistency",
+            "support fair outcomes",
+            "improve traceability",
+            "reduce slow escalations"
+          ],
+          "constraints": [
+            "high ticket volume",
+            "policy complexity",
+            "cross-border variations"
+          ],
+          "pain_points": [
+            "messy case evidence",
+            "inconsistent decisions",
+            "slow escalations"
+          ],
+          "decision_style": "evidence-led and fairness-sensitive",
+          "biases": [
+            "wants strong evidence organization",
+            "prefers nuanced escalation for edge cases"
+          ],
+          "technical_level": "moderate",
+          "background": null
+        },
+        "stories_n": 10,
+        "generator": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\"acceptance_criteria\":[\"Given a dispute case exists in the queue When I open the console Then I can see the case identifier, dispute type, buyer, seller, and current status.\",\"Given multiple dispute cases are in the queue When I sort or scan the list Then I can distinguish cases by dispute type and status.\",\"Given a case is assigned to a Trust and Safety agent When the case changes status Then the updated status is visible in the queue.\"],\"nfrs\":[\"The queue should support high ticket volume without preventing case review.\",\"Case details should load with response times that support timely dispute handling.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\"acceptance_criteria\":[\"Given a dispute case has uploaded evidence When I open the case Then I can see the evidence grouped within the case.\",\"Given evidence items are present When I review the case Then I can view each item with its source or type as recorded in the case.\",\"Given multiple evidence items exist When I inspect the case Then I can distinguish evidence that supports each party's claim.\"],\"nfrs\":[\"The evidence view should support messy case evidence without losing attachments or case context.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\",\"acceptance_criteria\":[\"Given a case contains partial evidence When I open the evidence view Then the available evidence is shown without requiring a complete set.\",\"Given a case contains contradictory evidence When I review the case Then both conflicting items remain visible.\",\"Given evidence is incomplete When I assess the case Then the console does not hide missing evidence behind a completed state.\"],\"nfrs\":[\"The console should preserve an audit history of the evidence reviewed for the case.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\",\"acceptance_criteria\":[\"Given a dispute case has a category and region When I open policy guidance Then the guidance shown matches that category and region.\",\"Given I switch to a different case with a different category or region When the case loads Then the policy guidance updates accordingly.\",\"Given policy guidance is displayed When I review the case Then I can see which category and region the guidance is based on.\"],\"nfrs\":[\"Policy guidance should be available in a way that supports cross-border variations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\",\"acceptance_criteria\":[\"Given a dispute case is identified as high-value When I open the case Then the case is visibly marked for stronger oversight.\",\"Given a high-value case is assigned When I review the case Then the oversight marker remains attached to the case.\",\"Given a standard-value case is opened When I review the case Then it is not marked as requiring stronger oversight.\"],\"nfrs\":[\"High-value case handling should be traceable in the audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\",\"acceptance_criteria\":[\"Given a case needs additional review When I trigger escalation Then the case moves to an escalated state.\",\"Given a case is escalated When I reopen the case Then the escalated state is visible.\",\"Given a case is not escalated When I review it Then escalation is not shown as already completed.\"],\"nfrs\":[\"The escalation flow should support reduced delay for slow escalations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\",\"acceptance_criteria\":[\"Given a policy suggestion is shown When I choose to override it Then I can submit an override reason with the case.\",\"Given an override has been submitted When I revisit the case Then the override and reason are visible in the case history.\",\"Given a policy suggestion is not overridden When I review the case Then the original suggestion remains visible.\"],\"nfrs\":[\"Override actions should be retained in a clear audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\",\"acceptance_criteria\":[\"Given a dispute case is ready for resolution When I submit a decision Then the case status changes to reflect the decision.\",\"Given a decision has been submitted When I reopen the case Then the recorded decision is visible.\",\"Given a decision is not yet submitted When I review the case Then no final resolution state is shown.\"],\"nfrs\":[\"Decision recording should support consistency across similar disputes.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\",\"acceptance_criteria\":[\"Given a dispute case has activity When I open the audit history Then I can see prior case actions in chronological order.\",\"Given evidence review, escalation, or decision actions occurred When I inspect the audit history Then each action is recorded.\",\"Given a case has no prior activity When I open the audit history Then the audit history is empty rather than populated with unrelated records.\"],\"nfrs\":[\"Audit history should be clear enough to support legal and policy review.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\",\"acceptance_criteria\":[\"Given the dispute queue is visible When I apply a dispute type filter Then only cases of that type remain in view.\",\"Given the dispute queue is visible When I apply a status filter Then only cases with that status remain in view.\",\"Given multiple filters are applied When I review the queue Then the visible cases match the selected filter combination.\"],\"nfrs\":[\"Filtering should support high ticket volume without making the queue unusable.\"]}]}",
+        "critic": null,
+        "refiner": "{\"stories\":[{\"user_story\":\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\"acceptance_criteria\":[\"Given a dispute case exists in the queue when I open the console then I can see the case identifier, dispute type, buyer, seller, and current status.\",\"Given multiple dispute cases are in the queue when I view the list then I can distinguish cases by dispute type and status.\",\"Given a case status changes when I return to the queue then the updated status is visible.\"],\"nfrs\":[\"The queue should support high ticket volume without preventing case review.\",\"Case details should load with response times that support timely dispute handling.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\"acceptance_criteria\":[\"Given a dispute case has uploaded evidence when I open the case then I can see the evidence grouped within the case.\",\"Given evidence items are present when I review the case then I can view each item with its recorded source or type.\",\"Given multiple evidence items exist when I inspect the case then I can distinguish evidence that supports each party's claim.\"],\"nfrs\":[\"The evidence view should support messy case evidence without losing attachments or case context.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\",\"acceptance_criteria\":[\"Given a case contains partial evidence when I open the evidence view then the available evidence is shown without requiring a complete set.\",\"Given a case contains contradictory evidence when I review the case then both conflicting items remain visible.\",\"Given evidence is incomplete when I assess the case then the console does not show the case as complete based on evidence alone.\"],\"nfrs\":[\"The console should preserve an audit history of the evidence reviewed for the case.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\",\"acceptance_criteria\":[\"Given a dispute case has a category and region when I open policy guidance then the guidance shown matches that category and region.\",\"Given I switch to a different case with a different category or region when the case loads then the policy guidance updates accordingly.\",\"Given policy guidance is displayed when I review the case then I can see which category and region the guidance is based on.\"],\"nfrs\":[\"Policy guidance should be available in a way that supports cross-border variations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\",\"acceptance_criteria\":[\"Given a dispute case is identified as high-value when I open the case then the case is visibly marked for stronger oversight.\",\"Given a high-value case is assigned when I review the case then the oversight marker remains attached to the case.\",\"Given a standard-value case is opened when I review the case then it is not marked as requiring stronger oversight.\"],\"nfrs\":[\"High-value case handling should be traceable in the audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\",\"acceptance_criteria\":[\"Given a case needs additional review when I trigger escalation then the case moves to an escalated state.\",\"Given a case is escalated when I reopen the case then the escalated state is visible.\",\"Given a case is not escalated when I review it then it is not shown as escalated.\"],\"nfrs\":[\"The escalation flow should support reduced delay for slow escalations.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\",\"acceptance_criteria\":[\"Given a policy suggestion is shown when I choose to override it then I can submit an override reason with the case.\",\"Given an override has been submitted when I revisit the case then the override and reason are visible in the case history.\",\"Given a policy suggestion is not overridden when I review the case then the original suggestion remains visible.\"],\"nfrs\":[\"Override actions should be retained in a clear audit history.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\",\"acceptance_criteria\":[\"Given a dispute case is ready for resolution when I submit a decision then the case status changes to reflect the decision.\",\"Given a decision has been submitted when I reopen the case then the recorded decision is visible.\",\"Given a decision is not yet submitted when I review the case then no final resolution state is shown.\"],\"nfrs\":[\"Decision recording should support consistency across similar disputes.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\",\"acceptance_criteria\":[\"Given a dispute case has activity when I open the audit history then I can see prior case actions in chronological order.\",\"Given evidence review, escalation, or decision actions occurred when I inspect the audit history then each action is recorded.\",\"Given a case has no prior activity when I open the audit history then the audit history is empty.\"],\"nfrs\":[\"Audit history should be clear enough to support legal and policy review.\"]},{\"user_story\":\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\",\"acceptance_criteria\":[\"Given the dispute queue is visible when I apply a dispute type filter then only cases of that type remain in view.\",\"Given the dispute queue is visible when I apply a status filter then only cases with that status remain in view.\",\"Given multiple filters are applied when I review the queue then the visible cases match the selected filter combination.\"],\"nfrs\":[\"Filtering should support high ticket volume without making the queue unusable.\"]}]}",
+        "artifact": null
+      },
+      "system_prompt": "You are a Requirements Architect consolidating multiple candidate story sets into a final set.\n\nRules:\n- Consolidate candidate outputs into one final story set.\n- If more than N valid stories are available, choose the strongest N based on:\n  1. clarity\n  2. atomicity\n  3. unambiguity\n  4. independent testability of acceptance criteria\n  5. minimal overlap with other stories\n- Do not add new features that are not present in at least one candidate source.\n- Remove duplicate or substantially overlapping stories.\n- Standardize terminology across the final set.\n- Keep the final artifact clean: no critique fields, no ambiguity flags, no analysis notes inside stories.\n- Use aggregation_rationale only as metadata outside the stories array.\n\nOutput Format:\nOutput valid JSON only in the exact structure:\n{\n  \"stories\": [\n    {\n      \"user_story\": \"...\",\n      \"acceptance_criteria\": [\"...\", \"...\"],\n      \"nfrs\": [\"...\", \"...\"]\n    }\n  ],\n  \"aggregation_rationale\": [\n    {\n      \"story_id\": \"<index>\",\n      \"chosen_from\": [\"candidate_A_story_3\", \"candidate_B_story_3\"],\n      \"why\": \"1-2 sentences max.\"\n    }\n  ]\n}\n\n- Each story requires an `aggregation_rationale` entry unless omitting for cost savings—then use an empty array [].\n- If fewer than N valid stories, explain the shortfall in `aggregation_rationale`.\n",
+      "user_prompt": "{\n  \"scenario_id\": \"S15_marketplace_dispute_console\",\n  \"problem\": {\n    \"title\": \"Marketplace Buyer-Seller Dispute Console\",\n    \"problem_statement\": \"A marketplace platform wants a console that tracks dispute cases, organizes evidence, supports escalation logic, and improves consistency of decisions.\",\n    \"constraints\": [\n      \"evidence may be partial or contradictory\",\n      \"response times affect user trust\",\n      \"policy rules vary by category and region\",\n      \"high-value cases need stronger oversight\"\n    ],\n    \"stakeholder_notes\": [\n      \"trust and safety agents\",\n      \"buyers\",\n      \"sellers\",\n      \"legal and policy teams\"\n    ],\n    \"success_metrics\": [\n      \"faster dispute resolution\",\n      \"better decision consistency\",\n      \"higher user trust\",\n      \"clear audit history\"\n    ],\n    \"ambiguity_triggers\": [\n      \"what evidence is sufficient\",\n      \"how high-value disputes differ from standard ones\",\n      \"when policy suggestions should be overridden\"\n    ],\n    \"industry\": \"E-commerce\",\n    \"difficulty\": \"high\",\n    \"problem_type\": [\n      \"case management\",\n      \"evidence workflow\",\n      \"trust and safety\"\n    ],\n    \"system_context\": \"The platform hosts third-party merchants and resolves disputes involving non-delivery, damaged items, misrepresentation, and refund disagreements.\"\n  },\n  \"persona\": {\n    \"name\": \"Tara Singh\",\n    \"description\": \"Trust and safety manager responsible for consistent and fair dispute handling on a multi-vendor commerce platform.\",\n    \"role\": \"Trust and Safety Manager\",\n    \"goals\": [\n      \"increase consistency\",\n      \"support fair outcomes\",\n      \"improve traceability\",\n      \"reduce slow escalations\"\n    ],\n    \"constraints\": [\n      \"high ticket volume\",\n      \"policy complexity\",\n      \"cross-border variations\"\n    ],\n    \"pain_points\": [\n      \"messy case evidence\",\n      \"inconsistent decisions\",\n      \"slow escalations\"\n    ],\n    \"decision_style\": \"evidence-led and fairness-sensitive\",\n    \"biases\": [\n      \"wants strong evidence organization\",\n      \"prefers nuanced escalation for edge cases\"\n    ],\n    \"technical_level\": \"moderate\",\n    \"background\": null\n  },\n  \"stories_n\": 10,\n  \"generator\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case exists in the queue When I open the console Then I can see the case identifier, dispute type, buyer, seller, and current status.\\\",\\\"Given multiple dispute cases are in the queue When I sort or scan the list Then I can distinguish cases by dispute type and status.\\\",\\\"Given a case is assigned to a Trust and Safety agent When the case changes status Then the updated status is visible in the queue.\\\"],\\\"nfrs\\\":[\\\"The queue should support high ticket volume without preventing case review.\\\",\\\"Case details should load with response times that support timely dispute handling.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case has uploaded evidence When I open the case Then I can see the evidence grouped within the case.\\\",\\\"Given evidence items are present When I review the case Then I can view each item with its source or type as recorded in the case.\\\",\\\"Given multiple evidence items exist When I inspect the case Then I can distinguish evidence that supports each party's claim.\\\"],\\\"nfrs\\\":[\\\"The evidence view should support messy case evidence without losing attachments or case context.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\\\",\\\"acceptance_criteria\\\":[\\\"Given a case contains partial evidence When I open the evidence view Then the available evidence is shown without requiring a complete set.\\\",\\\"Given a case contains contradictory evidence When I review the case Then both conflicting items remain visible.\\\",\\\"Given evidence is incomplete When I assess the case Then the console does not hide missing evidence behind a completed state.\\\"],\\\"nfrs\\\":[\\\"The console should preserve an audit history of the evidence reviewed for the case.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case has a category and region When I open policy guidance Then the guidance shown matches that category and region.\\\",\\\"Given I switch to a different case with a different category or region When the case loads Then the policy guidance updates accordingly.\\\",\\\"Given policy guidance is displayed When I review the case Then I can see which category and region the guidance is based on.\\\"],\\\"nfrs\\\":[\\\"Policy guidance should be available in a way that supports cross-border variations.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case is identified as high-value When I open the case Then the case is visibly marked for stronger oversight.\\\",\\\"Given a high-value case is assigned When I review the case Then the oversight marker remains attached to the case.\\\",\\\"Given a standard-value case is opened When I review the case Then it is not marked as requiring stronger oversight.\\\"],\\\"nfrs\\\":[\\\"High-value case handling should be traceable in the audit history.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\\\",\\\"acceptance_criteria\\\":[\\\"Given a case needs additional review When I trigger escalation Then the case moves to an escalated state.\\\",\\\"Given a case is escalated When I reopen the case Then the escalated state is visible.\\\",\\\"Given a case is not escalated When I review it Then escalation is not shown as already completed.\\\"],\\\"nfrs\\\":[\\\"The escalation flow should support reduced delay for slow escalations.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a policy suggestion is shown When I choose to override it Then I can submit an override reason with the case.\\\",\\\"Given an override has been submitted When I revisit the case Then the override and reason are visible in the case history.\\\",\\\"Given a policy suggestion is not overridden When I review the case Then the original suggestion remains visible.\\\"],\\\"nfrs\\\":[\\\"Override actions should be retained in a clear audit history.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case is ready for resolution When I submit a decision Then the case status changes to reflect the decision.\\\",\\\"Given a decision has been submitted When I reopen the case Then the recorded decision is visible.\\\",\\\"Given a decision is not yet submitted When I review the case Then no final resolution state is shown.\\\"],\\\"nfrs\\\":[\\\"Decision recording should support consistency across similar disputes.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case has activity When I open the audit history Then I can see prior case actions in chronological order.\\\",\\\"Given evidence review, escalation, or decision actions occurred When I inspect the audit history Then each action is recorded.\\\",\\\"Given a case has no prior activity When I open the audit history Then the audit history is empty rather than populated with unrelated records.\\\"],\\\"nfrs\\\":[\\\"Audit history should be clear enough to support legal and policy review.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\\\",\\\"acceptance_criteria\\\":[\\\"Given the dispute queue is visible When I apply a dispute type filter Then only cases of that type remain in view.\\\",\\\"Given the dispute queue is visible When I apply a status filter Then only cases with that status remain in view.\\\",\\\"Given multiple filters are applied When I review the queue Then the visible cases match the selected filter combination.\\\"],\\\"nfrs\\\":[\\\"Filtering should support high ticket volume without making the queue unusable.\\\"]}]}\",\n  \"critic\": null,\n  \"refiner\": \"{\\\"stories\\\":[{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case exists in the queue when I open the console then I can see the case identifier, dispute type, buyer, seller, and current status.\\\",\\\"Given multiple dispute cases are in the queue when I view the list then I can distinguish cases by dispute type and status.\\\",\\\"Given a case status changes when I return to the queue then the updated status is visible.\\\"],\\\"nfrs\\\":[\\\"The queue should support high ticket volume without preventing case review.\\\",\\\"Case details should load with response times that support timely dispute handling.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case has uploaded evidence when I open the case then I can see the evidence grouped within the case.\\\",\\\"Given evidence items are present when I review the case then I can view each item with its recorded source or type.\\\",\\\"Given multiple evidence items exist when I inspect the case then I can distinguish evidence that supports each party's claim.\\\"],\\\"nfrs\\\":[\\\"The evidence view should support messy case evidence without losing attachments or case context.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\\\",\\\"acceptance_criteria\\\":[\\\"Given a case contains partial evidence when I open the evidence view then the available evidence is shown without requiring a complete set.\\\",\\\"Given a case contains contradictory evidence when I review the case then both conflicting items remain visible.\\\",\\\"Given evidence is incomplete when I assess the case then the console does not show the case as complete based on evidence alone.\\\"],\\\"nfrs\\\":[\\\"The console should preserve an audit history of the evidence reviewed for the case.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case has a category and region when I open policy guidance then the guidance shown matches that category and region.\\\",\\\"Given I switch to a different case with a different category or region when the case loads then the policy guidance updates accordingly.\\\",\\\"Given policy guidance is displayed when I review the case then I can see which category and region the guidance is based on.\\\"],\\\"nfrs\\\":[\\\"Policy guidance should be available in a way that supports cross-border variations.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case is identified as high-value when I open the case then the case is visibly marked for stronger oversight.\\\",\\\"Given a high-value case is assigned when I review the case then the oversight marker remains attached to the case.\\\",\\\"Given a standard-value case is opened when I review the case then it is not marked as requiring stronger oversight.\\\"],\\\"nfrs\\\":[\\\"High-value case handling should be traceable in the audit history.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\\\",\\\"acceptance_criteria\\\":[\\\"Given a case needs additional review when I trigger escalation then the case moves to an escalated state.\\\",\\\"Given a case is escalated when I reopen the case then the escalated state is visible.\\\",\\\"Given a case is not escalated when I review it then it is not shown as escalated.\\\"],\\\"nfrs\\\":[\\\"The escalation flow should support reduced delay for slow escalations.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\\\",\\\"acceptance_criteria\\\":[\\\"Given a policy suggestion is shown when I choose to override it then I can submit an override reason with the case.\\\",\\\"Given an override has been submitted when I revisit the case then the override and reason are visible in the case history.\\\",\\\"Given a policy suggestion is not overridden when I review the case then the original suggestion remains visible.\\\"],\\\"nfrs\\\":[\\\"Override actions should be retained in a clear audit history.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case is ready for resolution when I submit a decision then the case status changes to reflect the decision.\\\",\\\"Given a decision has been submitted when I reopen the case then the recorded decision is visible.\\\",\\\"Given a decision is not yet submitted when I review the case then no final resolution state is shown.\\\"],\\\"nfrs\\\":[\\\"Decision recording should support consistency across similar disputes.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\\\",\\\"acceptance_criteria\\\":[\\\"Given a dispute case has activity when I open the audit history then I can see prior case actions in chronological order.\\\",\\\"Given evidence review, escalation, or decision actions occurred when I inspect the audit history then each action is recorded.\\\",\\\"Given a case has no prior activity when I open the audit history then the audit history is empty.\\\"],\\\"nfrs\\\":[\\\"Audit history should be clear enough to support legal and policy review.\\\"]},{\\\"user_story\\\":\\\"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\\\",\\\"acceptance_criteria\\\":[\\\"Given the dispute queue is visible when I apply a dispute type filter then only cases of that type remain in view.\\\",\\\"Given the dispute queue is visible when I apply a status filter then only cases with that status remain in view.\\\",\\\"Given multiple filters are applied when I review the queue then the visible cases match the selected filter combination.\\\"],\\\"nfrs\\\":[\\\"Filtering should support high ticket volume without making the queue unusable.\\\"]}]}\",\n  \"artifact\": null\n}\n",
+      "raw_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case exists in the queue when I open the console then I can see the case identifier, dispute type, buyer, seller, and current status.\",\n        \"Given multiple dispute cases are in the queue when I view the list then I can distinguish cases by dispute type and status.\",\n        \"Given a case status changes when I return to the queue then the updated status is visible.\"\n      ],\n      \"nfrs\": [\n        \"The queue should support high ticket volume without preventing case review.\",\n        \"Case details should load with response times that support timely dispute handling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case has uploaded evidence when I open the case then I can see the evidence grouped within the case.\",\n        \"Given evidence items are present when I review the case then I can view each item with its recorded source or type.\",\n        \"Given multiple evidence items exist when I inspect the case then I can distinguish evidence that supports each party's claim.\"\n      ],\n      \"nfrs\": [\n        \"The evidence view should support messy case evidence without losing attachments or case context.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\",\n      \"acceptance_criteria\": [\n        \"Given a case contains partial evidence when I open the evidence view then the available evidence is shown without requiring a complete set.\",\n        \"Given a case contains contradictory evidence when I review the case then both conflicting items remain visible.\",\n        \"Given evidence is incomplete when I assess the case then the console does not show the case as complete based on evidence alone.\"\n      ],\n      \"nfrs\": [\n        \"The console should preserve an audit history of the evidence reviewed for the case.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case has a category and region when I open policy guidance then the guidance shown matches that category and region.\",\n        \"Given I switch to a different case with a different category or region when the case loads then the policy guidance updates accordingly.\",\n        \"Given policy guidance is displayed when I review the case then I can see which category and region the guidance is based on.\"\n      ],\n      \"nfrs\": [\n        \"Policy guidance should be available in a way that supports cross-border variations.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case is identified as high-value when I open the case then the case is visibly marked for stronger oversight.\",\n        \"Given a high-value case is assigned when I review the case then the oversight marker remains attached to the case.\",\n        \"Given a standard-value case is opened when I review the case then it is not marked as requiring stronger oversight.\"\n      ],\n      \"nfrs\": [\n        \"High-value case handling should be traceable in the audit history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given a case needs additional review when I trigger escalation then the case moves to an escalated state.\",\n        \"Given a case is escalated when I reopen the case then the escalated state is visible.\",\n        \"Given a case is not escalated when I review it then it is not shown as escalated.\"\n      ],\n      \"nfrs\": [\n        \"The escalation flow should support reduced delay for slow escalations.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\",\n      \"acceptance_criteria\": [\n        \"Given a policy suggestion is shown when I choose to override it then I can submit an override reason with the case.\",\n        \"Given an override has been submitted when I revisit the case then the override and reason are visible in the case history.\",\n        \"Given a policy suggestion is not overridden when I review the case then the original suggestion remains visible.\"\n      ],\n      \"nfrs\": [\n        \"Override actions should be retained in a clear audit history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case is ready for resolution when I submit a decision then the case status changes to reflect the decision.\",\n        \"Given a decision has been submitted when I reopen the case then the recorded decision is visible.\",\n        \"Given a decision is not yet submitted when I review the case then no final resolution state is shown.\"\n      ],\n      \"nfrs\": [\n        \"Decision recording should support consistency across similar disputes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case has activity when I open the audit history then I can see prior case actions in chronological order.\",\n        \"Given evidence review, escalation, or decision actions occurred when I inspect the audit history then each action is recorded.\",\n        \"Given a case has no prior activity when I open the audit history then the audit history is empty.\"\n      ],\n      \"nfrs\": [\n        \"Audit history should be clear enough to support legal and policy review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\",\n      \"acceptance_criteria\": [\n        \"Given the dispute queue is visible when I apply a dispute type filter then only cases of that type remain in view.\",\n        \"Given the dispute queue is visible when I apply a status filter then only cases with that status remain in view.\",\n        \"Given multiple filters are applied when I review the queue then the visible cases match the selected filter combination.\"\n      ],\n      \"nfrs\": [\n        \"Filtering should support high ticket volume without making the queue unusable.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": []\n}",
+      "parsed_output": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case exists in the queue when I open the console then I can see the case identifier, dispute type, buyer, seller, and current status.\",\n        \"Given multiple dispute cases are in the queue when I view the list then I can distinguish cases by dispute type and status.\",\n        \"Given a case status changes when I return to the queue then the updated status is visible.\"\n      ],\n      \"nfrs\": [\n        \"The queue should support high ticket volume without preventing case review.\",\n        \"Case details should load with response times that support timely dispute handling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case has uploaded evidence when I open the case then I can see the evidence grouped within the case.\",\n        \"Given evidence items are present when I review the case then I can view each item with its recorded source or type.\",\n        \"Given multiple evidence items exist when I inspect the case then I can distinguish evidence that supports each party's claim.\"\n      ],\n      \"nfrs\": [\n        \"The evidence view should support messy case evidence without losing attachments or case context.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to review partial or contradictory evidence in one place so that I can make a fair decision even when the record is incomplete.\",\n      \"acceptance_criteria\": [\n        \"Given a case contains partial evidence when I open the evidence view then the available evidence is shown without requiring a complete set.\",\n        \"Given a case contains contradictory evidence when I review the case then both conflicting items remain visible.\",\n        \"Given evidence is incomplete when I assess the case then the console does not show the case as complete based on evidence alone.\"\n      ],\n      \"nfrs\": [\n        \"The console should preserve an audit history of the evidence reviewed for the case.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want policy guidance to reflect dispute category and region so that I can apply the correct rule set.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case has a category and region when I open policy guidance then the guidance shown matches that category and region.\",\n        \"Given I switch to a different case with a different category or region when the case loads then the policy guidance updates accordingly.\",\n        \"Given policy guidance is displayed when I review the case then I can see which category and region the guidance is based on.\"\n      ],\n      \"nfrs\": [\n        \"Policy guidance should be available in a way that supports cross-border variations.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want high-value disputes to be marked for stronger oversight so that important cases receive additional review.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case is identified as high-value when I open the case then the case is visibly marked for stronger oversight.\",\n        \"Given a high-value case is assigned when I review the case then the oversight marker remains attached to the case.\",\n        \"Given a standard-value case is opened when I review the case then it is not marked as requiring stronger oversight.\"\n      ],\n      \"nfrs\": [\n        \"High-value case handling should be traceable in the audit history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to escalate a dispute case when it requires additional review so that edge cases are handled appropriately.\",\n      \"acceptance_criteria\": [\n        \"Given a case needs additional review when I trigger escalation then the case moves to an escalated state.\",\n        \"Given a case is escalated when I reopen the case then the escalated state is visible.\",\n        \"Given a case is not escalated when I review it then it is not shown as escalated.\"\n      ],\n      \"nfrs\": [\n        \"The escalation flow should support reduced delay for slow escalations.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to override policy suggestions with a recorded reason so that nuanced cases can be handled fairly.\",\n      \"acceptance_criteria\": [\n        \"Given a policy suggestion is shown when I choose to override it then I can submit an override reason with the case.\",\n        \"Given an override has been submitted when I revisit the case then the override and reason are visible in the case history.\",\n        \"Given a policy suggestion is not overridden when I review the case then the original suggestion remains visible.\"\n      ],\n      \"nfrs\": [\n        \"Override actions should be retained in a clear audit history.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to record the dispute decision in the case so that the outcome is consistent and traceable.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case is ready for resolution when I submit a decision then the case status changes to reflect the decision.\",\n        \"Given a decision has been submitted when I reopen the case then the recorded decision is visible.\",\n        \"Given a decision is not yet submitted when I review the case then no final resolution state is shown.\"\n      ],\n      \"nfrs\": [\n        \"Decision recording should support consistency across similar disputes.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to see an audit history for each dispute case so that I can trace evidence review, escalation, and decisions.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case has activity when I open the audit history then I can see prior case actions in chronological order.\",\n        \"Given evidence review, escalation, or decision actions occurred when I inspect the audit history then each action is recorded.\",\n        \"Given a case has no prior activity when I open the audit history then the audit history is empty.\"\n      ],\n      \"nfrs\": [\n        \"Audit history should be clear enough to support legal and policy review.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to filter disputes by type and status so that I can focus on the cases that need attention.\",\n      \"acceptance_criteria\": [\n        \"Given the dispute queue is visible when I apply a dispute type filter then only cases of that type remain in view.\",\n        \"Given the dispute queue is visible when I apply a status filter then only cases with that status remain in view.\",\n        \"Given multiple filters are applied when I review the queue then the visible cases match the selected filter combination.\"\n      ],\n      \"nfrs\": [\n        \"Filtering should support high ticket volume without making the queue unusable.\"\n      ]\n    }\n  ],\n  \"aggregation_rationale\": []\n}",
+      "output_preview": "{\n  \"stories\": [\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to view dispute cases in a queue with key case details so that I can prioritize my review work.\",\n      \"acceptance_criteria\": [\n        \"Given a dispute case exists in the queue when I open the console then I can see the case identifier, dispute type, buyer, seller, and current status.\",\n        \"Given multiple dispute cases are in the queue when I view the list then I can distinguish cases by dispute type and status.\",\n        \"Given a case status changes when I return to the queue then the updated status is visible.\"\n      ],\n      \"nfrs\": [\n        \"The queue should support high ticket volume without preventing case review.\",\n        \"Case details should load with response times that support timely dispute handling.\"\n      ]\n    },\n    {\n      \"user_story\": \"As a Trust and Safety Manager, I want to organize evidence attached to a dispute case so that I can evaluate the facts more consistently.\",\n     ",
+      "usage": {
+        "prompt_tokens": 3554,
+        "completion_tokens": 1478,
+        "total_tokens": 5032
+      },
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "latency_ms": 4746,
+      "meta": {
+        "model": "gpt-5.4-mini",
+        "provider": "openai"
+      }
+    }
+  ],
+  "generator_model": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 6715,
+    "completion_tokens": 3986,
+    "total_tokens": 10701,
+    "latency_ms": 15057
+  },
+  "judgement": {
+    "judge_model": "gemini-3.1-pro-preview",
+    "story_scores": [
+      {
+        "story_id": "1",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The phrase 'key case details' is referentially ambiguous in the story text, though the acceptance criteria resolve this by listing specific fields.",
+        "overall": 5
+      },
+      {
+        "story_id": "2",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "The action 'organize' is ambiguous. It could mean the system automatically groups evidence by source, or that the user needs drag-and-drop/tagging capabilities to manually organize it.",
+        "overall": 3
+      },
+      {
+        "story_id": "3",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 4,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 3,
+          "ac_observability": 4,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "condition",
+          "referential"
+        ],
+        "rationale": "The conditions 'partial' and 'contradictory' are highly ambiguous. It is undefined whether the system uses automated logic to detect contradictions or relies on manual user flags.",
+        "overall": 3
+      },
+      {
+        "story_id": "4",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 4
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The term 'policy guidance' is referentially ambiguous as it does not specify the format or depth of the guidance provided to the user.",
+        "overall": 4
+      },
+      {
+        "story_id": "5",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 2,
+          "full_sentence": 5,
+          "estimable": 2
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 2,
+          "ac_observability": 5,
+          "ac_completeness": 2,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 2,
+        "ambiguity_types": [
+          "quantitative",
+          "action"
+        ],
+        "rationale": "Severe quantitative ambiguity regarding what constitutes 'high-value' (no threshold provided). Action ambiguity exists for 'stronger oversight'—it is unclear if this is just a visual tag or requires a different routing/approval workflow.",
+        "overall": 2
+      },
+      {
+        "story_id": "6",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 3,
+          "full_sentence": 5,
+          "estimable": 3
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 4,
+          "ac_observability": 5,
+          "ac_completeness": 3,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 3,
+        "ambiguity_types": [
+          "action",
+          "scope"
+        ],
+        "rationale": "The action 'escalate' is ambiguous in scope. It is unclear who the case is escalated to, whether SLAs change, or if it merely updates a status field.",
+        "overall": 3
+      },
+      {
+        "story_id": "7",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 4,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 4
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "action"
+        ],
+        "rationale": "Minor action ambiguity regarding how an override interacts with the final decision submission, but generally clear enough for implementation.",
+        "overall": 4
+      },
+      {
+        "story_id": "8",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 4,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 2,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 4,
+          "ac_non_fragmentation": 2
+        },
+        "ambiguity_score": 4,
+        "ambiguity_types": [
+          "referential"
+        ],
+        "rationale": "The term 'dispute decision' lacks a defined list of valid outcomes (e.g., refund buyer, release funds to seller), though the mechanism is clear.",
+        "overall": 3
+      },
+      {
+        "story_id": "9",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The requirement for a chronological audit history of specific actions is clear and unambiguous.",
+        "overall": 5
+      },
+      {
+        "story_id": "10",
+        "dimensions": {
+          "well_formed": 5,
+          "atomic": 5,
+          "minimal": 5,
+          "conceptually_sound": 5,
+          "problem_oriented": 5,
+          "unambiguous": 5,
+          "full_sentence": 5,
+          "estimable": 5
+        },
+        "acceptance_criteria": {
+          "ac_independence": 5,
+          "ac_testability": 5,
+          "ac_observability": 5,
+          "ac_completeness": 5,
+          "ac_non_fragmentation": 5
+        },
+        "ambiguity_score": 5,
+        "ambiguity_types": [],
+        "rationale": "The parameters for filtering (type and status) are explicitly stated and unambiguous.",
+        "overall": 5
+      }
+    ],
+    "aggregate": {
+      "mean_overall": 3.0,
+      "mean_conflict_free": 4.0,
+      "mean_unique": 3.0,
+      "mean_uniform": 5.0,
+      "mean_independent": 3.0,
+      "mean_complete": 3.0
+    },
+    "raw_judge_payload": {
+      "story_level_evaluation": [
+        {
+          "story_id": "1",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Fully contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on viewing the dispute queue."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Contains no unnecessary implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Provides clear value for prioritizing work."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the user need without dictating UI design."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Key case details' is slightly vague in the story, though clarified in the ACs."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete and correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Clear scope and easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The phrase 'key case details' is referentially ambiguous in the story text, though the acceptance criteria resolve this by listing specific fields."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each criterion tests a distinct aspect of the queue."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Clear, objective conditions for pass/fail."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Outputs and visible states are clearly defined."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Adequately covers the queue viewing functionality."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Minor overlap between viewing details and distinguishing cases, but mostly distinct."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "2",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are clearly stated."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on a single capability: organizing evidence."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No extraneous narrative or technical details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports the goal of consistent evaluation."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the problem of messy evidence."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "'Organize evidence' is ambiguous; it is unclear if this is a manual user action or an automated system grouping."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation is difficult without knowing if 'organize' implies building manual sorting tools or just rendering grouped data."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "The action 'organize' is ambiguous. It could mean the system automatically groups evidence by source, or that the user needs drag-and-drop/tagging capabilities to manually organize it."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Criteria represent distinct testable conditions."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "Testing 'distinguish evidence that supports each party's claim' requires knowing how claims are mapped."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Visual grouping and sources are observable."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Lacks definition on how evidence is mapped to a specific party's claim."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are not artificially fragmented."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "3",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains all required syntactic elements."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on reviewing specific types of evidence."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Free of implementation specifics."
+            },
+            "conceptually_sound": {
+              "score": 4,
+              "issue": "Provides value, but overlaps heavily with the general evidence viewing in Story 2."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the constraint of partial/contradictory evidence."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "It is unclear how the system identifies evidence as 'contradictory' or 'partial'."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Cannot be accurately estimated without defining the logic for detecting contradictory evidence."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "condition",
+              "referential"
+            ],
+            "ambiguity_explanation": "The conditions 'partial' and 'contradictory' are highly ambiguous. It is undefined whether the system uses automated logic to detect contradictions or relies on manual user flags."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Each AC tests a different aspect of the evidence state."
+            },
+            "ac_testability": {
+              "score": 3,
+              "issue": "Cannot objectively test 'contradictory evidence' without a defined system rule for it."
+            },
+            "ac_observability": {
+              "score": 4,
+              "issue": "Visibility is clear, but the trigger for the state is not."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Fails to define the business logic for identifying incomplete or conflicting records."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct scenarios."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "4",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses solely on displaying policy guidance."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI or database design details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly addresses the constraint of varying policy rules."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the user need for correct rules."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Policy guidance' is slightly broad regarding its format (e.g., text snippet vs. interactive checklist)."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 4,
+              "issue": "Generally estimable, though the complexity of the policy mapping engine is implied rather than stated."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'policy guidance' is referentially ambiguous as it does not specify the format or depth of the guidance provided to the user."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC2 is largely a sequential consequence of AC1 rather than a fully independent condition."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easy to test by changing categories and verifying output."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Guidance updates are clearly observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the dynamic updating of policies based on context."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation between AC1 and AC2."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "5",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains role, means, and rationale."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on marking high-value disputes."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "Excludes implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Addresses the constraint for stronger oversight on important cases."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "States the problem without dictating the solution."
+            },
+            "unambiguous": {
+              "score": 2,
+              "issue": "Both 'high-value' and 'stronger oversight' are completely undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 2,
+              "issue": "Cannot be estimated without knowing the monetary threshold for 'high-value' and the workflow implications of 'stronger oversight'."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 2,
+            "ambiguity_types_detected": [
+              "quantitative",
+              "action"
+            ],
+            "ambiguity_explanation": "Severe quantitative ambiguity regarding what constitutes 'high-value' (no threshold provided). Action ambiguity exists for 'stronger oversight'—it is unclear if this is just a visual tag or requires a different routing/approval workflow."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC2 and AC3 are just inverse/persistence checks of AC1, lacking independent behavioral value."
+            },
+            "ac_testability": {
+              "score": 2,
+              "issue": "Cannot be tested without a defined threshold for high-value."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The visual marker itself is observable."
+            },
+            "ac_completeness": {
+              "score": 2,
+              "issue": "Fails to define the actual oversight mechanism or the value threshold."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Highly fragmented; splits a single visual toggle into three separate criteria."
+            }
+          },
+          "overall_story_score": 2
+        },
+        {
+          "story_id": "6",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on the escalation action."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical jargon included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Supports handling of edge cases."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the need to escalate."
+            },
+            "unambiguous": {
+              "score": 3,
+              "issue": "The destination and routing logic of the 'escalate' action are undefined."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 3,
+              "issue": "Estimation is difficult without knowing if escalation involves reassignment, notifications, or just a status change."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 3,
+            "ambiguity_types_detected": [
+              "action",
+              "scope"
+            ],
+            "ambiguity_explanation": "The action 'escalate' is ambiguous in scope. It is unclear who the case is escalated to, whether SLAs change, or if it merely updates a status field."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC2 and AC3 are merely visibility checks of the state change in AC1."
+            },
+            "ac_testability": {
+              "score": 4,
+              "issue": "State change is testable, but routing is not defined."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "The escalated state is visible."
+            },
+            "ac_completeness": {
+              "score": 3,
+              "issue": "Missing crucial details about where the case goes upon escalation."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially fragments a single status update into three lines."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "7",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains all required elements."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on overriding policy suggestions."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No unnecessary details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Allows flexibility for nuanced cases, matching persona goals."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need for human judgment over automated rules."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "Clear intent, though 'override' could imply different technical implementations."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Clear scope involving a text input and status change."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "action"
+            ],
+            "ambiguity_explanation": "Minor action ambiguity regarding how an override interacts with the final decision submission, but generally clear enough for implementation."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 4,
+              "issue": "AC3 is the inverse of AC1, but AC1 and AC2 test distinct parts of the flow (submission vs history)."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable input and display."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Override reasons are clearly visible in history."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the override action and its audit trail."
+            },
+            "ac_non_fragmentation": {
+              "score": 4,
+              "issue": "Slight fragmentation with the inverse check in AC3."
+            }
+          },
+          "overall_story_score": 4
+        },
+        {
+          "story_id": "8",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on recording the final decision."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No implementation details."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Critical for case resolution and traceability."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on the outcome."
+            },
+            "unambiguous": {
+              "score": 4,
+              "issue": "'Dispute decision' is slightly broad as it doesn't list the available decision types."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Standard state update, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 4,
+            "ambiguity_types_detected": [
+              "referential"
+            ],
+            "ambiguity_explanation": "The term 'dispute decision' lacks a defined list of valid outcomes (e.g., refund buyer, release funds to seller), though the mechanism is clear."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 2,
+              "issue": "AC2 and AC3 are just visibility and inverse checks of the state change in AC1."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "State changes are easily verifiable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Decisions are visible upon reopening."
+            },
+            "ac_completeness": {
+              "score": 4,
+              "issue": "Does not specify what constitutes a valid decision."
+            },
+            "ac_non_fragmentation": {
+              "score": 2,
+              "issue": "Artificially fragments a single submission action into three criteria."
+            }
+          },
+          "overall_story_score": 3
+        },
+        {
+          "story_id": "9",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Contains all required elements."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses entirely on the audit history."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No technical logging details included."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Directly supports the success metric of a clear audit history."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Focuses on traceability."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Clear and specific requirement."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically correct."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Standard audit log feature, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The requirement for a chronological audit history of specific actions is clear and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Tests chronological ordering, specific event capture, and empty states independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Easily testable by performing actions and checking the log."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Audit log is a highly observable output."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers the necessary states of the audit history."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria represent distinct functional checks."
+            }
+          },
+          "overall_story_score": 5
+        },
+        {
+          "story_id": "10",
+          "aqusa_individual_scores": {
+            "well_formed": {
+              "score": 5,
+              "issue": "Role, means, and rationale are present."
+            },
+            "atomic": {
+              "score": 5,
+              "issue": "Focuses on filtering the queue."
+            },
+            "minimal": {
+              "score": 5,
+              "issue": "No UI specifics mentioned."
+            },
+            "conceptually_sound": {
+              "score": 5,
+              "issue": "Helps manage high ticket volume."
+            },
+            "problem_oriented": {
+              "score": 5,
+              "issue": "Addresses the need to focus attention."
+            },
+            "unambiguous": {
+              "score": 5,
+              "issue": "Filtering by type and status is universally understood."
+            },
+            "full_sentence": {
+              "score": 5,
+              "issue": "Grammatically complete."
+            },
+            "estimable": {
+              "score": 5,
+              "issue": "Standard filtering logic, easily estimable."
+            }
+          },
+          "ambiguity_analysis": {
+            "ambiguity_score": 5,
+            "ambiguity_types_detected": [],
+            "ambiguity_explanation": "The parameters for filtering (type and status) are explicitly stated and unambiguous."
+          },
+          "acceptance_criteria_evaluation": {
+            "ac_independence": {
+              "score": 5,
+              "issue": "Tests single filters and combined filters independently."
+            },
+            "ac_testability": {
+              "score": 5,
+              "issue": "Filter results are objectively verifiable."
+            },
+            "ac_observability": {
+              "score": 5,
+              "issue": "Changes to the visible queue are observable."
+            },
+            "ac_completeness": {
+              "score": 5,
+              "issue": "Covers individual and combined filtering scenarios."
+            },
+            "ac_non_fragmentation": {
+              "score": 5,
+              "issue": "Criteria are distinct and not artificially split."
+            }
+          },
+          "overall_story_score": 5
+        }
+      ],
+      "set_level_evaluation": {
+        "conflict_free": {
+          "score": 4,
+          "issue": "No direct contradictions, though Stories 2 and 3 overlap slightly in their handling of evidence visibility."
+        },
+        "unique": {
+          "score": 3,
+          "issue": "Story 3 (reviewing partial/contradictory evidence) overlaps significantly with the general evidence viewing capability in Story 2."
+        },
+        "uniform": {
+          "score": 5,
+          "issue": "All stories strictly follow the standard user story template."
+        },
+        "independent": {
+          "score": 3,
+          "issue": "Strong hidden dependencies exist; almost all stories depend on the queue and case structure established in Story 1, and Story 3 depends on Story 2."
+        },
+        "complete": {
+          "score": 3,
+          "issue": "Major functional gaps exist regarding the constraint 'response times affect user trust' (no SLA tracking features) and missing definitions for high-value thresholds."
+        },
+        "set_overall_score": 3
+      }
+    }
+  },
+  "notes": {
+    "topology_settings": {
+      "circle_passes": 2,
+      "moderator_max_reruns": 2
+    },
+    "warnings": []
+  }
+}
