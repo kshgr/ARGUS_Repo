@@ -1,0 +1,7 @@
+ranking_1,ranking_2,spearman_rho,n_topologies
+ordinal,primary,1.0,9
+ordinal,strict,0.7666666666666667,9
+ordinal,lenient,0.9833333333333333,9
+primary,strict,0.7666666666666667,9
+primary,lenient,0.9833333333333333,9
+strict,lenient,0.75,9

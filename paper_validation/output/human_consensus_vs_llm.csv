@@ -1,0 +1,7 @@
+llm_source,comparison_semantics,mapping,reference_label,n,cohens_kappa,raw_agreement,expected_agreement,balanced_accuracy,precision,recall,f1,tn,fp,fn,tp
+judge_overall,semantically_matched_holistic_overall,primary,exploratory_human_consensus_not_ground_truth,93,-0.003953170138361051,0.23655913978494625,0.23956526766100128,0.48174157303370785,0.95,0.21348314606741572,0.3486238532110092,3,1,70,19
+judge_overall,semantically_matched_holistic_overall,strict,exploratory_human_consensus_not_ground_truth,93,0.15003808073115,0.7419354838709677,0.6963810845184414,0.5579411764705883,0.5714285714285714,0.16,0.25,65,3,21,4
+judge_overall,semantically_matched_holistic_overall,lenient,exploratory_human_consensus_not_ground_truth,93,0.0,0.3978494623655914,0.3978494623655914,0.3978494623655914,1.0,0.3978494623655914,0.5692307692307692,0,0,56,37
+sampling_bucket,legacy_exploratory_sampling_composite,primary,exploratory_human_consensus_not_ground_truth,93,0.41656210790464243,0.946236559139785,0.9078506185686208,0.7331460674157304,0.9772727272727273,0.9662921348314607,0.9717514124293786,2,2,3,86
+sampling_bucket,legacy_exploratory_sampling_composite,strict,exploratory_human_consensus_not_ground_truth,93,0.27036813518406755,0.7204301075268817,0.6168343161059082,0.6317647058823529,0.4782608695652174,0.44,0.4583333333333333,56,12,14,11
+sampling_bucket,legacy_exploratory_sampling_composite,lenient,exploratory_human_consensus_not_ground_truth,93,,1.0,1.0,1.0,1.0,1.0,1.0,0,0,0,93

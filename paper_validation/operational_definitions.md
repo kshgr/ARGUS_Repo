@@ -1,0 +1,26 @@
+# Operational definitions
+
+- **Existing human overall rating:** `overall_score` in each `rater_HE*.csv`, restricted to IDs in `sample_master_internal.csv`.
+- **Holistic LLM judge overall:** `judge_overall` in `sample_master_internal.csv`. This is the semantically matched LLM representation for comparison with human `overall_score` and is the primary overall-quality comparison.
+- **Legacy LLM sampling bucket:** `score_bucket` in `sample_master_internal.csv`, matching the earlier `cohens_kappa.ipynb` logic. It is a rounded sampling composite derived from several LLM metrics, not a holistic LLM overall judgement. It is retained as a legacy exploratory reproducibility comparison.
+- **Primary pass:** ordinal score 4 or 5.
+- **Strict pass:** ordinal score 5 only.
+- **Lenient pass:** ordinal score 3, 4, or 5.
+- **Raw agreement:** proportion of paired labels that are identical.
+- **Pass prevalence:** proportion of an evaluator's labels equal to 1; always reported because kappa is prevalence-sensitive.
+- **Fleiss kappa:** chance-corrected agreement among all six humans on complete binary labels.
+- **Exploratory human consensus:** binary majority among the six human evaluators. A 3–3 tie uses the median original ordinal score and the mapping's fixed threshold. It is a reference, not ground truth.
+- **AQUSA unambiguity criterion:** existing `dimensions.unambiguous`, canonically exported as `unambiguity_ordinal`; 5 means no ambiguity and 1 means severe ambiguity. The legacy `ambiguity_ordinal` alias is preserved but must not be presented as higher ambiguity.
+- **Ambiguity severity:** `6 - unambiguity_ordinal`; higher means more severe ambiguity. This inverse is only used when explicitly labelled **Ambiguity severity**.
+- **Absence of material ambiguity pass:** `unambiguous_<mapping>_pass`; 1 means the higher-is-better unambiguity score passes the selected threshold. Its inverse is `material_ambiguity_<mapping>` and is presented as **Material ambiguity rate** when aggregated.
+- **Dedicated ambiguity assessment:** existing `ambiguity_score` from the dedicated ambiguity analysis; it is also higher-is-less-ambiguous (5 means no ambiguity). It is distinct from the AQUSA criterion and is never silently substituted for it.
+- **Acceptance-criteria testability:** existing `ac_testability` acceptance-criteria score; higher is better.
+- **Estimate readiness:** existing `estimable` dimension, interpreted as an artifact-level proxy. Estimate readiness assesses whether the written requirement appears sufficiently bounded and understood for a delivery team to attempt meaningful relative estimation. It does not measure actual team effort or estimation accuracy.
+- **Pass all three:** all three metric-specific binary indicators equal 1 under the same mapping.
+- **Equal-weight three-metric quality composite:** equal-weight mean of AQUSA unambiguity, acceptance-criteria testability, and estimate readiness. It is not an overall-requirements-quality measure and does not include other quality dimensions.
+- **Ordinal composite topology score:** mean of the three higher-is-better ordinal components and stories.
+- **`binary_composite_pass_rate`:** average of the three binary indicators, across components and stories.
+- **`pass_all_three_rate`:** proportion of stories for which all three binary indicators equal one for the same story. It is stricter and must remain separate from `binary_composite_pass_rate`.
+- **Confusion-matrix orientation:** human (or exploratory consensus/direct decision) is the reference row concept and compressed/existing LLM is the prediction; fields are `tn`, `fp`, `fn`, `tp`.
+- **Usable human rating field:** contains at least one numeric rating and every non-null numeric value lies from 1 through 5. Usability across all evaluators requires this condition in every sheet.
+- **Exploratory cross-construct comparison:** any comparison of a construct-specific LLM score with human overall-quality ratings. Existing humans rated overall quality rather than the individual constructs; these comparisons reveal alignment patterns only and do not validate construct-specific LLM scores.
